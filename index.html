@@ -32,6 +32,29 @@
   if (first) document.documentElement.setAttribute("data-f8-first", "1");
 })();
 </script>
+<script>
+/* Self-heal do service worker: versões antigas (≤ v11) reescreviam QUALQUER
+   navegação para o shell raiz. Se a URL pedida é /focus/ mas o HTML servido é
+   o da plataforma, desregistra os SWs e recarrega para buscar a versão nova. */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  var path = location.pathname.replace(/\/+$/, "");
+  var askedFocus = /(^|\/)focus(\/index\.html)?$/i.test(path);
+  var servedRoot = /Plataforma de Estudos/i.test(document.title);
+  if (!askedFocus || !servedRoot) return;
+  var flag = "forge.sw-heal";
+  try {
+    if (sessionStorage.getItem(flag)) return;
+    sessionStorage.setItem(flag, "1");
+  } catch (e) { return; }
+  navigator.serviceWorker.getRegistrations()
+    .then(function (regs) {
+      return Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+    })
+    .then(function () { location.reload(); })
+    .catch(function () { /* sem SW, a página atual ainda é utilizável */ });
+})();
+</script>
 <!-- KaTeX (CSS e JS) é injetado sob demanda por ForgeMath: o painel inicial
      não contém fórmulas e trocar a folha em tempo ocioso invalidava o layout. -->
 </head>
