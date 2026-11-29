@@ -1,0 +1,163 @@
+/* ============================================================
+   FORGE 10.0 — forge10.css
+   Camada aditiva: tokens OLED Dark / Editorial Light, 8 áreas,
+   sala de estudo unificada, grafo, laboratórios, quadro e prova.
+   Nenhuma fonte externa, nenhuma imagem e nenhuma animação que
+   deslocamento de layout cause (CLS 0).
+   ============================================================ */
+
+:root,
+html[data-theme="dark"] {
+  --f10-bg: var(--f9-bg, #090d16);
+  --f10-surface: var(--f9-surface, #111827);
+  --f10-surface-2: var(--f9-surface-2, #172134);
+  --f10-text: var(--f9-text, #eaf2ff);
+  --f10-muted: var(--f9-muted, #a9b8cc);
+  --f10-border: var(--f9-border, rgba(148,163,184,.24));
+  --f10-accent: var(--f9-accent, #38bdf8);
+  --f10-success: var(--f9-success, #6ee7b7);
+  --f10-warn: var(--f9-warn, #fdba74);
+  --f10-danger: #ff8f8f;
+  --f10-radius: 14px;
+  --f10-shadow: var(--f9-shadow, 0 18px 44px rgba(0,0,0,.42));
+}
+
+html[data-theme="light"] {
+  --f10-danger: #b42318;
+  /* O acento padrão do tema claro (#0284C7) atinge apenas 3,7:1 sobre
+     --f10-surface-2. Este tom mantém os chips EM_ESTUDO acima de 4,5:1. */
+  --f10-accent: #0369a1;
+}
+
+/* Navegação em 8 áreas: rótulos mais longos quebram em duas linhas fixas,
+   sem alterar a altura depois do primeiro paint. */
+#nav .f8-nav-group { margin-block: 2px; }
+#nav .f8-group-label { font-size: .86rem; line-height: 1.15; }
+#nav .f8-group-sub { font-size: .68rem; line-height: 1.2; }
+#nav .f8-subnav { max-height: 19rem; overflow-y: auto; overscroll-behavior: contain; }
+#nav .f8-subnav button { scroll-margin-block: 4px; }
+#nav .f8-nav-group[data-f8-group="sala"] .f8-group-label::after,
+#nav .f8-nav-group[data-f8-group="avaliacao"] .f8-group-label::after {
+  content: " · 10"; color: var(--f10-accent); font-size: .62rem; vertical-align: super;
+}
+
+.f10-page { display: grid; gap: 1rem; }
+.f10-head { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start; justify-content: space-between; }
+.f10-head h1 { margin: 0; }
+.f10-sub { color: var(--f10-muted); margin: .25rem 0 0; max-width: 78ch; }
+.f10-card {
+  background: var(--f10-surface);
+  border: 1px solid var(--f10-border);
+  border-radius: var(--f10-radius);
+  padding: 1rem;
+  box-shadow: var(--f10-shadow);
+  min-width: 0;
+}
+.f10-card > h2, .f10-card > h3 { margin-top: 0; }
+.f10-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.f10-grid-2 { display: grid; gap: 1rem; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.f10-stack { display: grid; gap: .75rem; align-content: start; }
+.f10-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.f10-muted { color: var(--f10-muted); }
+.f10-small { font-size: .82rem; }
+.f10-code {
+  font-family: var(--f9-font-mono, ui-monospace, monospace);
+  background: var(--f9-code, #0b1220);
+  border: 1px solid var(--f10-border);
+  border-radius: 10px;
+  padding: .75rem;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.f10-chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  border: 1px solid var(--f10-border); border-radius: 999px;
+  padding: .2rem .6rem; font-size: .76rem; color: var(--f10-text);
+  background: var(--f10-surface-2);
+}
+.f10-chip[data-state="DOMINADO"] { border-color: #2f9e6f; color: var(--f10-success); }
+.f10-chip[data-state="EM_ESTUDO"] { border-color: #3d7fe4; color: var(--f10-accent); }
+.f10-chip[data-state="BLOQUEADO"] { border-color: #8a93a5; color: var(--f10-muted); }
+.f10-chip[data-state="LACUNA_IMPEDITIVA"] { border-color: #c94f4f; color: var(--f10-danger); }
+.f10-chip[data-state="PROXIMO_PASSO"] { border-color: #e0a83b; color: var(--f10-warn); }
+
+/* Grafo: lista ordenada topologicalmente, com estado semântico por cor + texto. */
+.f10-graph-list { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.f10-graph-node {
+  display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center;
+  border: 1px solid var(--f10-border); border-left-width: 4px; border-radius: 10px;
+  padding: .55rem .7rem; background: var(--f10-surface-2); width: 100%; text-align: left;
+  color: var(--f10-text); cursor: pointer;
+}
+.f10-graph-node[aria-pressed="true"] { outline: 2px solid var(--f10-accent); outline-offset: 1px; }
+.f10-graph-node[data-state="DOMINADO"] { border-left-color: #2f9e6f; }
+.f10-graph-node[data-state="EM_ESTUDO"] { border-left-color: #3d7fe4; }
+.f10-graph-node[data-state="BLOQUEADO"] { border-left-color: #8a93a5; }
+.f10-graph-node[data-state="LACUNA_IMPEDITIVA"] { border-left-color: #c94f4f; }
+.f10-graph-node[data-state="PROXIMO_PASSO"] { border-left-color: #e0a83b; }
+/* A regra global `button:hover` de style.css troca o fundo por --accent-hover;
+   no grafo isso derrubaria o contraste do título e do rótulo atenuado. O realce
+   passa a ser a borda/esquema, preservando a superfície legível. */
+button.f10-graph-node:hover:not(:disabled),
+button.f10-graph-node:focus-visible:not(:disabled) {
+  background: var(--f10-surface-2);
+  transform: none;
+}
+.f10-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0; }
+.f10-legend span { display: inline-flex; align-items: center; gap: .35rem; color: var(--f10-muted); font-size: .8rem; }
+.f10-legend i { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; }
+
+/* Sala unificada: painéis laterais colapsáveis em telas estreitas. */
+.f10-studio { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(15rem, .7fr); }
+.f10-studio textarea, .f10-studio input, .f10-studio select {
+  background: var(--f10-surface-2); color: var(--f10-text);
+  border: 1px solid var(--f10-border); border-radius: 8px; padding: .55rem .65rem;
+  font: inherit; max-width: 100%;
+}
+.f10-studio label { display: grid; gap: .25rem; font-size: .82rem; color: var(--f10-muted); }
+.f10-tutor-output {
+  border: 1px dashed var(--f10-border); border-radius: 10px; padding: .75rem;
+  min-height: 4.5rem; color: var(--f10-text); background: var(--f10-surface-2);
+}
+.f10-step-rail { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.f10-step-rail li { border: 1px solid var(--f10-border); border-radius: 999px; padding: .15rem .55rem; font-size: .72rem; color: var(--f10-muted); }
+.f10-step-rail li[data-current="true"] { border-color: var(--f10-accent); color: var(--f10-text); }
+
+/* Laboratórios 10.0. */
+.f10-lab-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.f10-lab-table th, .f10-lab-table td { border-bottom: 1px solid var(--f10-border); padding: .35rem .45rem; text-align: right; }
+.f10-lab-table th:first-child, .f10-lab-table td:first-child { text-align: left; }
+.f10-molecule { width: 100%; max-width: 26rem; height: auto; }
+.f10-molecule circle, .f10-molecule line { stroke: var(--f10-text); }
+.f10-bar { display: block; height: .55rem; border-radius: 999px; background: var(--f10-accent); margin-top: .25rem; }
+
+/* Quadro branco: canvas com dimensão reservada evita CLS ao montar. */
+#f10Canvas { width: 100%; height: 24rem; display: block; touch-action: none; background: #0b1220; border: 1px solid var(--f10-border); border-radius: 10px; }
+html[data-theme="light"] #f10Canvas { background: #ffffff; border-color: rgba(15,23,42,.35); }
+.f10-tools { display: flex; flex-wrap: wrap; gap: .35rem; }
+.f10-tools button[aria-pressed="true"] { outline: 2px solid var(--f10-accent); outline-offset: 1px; }
+
+/* Escala de domínio e prova Master. */
+.f10-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.f10-levels li { border: 1px solid var(--f10-border); border-radius: 10px; padding: .5rem; font-size: .78rem; color: var(--f10-muted); }
+.f10-levels li[data-reached="true"] { border-color: var(--f10-success); color: var(--f10-text); }
+.f10-question { border: 1px solid var(--f10-border); border-radius: 10px; padding: .75rem; }
+.f10-question fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.f10-question legend { font-weight: 600; padding: 0; }
+.f10-question label { display: flex; gap: .45rem; align-items: flex-start; color: var(--f10-text); font-size: .9rem; }
+.f10-question input { accent-color: var(--f10-accent); margin-top: .18rem; }
+.f10-feedback { border-left: 3px solid var(--f10-accent); padding-left: .65rem; margin-top: .5rem; }
+.f10-feedback[data-correct="false"] { border-left-color: var(--f10-danger); }
+
+@media (max-width: 900px) {
+  .f10-grid-2, .f10-studio { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f10-graph-node, .f10-chip, #f10Canvas { transition: none !important; }
+}
+html.high-contrast .f10-card,
+html.high-contrast .f10-question,
+html.high-contrast .f10-graph-node { border-color: currentColor; }
+html.high-contrast #f10Canvas { border-color: currentColor; }

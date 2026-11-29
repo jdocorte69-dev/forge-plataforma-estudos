@@ -224,15 +224,19 @@
     else window.goToPage("deep-lesson");
   }
 
-  /* ---------- Navegação em 6 grupos ---------- */
+  /* ---------- FORGE 10.0 — navegação em 8 áreas ----------
+     Espelho do HTML inicial: os 6 grupos originais foram redistribuídos sem
+     perder destino e sete áreas novas foram acrescentadas. */
 
   const GROUPS = [
-    { id: "painel", label: "Painel", sub: "Seu ponto de partida", pages: ["dashboard", "tracks", "focus"] },
-    { id: "pratica", label: "Prática guiada", sub: "Aula, exercício e revisão", pages: ["plan", "lab", "review", "mistakes", "feynman", "study"] },
-    { id: "metodo", label: "Método FORGE", sub: "Porquê e como estudar", pages: ["porque", "protocol", "domain", "oral", "bugs"] },
-    { id: "labs", label: "Laboratórios", sub: "Simulações e desafios", pages: ["crypto", "catalog", "projects"] },
-    { id: "referencia", label: "Biblioteca", sub: "Fontes, livros e resumos", pages: ["library", "richlib", "books", "summaries", "glossary"] },
-    { id: "dados", label: "Dados", sub: "Progresso e backup", pages: ["settings"] }
+    { id: "painel", label: "Meu aprendizado", sub: "Painel, trilhas e progresso", pages: ["dashboard", "tracks", "focus", "settings"] },
+    { id: "trilhas", label: "Trilhas & Grafo", sub: "Dependências e mapa", pages: ["graph", "domain", "trilha13", "trilha14"] },
+    { id: "sala", label: "Sala de estudo", sub: "Aula, tutor e revisão", pages: ["studio", "study", "plan", "review"] },
+    { id: "labs", label: "Laboratórios", sub: "Simulações e desafios", pages: ["lab", "labs10", "crypto", "catalog"] },
+    { id: "treino", label: "Treinamento & Quadro", sub: "Mental, Feynman e canvas", pages: ["mental", "whiteboard", "feynman", "mistakes"] },
+    { id: "projetos", label: "Projetos & Desafios", sub: "Portfólio e depuração", pages: ["projects", "projects10", "bugs", "oral"] },
+    { id: "avaliacao", label: "Avaliações & Domínio", sub: "Níveis N0 a N8", pages: ["mastery10", "master-exam", "porque", "protocol"] },
+    { id: "referencia", label: "Minha Biblioteca", sub: "Fontes, livros e resumos", pages: ["library", "richlib", "books", "summaries", "flix", "glossary"] }
   ];
 
   function navHTML() {
@@ -257,7 +261,10 @@
       oral: "◉ Prova oral", bugs: "✖ Caça-bugs", crypto: "⚿ Laboratório crypto",
       library: "▣ Biblioteca unificada", richlib: "▤ Biblioteca rica", books: "▤ Livros em PDF",
       summaries: "▤ Livros & Resumos", glossary: "◬ Glossário", projects: "⚒ Projetos integradores",
-      catalog: "⌗ Catálogo de labs", settings: "⚙ Progresso e backup"
+      catalog: "⌗ Catálogo de labs", settings: "⚙ Progresso e backup",
+      graph: "◇ Grafo de conhecimento", studio: "✦ Sala unificada", labs10: "⚗ Física, Química e Big-O",
+      whiteboard: "▧ Quadro branco", projects10: "▤ Portfólio FORGE 10",
+      mastery10: "◈ Domínio N0–N8", "master-exam": "✓ Simulado Master · 50"
     };
     return labels[page] || page;
   }

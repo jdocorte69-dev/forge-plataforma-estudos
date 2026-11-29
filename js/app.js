@@ -238,7 +238,15 @@ function render() {
     glossary: "Glossário",
     catalog: "Catálogo de laboratórios",
     projects: "Projetos integradores",
-    settings: "Progresso e backup"
+    settings: "Progresso e backup",
+    /* FORGE 10.0 — oito áreas aditivas. */
+    graph: "Grafo de conhecimento",
+    studio: "Sala de estudo unificada",
+    labs10: "Laboratórios · Física, Química e Big-O",
+    whiteboard: "Quadro branco vetorial",
+    projects10: "Portfólio FORGE 10",
+    mastery10: "Domínio N0–N8",
+    "master-exam": "Simulado Master · 50 questões"
   };
 
   const pageTitle = document.getElementById("pageTitle");
@@ -312,13 +320,30 @@ function render() {
     glossary: v => { if (typeof Glossary !== "undefined") v.innerHTML = Glossary.pageHTML(); },
     catalog: v => { if (typeof LabCatalog !== "undefined") v.innerHTML = LabCatalog.pageHTML(); },
     projects: projectsPage,
-    settings: settingsPage
+    settings: settingsPage,
+    /* FORGE 10.0 — Mastery Engine e oito áreas. Cada renderer verifica a
+       presença do módulo para que uma falha de carregamento nunca apague a
+       página anterior nem interrompa o roteador. */
+    graph: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderGraph(v); else v.innerHTML = '<p class="muted">Grafo indisponível.</p>'; },
+    studio: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderStudio(v); else v.innerHTML = '<p class="muted">Sala de estudo indisponível.</p>'; },
+    labs10: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderLabs(v); else v.innerHTML = '<p class="muted">Laboratórios indisponíveis.</p>'; },
+    whiteboard: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderWhiteboard(v); else v.innerHTML = '<p class="muted">Quadro indisponível.</p>'; },
+    projects10: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderProjects(v); else v.innerHTML = '<p class="muted">Portfólio indisponível.</p>'; },
+    mastery10: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderMastery(v); else v.innerHTML = '<p class="muted">Painel de domínio indisponível.</p>'; },
+    "master-exam": v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderExam(v); else v.innerHTML = '<p class="muted">Simulado indisponível.</p>'; }
   };
 
   if (renderers[page]) renderers[page](v);
   if (page !== "oral" && typeof OralSim !== "undefined") OralSim.stop();
   if (page !== "mental" && typeof MentalGym !== "undefined") MentalGym.stop();
   if (page === "crypto" && typeof CryptoSim !== "undefined") CryptoSim.refresh();
+  /* FORGE 10.0 — libera canvas e temporizadores ao sair das páginas aditivas. */
+  if (page !== "whiteboard" && typeof Forge10UI !== "undefined" && typeof Forge10UI.stopWhiteboard === "function") {
+    Forge10UI.stopWhiteboard();
+  }
+  if (page !== "labs10" && typeof Forge10UI !== "undefined" && typeof Forge10UI.stopLabs === "function") {
+    Forge10UI.stopLabs();
+  }
   if (page === "lab") {
     if (typeof LogicSim !== "undefined") LogicSim.mount();
     if (typeof CpuSim !== "undefined") CpuSim.mount();
@@ -867,6 +892,10 @@ const ForgeNav = {
       ["domain", "◈ Mapa de domínio"], ["library", "▣ Biblioteca"],
       ["books", "▤ Livros em PDF"], ["glossary", "◬ Glossário"],
       ["projects", "⚒ Projetos integradores"], ["catalog", "⌗ Catálogo de labs"],
+      ["graph", "◇ Grafo de conhecimento"], ["studio", "✦ Sala unificada"],
+      ["labs10", "⚗ Física, Química e Big-O"], ["whiteboard", "▧ Quadro branco"],
+      ["projects10", "▤ Portfólio FORGE 10"], ["mastery10", "◈ Domínio N0–N8"],
+      ["master-exam", "✓ Simulado Master · 50"],
       ["deep-lesson", "✦ Aula Universo Narrado"], ["settings", "⚙ Progresso e backup"]
     ];
     openModal(`<h2>Mais páginas</h2><p class="muted small">Acesso rápido ao restante da plataforma.</p>
@@ -1843,7 +1872,19 @@ const DEFERRED_SCRIPTS = [
   /* ETAPA 4 — acervo: dados gerados, índice de busca e leitor. */
   "js/data-summaries-index.js",
   "js/books-summaries-index.js",
-  "js/summaries-page.js"
+  "js/summaries-page.js",
+  /* FORGE 10.0 — Mastery Engine, DAG, tutor, quadro e controlador aditivo.
+     Fora do caminho crítico: o paint inicial é o dashboard e nenhum destes
+     módulos é referenciado antes de uma navegação para as 7 páginas novas.
+     Cada um carrega em sua própria tarefa (yield abaixo), evitando um long
+     task de parse/compile que derrubava o TBT de 90ms para 100ms. */
+  "js/mastery-engine.js",
+  "js/knowledge-graph.js",
+  "js/adaptive-tutor.js",
+  "js/whiteboard.js",
+  "js/forge10-ui.js",
+  /* Treinamento Master (módulos A/B/C + 50 questões). */
+  "js/data-master.js"
 ];
 
 function loadDeferredScripts(list, index = 0) {

@@ -3,33 +3,39 @@
    Gerenciamento de estado, localStorage, export/import
    ============================================================ */
 
-// FORGE 9.0 — namespace v9. As chaves v2/v3/v4/v5/v7/v8 continuam legíveis e
-// são preservadas (nunca apagadas) para garantir retrocompatibilidade total.
+// FORGE 10.0 — namespace v10. As chaves v2/v3/v4/v5/v7/v8/v9 continuam
+// legíveis e são preservadas (nunca apagadas) para garantir retrocompatibilidade
+// total. A cadeia termina em v9 e só então promove para v10.
 const STORE_KEY_V5 = "forge.study.v5";
 const V7_KEY = "forge.study.v7";
 const V8_KEY = "forge.study.v8";
-const STORE_KEY = "forge.study.v9";
+const V9_KEY = "forge.study.v9";
+const STORE_KEY = "forge.study.v10";
 const V4_KEY = "forge.study.v4";
-const LEGACY_KEYS = ["forge.study.v2", "forge.study.v3", V4_KEY, STORE_KEY_V5, V7_KEY, V8_KEY];
-const CURRENT_VERSION = 9;
+const LEGACY_KEYS = ["forge.study.v2", "forge.study.v3", V4_KEY, STORE_KEY_V5, V7_KEY, V8_KEY, V9_KEY];
+const CURRENT_VERSION = 10;
 // Cópia de segurança automática antes de qualquer migração/importação.
 // A chave antiga é mantida por compatibilidade com backups já existentes;
 // cada migração v4→v5 grava forge.study.v4.bak_[TIMESTAMP], v5→v7 grava
-// forge.study.v5.bak_[TIMESTAMP], v7→v8 grava forge.study.v7.bak_[TIMESTAMP]
-// e v8→v9 grava forge.study.v8.bak_[TIMESTAMP].
+// forge.study.v5.bak_[TIMESTAMP], v7→v8 grava forge.study.v7.bak_[TIMESTAMP],
+// v8→v9 grava forge.study.v8.bak_[TIMESTAMP] e v9→v10 grava
+// forge_backup_v10_from_v9_[TIMESTAMP] (nome exigido pelo Volume 11).
 const BACKUP_KEY = "forge.study.v2.lastBackup";
 const V4_BACKUP_PREFIX = "forge.study.v4.bak_";
 const V5_BACKUP_PREFIX = "forge.study.v5.bak_";
 const V7_BACKUP_PREFIX = "forge.study.v7.bak_";
 const V8_BACKUP_PREFIX = "forge.study.v8.bak_";
 const V9_BACKUP_PREFIX = "forge.study.v9.bak_";
+const V10_BACKUP_PREFIX = "forge_backup_v10_from_v9_";
 const MIGRATION_KEY = "forge.study.v5.migration";
 const V7_MIGRATION_KEY = "forge.study.v7.migration";
 const V8_MIGRATION_KEY = "forge.study.v8.migration";
 const V9_MIGRATION_KEY = "forge.study.v9.migration";
+const V10_MIGRATION_KEY = "forge.study.v10.migration";
 const V7_TMP_KEY = "forge.study.v7.tmp";
 const V8_TMP_KEY = "forge.study.v8.tmp";
 const V9_TMP_KEY = "forge.study.v9.tmp";
+const V10_TMP_KEY = "forge.study.v10.tmp";
 
 /* JSON Schema (subconjunto: type/required/properties/items/enum/min/max) usado
    para validar o estado antes de gravar e após a leitura. Nenhuma dependência
@@ -131,6 +137,44 @@ const FORGE_V9_SCHEMA = {
 function validateStateV9(state) {
   return validateAgainstSchema(state, FORGE_V9_SCHEMA);
 }
+/* FORGE 10.0 — schema aditivo sobre o v9. Os campos canônicos do Mastery
+   Engine ficam na raiz (conforme Volume 11); forge10 guarda apenas metadados
+   de migração, invariantes e escalas — nunca uma segunda cópia dos dados. */
+const FORGE_V10_SCHEMA = {
+  ...FORGE_V9_SCHEMA,
+  required: [...FORGE_V9_SCHEMA.required, "forge10", "masteryMap", "sm2PlusData",
+    "errorLog10Cat", "whiteboardSnapshots", "onboardingCompleted"],
+  properties: {
+    ...FORGE_V9_SCHEMA.properties,
+    schemaVersion: { type: "string" },
+    masteryMap: { type: "object" },
+    sm2PlusData: { type: "object" },
+    errorLog10Cat: { type: "array", items: { type: "object" } },
+    whiteboardSnapshots: { type: "object" },
+    dailyGoal: { type: "number", minimum: 1 },
+    onboardingCompleted: { type: "boolean" },
+    forge10: {
+      type: "object",
+      required: ["schema", "masteryInvariant", "lc", "masteryScale", "errorTaxonomy", "hintLadder"],
+      properties: {
+        schema: { type: "string" },
+        migratedAt: { type: "string" },
+        sourceVersion: { type: "number", minimum: 1 },
+        sourceChecksum: { type: "string" },
+        userSeed: { type: "number" },
+        pwaVersion: { type: "number" },
+        masteryInvariant: { type: "object" },
+        lc: { type: "object" },
+        masteryScale: { type: "array", items: { type: "string" } },
+        errorTaxonomy: { type: "array", items: { type: "string" } },
+        hintLadder: { type: "array", items: { type: "number" } }
+      }
+    }
+  }
+};
+function validateStateV10(state) {
+  return validateAgainstSchema(state, FORGE_V10_SCHEMA);
+}
 // Alias histórico: módulos e testes antigos continuam chamando validateStateV7.
 const validateStateV7 = validateStateV8;
 const validateStateV6 = validateStateV8;
@@ -176,6 +220,29 @@ function isLessonMastered(score, feynman) {
   return Number.isFinite(n) && n >= 8 && String(feynman || "").trim().length >= 30;
 }
 
+/* FORGE 10.0 — taxonomia de 10 categorias (Volume 9 §8). A ponte E1–E4 →
+   10 categorias preserva a categoria legada em `legacyCategory`: nenhum
+   registro histórico é reclassificado de forma destrutiva. */
+const ERROR_CATEGORIES_10 = [
+  "Erro Conceitual", "Erro de Procedimento", "Erro de Cálculo", "Erro de Interpretação",
+  "Erro de Atenção", "Erro de Estratégia", "Pré-Requisito Ausente", "Resposta Incompleta",
+  "Falha de Recuperação", "Aplicação Inadequada"
+];
+const LEGACY_ERROR_BRIDGE = { E1: 7, E2: 1, E3: 2, E4: 5 };
+function mapLegacyErrorCategory(category, detail = "") {
+  const raw = String(category || "").trim();
+  if (/^[1-9]$|^10$/.test(raw)) return Number(raw);
+  if (LEGACY_ERROR_BRIDGE[raw]) return LEGACY_ERROR_BRIDGE[raw];
+  const text = String(detail || "").toLowerCase();
+  if (/pr[ée]-?requisito|base/.test(text)) return 7;
+  if (/aten[cç][aã]o|tdah|distra/.test(text)) return 5;
+  if (/conceit/.test(text)) return 1;
+  if (/interpreta|enunciado/.test(text)) return 4;
+  if (/c[áa]lculo|conta/.test(text)) return 3;
+  if (/estrat[ée]gia|m[ée]todo/.test(text)) return 6;
+  return 0;
+}
+
 // Chave determinística do usuário: alimenta os embaralhamentos (FNV-1a + LCG).
 // O prefixo v5 é preservado para que embaralhamentos antigos não mudem de ordem.
 function userSeed(userId) {
@@ -217,7 +284,8 @@ function makeUserId() {
 function defaultState() {
   return {
     version: CURRENT_VERSION,
-    versionString: "9.0.0",
+    versionString: "10.0.0",
+    schemaVersion: "10.0",
     // Onboarding visual: apenas estados recém-criados começam com a flag ativa.
     isFirstVisit: true,
     userId: makeUserId(),
@@ -271,6 +339,13 @@ function defaultState() {
     assessments: {},
     // Enciclopédia (Fase 1) — domínio, evidências e metadados de recursos.
     mastery: {},
+    /* FORGE 10.0 — campos canônicos do Science-Based Mastery Engine. */
+    masteryMap: {},
+    sm2PlusData: {},
+    errorLog10Cat: [],
+    whiteboardSnapshots: {},
+    dailyGoal: 30,
+    onboardingCompleted: false,
     labEvidence: {},
     resourceMeta: {},
     assessmentLog: [],
@@ -319,7 +394,7 @@ function defaultState() {
       migratedAt: null,
       sourceVersion: null,
       sourceChecksum: null,
-      userSeed: null,
+      userSeed: 0,
       pwaVersion: 7,
       pedagogy: "7-degraus",
       masteryInvariant: { minScore: 8, minFeynmanChars: 30 },
@@ -332,7 +407,7 @@ function defaultState() {
       migratedAt: null,
       sourceVersion: 5,
       sourceChecksum: null,
-      userSeed: null,
+      userSeed: 0,
       pwaVersion: 8,
       masteryInvariant: { minScore: 8, minFeynmanChars: 30 },
       lc: { a: 1664525, c: 1013904223, m: 4294967296 },
@@ -354,7 +429,7 @@ function defaultState() {
       migratedAt: null,
       sourceVersion: 7,
       sourceChecksum: null,
-      userSeed: null,
+      userSeed: 0,
       pwaVersion: 9,
       masteryInvariant: { minScore: 8, minFeynmanChars: 30 },
       lc: { a: 1664525, c: 1013904223, m: 4294967296 },
@@ -374,7 +449,7 @@ function defaultState() {
       migratedAt: null,
       sourceVersion: 8,
       sourceChecksum: null,
-      userSeed: null,
+      userSeed: 0,
       pwaVersion: 10,
       masteryInvariant: { minScore: 8, minFeynmanChars: 30 },
       lc: { a: 1664525, c: 1013904223, m: 4294967296 },
@@ -390,6 +465,30 @@ function defaultState() {
       bugHunt: { streak: 0, lastDay: null },
       trilhas: { mental: false, humanas: false },
       bookSummaries: { activeBook: null, seen: [] }
+    },
+    // FORGE 10.0 — metadados do Mastery Engine. Os dados do motor (masteryMap,
+    // sm2PlusData, errorLog10Cat, whiteboardSnapshots) vivem na raiz; aqui só
+    // há proveniência da migração, invariantes e escalas normativas.
+    forge10: {
+      schema: "forge.study.v10",
+      migratedAt: "",
+      sourceVersion: 9,
+      sourceChecksum: "",
+      userSeed: 0,
+      pwaVersion: 11,
+      masteryInvariant: { minScore: 8, minFeynmanChars: 30, scaleMin: 0, scaleMax: 8 },
+      lc: { a: 1664525, c: 1013904223, m: 4294967296 },
+      masteryScale: [
+        "N0 Não diagnosticado", "N1 Exposição inicial", "N2 Compreensão conceitual",
+        "N3 Aplicação guiada", "N4 Aplicação independente", "N5 Domínio consolidado",
+        "N6 Transferência", "N7 Sob pressão", "N8 Ensino / especialização"
+      ],
+      errorTaxonomy: ERROR_CATEGORIES_10.slice(),
+      hintLadder: [1.0, 0.8, 0.6, 0.3, 0.0],
+      evidenceDois: [
+        "10.1111/j.1539-6053.2013.01316.x", "10.1186/s41235-017-0087-y",
+        "10.1038/s44159-022-00089-1", "10.3389/feduc.2021.581216"
+      ]
     },
     simLogs: []
   };
@@ -453,7 +552,8 @@ function normalizeState(raw) {
   // FORGE 4.0: normalização aditiva — nenhum campo v4 é sobrescrito.
   if (!Number.isFinite(Number(out.created_at))) out.created_at = fresh.created_at;
   if (!Number.isFinite(Number(out.updated_at))) out.updated_at = Date.now();
-  out.versionString = Number(out.version) >= 9 ? "9.0.0"
+  out.versionString = Number(out.version) >= 10 ? "10.0.0"
+    : Number(out.version) >= 9 ? "9.0.0"
     : Number(out.version) >= 8 ? "8.0.0"
     : Number(out.version) >= 7 ? "7.0.0" : "5.0.0";
   // Flag de onboarding: somente um valor booleano explícito é preservado.
@@ -541,6 +641,28 @@ function normalizeState(raw) {
   if (!validSeed(out.forge9.userSeed)) {
     out.forge9.userSeed = lcgNext(Number(out.forge8.userSeed) || Number(out.forge7.userSeed) || userSeed(out.userId));
   }
+  // FORGE 10.0: mescla aditiva. O invariante e as escalas normativas são
+  // reaplicados a cada leitura; os dados do motor na raiz nunca são apagados.
+  const forge10Raw = out.forge10 && typeof out.forge10 === "object" && !Array.isArray(out.forge10) ? out.forge10 : {};
+  out.forge10 = { ...fresh.forge10, ...forge10Raw };
+  out.forge10.schema = "forge.study.v10";
+  out.forge10.masteryInvariant = { ...fresh.forge10.masteryInvariant };
+  out.forge10.lc = { ...fresh.forge10.lc, ...(forge10Raw.lc || {}) };
+  out.forge10.masteryScale = [...fresh.forge10.masteryScale];
+  out.forge10.errorTaxonomy = ERROR_CATEGORIES_10.slice();
+  out.forge10.hintLadder = [1.0, 0.8, 0.6, 0.3, 0.0];
+  if (!validSeed(out.forge10.userSeed)) {
+    out.forge10.userSeed = lcgNext(Number(out.forge9.userSeed) || Number(out.forge8.userSeed)
+      || Number(out.forge7.userSeed) || userSeed(out.userId));
+  }
+  for (const key of ["masteryMap", "sm2PlusData", "whiteboardSnapshots"]) {
+    const bucket = out[key];
+    out[key] = bucket && typeof bucket === "object" && !Array.isArray(bucket) ? bucket : {};
+  }
+  out.errorLog10Cat = Array.isArray(out.errorLog10Cat) ? out.errorLog10Cat.slice(-500) : [];
+  out.dailyGoal = Number(out.dailyGoal) > 0 ? Number(out.dailyGoal) : fresh.dailyGoal;
+  out.onboardingCompleted = Boolean(out.onboardingCompleted);
+  if (typeof out.schemaVersion !== "string" || !out.schemaVersion) out.schemaVersion = "10.0";
   out.settings = { ...fresh.settings, ...((raw && raw.settings) || {}) };
   out.focus = { ...fresh.focus, ...((raw && raw.focus) || {}) };
   out.plan = { ...fresh.plan, ...((raw && raw.plan) || {}) };
@@ -585,6 +707,13 @@ function normalizeState(raw) {
   out.mistakes = Array.isArray(out.mistakes) ? out.mistakes.map(m => {
     const fixed = { ...m };
     fixed.category = ["E1", "E2", "E3", "E4"].includes(m.category) ? m.category : "";
+    // Ponte E1–E4 → 10 categorias: o valor legado permanece intacto.
+    if (fixed.category) {
+      fixed.legacyCategory = fixed.legacyCategory || fixed.category;
+      if (!fixed.category10) fixed.category10 = mapLegacyErrorCategory(fixed.category);
+    }
+    const cat10 = Number(fixed.category10);
+    fixed.category10 = cat10 >= 1 && cat10 <= 10 ? cat10 : 0;
     fixed.date = m.date || isoDay();
     fixed.nextReview = m.nextReview || addDaysISO(fixed.date, 7);
     fixed.redoCount = Number(m.redoCount) || 0;
@@ -602,8 +731,8 @@ function loadState() {
   let stored = null;
   let storedKey = null;
   try {
-    // v5 é a fonte canônica. Se ainda não existir, as chaves v4/v3/v2 são
-    // lidas em ordem e migradas — nenhuma delas é apagada.
+    // v10 é a fonte canônica. Se ainda não existir, as chaves v9/v8/v7/v5/v4/v3/v2
+    // são lidas em ordem e migradas — nenhuma delas é apagada.
     stored = localStorage.getItem(STORE_KEY);
     if (stored) storedKey = STORE_KEY;
     if (!stored) {
@@ -641,16 +770,19 @@ function loadState() {
   return state;
 }
 
-// Backup com timestamp por versão de origem (v4→v5 e v5→v7 conforme a especificação).
-function backupRawSnapshot(raw, sourceKey = V4_KEY, forcedPrefix = null, toKey = STORE_KEY) {
+// Backup com timestamp por versão de origem (v4→v5, v5→v7, v7→v8, v8→v9 e
+// v9→v10 conforme a especificação). O destino é explícito em cada chamada.
+function backupRawSnapshot(raw, sourceKey = V4_KEY, forcedPrefix = null, toKey = V9_KEY) {
   if (!raw) return null;
   const version = sourceKey === V4_KEY ? 4
     : sourceKey === STORE_KEY_V5 ? 5
     : sourceKey === V7_KEY ? 7
     : sourceKey === V8_KEY ? 8
-    : sourceKey === STORE_KEY ? 9
+    : sourceKey === V9_KEY ? 9
+    : sourceKey === STORE_KEY ? 10
     : Number(safeParse(raw)?.version) || 4;
-  const prefix = forcedPrefix || (version >= 9 ? V9_BACKUP_PREFIX
+  const prefix = forcedPrefix || (version >= 10 ? V10_BACKUP_PREFIX
+    : version >= 9 ? V9_BACKUP_PREFIX
     : version >= 8 ? V8_BACKUP_PREFIX
     : version >= 7 ? V7_BACKUP_PREFIX
     : version >= 5 ? V5_BACKUP_PREFIX : V4_BACKUP_PREFIX);
@@ -714,7 +846,7 @@ function migrateV4ToV5(oldState, rawText = null, skipBackup = false) {
   let backupKey = null;
   if (!skipBackup) {
     backupState(oldState);
-    backupKey = backupRawSnapshot(raw, V4_KEY);
+    backupKey = backupRawSnapshot(raw, V4_KEY, null, STORE_KEY_V5);
   }
   const migrated = normalizeState(oldState);
   if (!migrated.placementDone) migrated.placementDone = false;
@@ -875,7 +1007,7 @@ function migrateV7ToV8(oldState, rawText = null, skipBackup = false) {
   let backupKey = null;
   if (!skipBackup) {
     backupState(oldState);
-    backupKey = backupRawSnapshot(raw, V7_KEY, V7_BACKUP_PREFIX);
+    backupKey = backupRawSnapshot(raw, V7_KEY, V7_BACKUP_PREFIX, V8_KEY);
   }
   const migrated = normalizeState(oldState);
   migrated.version = 8;
@@ -957,16 +1089,16 @@ function migrateV7ToV8(oldState, rawText = null, skipBackup = false) {
 // O backup forge.study.v8.bak_[TIMESTAMP] é gravado ANTES de qualquer mutação.
 function migrateV8ToV9(oldState, rawText = null, skipBackup = false) {
   const sourceVersion = Number(oldState?.version) || 8;
-  if (sourceVersion >= CURRENT_VERSION) return normalizeState(oldState);
+  if (sourceVersion >= 9) return normalizeState(oldState);
   const raw = rawText || JSON.stringify(oldState);
   const checksum = checksumState(oldState);
   let backupKey = null;
   if (!skipBackup) {
     backupState(oldState);
-    backupKey = backupRawSnapshot(raw, V8_KEY, V8_BACKUP_PREFIX);
+    backupKey = backupRawSnapshot(raw, V8_KEY, V8_BACKUP_PREFIX, V9_KEY);
   }
   const migrated = normalizeState(oldState);
-  migrated.version = CURRENT_VERSION;
+  migrated.version = 9;
   migrated.versionString = "9.0.0";
   migrated.updated_at = Date.now();
   migrated.forge9 = {
@@ -1001,17 +1133,17 @@ function migrateV8ToV9(oldState, rawText = null, skipBackup = false) {
     try {
       const staged = JSON.parse(localStorage.getItem(V9_TMP_KEY) || "null");
       verified = Boolean(staged && validateStateV9(staged).length === 0 &&
-        staged.version === CURRENT_VERSION && staged.userId === migrated.userId &&
+        staged.version === 9 && staged.userId === migrated.userId &&
         staged.forge9?.sourceChecksum === checksum &&
         (staged.done || []).length === (migrated.done || []).length &&
         checksumState(staged) === checksumState(migrated));
-      if (verified) localStorage.setItem(STORE_KEY, JSON.stringify(staged));
+      if (verified) localStorage.setItem(V9_KEY, JSON.stringify(staged));
     } catch (e) { verified = false; }
   }
   if (verified) {
     try {
-      const finalCheck = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      verified = Boolean(finalCheck && finalCheck.version === CURRENT_VERSION &&
+      const finalCheck = JSON.parse(localStorage.getItem(V9_KEY) || "null");
+      verified = Boolean(finalCheck && finalCheck.version === 9 &&
         finalCheck.userId === migrated.userId && checksumState(finalCheck) === checksumState(migrated));
     } catch (e) { verified = false; }
   }
@@ -1028,7 +1160,7 @@ function migrateV8ToV9(oldState, rawText = null, skipBackup = false) {
     localStorage.setItem(V9_MIGRATION_KEY, JSON.stringify({
       at: migrated.forge9.migratedAt,
       from: sourceVersion,
-      to: CURRENT_VERSION,
+      to: 9,
       backupKey,
       checksum,
       userId: migrated.userId,
@@ -1038,30 +1170,174 @@ function migrateV8ToV9(oldState, rawText = null, skipBackup = false) {
   return migrated;
 }
 
-// v2/v3 → v5 → v7 → v8 → v9 e v4 → v5 → v7 → v8 → v9: cadeia aditiva;
-// nenhum campo antigo é removido.
+// v9 → v10: promoção atômica para o namespace forge.study.v10 (Mastery Engine).
+// Nenhum campo antigo é removido: userId, done, mistakes (com ponte E1–E4),
+// feynman, mastery, SM-2, mentalMathHistory, catálogo, trilhas e resumos são
+// preservados. O backup forge_backup_v10_from_v9_[TIMESTAMP] é gravado ANTES
+// de qualquer mutação e a chave forge.study.v9 permanece intacta.
+function migrateV9ToV10(oldState, rawText = null, skipBackup = false) {
+  const sourceVersion = Number(oldState?.version) || 9;
+  if (sourceVersion >= 10) return normalizeState(oldState);
+  const raw = rawText || JSON.stringify(oldState);
+  const checksum = checksumState(oldState);
+  let backupKey = null;
+  if (!skipBackup) {
+    backupState(oldState);
+    backupKey = backupRawSnapshot(raw, V9_KEY, V10_BACKUP_PREFIX, STORE_KEY);
+  }
+  const migrated = normalizeState(oldState);
+  migrated.version = 10;
+  migrated.versionString = "10.0.0";
+  migrated.updated_at = Date.now();
+  migrated.forge10 = {
+    ...(migrated.forge10 || {}),
+    schema: "forge.study.v10",
+    migratedAt: new Date().toISOString(),
+    sourceVersion: 9,
+    sourceChecksum: checksum,
+    userSeed: lcgNext(Number(migrated.forge9?.userSeed) || Number(migrated.forge8?.userSeed)
+      || Number(migrated.forge7?.userSeed) || userSeed(migrated.userId)),
+    pwaVersion: 11,
+    masteryInvariant: { minScore: 8, minFeynmanChars: 30, scaleMin: 0, scaleMax: 8 },
+    lc: { ...V7_LCG },
+    masteryScale: [
+      "N0 Não diagnosticado", "N1 Exposição inicial", "N2 Compreensão conceitual",
+      "N3 Aplicação guiada", "N4 Aplicação independente", "N5 Domínio consolidado",
+      "N6 Transferência", "N7 Sob pressão", "N8 Ensino / especialização"
+    ],
+    errorTaxonomy: ERROR_CATEGORIES_10.slice(),
+    hintLadder: [1.0, 0.8, 0.6, 0.3, 0.0]
+  };
+
+  // SM-2+ herda os cartões SM-2 existentes sem recalcular intervalos: o motor
+  // 10.0 acrescenta dimensões, nunca reescreve histórico.
+  const sm2Plus = migrated.sm2PlusData && typeof migrated.sm2PlusData === "object" ? { ...migrated.sm2PlusData } : {};
+  const lessons = migrated.progress?.lessons && typeof migrated.progress.lessons === "object" ? migrated.progress.lessons : {};
+  const legacyCards = migrated.cards && typeof migrated.cards === "object" ? migrated.cards : {};
+  for (const [id, card] of Object.entries(legacyCards)) {
+    if (!card || typeof card !== "object" || sm2Plus[id]) continue;
+    sm2Plus[id] = {
+      interval: Number(card.interval) || 0,
+      repetition: Number(card.repetition) || 0,
+      easeFactor: Number(card.easeFactor ?? card.efactor) || 2.5,
+      nextReview: Number(card.next_review) || 0,
+      migratedFrom: "v9.sm2"
+    };
+  }
+  for (const [id, entry] of Object.entries(lessons)) {
+    const card = entry?.sm2_card;
+    if (!card || typeof card !== "object") continue;
+    sm2Plus[id] = sm2Plus[id] || {
+      interval: Number(card.interval) || 0,
+      repetition: Number(card.repetition) || 0,
+      easeFactor: Number(card.easeFactor ?? card.efactor) || 2.5,
+      nextReview: Number(card.next_review) || 0,
+      migratedFrom: "v9.sm2"
+    };
+  }
+  migrated.sm2PlusData = sm2Plus;
+
+  // Caderno de 10 categorias: espelha os erros legados sem apagar `mistakes`.
+  if (!Array.isArray(migrated.errorLog10Cat) || migrated.errorLog10Cat.length === 0) {
+    migrated.errorLog10Cat = (Array.isArray(migrated.mistakes) ? migrated.mistakes : []).map((m, index) => ({
+      id: m.id || `legacy-${index}`,
+      lessonId: m.lessonId || m.track || "",
+      legacyCategory: m.legacyCategory || m.category || "",
+      category10: Number(m.category10) || 0,
+      text: String(m.text || ""),
+      date: m.date || isoDay(),
+      corrected: Boolean(m.corrected),
+      redoCount: Number(m.redoCount) || 0,
+      source: "v9.mistakes"
+    }));
+  }
+
+  const errors = validateStateV10(migrated);
+  if (errors.length) {
+    const err = new Error(`Validação de schema v10 falhou: ${errors.slice(0, 3).join("; ")}`);
+    err.code = "SCHEMA_VALIDATION_FAILED";
+    err.errors = errors;
+    throw err;
+  }
+
+  let tmpWritten = false;
+  try {
+    localStorage.setItem(V10_TMP_KEY, JSON.stringify(migrated));
+    tmpWritten = true;
+  } catch (e) { console.warn("Não foi possível gravar o staging v10:", e); }
+  let verified = false;
+  if (tmpWritten) {
+    try {
+      const staged = JSON.parse(localStorage.getItem(V10_TMP_KEY) || "null");
+      verified = Boolean(staged && validateStateV10(staged).length === 0 &&
+        staged.version === 10 && staged.userId === migrated.userId &&
+        staged.forge10?.sourceChecksum === checksum &&
+        (staged.done || []).length === (migrated.done || []).length &&
+        checksumState(staged) === checksumState(migrated));
+      if (verified) localStorage.setItem(STORE_KEY, JSON.stringify(staged));
+    } catch (e) { verified = false; }
+  }
+  if (verified) {
+    try {
+      const finalCheck = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      verified = Boolean(finalCheck && finalCheck.version === 10 &&
+        finalCheck.userId === migrated.userId && checksumState(finalCheck) === checksumState(migrated));
+    } catch (e) { verified = false; }
+  }
+  if (!verified) {
+    // Rollback: o payload v9 original permanece intacto em seu namespace.
+    try { localStorage.setItem(V9_KEY, raw); } catch (e) { /* sem espaço */ }
+    state = normalizeState(safeParse(raw));
+    const err = new Error("Falha na verificação pós-gravação da migração v10");
+    err.code = "MIGRATION_WRITE_FAILED";
+    throw err;
+  }
+  try { localStorage.removeItem(V10_TMP_KEY); } catch (e) { /* staging órfão é inofensivo */ }
+  try {
+    localStorage.setItem(V10_MIGRATION_KEY, JSON.stringify({
+      at: migrated.forge10.migratedAt,
+      from: 9,
+      to: 10,
+      backupKey,
+      checksum,
+      userId: migrated.userId,
+      status: "complete"
+    }));
+  } catch (e) { console.warn("Marcador de migração v10 não gravado:", e); }
+  return migrated;
+}
+
+// v2/v3 → v5 → v7 → v8 → v9 → v10 e v4 → v5 → v7 → v8 → v9 → v10:
+// cadeia aditiva; nenhum campo antigo é removido.
 function migrateState(oldState, skipBackup = false, rawText = null, sourceKey = null) {
   const sourceVersion = Number(oldState?.version) || 1;
   if (sourceVersion >= CURRENT_VERSION) return normalizeState(oldState);
-  if (sourceVersion === 8) return migrateV8ToV9(oldState, rawText, skipBackup);
+  if (sourceVersion === 9) return migrateV9ToV10(oldState, rawText, skipBackup);
+  if (sourceVersion === 8) {
+    const v9 = migrateV8ToV9(oldState, rawText, skipBackup);
+    return migrateV9ToV10(v9, JSON.stringify(v9), skipBackup);
+  }
   if (sourceVersion === 7) {
     const v8 = migrateV7ToV8(oldState, rawText, skipBackup);
-    return migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+    const v9 = migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+    return migrateV9ToV10(v9, JSON.stringify(v9), skipBackup);
   }
   if (sourceVersion === 5) {
     const v7 = migrateV5ToV7(oldState, rawText, skipBackup);
     const v8 = migrateV7ToV8(v7, JSON.stringify(v7), skipBackup);
-    return migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+    const v9 = migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+    return migrateV9ToV10(v9, JSON.stringify(v9), skipBackup);
   }
   if (sourceVersion === 4) {
     const v5 = migrateV4ToV5(oldState, rawText, skipBackup);
     const v7 = migrateV5ToV7(v5, JSON.stringify(v5), skipBackup);
     const v8 = migrateV7ToV8(v7, JSON.stringify(v7), skipBackup);
-    return migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+    const v9 = migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+    return migrateV9ToV10(v9, JSON.stringify(v9), skipBackup);
   }
   if (!skipBackup) {
     backupState(oldState);
-    backupRawSnapshot(rawText || JSON.stringify(oldState), sourceKey || `forge.study.v${sourceVersion}`);
+    backupRawSnapshot(rawText || JSON.stringify(oldState), sourceKey || `forge.study.v${sourceVersion}`, null, STORE_KEY_V5);
   }
   const migrated = normalizeState(oldState);
   if (!migrated.placementDone) migrated.placementDone = false;
@@ -1087,7 +1363,8 @@ function migrateState(oldState, skipBackup = false, rawText = null, sourceKey = 
   try { localStorage.setItem(STORE_KEY_V5, JSON.stringify(migrated)); } catch (e) { console.warn(e); }
   const v7 = migrateV5ToV7(migrated, JSON.stringify(migrated), skipBackup);
   const v8 = migrateV7ToV8(v7, JSON.stringify(v7), skipBackup);
-  return migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+  const v9 = migrateV8ToV9(v8, JSON.stringify(v8), skipBackup);
+  return migrateV9ToV10(v9, JSON.stringify(v9), skipBackup);
 }
 
 // Projeta o progresso plano (v4) no formato didático do schema v5 sem apagar
@@ -1160,9 +1437,9 @@ function ensureV9() {
   let persistedUserId = null;
   let persisted = null;
   try {
-    const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(V8_KEY)
-      || localStorage.getItem(V7_KEY) || localStorage.getItem(STORE_KEY_V5)
-      || localStorage.getItem(V4_KEY);
+    const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(V9_KEY)
+      || localStorage.getItem(V8_KEY) || localStorage.getItem(V7_KEY)
+      || localStorage.getItem(STORE_KEY_V5) || localStorage.getItem(V4_KEY);
     if (raw) {
       persisted = JSON.parse(raw);
       persistedUserId = persisted && persisted.userId;
@@ -1177,6 +1454,7 @@ function ensureV9() {
   if (!state.forge7?.userSeed) state.forge7 = { ...(state.forge7 || {}), userSeed: lcgNext(userSeed(state.userId)) };
   if (!state.forge8?.userSeed) state.forge8 = { ...(state.forge8 || {}), userSeed: lcgNext(Number(state.forge7?.userSeed) || userSeed(state.userId)) };
   if (!state.forge9?.userSeed) state.forge9 = { ...(state.forge9 || {}), userSeed: lcgNext(Number(state.forge8?.userSeed) || userSeed(state.userId)) };
+  if (!state.forge10?.userSeed) state.forge10 = { ...(state.forge10 || {}), userSeed: lcgNext(Number(state.forge9?.userSeed) || userSeed(state.userId)) };
   // Quem já usava o app não revê o onboarding; estado novo mantém a flag ativa.
   if (persistedUserId && persisted && typeof persisted === "object") {
     const usedBefore = persisted.isFirstVisit === false
@@ -1202,8 +1480,9 @@ function migrateStorage() {
 
 function getMigrationInfo() {
   try {
-    const raw = localStorage.getItem(V9_MIGRATION_KEY) || localStorage.getItem(V8_MIGRATION_KEY)
-      || localStorage.getItem(V7_MIGRATION_KEY) || localStorage.getItem(MIGRATION_KEY);
+    const raw = localStorage.getItem(V10_MIGRATION_KEY) || localStorage.getItem(V9_MIGRATION_KEY)
+      || localStorage.getItem(V8_MIGRATION_KEY) || localStorage.getItem(V7_MIGRATION_KEY)
+      || localStorage.getItem(MIGRATION_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch (e) { return null; }
 }
@@ -1215,9 +1494,9 @@ function saveState(newState = state) {
     // Validação de schema antes de gravar: um estado corrompido em memória nunca
     // substitui um backup íntegro no localStorage.
     const errors = Number(state.version) >= CURRENT_VERSION
-      ? validateStateV9(state) : validateStateV7(state);
+      ? validateStateV10(state) : validateStateV7(state);
     if (errors.length && Number(state.version) === CURRENT_VERSION) {
-      console.warn("Estado v9 inválido não gravado:", errors.slice(0, 5));
+      console.warn("Estado v10 inválido não gravado:", errors.slice(0, 5));
       return false;
     }
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
@@ -1380,6 +1659,9 @@ function addMistake(lessonId, track, question, answer, category = "") {
       answer,
       date,
       category: ["E1", "E2", "E3", "E4"].includes(category) ? category : "",
+      // Ponte 10.0: legado preservado; categoria nova derivada sem apagar a antiga.
+      legacyCategory: ["E1", "E2", "E3", "E4"].includes(category) ? category : "",
+      category10: mapLegacyErrorCategory(category, question),
       nextReview: addDaysISO(date, 7),
       redoCount: 0,
       corrected: false
@@ -1392,6 +1674,21 @@ function setMistakeCategory(index, category) {
   const m = state.mistakes[index];
   if (!m || !["E1", "E2", "E3", "E4", ""].includes(category)) return false;
   m.category = category;
+  m.legacyCategory = category;
+  m.category10 = mapLegacyErrorCategory(category, m.question);
+  saveState();
+  return true;
+}
+
+// FORGE 10.0 — classificação direta na taxonomia de 10 categorias. O campo
+// legado `category` não é sobrescrito quando já existe.
+function setMistakeCategory10(index, category10, note = "") {
+  const m = state.mistakes[index];
+  const n = Number(category10);
+  if (!m || !Number.isInteger(n) || n < 0 || n > 10) return false;
+  if (!m.category) m.legacyCategory = m.legacyCategory || "";
+  m.category10 = n;
+  if (note) m.category10Note = String(note).slice(0, 500);
   saveState();
   return true;
 }
@@ -1740,11 +2037,21 @@ function getForge9State() {
   if (!s.forge9 || typeof s.forge9 !== "object") s.forge9 = { ...defaultState().forge9 };
   // A semente precisa existir antes de qualquer saveState(): o validador v9
   // exige number e `null` seria silenciosamente aceito por Number(null) === 0.
-  if (s.forge9.userSeed === null || s.forge9.userSeed === undefined
-      || !Number.isFinite(Number(s.forge9.userSeed))) {
+  if (!Number(s.forge9.userSeed) || !Number.isFinite(Number(s.forge9.userSeed))) {
     s.forge9.userSeed = lcgNext(Number(s.forge8?.userSeed) || Number(s.forge7?.userSeed) || userSeed(s.userId));
   }
   return s.forge9;
+}
+
+/* FORGE 10.0 — metadados normativos do Mastery Engine. Dados de domínio vivem
+   na raiz (masteryMap, sm2PlusData, errorLog10Cat, whiteboardSnapshots). */
+function getForge10State() {
+  const s = getState();
+  if (!s.forge10 || typeof s.forge10 !== "object") s.forge10 = { ...defaultState().forge10 };
+  if (!Number(s.forge10.userSeed) || !Number.isFinite(Number(s.forge10.userSeed))) {
+    s.forge10.userSeed = lcgNext(Number(s.forge9?.userSeed) || userSeed(s.userId));
+  }
+  return s.forge10;
 }
 
 // Registro da Academia Mental. Funciona com o log legado de cálculo mental e
@@ -1813,15 +2120,22 @@ window.Storage = {
   ensureV7,
   ensureV8,
   ensureV9,
+  ensureV10: ensureV9,
   migrateV4ToV5,
   migrateV5ToV7,
   migrateV7ToV8,
   migrateV8ToV9,
+  migrateV9ToV10,
   validateStateV7,
   validateStateV8,
   validateStateV9,
+  validateStateV10,
+  FORGE_V10_SCHEMA,
+  ERROR_CATEGORIES_10,
+  mapLegacyErrorCategory,
   getForge8State,
   getForge9State,
+  getForge10State,
   recordMentalGym,
   getMentalGymStats,
   setCatalogTab,
@@ -1840,6 +2154,7 @@ window.Storage = {
   STORE_KEY_V5,
   V7_KEY,
   V8_KEY,
+  V9_KEY,
   CURRENT_VERSION,
   getForge7State,
   setStudyProtocolStep,
@@ -1866,6 +2181,7 @@ window.Storage = {
   markLessonDone,
   addMistake,
   setMistakeCategory,
+  setMistakeCategory10,
   reviewMistake,
   removeMistake,
   awardXP,

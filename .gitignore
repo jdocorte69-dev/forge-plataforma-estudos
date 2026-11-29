@@ -34,3 +34,10 @@ __pycache__/
 
 # Dependências locais
 node_modules/
+
+# Artefatos de compilação dos 8 projetos C17 (fallback MinGW no Windows)
+*.exe
+*.o
+*.obj
+*.a
+*.out

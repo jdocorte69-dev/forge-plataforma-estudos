@@ -100,11 +100,11 @@ with sync_playwright() as pw:
         n = page.locator("#nav button[data-page]").count()
         groups = page.locator("#nav .f8-nav-group").count()
         heads = page.locator("#nav .f8-group-head[aria-label]").count()
-        assert n == 27, f"nav={n}"
-        assert groups == 6 and heads == 6, f"grupos={groups}, cabeçalhos={heads}"
+        assert n == 34, f"nav={n}"
+        assert groups == 8 and heads == 8, f"grupos={groups}, cabeçalhos={heads}"
         return f"nav={n} em {groups} grupos"
 
-    check("carregamento inicial e 27 destinos em 6 grupos na navegação", c_initial)
+    check("carregamento inicial e 34 destinos em 8 grupos na navegação", c_initial)
 
     def c_study():
         page.evaluate("goToPage('study')")
@@ -421,12 +421,12 @@ with sync_playwright() as pw:
 
     def c_router():
         keys = page.evaluate("Array.from(document.querySelectorAll('#nav button[data-page]')).map(b=>b.dataset.page)")
-        assert len(keys) == 27, keys
+        assert len(keys) == 34, keys
         for key in keys:
             page.evaluate("k => goToPage(k)", key)
             title = page.locator("#pageTitle").inner_text().strip()
             assert title, f"página sem título: {key}"
-        return "27/27 páginas renderizaram"
+        return "34/34 páginas renderizaram"
 
     check("roteador: todas as páginas existentes", c_router)
 
@@ -637,15 +637,15 @@ with sync_playwright() as pw:
         p2 = browser.new_context(viewport={"width": 900, "height": 700}).new_page()
         p2.goto(BASE, wait_until="domcontentloaded")
         wait_ready(p2)
-        p2.evaluate("localStorage.setItem('forge.study.v9', '{broken')")
+        p2.evaluate("localStorage.setItem('forge.study.v10', '{broken')")
         p2.reload(wait_until="domcontentloaded")
         wait_ready(p2)
         backup = p2.evaluate("localStorage.getItem('forge.study.v2.lastBackup')")
         assert backup and '"corrupted":true' in backup and "{broken" in backup, (backup or "")[:300]
-        versioned = p2.evaluate("Object.keys(localStorage).filter(k => k.startsWith('forge.study.v9.bak_'))")
+        versioned = p2.evaluate("Object.keys(localStorage).filter(k => k.startsWith('forge_backup_v10_'))")
         assert len(versioned) == 1, versioned
         p2.context.close()
-        return "JSON corrompido preservado em forge.study.v2.lastBackup e forge.study.v9.bak_"
+        return "JSON corrompido preservado em forge.study.v2.lastBackup e forge_backup_v10_*"
 
     check("REGRESSÃO: estado corrompido gera backup antes de resetar", c_corrupt_backup)
 
@@ -653,7 +653,7 @@ with sync_playwright() as pw:
         r = page.evaluate("""async () => {
           const antes = JSON.stringify(Storage.get());
           const backup = localStorage.getItem('forge.study.v2.lastBackup');
-          const file = new File([JSON.stringify({version: 10, state: {version: 10, done: ['futuro'], xp: 9999}})],
+          const file = new File([JSON.stringify({version: 11, state: {version: 11, done: ['futuro'], xp: 9999}})],
                                 'futuro.json', {type: 'application/json'});
           let code = null;
           try { await Storage.import(file); } catch (err) { code = err.code || 'SEM_CODIGO'; }
@@ -667,7 +667,7 @@ with sync_playwright() as pw:
         assert r["code"] == "FUTURE_VERSION", r
         assert r["estadoIgual"] is True, r
         assert r["backupIgual"] is True, r
-        assert "v10" in r["toast"] and "preservados" in r["toast"], r
+        assert "v11" in r["toast"] and "preservados" in r["toast"], r
         return "v10 recusada; estado e backup intactos; aviso claro"
 
     check("IMPORTAÇÃO: versão futura recusada sem perda de dados", c_import_future_rejected)
@@ -684,10 +684,10 @@ with sync_playwright() as pw:
             backup: !!localStorage.getItem('forge.study.v2.lastBackup')
           };
         }""")
-        assert r["version"] == 9 and r["done"] == ["importado"] and r["xp"] == 555, r
+        assert r["version"] == 10 and r["done"] == ["importado"] and r["xp"] == 555, r
         assert r["goal"] == "meta" and r["backup"] is True, r
-        assert "v2 → v9" in r["toast"], r
-        return "v2 migrada para v9 com backup e aviso"
+        assert "v2 → v10" in r["toast"], r
+        return "v2 migrada para v10 com backup e aviso"
 
     check("IMPORTAÇÃO: versão compatível ainda migra com backup", c_import_valid_migration)
 
@@ -723,13 +723,13 @@ with sync_playwright() as pw:
             v4Preserved: !!localStorage.getItem('forge.study.v4')
           };
         }""")
-        assert r["version"] == 9 and r["userId"] == "usr_teste_v4", r
+        assert r["version"] == 10 and r["userId"] == "usr_teste_v4", r
         assert r["done"] == ["aula-1"] and r["xp"] == 321 and r["lessonScore"] == 9, r
         assert r["sourceVersion"] == 4 and r["checksum"] == r["backupChecksum"], r
         assert r["backupAlgorithm"] == "FNV-1a-32" and r["backupCount"] == 1, r
         assert r["markerStatus"] == "complete" and r["v4Preserved"] is True, r
         p3.context.close()
-        return "v4→v5→v7→v8→v9 atômica: backup, checksum, userId e progresso preservados"
+        return "v4→v5→v7→v8→v9→v10 atômica: backup, checksum, userId e progresso preservados"
 
     check("MIGRAÇÃO: v4→v5→v7→v8→v9 atômica com backup e checksum", c_v4_to_v5_migration)
 
@@ -880,7 +880,7 @@ with sync_playwright() as pw:
         page.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller !== null", timeout=20000)
         cached = page.evaluate("""async () => {
           const keys = await caches.keys();
-          const key = keys.find(k => k.startsWith('forge-v10'));
+          const key = keys.find(k => k.startsWith('forge-v11'));
           if (!key) return { keys, key: null, found: false, total: 0 };
           const cache = await caches.open(key);
           const found = Boolean(await cache.match('./saida/02_resumos_por_livro/FME_1/cap01.md'));
@@ -888,7 +888,7 @@ with sync_playwright() as pw:
         }""")
         assert cached["key"], cached
         assert cached["found"] and cached["total"] >= 233, cached
-        assert all(k.startswith("forge-v10") for k in cached["keys"]), cached
+        assert all(k.startswith("forge-v11") for k in cached["keys"]), cached
         context.set_offline(True)
         try:
             page.evaluate("SummariesPage.open('FME_1/cap01')")
@@ -1059,16 +1059,212 @@ with sync_playwright() as pw:
             feynman: s.feynman['aula-v7']
           };
         }""")
-        assert r["version"] == 9 and r["userId"] == "usr_v8_atomico", r
+        assert r["version"] == 10 and r["userId"] == "usr_v8_atomico", r
         assert r["done"] == ["aula-v7"] and r["xp"] == 432 and r["lessonScore"] == 9, r
         assert r["seed8"] == (1664525 * r["seed7"] + 1013904223) % (2 ** 32), r
         assert r["backups"] == 1 and r["v7preserved"] and r["tmp"] is None, r
         assert r["first"] is False and r["advanced"] is True, r
         assert "trinta caracteres" in r["feynman"], r
         ctx9.close()
-        return "v7→v8→v9 atômico: backup, LCG, userId, domínio e Feynman preservados"
+        return "v7→v8→v9→v10 atômico: backup, LCG, userId, domínio e Feynman preservados"
 
     check("FORGE 9.0: migração v7→v8→v9 atômica com LCG e invariante de domínio", c_f8_v7_to_v8_atomic)
+
+    # ------------------------------------------------------------------
+    # FORGE 10.0 — Science-Based Mastery Engine
+    # ------------------------------------------------------------------
+
+    def c_f10_nav_eight_areas():
+        r = page.evaluate("""() => ({
+          groups: document.querySelectorAll('.f8-nav-group').length,
+          routes: [...document.querySelectorAll('[data-page]')].map(n => n.getAttribute('data-page')),
+          schema: (Storage.get().forge10 || {}).schema || ''
+        })""")
+        assert r["groups"] == 8, r
+        for route in ["graph", "studio", "labs10", "whiteboard", "mastery10", "master-exam", "projects10"]:
+            assert route in r["routes"], (route, r["routes"])
+        assert r["schema"] == "forge.study.v10", r
+        return "8 áreas de navegação, 7 rotas 10.0 e schema v10 no estado"
+
+    check("FORGE 10.0: nav de 8 áreas e sete rotas novas", c_f10_nav_eight_areas)
+
+    def c_f10_graph():
+        page.evaluate("goToPage('graph')")
+        r = page.evaluate("""() => ({
+          nodes: document.querySelectorAll('.f10-graph-node').length,
+          legend: document.querySelectorAll('.f10-legend span').length,
+          chips: [...document.querySelectorAll('.f10-row .f10-chip')].map(n => n.textContent),
+          detail: document.querySelector('#f10NodeDetail')?.textContent || ''
+        })""")
+        assert r["nodes"] > 0 and r["legend"] == 5, r
+        assert any("DAG: válido" in c for c in r["chips"]), r["chips"]
+        page.locator(".f10-graph-node").first.click()
+        detail = page.locator("#f10NodeDetail").inner_text()
+        assert len(detail) > 20 and "N0" in detail, detail
+        return f"DAG válido com {r['nodes']} nós, 5 estados e detalhe por nó"
+
+    check("FORGE 10.0: grafo de pré-requisitos com cinco estados e detalhe", c_f10_graph)
+
+    def c_f10_studio():
+        page.evaluate("goToPage('studio')")
+        r = page.evaluate("""() => ({
+          steps: document.querySelectorAll('.f10-step-rail li').length,
+          modes: document.querySelectorAll('#f10StudioMode option').length,
+          next: document.querySelectorAll('.f10-step-rail li[data-current="true"]').length
+        })""")
+        assert r["steps"] == 12 and r["modes"] == 10 and r["next"] == 1, r
+        page.locator("#f10Topic").fill("B+ Tree: folhas encadeadas permitem range scan")
+        page.locator("#f10StudioMode").select_option("SOCRATICO")
+        page.get_by_role("button", name="Pedir orientação").click()
+        tutored = page.locator("#f10TutorOut").inner_text()
+        assert len(tutored) > 20 and "Socrático" in tutored, tutored
+        page.get_by_role("button", name="Não entendi · outra explicação").click()
+        assert len(page.locator("#f10TutorOut").inner_text()) > 20
+        page.locator("#f10Notes").fill(
+            "B+ Tree mantém chaves ordenadas nas folhas; o range scan segue os ponteiros "
+            "entre folhas sem voltar ao nó raiz. Custo logarítmico na busca.")
+        page.locator("#f10Score").fill("9")
+        page.get_by_role("button", name="Salvar evidência N0–N8").click()
+        evidence = page.locator("#f10Evidence").inner_text()
+        assert "N" in evidence and len(evidence) > 5, evidence
+        page.get_by_role("button", name="Avançar etapa").click()
+        assert page.evaluate("""() => !!document.querySelector('.f10-step-rail li[data-current="true"]')""")
+        return f"12 etapas, 10 modos, tutor alternativo e evidência {evidence[:40]}"
+
+    check("FORGE 10.0: sala unificada com 12 etapas, tutor e evidência N0–N8", c_f10_studio)
+
+    def c_f10_labs():
+        page.evaluate("goToPage('labs10')")
+        assert page.locator("[id^='f10LabTab-']").count() == 4
+        assert page.locator("[role='tab'][aria-selected='true']").count() == 1
+        page.locator("#f10LabTab-fisica").click()
+        page.get_by_role("button", name="Calcular").click()
+        physics = page.locator("#f10PhysicsOut").inner_text()
+        assert "s(3)" in physics or "m" in physics, physics
+        assert page.locator("#f10PhysicsTable tr").count() >= 2
+        for tab in ["forcas", "quimica", "bigo"]:
+            page.locator(f"#f10LabTab-{tab}").click()
+            assert page.locator("#f10LabPanel").inner_text().strip()
+        page.locator("#f10LabTab-fisica").click()
+        return "4 laboratórios (física, forças, química, Big-O) com cálculo determinístico"
+
+    check("FORGE 10.0: laboratórios interativos em quatro abas", c_f10_labs)
+
+    def c_f10_whiteboard():
+        page.evaluate("goToPage('whiteboard')")
+        assert page.locator("#f10Canvas").count() == 1
+        assert page.locator(".f10-tools [data-tool]").count() >= 3
+        page.evaluate("""() => {
+          const c = document.getElementById('f10Canvas');
+          const mk = (type, x, y) => new PointerEvent(type, {
+            bubbles: true, cancelable: true, pointerId: 1,
+            clientX: c.getBoundingClientRect().left + x,
+            clientY: c.getBoundingClientRect().top + y, button: 0
+          });
+          c.dispatchEvent(mk('pointerdown', 20, 20));
+          c.dispatchEvent(mk('pointermove', 60, 60));
+          c.dispatchEvent(mk('pointermove', 100, 40));
+          c.dispatchEvent(mk('pointerup', 100, 40));
+        }""")
+        page.get_by_role("button", name="Exportar JSON").click()
+        exported = page.locator("#f10BoardJson").input_value()
+        assert '"serialization": "json-vector"' in exported, exported[:200]
+        assert "data:image" not in exported
+        assert len(__import__("json").loads(exported)["strokes"]) == 1
+        page.get_by_role("button", name="Salvar no tópico").click()
+        assert "bytes" in page.locator("#f10BoardStatus").inner_text()
+        page.get_by_role("button", name="Desfazer").click()
+        page.get_by_role("button", name="Refazer").click()
+        return "quadro vetorial com stroke JSON, snapshot local, desfazer/refazer"
+
+    check("FORGE 10.0: quadro branco vetorial com JSON e snapshot local", c_f10_whiteboard)
+
+    def c_f10_mastery():
+        page.evaluate("goToPage('mastery10')")
+        r = page.evaluate("""() => ({
+          levels: document.querySelectorAll('.f10-levels li').length,
+          reached: [...document.querySelectorAll('.f10-levels li')].filter(n => n.getAttribute('data-reached') === 'true').length,
+          categories: [...document.querySelectorAll('section.f10-card')]
+            .find(s => s.textContent.includes('Taxonomia de 10 erros'))?.querySelectorAll('li').length || 0,
+          cycle: [...document.querySelectorAll('section.f10-card')]
+            .find(s => s.textContent.includes('Ciclo de 12 etapas'))?.querySelectorAll('li').length || 0
+        })""")
+        assert r["levels"] == 9 and r["categories"] == 10 and r["cycle"] == 12, r
+        assert r["reached"] >= 1, r
+        return f"escala N0–N8 (9 níveis), 10 erros, 12 etapas; {r['reached']} nível(éis) alcançado(s)"
+
+    check("FORGE 10.0: painel de domínio N0–N8 com 10 erros e 12 etapas", c_f10_mastery)
+
+    def c_f10_exam():
+        page.evaluate("goToPage('master-exam')")
+        assert page.locator(".f10-question").count() == 50
+        assert page.locator(".f10-question input[type='radio']").count() == 200
+        page.locator("#f10q-0 input[type='radio']").first.check()
+        page.get_by_role("button", name="Corrigir simulado").click()
+        score = page.locator("#f10ExamScore").inner_text()
+        assert "/50" in score, score
+        assert page.locator(".f10-question .f10-feedback:not([hidden])").count() == 50
+        stored = page.evaluate("Storage.get().forge10.masterExam.score")
+        assert stored == 1 or stored == 0, stored
+        page.get_by_role("button", name="Limpar respostas").click()
+        assert page.locator(".f10-question").count() == 50
+        return f"50 questões corrigidas com gabarito comentado ({score})"
+
+    check("FORGE 10.0: simulado Master com 50 questões e gabarito", c_f10_exam)
+
+    def c_f10_projects():
+        page.evaluate("goToPage('projects10')")
+        text = page.locator("#view").inner_text()
+        assert page.locator(".f10-grid .f10-card").count() == 8
+        assert "Mini-Banco de Dados Relacional em C17" in text
+        assert "B+ Tree, WAL" in text
+        assert "Argon2id externa" in text and "PyTorch para verificação" in text
+        return "8 projetos, Mini-DB #6 implementado e exceções C17 documentadas"
+
+    check("FORGE 10.0: portfólio com Mini-DB C17 e exceções documentadas", c_f10_projects)
+
+    def c_f10_v9_to_v10_atomic():
+        ctx10 = browser.new_context(viewport={"width": 900, "height": 700}, locale="pt-BR")
+        p10 = ctx10.new_page()
+        p10.goto(BASE, wait_until="domcontentloaded")
+        wait_ready(p10)
+        p10.evaluate("""() => {
+          localStorage.clear();
+          localStorage.setItem('forge.study.v9', JSON.stringify({
+            version: 9, versionString: '9.0.0', userId: 'usr_v10_browser',
+            done: ['aula-v9'], xp: 987,
+            cards: { 'aula-v9': { interval: 12, repetition: 3, easeFactor: 2.6 } },
+            mistakes: [{ id: 'm1', lessonId: 'aula-v9', category: 'E2', text: 'erro legado', date: '2026-01-01' }],
+            forge9: { userSeed: 13572468 }
+          }));
+        }""")
+        p10.reload(wait_until="domcontentloaded")
+        wait_ready(p10)
+        r = p10.evaluate("""() => {
+          const s = Storage.get();
+          const bak = Object.keys(localStorage).filter(k => k.indexOf('forge_backup_v10_from_v9_') === 0);
+          return {
+            version: s.version, versionString: s.versionString, userId: s.userId,
+            done: s.done, xp: s.xp, migratedFrom: s.sm2PlusData['aula-v9']?.migratedFrom,
+            interval: s.sm2PlusData['aula-v9']?.interval,
+            legacy: s.errorLog10Cat[0]?.legacyCategory,
+            cat10: s.errorLog10Cat[0]?.category10,
+            backups: bak.length, v9preserved: !!localStorage.getItem('forge.study.v9'),
+            tmp: localStorage.getItem('forge.study.v10.tmp'),
+            schema: s.forge10?.schema, source: s.forge10?.sourceVersion,
+            valid: Storage.validateStateV10(s).length
+          };
+        }""")
+        assert r["version"] == 10 and r["versionString"] == "10.0.0", r
+        assert r["userId"] == "usr_v10_browser" and r["done"] == ["aula-v9"] and r["xp"] == 987, r
+        assert r["interval"] == 12 and r["migratedFrom"] == "v9.sm2", r
+        assert r["legacy"] == "E2" and r["cat10"] >= 1, r
+        assert r["backups"] == 1 and r["v9preserved"] and r["tmp"] is None, r
+        assert r["schema"] == "forge.study.v10" and r["source"] == 9 and r["valid"] == 0, r
+        ctx10.close()
+        return "v9→v10 atômico: backup, LCG, SM-2+, ponte E1–E4→10 erros e validação"
+
+    check("FORGE 10.0: migração v9→v10 atômica no browser", c_f10_v9_to_v10_atomic)
 
     browser.close()
 

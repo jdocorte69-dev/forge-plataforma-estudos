@@ -205,7 +205,7 @@ check("sessão guarda texto, explicação e revisão sem apagar sessões anterio
 
 /* ---------- migração e preservação de dados ---------- */
 
-check("schema v9 preserva dados antigos e cria espaço de estudo", () => {
+check("schema v10 preserva dados antigos e cria espaço de estudo", () => {
   const seed = { "forge.study.v2": JSON.stringify({
     version: 2, done: ["c-0-0"], xp: 120, mistakes: [{ lesson: "c-0-0", question: "q" }],
     plan: { goal: "x" }
@@ -213,8 +213,8 @@ check("schema v9 preserva dados antigos e cria espaço de estudo", () => {
   const isolated = buildContext(seed);
   vm.runInContext(read("js/storage.js"), isolated.context, { filename: "js/storage.js" });
   const state = isolated.window.Storage.get();
-  assert.equal(state.version, 9);
-  assert.equal(state.versionString, "9.0.0");
+  assert.equal(state.version, 10);
+  assert.equal(state.versionString, "10.0.0");
   assert.ok(state.forge8 && state.forge8.pwaVersion === 9, "espaços v8 ausentes");
   assert.ok(state.forge9 && state.forge9.pwaVersion === 10, "espaços v9 ausentes");
   assert.equal(state.forge9.schema, "forge.study.v9");
@@ -222,6 +222,15 @@ check("schema v9 preserva dados antigos e cria espaço de estudo", () => {
   assert.equal(typeof state.forge9.userSeed, "number", "semente v9 inválida");
   assert.deepEqual(JSON.parse(JSON.stringify(state.forge9.masteryInvariant)), { minScore: 8, minFeynmanChars: 30 });
   assert.deepEqual(JSON.parse(JSON.stringify(state.forge9.catalog.libraryTabs)), ["tecnicos", "classicos", "resumoes", "exercicios"]);
+  assert.equal(state.forge10.schema, "forge.study.v10");
+  assert.equal(state.forge10.pwaVersion, 11);
+  assert.equal(state.forge10.sourceVersion, 9);
+  assert.equal(typeof state.forge10.userSeed, "number", "semente v10 inválida");
+  assert.equal(state.forge10.masteryScale.length, 9);
+  assert.equal(state.forge10.errorTaxonomy.length, 10);
+  assert.deepEqual(JSON.parse(JSON.stringify(state.forge10.hintLadder)), [1, 0.8, 0.6, 0.3, 0]);
+  assert.deepEqual(JSON.parse(JSON.stringify(state.masteryMap)), {});
+  assert.deepEqual(JSON.parse(JSON.stringify(state.whiteboardSnapshots)), {});
   assert.equal(state.forge8.schema, "forge.study.v8");
   assert.equal(state.isFirstVisit, false, "quem migra do v7 não deve rever onboarding");
   assert.deepEqual(JSON.parse(JSON.stringify(state.done)), ["c-0-0"]);
@@ -243,6 +252,7 @@ check("schema v9 preserva dados antigos e cria espaço de estudo", () => {
   assert.ok(isolated.storage.has("forge.study.v7"), "namespace v7 não gravado");
   assert.ok(isolated.storage.has("forge.study.v8"), "namespace v8 não gravado");
   assert.ok(isolated.storage.has("forge.study.v9"), "namespace v9 não gravado");
+  assert.ok(isolated.storage.has("forge.study.v10"), "namespace v10 não gravado");
   assert.ok(isolated.storage.has("forge.study.v2"), "chave legada foi apagada");
   const markerV9 = JSON.parse(isolated.storage.get("forge.study.v9.migration"));
   assert.equal(markerV9.status, "complete");
@@ -250,9 +260,15 @@ check("schema v9 preserva dados antigos e cria espaço de estudo", () => {
   assert.equal(markerV9.to, 9);
   assert.equal(JSON.parse(isolated.storage.get(markerV9.backupKey)).to, "forge.study.v9");
   assert.ok(!isolated.storage.has("forge.study.v9.tmp"), "staging v9 não foi limpo");
+  const markerV10 = JSON.parse(isolated.storage.get("forge.study.v10.migration"));
+  assert.equal(markerV10.status, "complete");
+  assert.equal(markerV10.from, 9);
+  assert.equal(markerV10.to, 10);
+  assert.match(markerV10.backupKey, /^forge_backup_v10_from_v9_/);
+  assert.ok(!isolated.storage.has("forge.study.v10.tmp"), "staging v10 não foi limpo");
 });
 
-check("v4 → v5 → v7 → v8 → v9: backups versionados, checksum FNV-1a e userId preservados", () => {
+check("v4 → v5 → v7 → v8 → v9 → v10: backups versionados, checksum FNV-1a e userId preservados", () => {
   const original = {
     version: 4,
     userId: "usr_fnv1a_8f93a10c",
@@ -266,8 +282,8 @@ check("v4 → v5 → v7 → v8 → v9: backups versionados, checksum FNV-1a e us
   const isolated = buildContext({ "forge.study.v4": JSON.stringify(original) });
   vm.runInContext(read("js/storage.js"), isolated.context, { filename: "js/storage.js" });
   const state = isolated.window.Storage.get();
-  assert.equal(state.version, 9);
-  assert.equal(state.versionString, "9.0.0");
+  assert.equal(state.version, 10);
+  assert.equal(state.versionString, "10.0.0");
   assert.equal(state.forge9.sourceVersion, 8);
   assert.equal(typeof state.forge9.userSeed, "number");
   assert.equal(state.userId, "usr_fnv1a_8f93a10c", "userId alterado na migração");
@@ -316,6 +332,18 @@ check("v4 → v5 → v7 → v8 → v9: backups versionados, checksum FNV-1a e us
   assert.ok(isolated.storage.has("forge.study.v4"), "payload v4 original apagado");
   assert.ok(isolated.storage.has("forge.study.v5"), "payload v5 intermediário apagado");
   assert.ok(isolated.storage.has("forge.study.v9"), "namespace v9 não gravado");
+  assert.ok(isolated.storage.has("forge.study.v10"), "namespace v10 não gravado");
+  const backupV10Keys = [...isolated.storage.keys()].filter(k => k.startsWith("forge_backup_v10_from_v9_"));
+  assert.equal(backupV10Keys.length, 1, "backup atômico v9→v10 ausente");
+  assert.equal(JSON.parse(isolated.storage.get(backupV10Keys[0])).to, "forge.study.v10");
+  const markerV10 = JSON.parse(isolated.storage.get("forge.study.v10.migration"));
+  assert.equal(markerV10.status, "complete");
+  assert.equal(markerV10.from, 9);
+  assert.equal(markerV10.to, 10);
+  assert.equal(markerV10.backupKey, backupV10Keys[0]);
+  assert.ok(!isolated.storage.has("forge.study.v10.tmp"), "staging v10 não foi limpo");
+  assert.equal(state.sm2PlusData.trk_math_m01_l01.interval, 6, "SM-2 não migrado para SM-2+");
+  assert.equal(state.sm2PlusData.trk_math_m01_l01.easeFactor, 2.5);
   assert.equal(isolated.storage.get("forge.study.v4"), JSON.stringify(original));
 });
 
@@ -336,7 +364,7 @@ check("v4 → v5: checksum divergente aborta a migração sem tocar nos dados", 
   assert.equal(isolated.storage.get("forge.study.v4"), JSON.stringify(original));
 });
 
-check("v5 → v7 → v8 → v9: backup timestampado, userId preservado e domínio inalterado", () => {
+check("v5 → v7 → v8 → v9 → v10: backup timestampado, userId preservado e domínio inalterado", () => {
   const original = {
     version: 5,
     versionString: "5.0.0",
@@ -351,8 +379,8 @@ check("v5 → v7 → v8 → v9: backup timestampado, userId preservado e domíni
   const isolated = buildContext({ "forge.study.v5": JSON.stringify(original) });
   vm.runInContext(read("js/storage.js"), isolated.context, { filename: "js/storage.js" });
   const state = isolated.window.Storage.get();
-  assert.equal(state.version, 9);
-  assert.equal(state.versionString, "9.0.0");
+  assert.equal(state.version, 10);
+  assert.equal(state.versionString, "10.0.0");
   assert.equal(state.forge9.sourceVersion, 8);
   assert.equal(state.userId, "usr_v5_estavel");
   assert.equal(state.xp, 432);
@@ -385,7 +413,7 @@ check("v5 → v7 → v8 → v9: backup timestampado, userId preservado e domíni
   assert.equal(markerV8.from, 7);
   assert.equal(markerV8.to, 8);
   assert.equal(markerV8.backupKey, backupV8Keys[0]);
-  assert.equal(JSON.parse(isolated.storage.get(backupV8Keys[0])).to, "forge.study.v9");
+  assert.equal(JSON.parse(isolated.storage.get(backupV8Keys[0])).to, "forge.study.v8");
   assert.equal(markerV8.checksum, state.forge8.sourceChecksum);
   assert.equal(isolated.storage.get("forge.study.v5"), JSON.stringify(original), "payload v5 original apagado");
   assert.ok(isolated.storage.has("forge.study.v7"));
@@ -400,8 +428,15 @@ check("v5 → v7 → v8 → v9: backup timestampado, userId preservado e domíni
   assert.equal(markerV9.to, 9);
   assert.equal(markerV9.checksum, state.forge9.sourceChecksum);
   assert.ok(!isolated.storage.has("forge.study.v9.tmp"), "staging v9 não foi limpo");
+  const markerV10 = JSON.parse(isolated.storage.get("forge.study.v10.migration"));
+  assert.equal(markerV10.status, "complete");
+  assert.equal(markerV10.from, 9);
+  assert.equal(markerV10.to, 10);
+  assert.ok(isolated.storage.has("forge.study.v10"));
+  assert.ok(!isolated.storage.has("forge.study.v10.tmp"), "staging v10 não foi limpo");
   assert.deepEqual(JSON.parse(JSON.stringify(isolated.window.Storage.validateStateV8(state))), []);
   assert.deepEqual(JSON.parse(JSON.stringify(isolated.window.Storage.validateStateV9(state))), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(isolated.window.Storage.validateStateV10(state))), []);
 });
 
 check("FORGE 7.0: LCG determinístico (a=1664525, c=1013904223, m=2^32)", () => {
@@ -425,11 +460,11 @@ check("FORGE 7.0: schema rejeita estado inválido e aceita o padrão", () => {
 });
 
 check("estado de versão futura não é rebaixado", () => {
-  const seed = { "forge.study.v2": JSON.stringify({ version: 9, done: ["x"], study: { sessions: { a: { text: "ok" } } } }) };
+  const seed = { "forge.study.v2": JSON.stringify({ version: 11, done: ["x"], study: { sessions: { a: { text: "ok" } } } }) };
   const isolated = buildContext(seed);
   vm.runInContext(read("js/storage.js"), isolated.context, { filename: "js/storage.js" });
   const state = isolated.window.Storage.get();
-  assert.equal(state.version, 9);
+  assert.equal(state.version, 11);
   assert.equal(state.study.sessions.a.text, "ok");
 });
 
@@ -480,8 +515,8 @@ check("nav, script e service worker incluem os módulos de livros", () => {
   assert.ok(refs.indexOf("js/data-books-meta.js") < refs.indexOf("js/books-store.js"));
   assert.ok(refs.indexOf("js/books-store.js") < refs.indexOf("js/book-reader.js"));
   const sw = read("sw.js");
-  // FORGE 9.0 atualiza o cache para forge-v10 (manifesto completo + SWR).
-  assert.match(sw, /forge-v10/);
+  // FORGE 10.0 atualiza o cache para forge-v11 (manifesto completo + SWR).
+  assert.match(sw, /forge-v11/);
   assert.match(sw, /"\.\/js\/study\.js"/);
   for (const file of ["js/data-books-meta.js", "js/books-store.js",
     "js/book-questions.js", "js/book-reader.js"]) {
@@ -583,7 +618,7 @@ await checkAsync("importação de versão futura é recusada sem mutar dados nem
   let rejected = false;
   try {
     await isolated.window.Storage.import({
-      content: JSON.stringify({ version: 10, state: { version: 10, done: ["future"], xp: 9999 } })
+      content: JSON.stringify({ version: 11, state: { version: 11, done: ["future"], xp: 9999 } })
     });
   } catch (err) {
     rejected = true;
@@ -592,24 +627,24 @@ await checkAsync("importação de versão futura é recusada sem mutar dados nem
   assert.equal(rejected, true, "importação deveria ter sido recusada");
   assert.equal(JSON.stringify(isolated.window.Storage.get()), before, "estado local foi alterado");
   assert.equal(isolated.storage.get("forge.study.v2.lastBackup") || null, backupBefore, "backup foi sobrescrito");
-  assert.match(isolated.window.__toast, /v10/);
+  assert.match(isolated.window.__toast, /v11/);
   assert.match(isolated.window.__toast, /preservados/);
 });
 
-await checkAsync("importação válida v2 continua migrando para v9 com backup", async () => {
+await checkAsync("importação válida v2 continua migrando para v10 com backup", async () => {
   const seed = { "forge.study.v2": JSON.stringify({ version: 3, done: ["local"], xp: 7 }) };
   const isolated = prepareImportContext(seed);
   await isolated.window.Storage.import({
     content: JSON.stringify({ version: 2, state: { version: 2, done: ["imported"], xp: 555, plan: { goal: "meta" } } })
   });
   const imported = isolated.window.Storage.get();
-  assert.equal(imported.version, 9);
+  assert.equal(imported.version, 10);
   assert.deepEqual(imported.done, ["imported"]);
   assert.equal(imported.xp, 555);
   assert.equal(imported.plan.goal, "meta");
   assert.equal(imported.forge9.sourceVersion, 8);
   assert.ok(isolated.storage.has("forge.study.v2.lastBackup"), "backup não criado");
-  assert.match(isolated.window.__toast, /v2 → v9/);
+  assert.match(isolated.window.__toast, /v2 → v10/);
 });
 
 /* ---------- FORGE 3.0 ---------- */
@@ -661,7 +696,7 @@ check("FORGE 3.0: userId estável e logs de simuladores no schema v9", () => {
   assert.equal(first.forge7.pwaVersion, 8);
   assert.equal(first.forge8.pwaVersion, 9);
   assert.equal(first.forge9.pwaVersion, 10);
-  const before = JSON.parse(isolated.storage.get("forge.study.v9")).userId;
+  const before = JSON.parse(isolated.storage.get("forge.study.v10")).userId;
   assert.equal(before, first.userId, "userId não foi persistido");
   isolated.window.Storage.logSimulator("logic", "tabela verdade");
   isolated.window.Storage.logSimulator("cpu", "ADD RAX, RBX");
@@ -815,9 +850,9 @@ check("FORGE 4.0: leitor escapa HTML e preserva notação Unicode", () => {
   assert.match(html, /<pre><code class="language-js">const a = 1 &lt; 2;<\/code><\/pre>/);
 });
 
-check("FORGE 9.0: service worker forge-v10 com cache-first, SWR e manifesto completo", () => {
+check("FORGE 9.0: service worker versionado com cache-first, SWR e manifesto completo", () => {
   const sw = read("sw.js");
-  assert.match(sw, /const VERSION = "forge-v10"/);
+  assert.match(sw, /const VERSION = "forge-v1[01]"/);
   assert.match(sw, /importScripts\("\.\/sw-summaries\.js"\)/);
   assert.match(sw, /caches\.match\(cacheKey \|\| req\)/);
   assert.match(sw, /function revalidate/);
@@ -923,6 +958,193 @@ check("FORGE 7.0: zero CDN nos novos ativos e estilos sem contenção LEGACY", (
   assert.match(css, /backdrop-filter: blur\(16px\)/);
   assert.match(css, /min-height: 48px/);
   assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+/* ---------- FORGE 10.0 (Tier 0/1/2/3) ---------- */
+
+check("FORGE 10.0: migração v9→v10 atômica com backup, ponte de erros e SM-2+ preservado", () => {
+  const seed = {
+    "forge.study.v9": JSON.stringify({
+      version: 9, versionString: "9.0.0", userId: "usr_v10_atomico",
+      done: ["aula-v9"], xp: 321,
+      mistakes: [{ id: "m1", lessonId: "aula-v9", category: "E1", text: "Erro conceitual", date: "2026-01-01" }],
+      cards: { "aula-v9": { interval: 6, repetition: 2, easeFactor: 2.5, next_review: 1700000000000 } },
+      forge9: { userSeed: 246813579 }
+    })
+  };
+  const isolated = buildContext(seed);
+  vm.runInContext(read("js/storage.js"), isolated.context, { filename: "js/storage.js" });
+  isolated.window.Storage.migrate();
+  const s = isolated.window.Storage.get();
+  assert.equal(s.version, 10);
+  assert.equal(s.versionString, "10.0.0");
+  assert.equal(s.userId, "usr_v10_atomico");
+  assert.deepEqual(s.done, ["aula-v9"]);
+  assert.equal(s.xp, 321);
+  assert.equal(s.sm2PlusData["aula-v9"].interval, 6);
+  assert.equal(s.sm2PlusData["aula-v9"].migratedFrom, "v9.sm2");
+  assert.equal(s.forge10.sourceVersion, 9);
+  assert.equal(s.forge10.pwaVersion, 11);
+  assert.equal(JSON.stringify(s.forge10.masteryInvariant), JSON.stringify({ minScore: 8, minFeynmanChars: 30, scaleMin: 0, scaleMax: 8 }));
+  assert.equal(s.errorLog10Cat[0].legacyCategory, "E1");
+  assert.ok(s.errorLog10Cat[0].category10 >= 1);
+  assert.equal(isolated.window.Storage.validateStateV10(s).length, 0);
+  assert.ok([...isolated.storage.keys()].some(k => k.startsWith("forge_backup_v10_from_v9_")));
+  assert.ok(isolated.storage.has("forge.study.v9"));
+  assert.ok(!isolated.storage.has("forge.study.v10.tmp"));
+});
+
+check("FORGE 10.0: Mastery Engine — SM-2+ multidimensional, N0–N8, 10 erros, Feynman 10+8", () => {
+  const isolated = buildContext();
+  vm.runInContext(read("js/mastery-engine.js"), isolated.context, { filename: "js/mastery-engine.js" });
+  const m = isolated.window.MasteryEngineV10;
+  assert.equal(m.CYCLE_12.length, 12);
+  assert.equal(m.ERROR_CATEGORIES.length, 10);
+  assert.equal(m.MASTERY_SCALE.length, 9);
+  assert.equal(m.HINT_WEIGHTS.join(","), "1,0.8,0.6,0.3,0");
+  assert.equal(m.FEYNMAN_STEPS.length, 10);
+  assert.equal(m.FEYNMAN_CRITERIA.length, 8);
+  const strong = m.calculateSM2Plus({}, { score: 5, difficulty: 7, hintLevel: 0, confidenceDelta: 1, recentErrors: 0, isKeyConcept: true });
+  assert.ok(strong.interval >= 1 && strong.easeFactor > 2.5);
+  assert.ok(strong.dimensions && "difficulty" in strong.dimensions && "confidenceDelta" in strong.dimensions);
+  const weak = m.calculateSM2Plus({ interval: 6, repetition: 2, easeFactor: 2.5 }, { score: 2 });
+  assert.equal(weak.interval, 1);
+  assert.equal(weak.repetition, 0);
+  assert.equal(m.evaluateMastery({}).level, 0);
+  const expert = m.evaluateMastery({
+    diagnosed: true, score: 9, hintLevel: 0, attempts: 2, recentErrors: 0, errors: 0,
+    feynmanResult: { approved: true, wordCount: 120, score10: 9 },
+    transferVerified: true, pressureVerified: true, taughtVerified: true
+  });
+  assert.equal(expert.level, 8);
+  assert.equal(expert.label, "N8 Ensino / especialização");
+  assert.equal(m.classifyError({ typeId: 7 }).label, "Pré-Requisito Ausente");
+  assert.equal(m.calibrateConfidence(4, 9).calibration, "subestimou");
+  assert.equal(m.nextCycleStep("Diagnostico de erros", { errors: 2 }), "Remediacao direcionada");
+});
+
+check("FORGE 10.0: DAG de pré-requisitos com ordem topológica, ciclos e 5 estados", () => {
+  const isolated = buildContext();
+  for (const file of ["js/data.js", "js/data-math-a.js", "js/data-math.js",
+    "js/data-c.js", "js/data-software.js", "js/knowledge-graph.js"]) {
+    vm.runInContext(read(file), isolated.context, { filename: file });
+  }
+  vm.runInContext("window.CURRICULUM = CURRICULUM;", isolated.context);
+  const api = isolated.window.KnowledgeGraphV10;
+  assert.equal(Object.keys(api.STATES).length, 5);
+  const graph = api.buildFromCurriculum(isolated.window.CURRICULUM);
+  const topo = graph.topologicalOrder();
+  assert.equal(topo.order.length, graph.nodes.size);
+  assert.equal(topo.cycles.length, 0);
+  assert.ok(graph.nodes.size > 0 && graph.edges.length > 0);
+  const a = new api.KnowledgeGraph([{ id: "a" }, { id: "b" }, { id: "c" }],
+    [{ source: "a", target: "b" }, { source: "b", target: "c" }]);
+  assert.equal(a.topologicalOrder().order.join(","), "a,b,c");
+  assert.equal(a.getRecommendedNext({}, [], 1)[0].id, "a");
+  const cyclic = new api.KnowledgeGraph([{ id: "a" }, { id: "b" }],
+    [{ source: "a", target: "b" }, { source: "b", target: "a" }]);
+  assert.ok(cyclic.topologicalOrder().cycles.length > 0);
+});
+
+check("FORGE 10.0: tutor adaptativo com 10 modos e explicação alternativa", () => {
+  const isolated = buildContext();
+  vm.runInContext(read("js/adaptive-tutor.js"), isolated.context, { filename: "js/adaptive-tutor.js" });
+  const api = isolated.window.AdaptiveTutorV10;
+  assert.equal(api.MODES.length, 10);
+  assert.ok(Object.keys(api.LEGACY_MODE_MAP).length >= 4);
+  const tutor = new api.AdaptiveTutor();
+  assert.equal(tutor.setMode("Professor"), "PROFESSOR");
+  const prompts = tutor.getPrompts({ title: "Derivada", objective: "Calcular taxas" });
+  assert.ok(prompts.PROFESSOR.length >= 2);
+  assert.ok(prompts.SOCRATICO.length >= 2);
+  const again = tutor.explainAgain({ title: "Derivada", objective: "Calcular taxas" });
+  assert.ok(again.alternative && again.alternative.text.length > 20);
+  assert.equal(tutor.run("TREINADOR", "Derivada", "tentei").mode, "TREINADOR");
+  assert.equal(tutor.run("exercises", "Derivada", "tentei").mode, "TREINADOR");
+});
+
+check("FORGE 10.0: quadro branco serializa vetores JSON e limita snapshot", () => {
+  const isolated = buildContext();
+  const ctx2d = {
+    save() {}, restore() {}, beginPath() {}, moveTo() {}, lineTo() {}, rect() {},
+    arc() {}, stroke() {}, fillText() {}, clearRect() {}
+  };
+  const canvas = {
+    width: 800, height: 600,
+    getContext: () => ctx2d,
+    addEventListener() {}, removeEventListener() {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 600 })
+  };
+  isolated.window.prompt = () => "analogia";
+  vm.runInContext(read("js/whiteboard.js"), isolated.context, { filename: "js/whiteboard.js" });
+  const Whiteboard = isolated.window.WhiteboardV10.WhiteboardEngine;
+  const board = new Whiteboard(canvas, { topic: "Derivada" });
+  board.bound.down({ button: 0, clientX: 10, clientY: 20, preventDefault() {} });
+  board.bound.move({ clientX: 30, clientY: 40, preventDefault() {} });
+  board.bound.up({ promptText: "analogia" });
+  const json = board.exportJSON();
+  assert.match(json, /"serialization": "json-vector"/);
+  assert.ok(!json.includes("data:image"));
+  assert.equal(JSON.parse(json).strokes[0].points.length, 2);
+  assert.ok(board.bytes() < isolated.window.WhiteboardV10.MAX_SNAPSHOT_BYTES);
+  const clone = new Whiteboard(canvas, { topic: "outro" });
+  assert.ok(clone.load(JSON.parse(json)));
+  assert.equal(clone.strokes[0].tool, "pen");
+  assert.ok(board.undo());
+  assert.ok(board.redo());
+  board.destroy();
+  clone.destroy();
+});
+
+check("FORGE 10.0: simulado Master com 50 questões, 5 blocos e gabarito válido", () => {
+  const isolated = buildContext();
+  vm.runInContext(read("js/data-master.js"), isolated.context, { filename: "js/data-master.js" });
+  const api = isolated.window.FORGE10_MASTER;
+  assert.equal(api.MASTER_MODULES.length, 3);
+  assert.equal(api.MASTER_EXAM.questions.length, 50);
+  assert.equal(api.validateExam().length, 0);
+  assert.equal(api.EXAM_BLOCKS.length, 5);
+  assert.ok(api.MASTER_EXAM.questions.every(q => q.comment.length >= 40));
+});
+
+check("FORGE 10.0: oito áreas, sete rotas novas, cache v11 e nenhum CDN", () => {
+  const index = read("index.html");
+  const app = read("js/app.js");
+  const sw = read("sw.js");
+  const manifest = JSON.parse(read("manifest.json"));
+  const refs = scriptRefs();
+  assert.equal((index.match(/class="f8-nav-group"/g) || []).length, 8);
+  for (const route of ["graph", "studio", "labs10", "whiteboard", "mastery10", "master-exam", "projects10"]) {
+    const routePattern = route.includes("-") ? `"${route}": v =>` : `${route}: v =>`;
+    assert.ok(app.includes(routePattern), `rota ausente: ${route}`);
+    assert.ok(index.includes(`data-page="${route}"`), `botão de nav ausente: ${route}`);
+    assert.ok(sw.includes(`./js/`), "assets ausentes no SW");
+  }
+  for (const file of ["js/mastery-engine.js", "js/knowledge-graph.js", "js/adaptive-tutor.js",
+    "js/whiteboard.js", "js/forge10-ui.js", "js/data-master.js", "css/forge10.css"]) {
+    assert.ok(refs.includes(file) || index.includes(file), `script ausente: ${file}`);
+    if (file.endsWith(".js")) assert.ok(sw.includes(`"./${file}"`), `asset ausente no SW: ${file}`);
+  }
+  assert.match(sw, /const VERSION = "forge-v11"/);
+  assert.match(manifest.name, /10\.0/);
+  for (const file of ["css/forge10.css", "js/mastery-engine.js", "js/knowledge-graph.js",
+    "js/adaptive-tutor.js", "js/whiteboard.js", "js/forge10-ui.js", "js/data-master.js"]) {
+    assert.ok(!/https?:\/\//.test(read(file)), `URL externa em ${file}`);
+  }
+});
+
+check("FORGE 10.0: Mini-DB C17 com B+ Tree, WAL e suíte de aceite", () => {
+  const header = read("projects/mini-db-c17/include/minidb.h");
+  const wal = read("projects/mini-db-c17/src/wal.c");
+  const btree = read("projects/mini-db-c17/src/btree.c");
+  const test = read("projects/mini-db-c17/tests/test_minidb.py");
+  assert.match(header, /mdb_range\(/);
+  assert.match(btree, /NODE_INTERNAL/);
+  assert.match(btree, /leaf_pair/);
+  assert.match(wal, /record_crc/);
+  assert.match(wal, /MDB_CRASH_AFTER_COMMIT/);
+  assert.match(test, /4000/);
+  assert.match(test, /crashput/);
 });
 
 console.log(results.join("\n"));

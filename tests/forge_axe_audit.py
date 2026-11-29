@@ -1,4 +1,4 @@
-"""FORGE 9.0 — auditoria axe-core WCAG 2.2 AA (temas claro/escuro).
+"""FORGE 10.0 — auditoria axe-core WCAG 2.2 AA (temas claro/escuro).
 
 Uso:
     $env:FORGE_AXE_PATH='<caminho para axe.min.js>'
@@ -23,6 +23,8 @@ PAGES = [
     "glossary", "catalog", "projects", "focus",
     # FORGE 9.0 — OMEGA / AssaadFlix.
     "mental", "trilha13", "trilha14", "flix",
+    # FORGE 10.0 — Mastery Engine, grafo, tutor, laboratórios e avaliações.
+    "graph", "studio", "labs10", "whiteboard", "mastery10", "master-exam", "projects10",
 ]
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
@@ -141,6 +143,39 @@ def main():
                 audit("book-summary-detail")
                 page.locator("[data-f9-exercises]").first.evaluate("el => el.open = true")
                 audit("book-summary-exercises")
+
+                # FORGE 10.0 — estados transitórios e componentes aditivos.
+                page.evaluate("goToPage('graph')")
+                page.locator(".f10-graph-node").first.click()
+                assert page.locator("#f10NodeDetail").inner_text().strip()
+                audit("graph-node-selected")
+                for tab in ("fisica", "forcas", "quimica", "bigo"):
+                    page.evaluate("goToPage('labs10')")
+                    page.locator(f"#f10LabTab-{tab}").click()
+                    assert page.locator("#f10LabPanel").inner_text().strip(), tab
+                    audit(f"labs10-tab-{tab}")
+                page.evaluate("goToPage('studio')")
+                page.locator("#f10Topic").fill("Range scan em B+ Tree usa folhas encadeadas")
+                page.get_by_role("button", name="Pedir orientação").click()
+                assert page.locator("#f10TutorOut").inner_text().strip()
+                audit("studio-tutor-output")
+                page.get_by_role("button", name="Salvar evidência N0–N8").click()
+                assert page.locator("#f10Evidence").inner_text().strip()
+                audit("studio-evidence-saved")
+                page.evaluate("goToPage('whiteboard')")
+                for tool in ("pen", "eraser", "text"):
+                    btn = page.locator(f".f10-tools [data-tool='{tool}']")
+                    if btn.count():
+                        btn.first.click()
+                        audit(f"whiteboard-tool-{tool}")
+                page.evaluate("goToPage('master-exam')")
+                page.locator("#f10q-0 input[type='radio']").first.check()
+                page.get_by_role("button", name="Corrigir simulado").click()
+                assert page.locator(".f10-feedback:not([hidden])").count() == 50
+                audit("master-exam-graded")
+                page.evaluate("goToPage('projects10')")
+                assert "Mini-Banco de Dados Relacional em C17" in page.locator("#view").inner_text()
+                audit("projects10-minidb")
 
                 if errors:
                     print(f"ERROS JS em {label}/{theme}: {errors[:3]}")

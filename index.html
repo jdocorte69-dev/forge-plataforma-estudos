@@ -16,6 +16,8 @@
 <!-- FORGE 9.0 — AssaadFlix / OMEGA (camada aditiva, sem fontes ou CDN). -->
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/components.css">
+<!-- FORGE 10.0 — Mastery Engine: 8 áreas, sala unificada, labs e quadro vetorial. -->
+<link rel="stylesheet" href="css/forge10.css">
 <script>
 /* FORGE 8.0 — decisão de primeira visita antes do primeiro paint.
    Qualquer namespace forge.study preservado significa retorno: a tela de
@@ -38,32 +40,42 @@
 <div class="app">
 <aside class="side" id="sidebar">
 <div class="brand">forge<span>.</span></div><p class="tag">Sua oficina de conhecimento</p>
-<!-- FORGE 8.0 — 6 grupos com subtítulos explicativos. Os 23 destinos originais
-     continuam presentes como botões data-page (nenhum conteúdo foi removido). -->
+<!-- FORGE 10.0 — os 6 grupos do FORGE 8.0 foram mapeados para 8 áreas.
+     Todos os 27 destinos originais continuam presentes como botões data-page;
+     7 destinos novos (grafo, sala, labs 10, quadro, portfólio, domínio e prova
+     Master) são aditivos e não substituem nenhum conteúdo existente. -->
 <nav class="nav" id="nav" aria-label="Navegação principal">
 <div class="f8-nav-group" data-f8-group="painel">
-  <button type="button" class="f8-group-head" data-f8-default="dashboard" aria-expanded="true" aria-label="Painel: seu ponto de partida"><span class="f8-group-label">Painel</span><span class="f8-group-sub">Seu ponto de partida</span></button>
-  <div class="f8-subnav"><button type="button" class="active" data-page="dashboard" aria-current="page">▦ Painel geral</button><button type="button" data-page="tracks">▤ Trilhas e aulas</button><button type="button" data-page="focus">◉ Modo foco</button></div>
+  <button type="button" class="f8-group-head" data-f8-default="dashboard" aria-expanded="true" aria-label="Meu aprendizado: painel, trilhas e progresso"><span class="f8-group-label">Meu aprendizado</span><span class="f8-group-sub">Painel, trilhas e progresso</span></button>
+  <div class="f8-subnav"><button type="button" class="active" data-page="dashboard" aria-current="page">▦ Painel geral</button><button type="button" data-page="tracks">▤ Trilhas e aulas</button><button type="button" data-page="focus">◉ Modo foco</button><button type="button" data-page="settings">⚙ Progresso e backup</button></div>
 </div>
-<div class="f8-nav-group" data-f8-group="pratica">
-  <button type="button" class="f8-group-head" data-f8-default="plan" aria-expanded="false" aria-label="Prática guiada: aula, exercício e revisão"><span class="f8-group-label">Prática guiada</span><span class="f8-group-sub">Aula, exercício e revisão</span></button>
-  <div class="f8-subnav" hidden><button type="button" data-page="plan">◇ Meu plano</button><button type="button" data-page="lab">⌘ Laboratórios</button><button type="button" data-page="review">◷ Revisão espaçada</button><button type="button" data-page="mistakes">✎ Caderno de erros</button><button type="button" data-page="feynman">◎ Técnica Feynman</button><button type="button" data-page="study">✦ Aprenda a estudar</button><button type="button" data-page="mental">◈ Academia mental</button><button type="button" data-page="trilha13">▤ Trilha 13 · Cálculo mental</button><button type="button" data-page="trilha14">▤ Trilha 14 · Letras e fé</button></div>
+<div class="f8-nav-group" data-f8-group="trilhas">
+  <button type="button" class="f8-group-head" data-f8-default="graph" aria-expanded="false" aria-label="Trilhas e grafo: dependências e mapa de domínio"><span class="f8-group-label">Trilhas &amp; Grafo</span><span class="f8-group-sub">Dependências e mapa</span></button>
+  <div class="f8-subnav" hidden><button type="button" data-page="graph">◇ Grafo de conhecimento</button><button type="button" data-page="domain">◈ Mapa de domínio</button><button type="button" data-page="trilha13">▤ Trilha 13 · Cálculo mental</button><button type="button" data-page="trilha14">▤ Trilha 14 · Letras e fé</button></div>
 </div>
-<div class="f8-nav-group" data-f8-group="metodo">
-  <button type="button" class="f8-group-head" data-f8-default="porque" aria-expanded="false" aria-label="Método FORGE: porquê e como estudar"><span class="f8-group-label">Método FORGE</span><span class="f8-group-sub">Porquê e como estudar</span></button>
-  <div class="f8-subnav" hidden><button type="button" data-page="porque">✧ O Porquê de Tudo</button><button type="button" data-page="protocol">◫ Protocolo de estudo</button><button type="button" data-page="domain">◈ Mapa de domínio</button><button type="button" data-page="oral">◉ Prova oral</button><button type="button" data-page="bugs">✖ Caça-bugs</button></div>
+<div class="f8-nav-group" data-f8-group="sala">
+  <button type="button" class="f8-group-head" data-f8-default="studio" aria-expanded="false" aria-label="Sala de estudo: aula, tutor, exercícios e revisão"><span class="f8-group-label">Sala de estudo</span><span class="f8-group-sub">Aula, tutor e revisão</span></button>
+  <div class="f8-subnav" hidden><button type="button" data-page="studio">✦ Sala unificada</button><button type="button" data-page="study">✦ Aprenda a estudar</button><button type="button" data-page="plan">◇ Meu plano</button><button type="button" data-page="review">◷ Revisão espaçada</button></div>
 </div>
 <div class="f8-nav-group" data-f8-group="labs">
-  <button type="button" class="f8-group-head" data-f8-default="crypto" aria-expanded="false" aria-label="Laboratórios: simulações e desafios"><span class="f8-group-label">Laboratórios</span><span class="f8-group-sub">Simulações e desafios</span></button>
-  <div class="f8-subnav" hidden><button type="button" data-page="crypto">⚿ Laboratório crypto</button><button type="button" data-page="catalog">⌗ Catálogo de labs</button><button type="button" data-page="projects">⚒ Projetos integradores</button></div>
+  <button type="button" class="f8-group-head" data-f8-default="lab" aria-expanded="false" aria-label="Laboratórios: simulações e desafios"><span class="f8-group-label">Laboratórios</span><span class="f8-group-sub">Simulações e desafios</span></button>
+  <div class="f8-subnav" hidden><button type="button" data-page="lab">⌘ Laboratórios</button><button type="button" data-page="labs10">⚗ Física, Química e Big-O</button><button type="button" data-page="crypto">⚿ Laboratório crypto</button><button type="button" data-page="catalog">⌗ Catálogo de labs</button></div>
+</div>
+<div class="f8-nav-group" data-f8-group="treino">
+  <button type="button" class="f8-group-head" data-f8-default="mental" aria-expanded="false" aria-label="Treinamento e quadro: mental, Feynman e canvas"><span class="f8-group-label">Treinamento &amp; Quadro</span><span class="f8-group-sub">Mental, Feynman e canvas</span></button>
+  <div class="f8-subnav" hidden><button type="button" data-page="mental">◈ Academia mental</button><button type="button" data-page="whiteboard">▧ Quadro branco</button><button type="button" data-page="feynman">◎ Técnica Feynman</button><button type="button" data-page="mistakes">✎ Caderno de erros</button></div>
+</div>
+<div class="f8-nav-group" data-f8-group="projetos">
+  <button type="button" class="f8-group-head" data-f8-default="projects" aria-expanded="false" aria-label="Projetos e desafios: portfólio e depuração"><span class="f8-group-label">Projetos &amp; Desafios</span><span class="f8-group-sub">Portfólio e depuração</span></button>
+  <div class="f8-subnav" hidden><button type="button" data-page="projects">⚒ Projetos integradores</button><button type="button" data-page="projects10">▤ Portfólio FORGE 10</button><button type="button" data-page="bugs">✖ Caça-bugs</button><button type="button" data-page="oral">◉ Prova oral</button></div>
+</div>
+<div class="f8-nav-group" data-f8-group="avaliacao">
+  <button type="button" class="f8-group-head" data-f8-default="mastery10" aria-expanded="false" aria-label="Avaliações e domínio: níveis N0 a N8"><span class="f8-group-label">Avaliações &amp; Domínio</span><span class="f8-group-sub">Níveis N0 a N8</span></button>
+  <div class="f8-subnav" hidden><button type="button" data-page="mastery10">◈ Domínio N0–N8</button><button type="button" data-page="master-exam">✓ Simulado Master · 50</button><button type="button" data-page="porque">✧ O Porquê de Tudo</button><button type="button" data-page="protocol">◫ Protocolo de estudo</button></div>
 </div>
 <div class="f8-nav-group" data-f8-group="referencia">
-  <button type="button" class="f8-group-head" data-f8-default="library" aria-expanded="false" aria-label="Biblioteca: fontes, livros e resumos"><span class="f8-group-label">Biblioteca</span><span class="f8-group-sub">Fontes, livros e resumos</span></button>
+  <button type="button" class="f8-group-head" data-f8-default="library" aria-expanded="false" aria-label="Biblioteca: fontes, livros e resumos"><span class="f8-group-label">Minha Biblioteca</span><span class="f8-group-sub">Fontes, livros e resumos</span></button>
   <div class="f8-subnav" hidden><button type="button" data-page="library">▣ Biblioteca unificada</button><button type="button" data-page="richlib">▤ Biblioteca rica</button><button type="button" data-page="books">▤ Livros em PDF</button><button type="button" data-page="summaries">▤ Livros &amp; Resumos</button><button type="button" data-page="flix">▣ Catálogo AssaadFlix</button><button type="button" data-page="glossary">◬ Glossário</button></div>
-</div>
-<div class="f8-nav-group" data-f8-group="dados">
-  <button type="button" class="f8-group-head" data-f8-default="settings" aria-expanded="false" aria-label="Dados: progresso e backup"><span class="f8-group-label">Dados</span><span class="f8-group-sub">Progresso e backup</span></button>
-  <div class="f8-subnav" hidden><button type="button" data-page="settings">⚙ Progresso e backup</button></div>
 </div>
 </nav>
 </aside>
@@ -166,6 +178,11 @@
 <script defer src="js/exercises.js"></script>
 <script defer src="js/gamification.js"></script>
 <script defer src="js/features.js"></script>
+<!-- FORGE 10.0 — motor, grafo, tutor, quadro e controlador aditivo.
+     Carregados em tempo ocioso por app.js (DEFERRED_SCRIPTS), um por tarefa:
+     nenhum deles é usado no paint inicial e mantê-los aqui custaria ~51ms de
+     script parse/compile no caminho crítico (TBT 100ms no Lighthouse).
+     forgeReady continua aguardando todos antes de liberar a navegação. -->
 <script defer src="js/app.js"></script>
 </body>
 </html>

@@ -57,6 +57,9 @@ function L(title, objective, prereq, intuition, explain, facts, opts) {
 }
 
 const CURRICULUM = {};
+// FORGE 10.0: os módulos aditivos (grafo, tutor, sala) rodam dentro de IIFEs
+// e precisam da mesma referência que os scripts clássicos usam por escopo léxico.
+window.CURRICULUM = CURRICULUM;
 
 // Cada item: [área, recurso, como usar, URL, nível]. Itens legados recebem "Todos".
 const LIBRARY_BASE = [

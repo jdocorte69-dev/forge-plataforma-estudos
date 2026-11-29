@@ -1,8 +1,8 @@
 /* Forge — service worker para uso offline */
-/* FORGE 9.0: cache-first + stale-while-revalidate, manifesto completo. */
+/* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v10";
+const VERSION = "forge-v11";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -23,6 +23,14 @@ const APP_SHELL = [
   /* FORGE 9.0 — AssaadFlix: tokens, componentes e módulos OMEGA. */
   "./css/main.css",
   "./css/components.css",
+  /* FORGE 10.0 — Mastery Engine e interface em 8 áreas. */
+  "./css/forge10.css",
+  "./js/mastery-engine.js",
+  "./js/knowledge-graph.js",
+  "./js/adaptive-tutor.js",
+  "./js/whiteboard.js",
+  "./js/forge10-ui.js",
+  "./js/data-master.js",
   "./js/data-trilha13.js",
   "./js/data-trilha14.js",
   "./js/data-book-summaries.js",
