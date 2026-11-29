@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v11";
+const VERSION = "forge-v12";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -160,9 +160,16 @@ self.addEventListener("fetch", event => {
   /* FORGE 4.0 funciona sem serviços externos: apenas arquivos da própria origem. */
   if (url.origin !== self.location.origin) return;
 
-  /* Navegação: cache-first, revalidando o shell em segundo plano. */
+  /* Navegação: cache-first apenas para o shell raiz. Páginas autônomas como
+     /focus/ têm service worker próprio e precisam seguir a rede (ou o cache
+     da própria request), senão o link externo reabria o index.html raiz. */
   if (req.mode === "navigate") {
-    event.respondWith(swr(req, event, "./index.html"));
+    const scopePath = new URL(self.registration.scope).pathname;
+    const relative = url.pathname.startsWith(scopePath)
+      ? url.pathname.slice(scopePath.length)
+      : url.pathname.replace(/^\/+/, "");
+    const isRootShell = relative === "" || relative === "index.html";
+    event.respondWith(swr(req, event, isRootShell ? "./index.html" : req));
     return;
   }
 

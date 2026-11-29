@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="FORGE — plataforma de foco e aprendizagem adaptativa N0–N8, com revisão SM-2, Radar 7D e áudio ambiente híbrido.">
+  <title>FORGE — Focus &amp; Learning Platform</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <div id="app" class="app-container">
+
+    <header class="top-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <span class="brand-name">FORGE</span>
+      </div>
+      <div class="header-actions">
+        <a class="back-link" href="../index.html" aria-label="Voltar à plataforma FORGE" title="Voltar à plataforma FORGE"><span aria-hidden="true">←</span><span class="back-label">Plataforma</span></a>
+        <button id="zen-toggle-btn" class="btn-icon-label" type="button" title="Ativar Modo Hiperfoco (Zen)" aria-pressed="false">
+          <span class="icon" aria-hidden="true">🧘</span>
+          <span class="label">Modo Zen</span>
+        </button>
+        <div id="sync-status" class="sync-badge offline" title="Status de sincronização" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="text">Verificando...</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+
+      <main id="conteudo-principal" class="content-area">
+
+        <!-- ABA 1: HOJE -->
+        <section id="tab-hoje" class="tab-content active" aria-labelledby="hoje-titulo">
+          <h2 id="hoje-titulo" class="sr-only">Painel de hoje</h2>
+
+          <div class="energy-card">
+            <span class="card-subtitle">Como está sua energia mental agora?</span>
+            <div class="energy-buttons" role="group" aria-label="Selecionar energia e duração da sessão">
+              <button class="energy-btn" type="button" data-energy="low" aria-pressed="false">🪫 Baixa (15m)</button>
+              <button class="energy-btn active" type="button" data-energy="normal" aria-pressed="true">🔋 Normal (25m)</button>
+              <button class="energy-btn" type="button" data-energy="high" aria-pressed="false">⚡ Alta (45m)</button>
+            </div>
+          </div>
+
+          <div class="single-focus-card">
+            <span class="badge-focus">PRÓXIMA AÇÃO RECOMENDADA</span>
+            <h2 id="focus-title">Revisar 3 Flashcards de C17</h2>
+            <p id="focus-desc">Foco curto na retenção de conceitos da Trilha C17. Complete para pontuar na ofensiva.</p>
+            <div class="focus-card-footer">
+              <button id="btn-start-focus" class="btn-primary" type="button">Iniciar Agora</button>
+              <span id="focus-time-est" class="focus-time-est">⏱️ ~25 minutos</span>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-icon" aria-hidden="true">🔥</span>
+              <div class="stat-info">
+                <span class="stat-value" id="streak-count">4 Dias</span>
+                <span class="stat-label">Sequência Atual</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon" aria-hidden="true">🎯</span>
+              <div class="stat-info">
+                <span class="stat-value" id="today-blocks">0/4</span>
+                <span class="stat-label">Blocos Concluídos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card daily-card">
+            <h3>Pauta diária sugerida</h3>
+            <pre id="daily-schedule" class="daily-schedule">Gerando pauta...</pre>
+          </div>
+        </section>
+
+        <!-- ABA 2: REVISAR -->
+        <section id="tab-revisar" class="tab-content" aria-labelledby="revisar-titulo">
+          <h2 id="revisar-titulo" class="sr-only">Revisão espaçada SM-2</h2>
+          <div class="flashcard-container">
+            <div class="flashcard" id="active-flashcard" role="button" tabindex="0" aria-label="Cartão de revisão. Ative para virar.">
+              <div class="card-inner">
+                <div class="card-front">
+                  <span class="card-category" id="fc-category">C17 / Concorrência</span>
+                  <p class="card-question" id="fc-question">O que caracteriza uma condição de corrida (Race Condition)?</p>
+                  <span class="tap-hint">Toque para virar 🔄</span>
+                </div>
+                <div class="card-back">
+                  <p class="card-answer" id="fc-answer">Ocorre quando dois ou mais processos acessam um recurso compartilhado simultaneamente e o resultado depende da ordem de execução.</p>
+                  <span class="tap-hint">Toque para voltar 🔄</span>
+                </div>
+              </div>
+            </div>
+            <div class="sm2-controls hidden" id="sm2-controls" role="group" aria-label="Avaliar recuperação do cartão">
+              <button class="sm2-btn btn-again" type="button" data-quality="1">Esqueci<br><small>1 dia</small></button>
+              <button class="sm2-btn btn-hard" type="button" data-quality="3">Hesitei<br><small>3 dias</small></button>
+              <button class="sm2-btn btn-good" type="button" data-quality="5">Dominei<br><small>7+ dias</small></button>
+            </div>
+            <p id="flashcard-progress" class="muted">Cartão 0 de 0 na fila de revisão.</p>
+          </div>
+        </section>
+
+        <!-- ABA 3: TRILHAS -->
+        <section id="tab-trilhas" class="tab-content" aria-labelledby="trilhas-titulo">
+          <div class="trilhas-header">
+            <h2 id="trilhas-titulo">Progresso das Trilhas</h2>
+            <button id="btn-open-log-modal" class="btn-secondary" type="button">+ Registrar Erro / Insight</button>
+          </div>
+
+          <div class="radar-card">
+            <h3>Radar de Domínio 7D</h3>
+            <div class="radar-chart-container">
+              <svg id="radar-svg" viewBox="0 0 300 300" role="img" aria-label="Radar 7D de domínio: conceitual, aplicação, raciocínio, debugging, transferência, retenção e autonomia"></svg>
+            </div>
+            <p class="muted">Dimensões: Conceitual, Aplicação, Raciocínio, Debugging, Transferência, Retenção, Autonomia.</p>
+          </div>
+
+          <div class="trilhas-list" id="trilhas-list">
+            <div class="muted">Carregando trilhas do banco...</div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- DOCK LATERAL: TIMER + ÁUDIO -->
+      <aside class="sidebar-dock" aria-label="Ferramentas de foco: timer e áudio">
+
+        <div class="widget-card timer-widget">
+          <h3 class="widget-title">Timer de Foco</h3>
+          <div class="timer-display">
+            <svg class="timer-ring" width="140" height="140" aria-hidden="true">
+              <circle class="timer-ring-bg" cx="70" cy="70" r="60"></circle>
+              <circle id="timer-progress" class="timer-ring-fill" cx="70" cy="70" r="60"></circle>
+            </svg>
+            <span id="timer-text" class="timer-time" role="timer" aria-live="off">25:00</span>
+          </div>
+          <div class="timer-controls">
+            <button id="btn-timer-start" class="btn-circle btn-play" type="button" title="Iniciar ou pausar" aria-label="Iniciar ou pausar timer">▶</button>
+            <button id="btn-timer-reset" class="btn-circle btn-reset" type="button" title="Reiniciar timer" aria-label="Reiniciar timer">↺</button>
+          </div>
+          <div class="timer-presets" role="group" aria-label="Duração do bloco">
+            <button class="preset-btn" type="button" data-minutes="15" aria-pressed="false">15m</button>
+            <button class="preset-btn active" type="button" data-minutes="25" aria-pressed="true">25m</button>
+            <button class="preset-btn" type="button" data-minutes="45" aria-pressed="false">45m</button>
+          </div>
+        </div>
+
+        <div class="widget-card audio-widget">
+          <h3 class="widget-title">Áudio Ambiente</h3>
+
+          <div class="audio-section">
+            <span class="audio-section-label">Gerador Offline (Web Audio API)</span>
+            <div class="synth-controls" role="group" aria-label="Geradores de áudio offline">
+              <button id="btn-synth-brown" class="synth-btn" type="button" aria-pressed="false">🟤 Ruído Marrom</button>
+              <button id="btn-synth-rain" class="synth-btn" type="button" aria-pressed="false">🌧️ Chuva Leve</button>
+              <button id="btn-synth-binaural" class="synth-btn" type="button" aria-pressed="false">🎧 Ondas Alpha 10Hz</button>
+            </div>
+            <p class="audio-hint">👂 Binaurais exigem fones de ouvido. Funciona sem internet.</p>
+            <div class="volume-slider-group">
+              <label for="synth-volume">Volume Synth</label>
+              <input type="range" id="synth-volume" min="0" max="1" step="0.05" value="0.4">
+            </div>
+          </div>
+
+          <div class="audio-section">
+            <span class="audio-section-label">Estações Curadas (online, sob clique)</span>
+            <div class="station-buttons" role="group" aria-label="Estações de áudio online">
+              <button class="station-btn" type="button" data-stream="lofi" aria-pressed="false">☕ Lo-Fi Beats</button>
+              <button class="station-btn" type="button" data-stream="mpb" aria-pressed="false">🇧🇷 MPB Calma</button>
+            </div>
+            <div id="youtube-player-container" class="yt-container hidden">
+              <div id="yt-player"></div>
+              <div class="yt-controls">
+                <button id="btn-yt-play" class="btn-secondary" type="button">Pausar</button>
+                <button id="btn-yt-stop" class="btn-secondary" type="button">Parar</button>
+                <label for="yt-volume">Volume</label>
+                <input type="range" id="yt-volume" min="0" max="100" step="1" value="50">
+              </div>
+            </div>
+            <p class="audio-hint">Os embeds carregam apenas quando você escolhe uma estação.</p>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Barra de navegação inferior (mobile) -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" type="button" data-tab="tab-hoje" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🎯</span><span class="nav-label">Hoje</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="tab-revisar">
+        <span class="nav-icon" aria-hidden="true">🎴</span><span class="nav-label">Revisar</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="tab-trilhas">
+        <span class="nav-icon" aria-hidden="true">🗺️</span><span class="nav-label">Trilhas</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="tab-foco">
+        <span class="nav-icon" aria-hidden="true">⏱️</span><span class="nav-label">Foco</span>
+      </button>
+    </nav>
+
+    <!-- Modal: Registrar Erro / Insight -->
+    <div id="modal-log" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-card">
+        <h3 id="modal-titulo">Registrar Erro / Insight</h3>
+        <form id="form-log-insight">
+          <div class="form-group">
+            <label for="log-trilha">Trilha / Domínio</label>
+            <select id="log-trilha" class="form-input" required>
+              <option value="C17">C17 / Arquitetura C</option>
+              <option value="Matematica">Matemática</option>
+              <option value="Linux">Linux &amp; Sistemas</option>
+              <option value="Redes">Redes de Computadores</option>
+              <option value="Banco de Dados">Bancos de Dados</option>
+              <option value="Algoritmos">Algoritmos e Estruturas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="log-categoria">Categoria do erro</label>
+            <select id="log-categoria" class="form-input">
+              <option value="Conceitual">Conceitual</option>
+              <option value="Interpretação">Interpretação</option>
+              <option value="Cálculo">Cálculo</option>
+              <option value="Lógico">Lógico</option>
+              <option value="Sintaxe">Sintaxe</option>
+              <option value="Execução">Execução</option>
+              <option value="Memória" selected>Memória</option>
+              <option value="Arquitetura">Arquitetura</option>
+              <option value="Segurança">Segurança</option>
+              <option value="Estratégia">Estratégia</option>
+              <option value="Pré-requisito">Pré-requisito</option>
+              <option value="Desatenção">Desatenção</option>
+              <option value="Insight">Insight (aprendizado)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="log-desc">O que travou você ou qual foi o aprendizado?</label>
+            <textarea id="log-desc" class="form-input" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="log-causa">Causa provável (opcional)</label>
+            <input id="log-causa" class="form-input" type="text">
+          </div>
+          <div class="form-group">
+            <label for="log-correcao">Correção / próximo passo (opcional)</label>
+            <input id="log-correcao" class="form-input" type="text">
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="btn-close-modal" class="btn-secondary">Cancelar</button>
+            <button type="submit" class="btn-primary">Salvar Registro</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

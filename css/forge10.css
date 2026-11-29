@@ -161,3 +161,35 @@ html.high-contrast .f10-card,
 html.high-contrast .f10-question,
 html.high-contrast .f10-graph-node { border-color: currentColor; }
 html.high-contrast #f10Canvas { border-color: currentColor; }
+
+/* Link aditivo para o app Foco (página autônoma em /focus/). */
+#nav .f8-subnav .f8-external {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--f8-muted);
+  font: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  scroll-margin-block: 4px;
+}
+#nav .f8-subnav .f8-external:hover,
+#nav .f8-subnav .f8-external:focus-visible {
+  background: var(--f8-surface-2);
+  color: var(--f8-text);
+  outline: none;
+}
+#nav .f8-subnav .f8-external:focus-visible {
+  outline: 2px solid var(--f10-accent);
+  outline-offset: 2px;
+}
+.f8-external-hint {
+  color: var(--f10-accent);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}

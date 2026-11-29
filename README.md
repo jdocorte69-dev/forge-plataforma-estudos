@@ -4,6 +4,16 @@ Uma plataforma **100% frontal** (sem backend, sem login, sem servidor) para estu
 
 **🌐 Acessar online:** https://jdocorte69-dev.github.io/forge-plataforma-estudos/
 
+## Página Foco adaptativo (`/focus/`)
+
+O app em [`focus/`](focus/index.html) é uma página autônoma integrada à plataforma: revisão SM-2, Radar 7D, pauta diária, modo Zen, timer por energia e áudio ambiente (Web Audio + rádios Lo-Fi/MPB). No GitHub Pages ele funciona somente no navegador, com dados em `localStorage`. Para sincronizar com SQLite/API, execute no diretório de `forge_api.py`:
+
+```powershell
+python -m uvicorn forge_api:app --host 0.0.0.0 --port 8000
+```
+
+Se o repo estiver servido em `python -m http.server 8765`, abra `http://localhost:8765/focus/index.html`: o frontend descobre automaticamente a API na porta 8000. No celular da mesma rede, use o IP local na porta 8000 para carregar a cópia servida pelo backend.
+
 > **Princípio central:** XP mede atividade; domínio exige evidência. Uma aula só é marcada como concluída com nota ≥ 8/10 **e** uma síntese Feynman de ≥ 30 caracteres. Sem isso, o progresso fica registrado como "Declarada · falta evidência".
 
 ## Começar agora

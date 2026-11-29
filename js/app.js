@@ -900,6 +900,7 @@ const ForgeNav = {
     ];
     openModal(`<h2>Mais páginas</h2><p class="muted small">Acesso rápido ao restante da plataforma.</p>
       <div class="grid" style="grid-template-columns:1fr">
+        <a class="secondary" href="./focus/index.html" style="display:block;text-align:center;text-decoration:none">◉ Foco adaptativo (novo)</a>
         ${pages.map(([key, label]) => `<button class="secondary" onclick="ForgeNav.go('${key}');closeModal(document.querySelector('.modal-overlay'))">${label}</button>`).join("")}
       </div>`);
   },
