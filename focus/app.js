@@ -128,6 +128,16 @@
     // 1. Conexão, fallback e sincronização ---------------------------------
     async checkBackendConnection() {
       const badge = document.getElementById("sync-status");
+      // GitHub Pages é puramente estático: não há backend nesta origem.
+      // Evita um 404 em /health e já entra no modo Offline (Local).
+      if (/(^|\.)github\.io$/.test(location.hostname)) {
+        this.state.isOnline = false;
+        if (badge) {
+          badge.className = "sync-badge offline";
+          badge.querySelector(".text").textContent = "Offline (Local)";
+        }
+        return;
+      }
       try {
         const res = await fetch(`${this.apiBaseUrl}/health`, { cache: "no-store" });
         if (!res.ok) throw new Error("API indisponível");
