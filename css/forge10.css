@@ -193,3 +193,81 @@ html.high-contrast #f10Canvas { border-color: currentColor; }
   font-size: 0.68rem;
   white-space: nowrap;
 }
+
+/* ============================================================
+   FORGE 11 — Studio Dark premium (camada aditiva).
+   Somente tema escuro; alto contraste e tema claro seguem soberanos.
+   Nenhuma animação de layout, nenhuma fonte externa, zero overflow extra.
+   ============================================================ */
+:root,
+html[data-theme="dark"] {
+  --f11-cyan: #38BDF8;
+  --f11-indigo: #818CF8;
+  --f11-emerald: #34D399;
+  --f11-amber: #FBBF24;
+  --f11-glass: rgba(17, 24, 39, 0.78);
+  --f11-border: rgba(255, 255, 255, 0.08);
+  --f11-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+  --f11-primary: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%);
+}
+
+html:not([data-theme="light"]):not(.high-contrast) body {
+  background: radial-gradient(circle at 50% -20%, rgba(56, 189, 248, 0.12), transparent 60%), #090D16;
+  background-attachment: fixed;
+}
+html:not([data-theme="light"]):not(.high-contrast) :is(h1, h2, h3, .f9-card-title, .f8-group-label) {
+  letter-spacing: -0.02em;
+}
+html:not([data-theme="light"]):not(.high-contrast) :is(output, time, [data-counter], .f9-card-meta, .stat-value, .f10-levels li, .f8-metric) {
+  font-variant-numeric: tabular-nums;
+}
+
+html:not([data-theme="light"]):not(.high-contrast) :is(.f9-card, .f10-card, .card, .f8-card, .stat-card, .widget-card, .radar-card, .daily-card) {
+  background: var(--f11-glass);
+  border: 1px solid var(--f11-border);
+  box-shadow: var(--f11-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+html:not([data-theme="light"]):not(.high-contrast) #nav .f8-subnav .f8-external {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.06));
+  border: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+html:not([data-theme="light"]):not(.high-contrast) :is(.f8-primary, .f9-btn--primary, .btn-primary) {
+  background: var(--f11-primary);
+  border-color: transparent;
+  box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.65);
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+html:not([data-theme="light"]):not(.high-contrast) :is(.f8-primary, .f9-btn--primary, .btn-primary):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -12px rgba(56, 189, 248, 0.8);
+}
+html:not([data-theme="light"]):not(.high-contrast) :is(.f8-primary, .f9-btn--primary, .btn-primary):active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 900px) {
+  html:not([data-theme="light"]):not(.high-contrast) .bottom-nav {
+    background: rgba(9, 13, 22, 0.72);
+    border-top: 1px solid var(--f11-border);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 4px);
+  }
+  html:not([data-theme="light"]):not(.high-contrast) .bottom-nav button {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  html:not([data-theme="light"]):not(.high-contrast) .bottom-nav button.active {
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+}
+
+html.high-contrast body { background: #000; }
+html.high-contrast :is(.f9-card, .f10-card, .card, .bottom-nav) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
