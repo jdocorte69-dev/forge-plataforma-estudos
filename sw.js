@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v13";
+const VERSION = "forge-v14";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -157,6 +157,11 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+  /* O app Focus é autônomo (escopo /focus/, service worker próprio). O SW da
+     raiz não deve tocar em NENHUMA request dele — navegação, CSS, JS, SVG ou
+     manifest — senão um cache antigo poderia devolver o shell raiz nesse
+     caminho e quebrar todos os links relativos dos assets. */
+  if (url.pathname.includes("/focus/")) return;
   /* FORGE 4.0 funciona sem serviços externos: apenas arquivos da própria origem. */
   if (url.origin !== self.location.origin) return;
 

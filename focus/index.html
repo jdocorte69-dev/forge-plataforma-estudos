@@ -9,6 +9,13 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Fallback crítico: se styles.css falhar, mantém a página legível e
+       impede que qualquer SVG/imagem sem dimensões ocupe a viewport toda. */
+    html { background: #0F172A; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #E2E8F0; }
+    svg, img { max-width: 100%; height: auto; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
@@ -119,7 +126,7 @@
           <div class="radar-card">
             <h3>Radar de Domínio 7D</h3>
             <div class="radar-chart-container">
-              <svg id="radar-svg" viewBox="0 0 300 300" role="img" aria-label="Radar 7D de domínio: conceitual, aplicação, raciocínio, debugging, transferência, retenção e autonomia"></svg>
+              <svg id="radar-svg" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Radar 7D de domínio: conceitual, aplicação, raciocínio, debugging, transferência, retenção e autonomia"></svg>
             </div>
             <p class="muted">Dimensões: Conceitual, Aplicação, Raciocínio, Debugging, Transferência, Retenção, Autonomia.</p>
           </div>

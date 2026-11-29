@@ -5,15 +5,20 @@
  *   - API (/health, /status/summary, /flashcards/due, /schedule/daily): network-first;
  *     se falhar, o frontend usa localStorage e os dados sintéticos embutidos.
  */
-const CACHE_VERSION = "forge-v6-0001";
+const CACHE_VERSION = "forge-v7-0001";
+/* Todos os caminhos são relativos ao escopo /focus/ do SW. Nenhuma entry
+   começa com "/" — no GitHub Pages o site vive sob /forge-plataforma-estudos/. */
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
+  "./sw.js",
   "./icon-192.png",
   "./icon-512.png",
+  "./icon-192-maskable.png",
+  "./icon-512-maskable.png",
 ];
 
 self.addEventListener("install", (event) => {
