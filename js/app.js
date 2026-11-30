@@ -246,7 +246,9 @@ function render() {
     whiteboard: "Quadro branco vetorial",
     projects10: "Portfólio FORGE 10",
     mastery10: "Domínio N0–N8",
-    "master-exam": "Simulado Master · 50 questões"
+    "master-exam": "Simulado Master · 50 questões",
+    /* FORGE 12.0 — especificação pedagógica navegável dentro do app. */
+    spec: "Método FORGE · N0–N8"
   };
 
   const pageTitle = document.getElementById("pageTitle");
@@ -330,7 +332,9 @@ function render() {
     whiteboard: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderWhiteboard(v); else v.innerHTML = '<p class="muted">Quadro indisponível.</p>'; },
     projects10: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderProjects(v); else v.innerHTML = '<p class="muted">Portfólio indisponível.</p>'; },
     mastery10: v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderMastery(v); else v.innerHTML = '<p class="muted">Painel de domínio indisponível.</p>'; },
-    "master-exam": v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderExam(v); else v.innerHTML = '<p class="muted">Simulado indisponível.</p>'; }
+    "master-exam": v => { if (typeof Forge10UI !== "undefined") Forge10UI.renderExam(v); else v.innerHTML = '<p class="muted">Simulado indisponível.</p>'; },
+    /* FORGE 12.0 — fallback textual se o módulo diferido ainda não carregou. */
+    spec: v => { if (typeof ForgeSpecUI !== "undefined") ForgeSpecUI.renderPage(v); else v.innerHTML = '<p class="muted">Carregando o Método FORGE…</p>'; }
   };
 
   if (renderers[page]) renderers[page](v);
@@ -388,10 +392,10 @@ function dashboardPage(v) {
 <div id="f7HeroRoot">
   <section class="f8-hero-card focus-hero" aria-labelledby="f7HeroTitle">
     <div>
-      <p class="f8-kicker">Sua missão agora · M1</p>
-      <h1 id="f7HeroTitle">Peano e Aritmética</h1>
-      <p>Construa domínio com uma aula curta, uma prática e uma revisão no momento certo.</p>
-      <div class="f8-actions"><button type="button" class="f8-primary" data-f8-go="deep-lesson">Continuar aula →</button></div>
+      <p class="f8-kicker">Continuar · exatamente onde você parou</p>
+      <h1 id="f7HeroTitle">Sua próxima aula</h1>
+      <p data-resume-desc>A etapa salva será retomada ao entrar no modo foco.</p>
+      <div class="f8-actions"><button type="button" class="f8-primary" data-resume-cta>Retomar aula →</button></div>
     </div>
     <div class="f7-hero-ring" data-value="0%" style="--f7-progress:0" role="img" aria-label="Progresso geral: 0%">
       <svg viewBox="0 0 92 92" aria-hidden="true" focusable="false">
@@ -492,6 +496,7 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 </div>`);
   if (typeof refreshCharts === "function") setTimeout(refreshCharts, 0);
   if (typeof ForgeWidgets4 !== "undefined") ForgeWidgets4.mount(v);
+  syncResumeHero();
 }
 
 /* Atualiza apenas os contadores do painel depois que os módulos avançados
@@ -521,6 +526,7 @@ function refreshDashboardCounts() {
     const countEl = card.querySelector('[data-dash="count"]');
     if (countEl) countEl.textContent = `${lessons.filter(x => x.track === k && doneIds.includes(x.id)).length} de ${lessons.filter(x => x.track === k).length} aulas concluídas`;
   });
+  syncResumeHero();
 }
 
 function nextLessonId() {
@@ -538,6 +544,45 @@ function nextLessonHTML() {
       <button onclick="openLesson('${l.id}')">Abrir aula</button>`;
   }
   return "<p>Trilhas concluídas! Continue com os projetos integradores.</p>";
+}
+
+/* Dois cartões, dois papéis: este retoma a aula salva; o herói de
+   ForgeWidgets4 mostra a próxima ação calculada por priorityAction().
+   Manter papéis distintos evita duas recomendações concorrentes no painel. */
+function syncResumeHero() {
+  const v = document.getElementById("view");
+  const hero = v && v.querySelector("#f7HeroRoot .f8-hero-card");
+  if (!hero) return;
+  const id = nextLessonId();
+  const lesson = lessons.find(x => x.id === id);
+  const title = hero.querySelector("#f7HeroTitle");
+  const desc = hero.querySelector("[data-resume-desc]");
+  if (title) title.textContent = lesson ? lesson.title : "Retomar minha trilha";
+  if (desc) {
+    desc.textContent = lesson && CURRICULUM[lesson.track]
+      ? `${CURRICULUM[lesson.track].name} · ${lesson.moduleName} · etapa salva pronta para continuar.`
+      : "Sua próxima etapa será retomada ao entrar no modo foco.";
+  }
+  const ring = hero.querySelector(".f7-hero-ring");
+  if (ring) {
+    const pct = lessons.length ? Math.round(totalDone() / lessons.length * 100) : 0;
+    ring.dataset.value = `${pct}%`;
+    if (ring.style && typeof ring.style.setProperty === "function") {
+      ring.style.setProperty("--f7-progress", String(pct));
+    }
+    if (typeof ring.setAttribute === "function") {
+      ring.setAttribute("aria-label", `Progresso geral: ${pct}%`);
+    }
+  }
+  const cta = hero.querySelector("[data-resume-cta]");
+  if (cta && !cta.dataset.bound) {
+    cta.dataset.bound = "1";
+    cta.addEventListener("click", () => {
+      const next = nextLessonId();
+      if (next && window.Focus && typeof window.Focus.open === "function") window.Focus.open(next, "dashboard");
+      else if (typeof ForgeNav !== "undefined") ForgeNav.go("study");
+    });
+  }
 }
 
 function logHours() {
@@ -896,11 +941,12 @@ const ForgeNav = {
       ["labs10", "⚗ Física, Química e Big-O"], ["whiteboard", "▧ Quadro branco"],
       ["projects10", "▤ Portfólio FORGE 10"], ["mastery10", "◈ Domínio N0–N8"],
       ["master-exam", "✓ Simulado Master · 50"],
+      ["spec", "◈ Método FORGE · N0–N8"],
       ["deep-lesson", "✦ Aula Universo Narrado"], ["settings", "⚙ Progresso e backup"]
     ];
     openModal(`<h2>Mais páginas</h2><p class="muted small">Acesso rápido ao restante da plataforma.</p>
       <div class="grid" style="grid-template-columns:1fr">
-        <a class="secondary" href="./focus/index.html" style="display:block;text-align:center;text-decoration:none">◉ Foco adaptativo (novo)</a>
+        <a class="secondary" href="./focus/index.html" style="display:block;text-align:center;text-decoration:none">◉ Foco adaptativo · app completo ↗</a>
         ${pages.map(([key, label]) => `<button class="secondary" onclick="ForgeNav.go('${key}');closeModal(document.querySelector('.modal-overlay'))">${label}</button>`).join("")}
       </div>`);
   },
@@ -1885,7 +1931,11 @@ const DEFERRED_SCRIPTS = [
   "js/whiteboard.js",
   "js/forge10-ui.js",
   /* Treinamento Master (módulos A/B/C + 50 questões). */
-  "js/data-master.js"
+  "js/data-master.js",
+  /* FORGE 12.0 — especificação pedagógica: dados primeiro, interface depois.
+     Nenhum dos dois participa do primeiro paint. */
+  "js/data-pedagogical-spec.js",
+  "js/spec-page.js"
 ];
 
 function loadDeferredScripts(list, index = 0) {
@@ -1906,6 +1956,13 @@ function loadDeferredScripts(list, index = 0) {
       () => {
         if (typeof Gamification !== "undefined") Gamification.afterRender();
         if (typeof Features !== "undefined") Features.updateTimerUI();
+      },
+      () => {
+        const searchBtn = document.getElementById("searchBtn");
+        if (searchBtn) {
+          searchBtn.disabled = false;
+          searchBtn.title = "Buscar (Ctrl+K)";
+        }
       },
       () => {
         window.__forgeReady = true;

@@ -25,6 +25,8 @@ PAGES = [
     "mental", "trilha13", "trilha14", "flix",
     # FORGE 10.0 — Mastery Engine, grafo, tutor, laboratórios e avaliações.
     "graph", "studio", "labs10", "whiteboard", "mastery10", "master-exam", "projects10",
+    # FORGE 12.0 — especificação pedagógica navegável.
+    "spec",
 ]
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 

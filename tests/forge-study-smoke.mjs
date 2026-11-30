@@ -21,6 +21,10 @@ function deferredScripts() {
 }
 const scriptRefs = () => read("index.html") + "\n" + deferredScripts().join("\n");
 
+/* O cache é versionado e já passou por bumps de correção (v11 → v15).
+   Os testes devem exigir o piso funcional, não uma versão congelada. */
+const swVersion = () => Number((read("sw.js").match(/const VERSION = "forge-v(\d+)"/) || [])[1] || 0);
+
 function check(name, fn) {
   try { fn(); results.push(`PASS · ${name}`); }
   catch (err) { results.push(`FAIL · ${name} · ${err.message}`); process.exitCode = 1; }
@@ -515,8 +519,8 @@ check("nav, script e service worker incluem os módulos de livros", () => {
   assert.ok(refs.indexOf("js/data-books-meta.js") < refs.indexOf("js/books-store.js"));
   assert.ok(refs.indexOf("js/books-store.js") < refs.indexOf("js/book-reader.js"));
   const sw = read("sw.js");
-  // FORGE 10.0 atualiza o cache para forge-v11 (manifesto completo + SWR).
-  assert.match(sw, /forge-v11/);
+  // FORGE 10.0+: piso v11 (manifesto completo + SWR); bumps posteriores são válidos.
+  assert.ok(swVersion() >= 11, `versão do SW abaixo de v11: ${swVersion()}`);
   assert.match(sw, /"\.\/js\/study\.js"/);
   for (const file of ["js/data-books-meta.js", "js/books-store.js",
     "js/book-questions.js", "js/book-reader.js"]) {
@@ -852,7 +856,7 @@ check("FORGE 4.0: leitor escapa HTML e preserva notação Unicode", () => {
 
 check("FORGE 9.0: service worker versionado com cache-first, SWR e manifesto completo", () => {
   const sw = read("sw.js");
-  assert.match(sw, /const VERSION = "forge-v1[01]"/);
+  assert.ok(swVersion() >= 11, `versão do SW abaixo de v11: ${swVersion()}`);
   assert.match(sw, /importScripts\("\.\/sw-summaries\.js"\)/);
   assert.match(sw, /caches\.match\(cacheKey \|\| req\)/);
   assert.match(sw, /function revalidate/);
@@ -1125,7 +1129,7 @@ check("FORGE 10.0: oito áreas, sete rotas novas, cache v11 e nenhum CDN", () =>
     assert.ok(refs.includes(file) || index.includes(file), `script ausente: ${file}`);
     if (file.endsWith(".js")) assert.ok(sw.includes(`"./${file}"`), `asset ausente no SW: ${file}`);
   }
-  assert.match(sw, /const VERSION = "forge-v11"/);
+  assert.ok(swVersion() >= 11, `versão do SW abaixo de v11: ${swVersion()}`);
   assert.match(manifest.name, /10\.0/);
   for (const file of ["css/forge10.css", "js/mastery-engine.js", "js/knowledge-graph.js",
     "js/adaptive-tutor.js", "js/whiteboard.js", "js/forge10-ui.js", "js/data-master.js"]) {
@@ -1145,6 +1149,59 @@ check("FORGE 10.0: Mini-DB C17 com B+ Tree, WAL e suíte de aceite", () => {
   assert.match(wal, /MDB_CRASH_AFTER_COMMIT/);
   assert.match(test, /4000/);
   assert.match(test, /crashput/);
+});
+
+/* ---------- FORGE 12.0: especificação pedagógica dentro do app ---------- */
+
+check("FORGE 12.0: dados, interface, rota, nav e SW da especificação estão integrados", () => {
+  const index = read("index.html");
+  const app = read("js/app.js");
+  const sw = read("sw.js");
+  const refs = scriptRefs();
+  assert.ok(index.includes("css/forge12.css"), "forge12.css ausente no index");
+  assert.ok(index.includes('data-page="spec"'), "botão do Método FORGE ausente na nav");
+  assert.ok(app.includes("spec: v =>"), "rota spec ausente");
+  for (const file of ["js/data-pedagogical-spec.js", "js/spec-page.js"]) {
+    assert.ok(refs.includes(file), `script ausente: ${file}`);
+    assert.ok(sw.includes(`"./${file}"`), `asset ausente no SW: ${file}`);
+  }
+  assert.ok(sw.includes('"./css/forge12.css"'), "css ausente no SW");
+  assert.ok(swVersion() >= 16, `versão do SW abaixo de v16: ${swVersion()}`);
+  assert.ok(!/https?:\/\//.test(read("css/forge12.css")), "URL externa em forge12.css");
+});
+
+check("FORGE 12.0: a especificação renderiza níveis, comandos, gates e templates", () => {
+  const local = buildContext();
+  for (const file of ["js/data-pedagogical-spec.js", "js/spec-page.js"]) {
+    vm.runInContext(read(file), local.context, { filename: file });
+  }
+  const s = local.window.ForgeSpec;
+  assert.equal(s.levels.length, 9);
+  assert.equal(s.commands.length, 49);
+  assert.equal(s.gates.length, 4);
+  assert.equal(s.labs.reduce((n, g) => n + g.items.length, 0), 30);
+  assert.equal(s.templates.length, 6);
+  const view = local.getElementById("view");
+  local.window.ForgeSpecUI.renderPage(view);
+  for (const term of ["Método FORGE", "N8", "CHECKPOINT", "Gate A → B", "Post-mortem", "Fontes verificadas"]) {
+    assert.ok(view.innerHTML.includes(term), `termo ausente na página: ${term}`);
+  }
+});
+
+check("FORGE 12.0: checkpoints corrompidos são descartados sem quebrar o progresso", () => {
+  const seed = { "forge.spec.checkpoints.v1": JSON.stringify({
+    version: 1, gates: { AB: [true, "lixo", null, 1] }, labs: { 0: ["sim", false] }, updatedAt: "x"
+  }) };
+  const local = buildContext(seed);
+  for (const file of ["js/data-pedagogical-spec.js", "js/spec-page.js"]) {
+    vm.runInContext(read(file), local.context, { filename: file });
+  }
+  const checks = local.window.ForgeSpecUI.readChecks();
+  assert.deepEqual(JSON.parse(JSON.stringify(checks.gates.AB)), [true, false, false, false]);
+  assert.deepEqual(JSON.parse(JSON.stringify(checks.labs[0])), [false, false]);
+  assert.equal(checks.updatedAt, 0);
+  local.window.ForgeSpecUI.renderPage(local.getElementById("view"));
+  assert.ok(!local.storage.has("forge.study.v10"), "estado principal foi tocado");
 });
 
 console.log(results.join("\n"));

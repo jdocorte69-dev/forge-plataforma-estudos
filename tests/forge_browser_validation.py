@@ -3,6 +3,7 @@
 import datetime
 import json
 import os
+import re
 import sys
 import tempfile
 import traceback
@@ -100,11 +101,11 @@ with sync_playwright() as pw:
         n = page.locator("#nav button[data-page]").count()
         groups = page.locator("#nav .f8-nav-group").count()
         heads = page.locator("#nav .f8-group-head[aria-label]").count()
-        assert n == 34, f"nav={n}"
+        assert n == 35, f"nav={n}"
         assert groups == 8 and heads == 8, f"grupos={groups}, cabeçalhos={heads}"
         return f"nav={n} em {groups} grupos"
 
-    check("carregamento inicial e 34 destinos em 8 grupos na navegação", c_initial)
+    check("carregamento inicial e 35 destinos em 8 grupos na navegação", c_initial)
 
     def c_study():
         page.evaluate("goToPage('study')")
@@ -421,14 +422,45 @@ with sync_playwright() as pw:
 
     def c_router():
         keys = page.evaluate("Array.from(document.querySelectorAll('#nav button[data-page]')).map(b=>b.dataset.page)")
-        assert len(keys) == 34, keys
+        assert len(keys) == 35, keys
         for key in keys:
             page.evaluate("k => goToPage(k)", key)
             title = page.locator("#pageTitle").inner_text().strip()
             assert title, f"página sem título: {key}"
-        return "34/34 páginas renderizaram"
+        return "35/35 páginas renderizaram"
 
     check("roteador: todas as páginas existentes", c_router)
+
+    def c_spec_page():
+        page.evaluate("goToPage('spec')")
+        assert page.locator("#pageTitle").inner_text() == "Método FORGE · N0–N8"
+        text = page.locator("#view").inner_text()
+        for term in ("Método FORGE", "N8", "Rubrica de avaliação"):
+            assert term in text, term
+        # Abas são navegáveis por teclado e escondem o painel inativo.
+        page.locator("#f12-tab-gates").click()
+        assert page.locator("#f12-panel-gates").is_visible()
+        assert page.locator("#f12-panel-metodo").is_hidden()
+        gates_text = page.locator("#f12-panel-gates").inner_text()
+        assert "Gate A → B" in gates_text, gates_text[:200]
+        assert "Escada de projetos" in gates_text
+        # Busca de comandos filtra sem remover o total exibido.
+        page.locator("#f12-tab-comandos").click()
+        page.locator("#f12-cmd-search").fill("Feynman")
+        visible = page.locator(".f12-cmd:visible").count()
+        assert 0 < visible < 49, visible
+        # Checkpoints ficam isolados do estado principal, mesmo após escrita.
+        main_before = page.evaluate("localStorage.getItem('forge.study.v10')")
+        page.locator("#f12-tab-gates").click()
+        box = page.locator("[data-f12-check='gates']").first
+        box.check()
+        saved = page.evaluate("localStorage.getItem('forge.spec.checkpoints.v1')")
+        assert saved and '"AB"' in saved, saved
+        assert page.evaluate("localStorage.getItem('forge.study.v10')") == main_before
+        page.evaluate("goToPage('dashboard')")
+        return f"abas, busca ({visible} comandos) e checkpoints isolados"
+
+    check("Método FORGE: especificação interativa sem tocar no progresso", c_spec_page)
 
     def c_responsive():
         page.evaluate("goToPage('study')")
@@ -482,7 +514,11 @@ with sync_playwright() as pw:
             page.evaluate("goToPage('study')")
             text = page.locator("#view").inner_text()
             assert "Tutorial em 9 etapas" in text, text[:200]
-            return "reload offline renderizou a página e o módulo"
+            # Os módulos FORGE 12.0 também precisam estar no precache do SW.
+            page.evaluate("goToPage('spec')")
+            spec_text = page.locator("#view").inner_text()
+            assert "Método FORGE" in spec_text, spec_text[:200]
+            return "reload offline renderizou estudo e Método FORGE"
         finally:
             context.set_offline(False)
 
@@ -880,7 +916,8 @@ with sync_playwright() as pw:
         page.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller !== null", timeout=20000)
         cached = page.evaluate("""async () => {
           const keys = await caches.keys();
-          const key = keys.find(k => k.startsWith('forge-v11'));
+          // Versão lida do próprio cache; bumps do SW não devem quebrar o teste.
+          const key = keys.find(k => /^forge-v[0-9]+-cache$/.test(k));
           if (!key) return { keys, key: null, found: false, total: 0 };
           const cache = await caches.open(key);
           const found = Boolean(await cache.match('./saida/02_resumos_por_livro/FME_1/cap01.md'));
@@ -888,7 +925,7 @@ with sync_playwright() as pw:
         }""")
         assert cached["key"], cached
         assert cached["found"] and cached["total"] >= 233, cached
-        assert all(k.startswith("forge-v11") for k in cached["keys"]), cached
+        assert all(re.match(r"^forge-v[0-9]+-cache$", k) for k in cached["keys"]), cached
         context.set_offline(True)
         try:
             page.evaluate("SummariesPage.open('FME_1/cap01')")
@@ -901,9 +938,9 @@ with sync_playwright() as pw:
         finally:
             context.set_offline(False)
             page.evaluate("SummariesPage.back()")
-        return f"cache forge-v10 com {cached['total']} entradas; resumo lido offline"
+        return f"cache {cached['key']} com {cached['total']} entradas; resumo lido offline"
 
-    check("PWA/offline: resumo do acervo no cache forge-v9", c_forge4_offline_summaries)
+    check("PWA/offline: resumo do acervo no cache versionado", c_forge4_offline_summaries)
 
     def c_forge4_plan_six_phases():
         page.evaluate("goToPage('plan')")

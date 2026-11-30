@@ -141,7 +141,7 @@
     return `
 <section class="card forge-hero forge4-fade" aria-labelledby="forgeHeroTitle">
   <div>
-    <p class="forge4-kicker" id="forgeHeroKicker">${esc(a.kicker)}</p>
+    <p class="forge4-kicker" id="forgeHeroKicker">Próxima ação recomendada · ${esc(a.kicker)}</p>
     <h2 class="forge-hero__title" id="forgeHeroTitle">${esc(a.title)}</h2>
   </div>
   <div class="forge-hero__meta">

@@ -1,6 +1,6 @@
 # FORGE — Plataforma de Estudos
 
-Uma plataforma **100% frontal** (sem backend, sem login, sem servidor) para estudar com evidência: 12 trilhas, 92 módulos, 515 aulas, 5.702 questões, 56 laboratórios, 110 recursos verificados, 24 PDFs de fonte aberta, 34 termos de glossário e 3 simuladores interativos (lógica, CPU e IA). Funciona offline depois do primeiro carregamento.
+Uma plataforma **100% frontal** (sem backend, sem login, sem servidor) para estudar com evidência: 12 trilhas, 92 módulos, 515 aulas, 5.702 questões, 56 laboratórios, 110 recursos verificados, 24 PDFs de fonte aberta, 34 termos de glossário e 3 simuladores interativos (lógica, CPU e IA). A página **Método FORGE** traz a especificação pedagógica completa (princípios, N0–N8, rubrica, 49 comandos, gates A–E, labs, templates e fontes) como conteúdo local. Funciona offline depois do primeiro carregamento.
 
 **🌐 Acessar online:** https://jdocorte69-dev.github.io/forge-plataforma-estudos/
 
@@ -27,7 +27,7 @@ python -m http.server 8765
 # abra http://localhost:8765/index.html
 ```
 
-O service worker `sw.js` (cache `forge-v6`) guarda o shell da aplicação para uso sem internet. Em `file://` o navegador bloqueia service workers, mas a aplicação continua funcional. Novos usuários iniciam no tema escuro OLED; o layout é mobile-first com navegação inferior em telas pequenas.
+O service worker `sw.js` (cache `forge-v16`) guarda o shell da aplicação para uso sem internet. Em `file://` o navegador bloqueia service workers, mas a aplicação continua funcional. Novos usuários iniciam no tema escuro OLED; o layout é mobile-first com navegação inferior em telas pequenas.
 
 ## Ecossistema de estudos consolidado
 
@@ -52,7 +52,8 @@ O material didático autoral produzido a partir do corpus local está em [`saida
 | Gamificação | XP, sequência, conquistas e erros E1–E4 | Painel |
 | Conforto | Tamanho de fonte A−/A/A+ (13–19 px), alto contraste, tema claro/escuro | Progresso e backup |
 | Simuladores | Circuitos lógicos, CPU didática e inferência de IA, com logs locais | Página "Labs" → abas Lógica / CPU / IA |
-| Storage v4 | `userId` estável, migração idempotente e backup antes de resetar dados corrompidos | Automático no carregamento |
+| Método FORGE | Especificação pedagógica navegável: 9 níveis, rubrica 0–4, 49 comandos, 4 gates, 30 labs e 6 templates | Avaliações & Domínio → "Método FORGE · N0–N8" |
+| Storage v10 | `userId` estável, migração atômica v2→v10 e backup antes de resetar dados corrompidos | Automático no carregamento |
 
 ### Trilhas
 
@@ -81,7 +82,7 @@ O ponto de divisão é o título `## 12.`, não um número de linha fixo. Para c
 
 ## Seus dados
 
-Tudo fica no `localStorage` deste navegador, na chave `forge.study.v2` (schema v3). Antes de migrar ou importar, o estado anterior é copiado para `forge.study.v2.lastBackup`. Use **Progresso e backup → Exportar / importar JSON** para guardar uma cópia ou levar o progresso para outro dispositivo. Não há coleta de dados, analytics nem credenciais.
+Tudo fica no `localStorage` deste navegador, na chave `forge.study.v10` (schema v10). Antes de migrar ou importar, o estado anterior é copiado para um backup versionado. Os checkpoints do Método FORGE usam a chave isolada `forge.spec.checkpoints.v1` e não alteram o progresso principal. Use **Progresso e backup → Exportar / importar JSON** para guardar uma cópia ou levar o progresso para outro dispositivo. Não há coleta de dados, analytics nem credenciais.
 
 ## Publicar na internet (GitHub Pages)
 
@@ -94,9 +95,11 @@ Não é preciso build: o site é HTML/CSS/JS puro.
 
 ## Qualidade
 
-- `node --check` em 32 arquivos JavaScript: 32/32
+- `node --check` em 108 arquivos JavaScript: 108/108
+- Smoke test (`node tests/forge-study-smoke.mjs`): 50/50
+- Validação em browser real (`tests/forge_browser_validation.py`): 60/60, 0 erros de console
+- axe-core WCAG 2.2 AA (`tests/forge_axe_audit.py`): 268 cenários, 0 violações
 - Lighthouse: acessibilidade 1,0 · boas práticas 1,0 · SEO 1,0
-- axe-core WCAG 2.2 AA: 30 auditorias, 0 violações
-- 0 erros no console; exportar → importar preserva todas as chaves do estado
+- Exportar → importar preserva todas as chaves do estado
 
 Histórico de execução e decisões em [`PROGRESSO.md`](PROGRESSO.md) e [`PLANO_IMPLEMENTACAO_ENCICLOPEDIA.md`](PLANO_IMPLEMENTACAO_ENCICLOPEDIA.md).

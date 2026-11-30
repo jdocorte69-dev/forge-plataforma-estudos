@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="css/components.css">
 <!-- FORGE 10.0 — Mastery Engine: 8 áreas, sala unificada, labs e quadro vetorial. -->
 <link rel="stylesheet" href="css/forge10.css">
+<!-- FORGE 12.0 — camada aditiva final: herói de retomada, realces de navegação
+     e a interface da especificação pedagógica (Método FORGE). -->
+<link rel="stylesheet" href="css/forge12.css">
 <script>
 /* FORGE 8.0 — decisão de primeira visita antes do primeiro paint.
    Qualquer namespace forge.study preservado significa retorno: a tela de
@@ -70,7 +73,7 @@
 <nav class="nav" id="nav" aria-label="Navegação principal">
 <div class="f8-nav-group" data-f8-group="painel">
   <button type="button" class="f8-group-head" data-f8-default="dashboard" aria-expanded="true" aria-label="Meu aprendizado: painel, trilhas e progresso"><span class="f8-group-label">Meu aprendizado</span><span class="f8-group-sub">Painel, trilhas e progresso</span></button>
-  <div class="f8-subnav"><button type="button" class="active" data-page="dashboard" aria-current="page">▦ Painel geral</button><button type="button" data-page="tracks">▤ Trilhas e aulas</button><button type="button" data-page="focus">◉ Modo foco</button><a class="f8-external" href="./focus/index.html" title="Abrir o app Foco adaptativo: SM-2, Radar 7D, áudio híbrido e labs C17"><span>◉ Foco adaptativo</span><span class="f8-external-hint" aria-hidden="true">novo ↗</span></a><button type="button" data-page="settings">⚙ Progresso e backup</button></div>
+  <div class="f8-subnav"><button type="button" class="active" data-page="dashboard" aria-current="page">▦ Painel geral</button><button type="button" data-page="tracks">▤ Trilhas e aulas</button><button type="button" data-page="focus" title="Micro-sessão de foco nesta página">◉ Foco rápido · micro-sessão</button><a class="f8-external" href="./focus/index.html" aria-label="Abrir o app Foco adaptativo: SM-2, Radar 7D, áudio e laboratórios" title="App Foco adaptativo: SM-2, Radar 7D, áudio e laboratórios"><span>◉ Foco adaptativo · app</span><span class="f8-external-hint" aria-hidden="true">↗</span></a><button type="button" data-page="settings">⚙ Progresso e backup</button></div>
 </div>
 <div class="f8-nav-group" data-f8-group="trilhas">
   <button type="button" class="f8-group-head" data-f8-default="graph" aria-expanded="false" aria-label="Trilhas e grafo: dependências e mapa de domínio"><span class="f8-group-label">Trilhas &amp; Grafo</span><span class="f8-group-sub">Dependências e mapa</span></button>
@@ -94,7 +97,7 @@
 </div>
 <div class="f8-nav-group" data-f8-group="avaliacao">
   <button type="button" class="f8-group-head" data-f8-default="mastery10" aria-expanded="false" aria-label="Avaliações e domínio: níveis N0 a N8"><span class="f8-group-label">Avaliações &amp; Domínio</span><span class="f8-group-sub">Níveis N0 a N8</span></button>
-  <div class="f8-subnav" hidden><button type="button" data-page="mastery10">◈ Domínio N0–N8</button><button type="button" data-page="master-exam">✓ Simulado Master · 50</button><button type="button" data-page="porque">✧ O Porquê de Tudo</button><button type="button" data-page="protocol">◫ Protocolo de estudo</button></div>
+  <div class="f8-subnav" hidden><button type="button" data-page="mastery10">◈ Domínio N0–N8</button><button type="button" data-page="master-exam">✓ Simulado Master · 50</button><button type="button" data-page="spec">◈ Método FORGE · N0–N8</button><button type="button" data-page="porque">✧ O Porquê de Tudo</button><button type="button" data-page="protocol">◫ Protocolo de estudo</button></div>
 </div>
 <div class="f8-nav-group" data-f8-group="referencia">
   <button type="button" class="f8-group-head" data-f8-default="library" aria-expanded="false" aria-label="Biblioteca: fontes, livros e resumos"><span class="f8-group-label">Minha Biblioteca</span><span class="f8-group-sub">Fontes, livros e resumos</span></button>
@@ -103,7 +106,7 @@
 </nav>
 </aside>
 <main class="main" id="main" tabindex="-1">
-<header class="top"><div class="row"><button class="secondary mobilemenu" id="menuBtn" aria-label="Abrir menu de navegação" aria-expanded="false">☰</button><strong id="pageTitle">Painel geral</strong></div><div class="topright"><span class="pill hide-sm" id="today"></span><button class="secondary" id="searchBtn" aria-label="Buscar em todo o conteúdo (Ctrl+K)" title="Buscar (Ctrl+K)" onclick="if(window.GlobalSearch)GlobalSearch.open()">⌕ Buscar</button><button class="secondary" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema">☾</button></div></header>
+<header class="top"><div class="row"><button class="secondary mobilemenu" id="menuBtn" aria-label="Abrir menu de navegação" aria-expanded="false">☰</button><strong id="pageTitle">Painel geral</strong></div><div class="topright"><span class="pill hide-sm" id="today"></span><button class="secondary" id="searchBtn" aria-label="Buscar em todo o conteúdo (Ctrl+K)" title="Carregando busca…" disabled onclick="if(window.GlobalSearch)GlobalSearch.open()">⌕ Buscar</button><button class="secondary" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema">☾</button></div></header>
 <!-- FORGE 8.0: ciclo + herói estáticos no primeiro paint (LCP sem CLS).
      Mapa estelar e hub do FORGE 7.0 continuam preenchidos pelo módulo aditivo. -->
 <div class="content" id="view" role="region" aria-label="Conteúdo da página" aria-live="polite">
@@ -115,7 +118,7 @@
     <span class="f8-step-pill" data-current="false">2. Ponto de partida</span>
     <span class="f8-step-pill" data-current="false">3. Meta diária</span>
   </div>
-  <p class="f8-kicker">Boas-vindas ao FORGE 9.0 · AssaadFlix</p>
+  <p class="f8-kicker">Boas-vindas à Forge 10.0 · Escolha seu ponto de partida</p>
   <h1 id="f8OnboardTitle">Comece com um passo claro</h1>
   <section data-f8-onboard-step="0">
     <p>Você aprende em um ciclo curto e repetível:</p>
@@ -124,8 +127,22 @@
     </ol>
     <p><span class="f8-term">Feynman<span class="f8-info-wrap"><button type="button" class="f8-info" data-f8-term="Feynman" aria-label="O que significa Feynman?" aria-expanded="false" aria-controls="f8-tip-first-paint">?</button><span class="f8-tip" id="f8-tip-first-paint" role="tooltip" hidden><strong>Feynman</strong>É o teste em que você ensina o conceito com as próprias palavras, sem olhar a fonte.</span></span></span> entra no fim: você explica com as próprias palavras.</p>
   </section>
-  <section data-f8-onboard-step="1" hidden><p>Onde você quer começar?</p></section>
-  <section data-f8-onboard-step="2" hidden><p>Quanto tempo você pode estudar por dia?</p></section>
+  <section data-f8-onboard-step="1" hidden>
+    <p>Onde você quer começar?</p>
+    <div class="f8-choice-grid">
+      <button type="button" class="f8-choice" data-f8-entry="zero" aria-pressed="true"><strong>Do zero absoluto</strong><small>Fundamentos de matemática e lógica.</small></button>
+      <button type="button" class="f8-choice" data-f8-entry="placement" aria-pressed="false"><strong>Teste de nivelamento</strong><small>Diagnóstico adaptativo de 3 minutos.</small></button>
+      <button type="button" class="f8-choice" data-f8-entry="free" aria-pressed="false"><strong>Trilha livre</strong><small>Escolha qualquer trilha do catálogo.</small></button>
+    </div>
+  </section>
+  <section data-f8-onboard-step="2" hidden>
+    <p>Quanto tempo você pode estudar por dia?</p>
+    <div class="f8-choice-grid">
+      <button type="button" class="f8-goal" data-f8-goal="leve" aria-pressed="false"><strong>30 min/dia</strong><small>Ritmo leve</small></button>
+      <button type="button" class="f8-goal" data-f8-goal="consistente" aria-pressed="true"><strong>1h30/dia</strong><small>Recomendado</small></button>
+      <button type="button" class="f8-goal" data-f8-goal="intensivo" aria-pressed="false"><strong>3h+/dia</strong><small>Ritmo intensivo</small></button>
+    </div>
+  </section>
   <div class="f8-onboard-nav">
     <button type="button" class="f8-secondary" data-f8-onboard="prev" hidden>Voltar</button>
     <button type="button" class="f8-primary" data-f8-onboard="next">Próximo passo →</button>
@@ -139,11 +156,11 @@
 <div id="f7HeroRoot">
 <section class="f8-hero-card focus-hero" aria-labelledby="f7HeroTitle">
   <div>
-    <p class="f8-kicker">Sua missão agora · M1</p>
-    <h1 id="f7HeroTitle">Peano e Aritmética</h1>
-    <p>Construa domínio com uma aula curta, uma prática e uma revisão no momento certo.</p>
+    <p class="f8-kicker">Continuar · exatamente onde você parou</p>
+    <h1 id="f7HeroTitle">Sua próxima aula</h1>
+    <p data-resume-desc>A etapa salva será retomada ao entrar no modo foco.</p>
     <div class="f8-actions">
-      <button type="button" class="f8-primary" data-f8-go="deep-lesson">Continuar aula →</button>
+      <button type="button" class="f8-primary" data-resume-cta>Retomar aula →</button>
     </div>
   </div>
   <div class="f7-hero-ring" data-value="0%" style="--f7-progress:0" role="img" aria-label="Progresso geral: 0%">
@@ -165,7 +182,7 @@
 <nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal (mobile)">
   <button type="button" data-page="dashboard" aria-label="Início" onclick="ForgeNav.go('dashboard')"><span class="bn-icon" aria-hidden="true">⌂</span>Início</button>
   <button type="button" data-page="tracks" aria-label="Trilhas" onclick="ForgeNav.go('tracks')"><span class="bn-icon" aria-hidden="true">▤</span>Trilhas</button>
-  <button type="button" data-page="focus" aria-label="Modo foco" onclick="ForgeNav.go('focus')"><span class="bn-icon" aria-hidden="true">◉</span>Foco</button>
+  <button type="button" data-page="focus" aria-label="Foco rápido: micro-sessão nesta página" title="Foco rápido · micro-sessão nesta página" onclick="ForgeNav.go('focus')"><span class="bn-icon" aria-hidden="true">◉</span>Foco</button>
   <button type="button" data-page="lab" aria-label="Labs — Laboratórios" onclick="ForgeNav.go('lab')"><span class="bn-icon" aria-hidden="true">⌘</span>Labs</button>
   <button type="button" data-page="summaries" aria-label="Livros e resumos" onclick="ForgeNav.go('summaries')"><span class="bn-icon" aria-hidden="true">▤</span>Resumos</button>
   <button type="button" data-page="more" aria-label="Mais páginas" aria-haspopup="dialog" onclick="ForgeNav.more()"><span class="bn-icon" aria-hidden="true">⚙</span>Mais</button>

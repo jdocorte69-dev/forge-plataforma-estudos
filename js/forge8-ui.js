@@ -149,7 +149,7 @@
       steps.map((label, i) =>
         `<span class="f8-step-pill" data-current="${i === step}">${i + 1}. ${esc(label)}</span>`
       ).join("") + `</div>` +
-      `<p class="f8-kicker">Boas-vindas ao FORGE 8.0</p>` +
+      `<p class="f8-kicker">Boas-vindas à Forge 10.0 · Escolha seu ponto de partida</p>` +
       `<h1 id="f8OnboardTitle">Comece com um passo claro</h1>` +
       `<section data-f8-onboard-step="0" ${step === 0 ? "" : "hidden"}>` +
       `<p>Você aprende em um ciclo curto e repetível:</p><ol class="f8-flow">` +
