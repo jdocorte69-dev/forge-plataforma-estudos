@@ -89,7 +89,6 @@
   function enhanceTracks() {
     var v = qs("#view"); if (!v) return;
     qsa(".track-card").forEach(function (card) {
-      if (card.dataset.f16Done) return;
       var id = card.getAttribute("data-track") || "";
       var btn = card.querySelector('button[onclick*="openTrack("]') || card.querySelector('button');
       if (!id && btn) {
@@ -99,7 +98,6 @@
       if (!id) return;
       var t = gc()[id] || {}, color = TC[id] || "#64748B";
       card.style.setProperty("--track-color", color);
-      card.dataset.f16Done = "1";
       var total = tc(id), doneN = dc(id), pct = tp(id), n = nl(id);
       var h3 = card.querySelector("h3");
       if (h3 && !card.querySelector(".f16-track-icon")) {
@@ -108,14 +106,16 @@
         iconEl.textContent = (t.icon || (t.name || id).charAt(0) || "•");
         h3.insertBefore(iconEl, h3.firstChild);
       }
-      if (!card.querySelector(".f16-meta")) {
-        var meta = document.createElement("div");
+      var meta = card.querySelector(".f16-meta");
+      if (!meta) {
+        meta = document.createElement("div");
         meta.className = "f16-meta";
-        var aulaWord = total === 1 ? 'aula' : 'aulas';
-        meta.innerHTML = '<span><strong>' + doneN + '</strong>/' + total + ' ' + aulaWord + '</span><span>' + pct + '% concluído</span>' + (n ? '<span>Próxima: ' + esc(n.title).slice(0, 40) + (n.title.length > 40 ? '…' : '') + '</span>' : (total > 0 ? '<span>Trilha concluída</span>' : '<span>Em breve</span>'));
         var bar = card.querySelector(".bar");
         if (bar) card.insertBefore(meta, bar); else card.appendChild(meta);
       }
+      var aulaWord = total === 1 ? 'aula' : 'aulas';
+      meta.innerHTML = '<span><strong>' + doneN + '</strong>/' + total + ' ' + aulaWord + '</span><span>' + pct + '% concluído</span>' + (n ? '<span>Próxima: ' + esc(n.title).slice(0, 40) + (n.title.length > 40 ? '…' : '') + '</span>' : (total > 0 ? '<span>Trilha concluída</span>' : '<span>Em breve</span>'));
+
       var actions = card.querySelector(".f16-card-actions");
       if (!actions && btn) {
         actions = document.createElement("div");
@@ -136,7 +136,8 @@
         }
       }
       var fill = card.querySelector(".bar > i, .bar > span");
-      if (fill) fill.style.background = "linear-gradient(90deg," + color + ", " + color + "cc)";
+      if (fill) { fill.style.background = "linear-gradient(90deg," + color + ", " + color + "cc)"; fill.style.width = pct + "%"; }
+      card.dataset.f16Done = "1";
     });
   }
 
