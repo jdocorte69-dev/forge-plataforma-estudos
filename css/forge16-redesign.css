@@ -355,3 +355,15 @@ html[data-theme="dark"] a { color: #F5C27A; }
 #view .card.prose .callout{border-left:4px solid rgba(var(--f16-accent-rgb),.28)}
 #view .lesson h2, #view .card.prose h2, #view .genesis-step h2{scroll-margin-top:84px}
 #view .f16-lesson-meta + .grid2, #view .f16-lesson-meta + .card{margin-top:0}
+
+
+/* Lesson control/action rows */
+#view .actions, #view .lesson-actions, #view .f16-lesson-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#view .actions button, #view .lesson-actions button{margin-top:0}
+#view .q{border:1px solid var(--f16-border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--f16-surface)}
+#view .q p{margin:0 0 10px}
+#view .q .row{gap:10px}
+#view .q .check{margin:4px 0}
+#view .feedback{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #E5E7EB;font-size:.92rem}
+#view .feedback:empty{display:none}
+:root[data-theme="dark"] #view .feedback{background:#0F172A;border-color:#334155}

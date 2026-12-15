@@ -211,12 +211,14 @@
       if (!t) return;
       var label = null;
       if (t.indexOf("o que voc") >= 0 || t.indexOf("objetivo") >= 0) label = "Objetivo";
-      else if (t.indexOf("por que") >= 0 || t.indexOf("contexto") >= 0) label = "Contexto";
+      else if (t.indexOf("intui") >= 0) label = "Intuição";
+      else if (t.indexOf("explica") >= 0 || t.indexOf("conceit") >= 0 || t.indexOf("por que") >= 0 || t.indexOf("contexto") >= 0) label = "Conceito";
       else if (t.indexOf("exemplo") >= 0) label = "Exemplos";
       else if (t.indexOf("erros") >= 0) label = "Atenção";
       else if (t.indexOf("mini-labor") >= 0 || t.indexOf("laborat") >= 0) label = "Prática";
       else if (t.indexOf("refer") >= 0) label = "Referência";
-      else if (t.indexOf("exerc") >= 0 || t.indexOf("fixa") >= 0) label = "Fixação";
+      else if (t.indexOf("exerc") >= 0 || t.indexOf("fixa") >= 0) label = "Exercícios";
+      else if (t.indexOf("feynman") >= 0 || t.indexOf("explique") >= 0) label = "Reflexão";
       else if (t.indexOf("resumo") >= 0) label = "Resumo";
       else if (t.indexOf("na pr") >= 0 || t.indexOf("prática") >= 0 || t.indexOf("pratica") >= 0) label = "Prática";
       if (!label) return;
