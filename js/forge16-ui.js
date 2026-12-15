@@ -238,6 +238,29 @@
     var ctrls = qs(".lesson-controls, .lesson-actions, .f16-lesson-controls");
     if (ctrls) ctrls.classList.add("f16-lesson-controls");
 
+    // Add next-lesson shortcut (additive) when available
+    try {
+      var cur = window.currentLesson;
+      if (cur && cur.id && !qs('[data-f16-next-lesson]', lesson)) {
+        var list = gl().filter(function (x) { return x.track === cur.track; });
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) { if (list[i].id === cur.id) { idx = i; break; } }
+        var nextL = (idx >= 0 && idx + 1 < list.length) ? list[idx + 1] : null;
+        var actionsRow = null;
+        var actionRows = qsa('.actions', lesson);
+        if (actionRows.length) actionsRow = actionRows[actionRows.length - 1];
+        if (nextL && actionRows.length && typeof window.openLesson === 'function') {
+          var nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'secondary';
+          nextBtn.dataset.f16NextLesson = '1';
+          nextBtn.textContent = 'Próxima aula →';
+          nextBtn.addEventListener('click', function () { window.openLesson(nextL.id); });
+          actionsRow.appendChild(nextBtn);
+        }
+      }
+    } catch (e) {}
+
     lesson.dataset.f16LessonDone = "1";
     lesson.dataset.f16LessonKey = key;
   }
