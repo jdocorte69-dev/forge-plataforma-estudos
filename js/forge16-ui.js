@@ -149,7 +149,7 @@
 
   function enhanceLesson() {
     var v = qs("#view"); if (!v) return;
-    var hasLessonShape = !!(qs("h1.h1", v) && (qs(".genesis", v) || qs(".grid2", v) || qs("pre", v) || qs(".card.prose", v)));
+    var hasLessonShape = !!(qs("h1.h1", v) && (qs(".genesis", v) || qs("#exerciseList", v) || qs(".card.prose", v) || qs("pre", v)) && !qs("[data-dash]", v) && !qs(".track-card", v));
     if (!hasLessonShape) { delete v.dataset.f16LessonDone; delete v.dataset.f16LessonKey; return; }
     var lesson = qs(".lesson", v) || v;
     var key = '';
@@ -208,13 +208,17 @@
       else if (t.indexOf("resumo") >= 0) label = "Resumo";
       else if (t.indexOf("na pr") >= 0 || t.indexOf("prática") >= 0 || t.indexOf("pratica") >= 0) label = "Prática";
       if (!label) return;
-      var sec = h2.closest("section.genesis-step, .lesson-block, .lesson-section") || h2.parentElement;
-      if (!sec || sec.querySelector(".f16-sec-label")) return;
-      // Avoid injecting labels into a shared container that holds multiple h2s (e.g. the whole lesson card)
-      var ownH2s = sec.querySelectorAll ? sec.querySelectorAll("h2") : [];
-      if (ownH2s.length > 1 && !sec.classList.contains("genesis-step") && !sec.classList.contains("lesson-block") && !sec.classList.contains("lesson-section")) return;
-      var s = document.createElement("span"); s.className = "f16-sec-label"; s.textContent = label;
-      sec.insertBefore(s, sec.firstChild);
+      var sec = h2.closest("section.genesis-step, .lesson-block, .lesson-section");
+      if (sec) {
+        if (sec.querySelector(".f16-sec-label")) return;
+        var s = document.createElement("span"); s.className = "f16-sec-label"; s.textContent = label;
+        sec.insertBefore(s, sec.firstChild);
+        return;
+      }
+      if (h2.dataset.f16LabelDone) return;
+      var s2 = document.createElement("span"); s2.className = "f16-sec-label f16-sec-label-inline"; s2.textContent = label;
+      h2.parentNode.insertBefore(s2, h2);
+      h2.dataset.f16LabelDone = "1";
     });
 
     var ctrls = qs(".lesson-controls, .lesson-actions, .f16-lesson-controls");
