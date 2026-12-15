@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v16";
+const VERSION = "forge-v25";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -27,6 +27,13 @@ const APP_SHELL = [
   "./css/forge10.css",
   /* FORGE 12.0 — camada visual final e página da especificação. */
   "./css/forge12.css",
+  /* FORGE 13.0 — Escolher minha aula (aditivo, offline-first). */
+  "./css/forge13-choose.css",
+  /* FORGE 14.0 — Aprendizado Adaptativo (aditivo, offline-first). */
+  "./css/forge14-adaptive.css",
+  /* FORGE 16.0 */
+  "./css/forge16-redesign.css",
+  "./js/forge16-ui.js",
   "./js/mastery-engine.js",
   "./js/knowledge-graph.js",
   "./js/adaptive-tutor.js",
@@ -35,6 +42,8 @@ const APP_SHELL = [
   "./js/data-master.js",
   "./js/data-pedagogical-spec.js",
   "./js/spec-page.js",
+  "./js/choose-lesson.js",
+  "./js/adaptive-engine.js",
   "./js/data-trilha13.js",
   "./js/data-trilha14.js",
   "./js/data-book-summaries.js",
@@ -46,6 +55,8 @@ const APP_SHELL = [
   "./js/data-forge8.js",
   "./js/forge8-ui.js",
   "./js/data.js",
+  "./js/data-curriculum-levels.js",
+  "./js/data-cybersecurity.js",
   "./js/data-linux.js",
   "./js/data-c.js",
   "./js/data-math.js",
@@ -65,6 +76,8 @@ const APP_SHELL = [
   "./js/data-c-advanced.js",
   "./js/data-labs-a.js",
   "./js/data-labs-b.js",
+  "./js/data-labs-cyber.js",
+  "./js/sim-cyber.js",
   "./js/data-library-extra.js",
   "./js/data-books.js",
   /* PDF.js é carregado sob demanda pelo ForgePDF. O handler de fetch abaixo
