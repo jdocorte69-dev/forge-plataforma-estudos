@@ -229,7 +229,7 @@
      perder destino e sete áreas novas foram acrescentadas. */
 
   const GROUPS = [
-    { id: "painel", label: "Meu aprendizado", sub: "Painel, trilhas e progresso", pages: ["dashboard", "tracks", "focus", "settings"] },
+    { id: "painel", label: "Meu aprendizado", sub: "Painel, trilhas e progresso", pages: ["dashboard", "choose", "adaptive", "tracks", "focus", "settings"] },
     { id: "trilhas", label: "Trilhas & Grafo", sub: "Dependências e mapa", pages: ["graph", "domain", "trilha13", "trilha14"] },
     { id: "sala", label: "Sala de estudo", sub: "Aula, tutor e revisão", pages: ["studio", "study", "plan", "review"] },
     { id: "labs", label: "Laboratórios", sub: "Simulações e desafios", pages: ["lab", "labs10", "crypto", "catalog"] },
@@ -252,21 +252,64 @@
     ).join("");
   }
 
+  function f16Icon(name){
+    const icons = {
+      'home':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+      'book-open':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>',
+      'map':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6v6H3zM15 3h6v6h-6zM15 15h6v6h-6z"/><path d="M9 9l6-3M9 12l6 6"/></svg>',
+      'timer':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>',
+      'settings':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1 1 0 0 0 .2 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1 1 0 0 0-1.8.2 1 1 0 0 0-.2.6V21a2 2 0 0 1-4 0v-.1a1 1 0 0 0-1.8-.2 1 1 0 0 0-1.8-.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1 1 0 0 0-.2-1.8 1 1 0 0 0-.6-.2H3a2 2 0 0 1 0-4h.1a1 1 0 0 0 .2-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1 1 0 0 0 1.8-.2 1 1 0 0 0 .2-.6V3a2 2 0 0 1 4 0v.1a1 1 0 0 0 1.8.2 1 1 0 0 0 1.8.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1 1 0 0 0 .2 1.8 1 1 0 0 0 .6.2H21a2 2 0 0 1 0 4h-.1a1 1 0 0 0-.5.2z"/></svg>',
+      'git-branch':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M18 8a4 4 0 0 1-4 4H8"/></svg>',
+      'shield-check':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6z"/><path d="m9 12 2 2 4-5"/></svg>',
+      'calculator':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>',
+      'type':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
+      'graduation-cap':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 10-10-5L2 10l10 5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg>',
+      'lightbulb':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 17h4v4h-4z"/><path d="M12 3a6 6 0 0 0-4 10c.7.7 1 1.3 1 2v2h6v-2c0-.7.3-1.3 1-2a6 6 0 0 0-4-10z"/></svg>',
+      'calendar':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+      'rotate-ccw':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg>',
+      'flask':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 9V3h4v6l5 8a2 2 0 0 1-1.7 3H6.7A2 2 0 0 1 5 17z"/></svg>',
+      'atom':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/></svg>',
+      'lock':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>',
+      'layout-grid':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+      'brain':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/></svg>',
+      'pen-tool':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
+      'message-circle':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+      'bug':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M6 17H3M20.97 5c0 2.1-1.6 3.8-3.53 4M22 13h-4M21 17h-3"/></svg>',
+      'folder-code':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="m10 10-2 2 2 2M14 14l2-2-2-2"/></svg>',
+      'briefcase':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+      'search-bug':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg>',
+      'mic':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>',
+      'award':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8.21 13.89-1.42 7.11 5.21-3 5.21 3-1.42-7.11"/></svg>',
+      'clipboard-check':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
+      'scroll-text':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2"/></svg>',
+      'help-circle':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+      'list-checks':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>',
+      'library':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></svg>',
+      'book-marked':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>',
+      'file-text':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>',
+      'notebook':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M16 2v20"/></svg>',
+      'play-circle':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>',
+      'book-a':'<svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7M9.1 11h5.7"/></svg>'
+    };
+    return icons[name] || icons['book-open'];
+  }
   function pageLabel(page) {
     const labels = {
-      dashboard: "▦ Painel geral", tracks: "▤ Trilhas e aulas", focus: "◉ Modo foco",
-      plan: "◇ Meu plano", lab: "⌘ Laboratórios", review: "◷ Revisão espaçada",
-      mistakes: "✎ Caderno de erros", feynman: "◎ Técnica Feynman", study: "✦ Aprenda a estudar",
-      porque: "✧ O Porquê de Tudo", protocol: "◫ Protocolo de estudo", domain: "◈ Mapa de domínio",
-      oral: "◉ Prova oral", bugs: "✖ Caça-bugs", crypto: "⚿ Laboratório crypto",
-      library: "▣ Biblioteca unificada", richlib: "▤ Biblioteca rica", books: "▤ Livros em PDF",
-      summaries: "▤ Livros & Resumos", glossary: "◬ Glossário", projects: "⚒ Projetos integradores",
-      catalog: "⌗ Catálogo de labs", settings: "⚙ Progresso e backup",
-      graph: "◇ Grafo de conhecimento", studio: "✦ Sala unificada", labs10: "⚗ Física, Química e Big-O",
-      whiteboard: "▧ Quadro branco", projects10: "▤ Portfólio FORGE 10",
-      mastery10: "◈ Domínio N0–N8", "master-exam": "✓ Simulado Master · 50"
+      dashboard: ['home','Painel geral'], choose: ['book-open','Escolher minha aula'], adaptive: ['brain','Aprendizado adaptativo'],
+      tracks: ['map','Trilhas e aulas'], focus: ['timer','Modo foco'],
+      plan: ['calendar','Meu plano'], lab: ['flask','Laboratórios'], review: ['rotate-ccw','Revisão espaçada'],
+      mistakes: ['bug','Caderno de erros'], feynman: ['message-circle','Técnica Feynman'], study: ['lightbulb','Aprenda a estudar'],
+      porque: ['help-circle','O Porquê de Tudo'], protocol: ['list-checks','Protocolo de estudo'], domain: ['shield-check','Mapa de domínio'],
+      oral: ['mic','Prova oral'], bugs: ['search-bug','Caça-bugs'], crypto: ['lock','Laboratório crypto'],
+      library: ['library','Biblioteca unificada'], richlib: ['book-marked','Biblioteca rica'], books: ['file-text','Livros em PDF'],
+      summaries: ['notebook','Livros & Resumos'], glossary: ['book-a','Glossário'], projects: ['folder-code','Projetos integradores'],
+      catalog: ['layout-grid','Catálogo de labs'], settings: ['settings','Progresso e backup'],
+      graph: ['git-branch','Grafo de conhecimento'], studio: ['graduation-cap','Sala unificada'], labs10: ['atom','Física, Química e Big-O'],
+      whiteboard: ['pen-tool','Quadro branco'], projects10: ['briefcase','Portfólio FORGE 10'],
+      mastery10: ['award','Domínio N0-N8'], 'master-exam': ['clipboard-check','Simulado Master · 50']
     };
-    return labels[page] || page;
+    const item = labels[page] || ['book-open', page];
+    return f16Icon(item[0]) + '<span class="f16-nav-label">' + esc(item[1]) + '</span>';
   }
 
   function syncNav(current, permanent) {
