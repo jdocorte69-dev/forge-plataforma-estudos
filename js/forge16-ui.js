@@ -125,7 +125,8 @@
         btn.textContent = doneN > 0 ? "Continuar trilha" : "Começar trilha";
         if (n && typeof window.openLesson === "function") {
           var go = document.createElement("button");
-          go.className = "secondary"; go.type = "button"; go.textContent = "Ir para próxima aula";
+          go.className = "secondary"; go.type = "button";
+          go.textContent = doneN > 0 ? "Próxima aula" : "Começar agora";
           go.onclick = function () { window.openLesson(n.id); };
           actions.appendChild(go);
         }
@@ -152,8 +153,26 @@
     var key = '';
     try { key = (window.currentLesson && window.currentLesson.id) ? String(window.currentLesson.id) : ''; } catch (e) {}
     if (!key) key = (qs('h1.h1', lesson)?.textContent || '').trim().slice(0, 80);
-    var hasMarkers = !!qs('.f16-code-wrap, .f16-sec-label', lesson);
+    var hasMarkers = !!qs('.f16-code-wrap, .f16-sec-label, .f16-lesson-meta', lesson);
     if (lesson.dataset.f16LessonKey === key && lesson.dataset.f16LessonDone === '1' && hasMarkers) return;
+
+    if (!qs('.f16-lesson-meta', lesson)) {
+      var h1 = qs('h1.h1', lesson);
+      var cards = qsa('.grid2 .card', lesson);
+      var read = 0;
+      qsa('p, li', lesson).forEach(function (n) { var t=(n.textContent||'').trim(); if(t) read += t.split(/\s+/).length; });
+      var mins = Math.max(3, Math.round(read / 180));
+      var chips = [];
+      if (cards[0] && (cards[0].textContent||'').trim()) chips.push('Objetivo claro');
+      if (cards[1] && (cards[1].textContent||'').trim()) chips.push('Pré-requisitos');
+      chips.push('~' + mins + ' min de leitura');
+      var exCount = qsa('#exerciseList .q', lesson).length;
+      if (exCount) chips.push(exCount + ' exercícios');
+      var meta = document.createElement('div');
+      meta.className = 'f16-lesson-meta';
+      meta.innerHTML = chips.map(function (c) { return '<span class="f16-chip">' + esc(c) + '</span>'; }).join('');
+      if (h1 && h1.parentNode) h1.parentNode.insertBefore(meta, h1.nextSibling);
+    }
 
     qsa("pre", lesson).forEach(function (pre) {
       if (pre.closest(".f16-code-wrap")) return;
@@ -177,12 +196,15 @@
       var t = (h2.textContent || "").trim().toLowerCase();
       if (!t) return;
       var label = null;
-      if (t.indexOf("o que voc") === 0) label = "Objetivo";
-      else if (t.indexOf("por que") === 0) label = "Contexto";
-      else if (t.indexOf("na pr") === 0 || t.indexOf("prática") >= 0 || t.indexOf("pratica") >= 0) label = "Prática";
+      if (t.indexOf("o que voc") >= 0 || t.indexOf("objetivo") >= 0) label = "Objetivo";
+      else if (t.indexOf("por que") >= 0 || t.indexOf("contexto") >= 0) label = "Contexto";
+      else if (t.indexOf("exemplo") >= 0) label = "Exemplos";
       else if (t.indexOf("erros") >= 0) label = "Atenção";
+      else if (t.indexOf("mini-labor") >= 0 || t.indexOf("laborat") >= 0) label = "Prática";
+      else if (t.indexOf("refer") >= 0) label = "Referência";
+      else if (t.indexOf("exerc") >= 0 || t.indexOf("fixa") >= 0) label = "Fixação";
       else if (t.indexOf("resumo") >= 0) label = "Resumo";
-      else if (t.indexOf("fixa") >= 0) label = "Fixação";
+      else if (t.indexOf("na pr") >= 0 || t.indexOf("prática") >= 0 || t.indexOf("pratica") >= 0) label = "Prática";
       if (!label) return;
       var sec = h2.closest("section, .lesson-block, .card, .genesis-step") || h2.parentElement;
       if (!sec || sec.querySelector(".f16-sec-label")) return;
