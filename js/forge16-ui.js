@@ -159,7 +159,7 @@
       if (pre.closest(".f16-code-wrap")) return;
       var wrap = document.createElement("div"); wrap.className = "f16-code-wrap";
       var head = document.createElement("div"); head.className = "f16-code-head"; head.innerHTML = "<span>Código</span>";
-      var c = document.createElement("button"); c.type = "button"; c.className = "secondary f16-copy-btn"; c.textContent = "Copiar";
+      var c = document.createElement("button"); c.type = "button"; c.className = "secondary f16-copy-btn"; c.textContent = "Copiar"; c.setAttribute('aria-label','Copiar código');
       c.addEventListener("click", function () {
         var txt = pre.innerText || pre.textContent || "";
         if (navigator.clipboard && navigator.clipboard.writeText) {
