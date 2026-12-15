@@ -122,16 +122,18 @@
         actions.className = "f16-card-actions";
         if (btn.parentNode) btn.parentNode.insertBefore(actions, btn);
         actions.appendChild(btn);
-        btn.textContent = doneN > 0 ? "Continuar trilha" : "Começar trilha";
+      }
+      if (btn) btn.textContent = doneN > 0 ? "Continuar trilha" : "Começar trilha";
+      if (actions) {
+        var go = qs("button[data-f16-next]", actions);
         if (n && typeof window.openLesson === "function") {
-          var go = document.createElement("button");
-          go.className = "secondary"; go.type = "button";
+          if (!go) { go = document.createElement("button"); go.className = "secondary"; go.type = "button"; go.dataset.f16Next = "1"; actions.appendChild(go); }
           go.textContent = doneN > 0 ? "Próxima aula" : "Começar agora";
           go.onclick = function () { window.openLesson(n.id); };
-          actions.appendChild(go);
+          go.style.display = "";
+        } else if (go) {
+          go.style.display = "none";
         }
-      } else if (btn) {
-        btn.textContent = doneN > 0 ? "Continuar trilha" : "Começar trilha";
       }
       var fill = card.querySelector(".bar > i, .bar > span");
       if (fill) fill.style.background = "linear-gradient(90deg," + color + ", " + color + "cc)";
