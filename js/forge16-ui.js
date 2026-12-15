@@ -147,12 +147,13 @@
   function enhanceLesson() {
     var v = qs("#view"); if (!v) return;
     var hasLessonShape = !!(qs("h1.h1", v) && (qs(".genesis", v) || qs(".grid2", v) || qs("pre", v) || qs(".card.prose", v)));
-    var lesson = qs(".lesson", v) || (hasLessonShape ? v : null);
-    if (!lesson) return;
+    if (!hasLessonShape) { delete v.dataset.f16LessonDone; delete v.dataset.f16LessonKey; return; }
+    var lesson = qs(".lesson", v) || v;
     var key = '';
     try { key = (window.currentLesson && window.currentLesson.id) ? String(window.currentLesson.id) : ''; } catch (e) {}
     if (!key) key = (qs('h1.h1', lesson)?.textContent || '').trim().slice(0, 80);
-    if (lesson.dataset.f16LessonKey === key && lesson.dataset.f16LessonDone === '1') return;
+    var hasMarkers = !!qs('.f16-code-wrap, .f16-sec-label', lesson);
+    if (lesson.dataset.f16LessonKey === key && lesson.dataset.f16LessonDone === '1' && hasMarkers) return;
 
     qsa("pre", lesson).forEach(function (pre) {
       if (pre.closest(".f16-code-wrap")) return;
