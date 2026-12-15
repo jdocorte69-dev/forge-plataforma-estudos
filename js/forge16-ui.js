@@ -114,7 +114,8 @@
         if (bar) card.insertBefore(meta, bar); else card.appendChild(meta);
       }
       var aulaWord = total === 1 ? 'aula' : 'aulas';
-      meta.innerHTML = '<span><strong>' + doneN + '</strong>/' + total + ' ' + aulaWord + '</span><span>' + pct + '% concluído</span>' + (n ? '<span>Próxima: ' + esc(n.title).slice(0, 40) + (n.title.length > 40 ? '…' : '') + '</span>' : (total > 0 ? '<span>Trilha concluída</span>' : '<span>Em breve</span>'));
+      var status = (n ? '<span>Próxima: ' + esc(n.title).slice(0, 40) + (n.title.length > 40 ? '…' : '') + '</span>' : (total > 0 ? '<span>Trilha concluída ✓</span>' : '<span>Em breve</span>'));
+      meta.innerHTML = '<span><strong>' + doneN + '</strong>/' + total + ' ' + aulaWord + '</span><span>' + pct + '% concluído</span>' + status;
 
       var actions = card.querySelector(".f16-card-actions");
       if (!actions && btn) {
@@ -123,20 +124,26 @@
         if (btn.parentNode) btn.parentNode.insertBefore(actions, btn);
         actions.appendChild(btn);
       }
-      if (btn) btn.textContent = total === 0 ? "Ver trilha" : (doneN > 0 ? "Continuar trilha" : "Começar trilha");
+      var completed = total > 0 && doneN >= total;
+      card.classList.toggle('f16-track-done', completed);
+      if (btn) btn.textContent = total === 0 ? "Ver trilha" : (completed ? "Revisar trilha" : (doneN > 0 ? "Continuar trilha" : "Começar trilha"));
       if (actions) {
         var go = qs("button[data-f16-next]", actions);
-        if (n && total > 0 && typeof window.openLesson === "function") {
+        if (n && total > 0 && !completed && typeof window.openLesson === "function") {
           if (!go) { go = document.createElement("button"); go.className = "secondary"; go.type = "button"; go.dataset.f16Next = "1"; actions.appendChild(go); }
           go.textContent = doneN > 0 ? "Próxima aula" : "Começar agora";
+          go.setAttribute('aria-label', go.textContent + (n && n.title ? (': ' + n.title) : ''));
           go.onclick = function () { window.openLesson(n.id); };
           go.style.display = "";
         } else if (go) {
           go.style.display = "none";
+          go.removeAttribute('aria-label');
         }
       }
       var fill = card.querySelector(".bar > i, .bar > span");
       if (fill) { fill.style.background = "linear-gradient(90deg," + color + ", " + color + "cc)"; fill.style.width = pct + "%"; }
+      var bar = card.querySelector('.bar');
+      if (bar) { bar.setAttribute('role','progressbar'); bar.setAttribute('aria-label','Progresso da trilha'); bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax','100'); bar.setAttribute('aria-valuenow', String(pct)); }
       card.dataset.f16Done = "1";
     });
   }

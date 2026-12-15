@@ -380,3 +380,8 @@ html[data-theme="dark"] a { color: #F5C27A; }
 #view .f16-lesson-top button{margin-top:0}
 #view .f16-lesson-eyebrow{color:var(--track-color, var(--f16-accent-strong));font-weight:700}
 #view .h1{letter-spacing:-.01em}
+
+
+/* Completed track state */
+.track-card.f16-track-done{border-top-color:var(--f16-success)}
+.track-card.f16-track-done .f16-track-icon{background:rgba(22,163,74,.12);color:var(--f16-success)}
