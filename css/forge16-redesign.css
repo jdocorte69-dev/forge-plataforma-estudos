@@ -367,3 +367,8 @@ html[data-theme="dark"] a { color: #F5C27A; }
 #view .feedback{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #E5E7EB;font-size:.92rem}
 #view .feedback:empty{display:none}
 :root[data-theme="dark"] #view .feedback{background:#0F172A;border-color:#334155}
+
+
+/* Inline copy button for code-like callouts */
+#view .callout{position:relative}
+#view .callout .f16-copy-inline{margin-top:10px;padding:6px 10px;font-size:.78rem}

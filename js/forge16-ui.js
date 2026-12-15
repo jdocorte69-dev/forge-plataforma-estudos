@@ -206,6 +206,28 @@
       wrap.appendChild(pre);
     });
 
+    // Copy affordance for code-like examples/callouts (additive, conservative)
+    qsa(".callout", lesson).forEach(function (box) {
+      if (box.querySelector('.f16-copy-btn') || box.closest('.f16-code-wrap')) return;
+      var p = box.querySelector('p');
+      var txt = ((p ? p.innerText : box.innerText) || '').trim();
+      if (!txt || txt.length < 8 || txt.length > 600) return;
+      var looksCode = /(^\$ |^#\!|#include|\bint main\b|\bprintf\(|\bdef \w+|\bclass \w+|\bSELECT\b|\bgit \w+|\bsudo \w+|\bnpm \w+|\bpip \w+|\bconsole\.log|=>|;\s*$|\{[\s\S]*\}|^\s{2,}\S)/m.test(txt)
+        || ((txt.match(/\n/g) || []).length >= 1 && /[=;{}()<>]/.test(txt));
+      if (!looksCode) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'secondary f16-copy-btn f16-copy-inline';
+      btn.textContent = 'Copiar';
+      btn.setAttribute('aria-label', 'Copiar exemplo');
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { btn.textContent = 'Copiado!'; setTimeout(function () { btn.textContent = 'Copiar'; }, 1200); }).catch(function () { fallbackCopy(txt, btn); });
+        } else { fallbackCopy(txt, btn); }
+      });
+      box.appendChild(btn);
+    });
+
     qsa("h2", lesson).forEach(function (h2) {
       var t = (h2.textContent || "").trim().toLowerCase();
       if (!t) return;
