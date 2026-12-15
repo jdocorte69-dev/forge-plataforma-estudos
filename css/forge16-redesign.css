@@ -344,6 +344,7 @@ html[data-theme="dark"] a { color: #F5C27A; }
 /* Lesson meta / section labels */
 .f16-lesson-meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
 .f16-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(var(--f16-accent-rgb),.08);color:var(--f16-accent-strong);border:1px solid rgba(var(--f16-accent-rgb),.14);font-size:.78rem;font-weight:700;letter-spacing:.01em}
+.f16-lesson-meta .f16-chip:first-child{background:rgba(var(--f16-accent-rgb),.14);border-color:rgba(var(--f16-accent-rgb),.24)}
 .f16-sec-label{display:inline-flex;align-items:center;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:#F3F4F6;color:#475569;border:1px solid #E5E7EB;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .f16-sec-label-inline{margin:10px 0 6px}
 :root[data-theme="dark"] .f16-sec-label{background:#172554;color:#BFDBFE;border-color:#1E3A8A}

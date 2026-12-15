@@ -165,6 +165,17 @@
       qsa('p, li', lesson).forEach(function (n) { var t=(n.textContent||'').trim(); if(t) read += t.split(/\s+/).length; });
       var mins = Math.max(3, Math.round(read / 180));
       var chips = [];
+      try {
+        var cur = window.currentLesson;
+        if (cur && cur.track) {
+          var list = gl().filter(function(x){ return x.track === cur.track; });
+          var idx = -1;
+          for (var i=0;i<list.length;i++){ if (list[i].id === cur.id) { idx = i; break; } }
+          var tn2 = (gc()[cur.track] && gc()[cur.track].name) ? gc()[cur.track].name : cur.track;
+          if (idx >= 0 && list.length) chips.push('Aula ' + (idx+1) + ' de ' + list.length + ' · ' + tn2);
+          else chips.push(tn2);
+        }
+      } catch (e) {}
       if (cards[0] && (cards[0].textContent||'').trim()) chips.push('Objetivo claro');
       if (cards[1] && (cards[1].textContent||'').trim()) chips.push('Pré-requisitos');
       chips.push('~' + mins + ' min de leitura');
