@@ -146,9 +146,13 @@
 
   function enhanceLesson() {
     var v = qs("#view"); if (!v) return;
-    var lesson = qs(".lesson", v) || ((qs("h1.h1", v) && (qs(".genesis", v) || qs(".grid2", v) || qs("pre", v))) ? v : null);
+    var hasLessonShape = !!(qs("h1.h1", v) && (qs(".genesis", v) || qs(".grid2", v) || qs("pre", v) || qs(".card.prose", v)));
+    var lesson = qs(".lesson", v) || (hasLessonShape ? v : null);
     if (!lesson) return;
-    if (lesson.dataset.f16LessonDone) return;
+    var key = '';
+    try { key = (window.currentLesson && window.currentLesson.id) ? String(window.currentLesson.id) : ''; } catch (e) {}
+    if (!key) key = (qs('h1.h1', lesson)?.textContent || '').trim().slice(0, 80);
+    if (lesson.dataset.f16LessonKey === key && lesson.dataset.f16LessonDone === '1') return;
 
     qsa("pre", lesson).forEach(function (pre) {
       if (pre.closest(".f16-code-wrap")) return;
@@ -189,6 +193,7 @@
     if (ctrls) ctrls.classList.add("f16-lesson-controls");
 
     lesson.dataset.f16LessonDone = "1";
+    lesson.dataset.f16LessonKey = key;
   }
 
   function enhance() { try { bindThemeIcon(); enhanceNavIcons(); enhanceDashboard(); enhanceTracks(); enhanceLesson(); } catch (e) {} }
