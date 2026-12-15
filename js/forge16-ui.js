@@ -123,10 +123,10 @@
         if (btn.parentNode) btn.parentNode.insertBefore(actions, btn);
         actions.appendChild(btn);
       }
-      if (btn) btn.textContent = doneN > 0 ? "Continuar trilha" : "Começar trilha";
+      if (btn) btn.textContent = total === 0 ? "Ver trilha" : (doneN > 0 ? "Continuar trilha" : "Começar trilha");
       if (actions) {
         var go = qs("button[data-f16-next]", actions);
-        if (n && typeof window.openLesson === "function") {
+        if (n && total > 0 && typeof window.openLesson === "function") {
           if (!go) { go = document.createElement("button"); go.className = "secondary"; go.type = "button"; go.dataset.f16Next = "1"; actions.appendChild(go); }
           go.textContent = doneN > 0 ? "Próxima aula" : "Começar agora";
           go.onclick = function () { window.openLesson(n.id); };
@@ -208,8 +208,11 @@
       else if (t.indexOf("resumo") >= 0) label = "Resumo";
       else if (t.indexOf("na pr") >= 0 || t.indexOf("prática") >= 0 || t.indexOf("pratica") >= 0) label = "Prática";
       if (!label) return;
-      var sec = h2.closest("section, .lesson-block, .card, .genesis-step") || h2.parentElement;
+      var sec = h2.closest("section.genesis-step, .lesson-block, .lesson-section") || h2.parentElement;
       if (!sec || sec.querySelector(".f16-sec-label")) return;
+      // Avoid injecting labels into a shared container that holds multiple h2s (e.g. the whole lesson card)
+      var ownH2s = sec.querySelectorAll ? sec.querySelectorAll("h2") : [];
+      if (ownH2s.length > 1 && !sec.classList.contains("genesis-step") && !sec.classList.contains("lesson-block") && !sec.classList.contains("lesson-section")) return;
       var s = document.createElement("span"); s.className = "f16-sec-label"; s.textContent = label;
       sec.insertBefore(s, sec.firstChild);
     });
