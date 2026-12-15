@@ -159,6 +159,25 @@
     var hasMarkers = !!qs('.f16-code-wrap, .f16-sec-label, .f16-lesson-meta', lesson);
     if (lesson.dataset.f16LessonKey === key && lesson.dataset.f16LessonDone === '1' && hasMarkers) return;
 
+    // Polish top row / track context
+    try {
+      var topRow = null;
+      var rows = qsa('.row', lesson);
+      for (var ri = 0; ri < rows.length; ri++) {
+        if ((rows[ri].textContent || '').indexOf('Voltar') >= 0) { topRow = rows[ri]; break; }
+      }
+      if (topRow) topRow.classList.add('f16-lesson-top');
+      var curL = window.currentLesson;
+      if (curL && curL.track) {
+        var color = TC[curL.track] || '#64748B';
+        lesson.style.setProperty('--track-color', color);
+        var eyebrow = null;
+        var allP = qsa('p, .eyebrow', lesson);
+        for (var pi = 0; pi < allP.length; pi++) { if (allP[pi].classList && allP[pi].classList.contains('eyebrow')) { eyebrow = allP[pi]; break; } }
+        if (eyebrow) eyebrow.classList.add('f16-lesson-eyebrow');
+      }
+    } catch (e) {}
+
     if (!qs('.f16-lesson-meta', lesson)) {
       var h1 = qs('h1.h1', lesson);
       var cards = qsa('.grid2 .card', lesson);

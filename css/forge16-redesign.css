@@ -197,7 +197,8 @@ html[data-theme="dark"] .pill.info { color: #F5C27A; }
 
 /* Progresso */
 .bar { height: 10px; background: var(--f16-surface-3); border: 1px solid var(--f16-border); border-radius: 999px; overflow: hidden; }
-.bar > i, .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--f16-primary), #D97706); border-radius: 999px; transition: width 240ms ease; }
+.bar > i, .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--f16-primary), #D97706); border-radius: 999px; transition: width 240ms ease; min-width: 0; }
+.track-card .bar > i, .track-card .bar > span { background: linear-gradient(90deg, var(--track-color, var(--f16-primary)), color-mix(in srgb, var(--track-color, var(--f16-primary)) 72%, #ffffff)); }
 .progress-track { background: var(--f16-surface-3); border-radius: 999px; overflow: hidden; height: 10px; }
 .progress-fill { background: linear-gradient(90deg, var(--f16-primary), #D97706); height: 100%; }
 
@@ -372,3 +373,10 @@ html[data-theme="dark"] a { color: #F5C27A; }
 /* Inline copy button for code-like callouts */
 #view .callout{position:relative}
 #view .callout .f16-copy-inline{margin-top:10px;padding:6px 10px;font-size:.78rem}
+
+
+/* Lesson top row / eyebrow */
+#view .f16-lesson-top{margin-bottom:8px}
+#view .f16-lesson-top button{margin-top:0}
+#view .f16-lesson-eyebrow{color:var(--track-color, var(--f16-accent-strong));font-weight:700}
+#view .h1{letter-spacing:-.01em}
