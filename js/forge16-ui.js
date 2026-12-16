@@ -105,6 +105,17 @@
     } else if (doneN === 0 && startHere) {
       startHere.style.display = '';
     }
+
+    // Hide noisy legacy/overlapping dashboard layers; keep core app content.
+    ['#f8HomeRoot','#f7MapRoot','#f7HubRoot','#f9HomeRoot'].forEach(function(sel){
+      var el = qs(sel, v); if (el) el.style.display = 'none';
+    });
+    // Hide duplicate legacy stat grid4 (aulas/horas/seq/meta) when f16 cards exist.
+    qsa('.grid4', v).forEach(function(grid){
+      if (grid.querySelector('[data-dash="done"]') && grid.querySelector('[data-dash="hours"]')) {
+        grid.style.display = 'none';
+      }
+    });
   }
   function enhanceTracks() {
     var v = qs("#view"); if (!v) return;
