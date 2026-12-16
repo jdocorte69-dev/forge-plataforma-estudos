@@ -494,3 +494,15 @@ html[data-theme="dark"] #view .genesis-step{border-top-color:#24324A;}
   #view .f16-lesson-meta{gap:6px;}
   #view .f16-lesson-meta .f16-chip{font-size:.74rem;}
 }
+
+
+/* Exercise feedback / score */
+#view .feedback.good{background:var(--f16-success-soft);border-color:color-mix(in srgb, var(--f16-success) 25%, var(--f16-border));color:#14532D;}
+#view .feedback.bad{background:var(--f16-danger-soft);border-color:color-mix(in srgb, var(--f16-danger) 25%, var(--f16-border));color:#7F1D1D;}
+#view .feedback.muted{background:#F8FAFC;border-color:#E5E7EB;color:var(--f16-muted);}
+html[data-theme="dark"] #view .feedback.good{color:#BBF7D0;}
+html[data-theme="dark"] #view .feedback.bad{color:#FECACA;}
+html[data-theme="dark"] #view .feedback.muted{background:#111B2C;border-color:#2A3952;color:var(--f16-muted);}
+#view #scoreBox{margin-top:14px;}
+#view #scoreBox .callout{border-left:4px solid var(--f16-primary);background:linear-gradient(180deg, color-mix(in srgb, var(--f16-primary-soft) 50%, var(--f16-surface)) 0%, var(--f16-surface) 100%);}
+#view #scoreBox b{display:block;margin-bottom:6px;font-size:1rem;}
