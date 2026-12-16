@@ -545,3 +545,21 @@ html[data-theme="dark"] #view .feedback.muted{background:#111B2C;border-color:#2
 /* Inputs/selects in settings-like cards */
 select{min-height:44px}
 textarea{font:inherit}
+
+
+/* Mastery block / tables */
+#view table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--f16-border);border-radius:12px;overflow:hidden;background:var(--f16-surface);margin:12px 0;font-size:.92rem}
+#view th,#view td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--f16-border);overflow-wrap:anywhere}
+#view thead th{background:var(--f16-surface-2);color:var(--f16-muted);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800}
+#view tbody th{font-weight:700;color:var(--f16-text);width:28%}
+#view tfoot th,#view tfoot td{background:color-mix(in srgb,var(--f16-primary-soft) 45%, var(--f16-surface));font-weight:700;border-bottom:0}
+#view tbody tr:last-child td,#view tbody tr:last-child th{border-bottom:0}
+#view caption{caption-side:top;text-align:left;padding:0 0 8px;color:var(--f16-muted);font-size:.82rem}
+#view .section.card[aria-labelledby^="mastery-block-"] .row{align-items:flex-start;justify-content:space-between;gap:12px}
+#view .section.card[aria-labelledby^="mastery-block-"] .row h2{margin:0}
+#view .section.card[aria-labelledby^="mastery-block-"] > p.muted.small{margin-top:8px}
+#view .section.card[aria-labelledby^="mastery-block-"] ul{margin:8px 0 12px}
+@media (max-width: 700px){
+  #view th,#view td{padding:9px 8px;font-size:.84rem}
+  #view thead th{font-size:.68rem}
+}
