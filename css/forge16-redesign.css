@@ -275,6 +275,21 @@ html[data-theme="dark"] .nav button[data-page].active { color: #F6D7AE; }
 .f16-stat-row { display: flex; align-items: baseline; gap: 8px; }
 .f16-muted-line { color: var(--f16-muted); font-size: .88rem; margin-top: 6px; }
 
+/* Dashboard stats */
+.grid2 { display: grid; gap: 16px; }
+@media (min-width: 700px) { .grid2 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.grid3 { display: grid; gap: 16px; }
+@media (min-width: 900px) { .grid3 { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.grid4 { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 900px) { .grid4 { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+@media (max-width: 420px) { .grid4 { grid-template-columns: 1fr; } }
+.stat { font-size: 1.8rem; font-weight: 800; line-height: 1.1; color: var(--f16-text); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.stat .muted.small { font-size: .95rem; font-weight: 600; margin-left: 2px; }
+.card > .muted.small:first-child { display:block; margin-bottom: 6px; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--f16-muted); }
+.card:has(> .stat) { padding: 18px; }
+.card:has(> .stat) .stat { font-size: 2rem; }
+
+
 /* Track cards */
 .track-grid { gap: 16px; }
 .track-card { padding: 18px; border-top: 4px solid var(--track-color, var(--f16-primary)); }
@@ -351,8 +366,8 @@ html[data-theme="dark"] a { color: #F5C27A; }
 .f16-lesson-meta .f16-chip:first-child{background:rgba(var(--f16-accent-rgb),.14);border-color:rgba(var(--f16-accent-rgb),.24)}
 .f16-sec-label{display:inline-flex;align-items:center;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:#F3F4F6;color:#475569;border:1px solid #E5E7EB;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .f16-sec-label-inline{margin:10px 0 6px}
-:root[data-theme="dark"] .f16-sec-label{background:#172554;color:#BFDBFE;border-color:#1E3A8A}
-:root[data-theme="dark"] .f16-chip{background:rgba(96,165,250,.12);color:#BFDBFE;border-color:rgba(96,165,250,.2)}
+html[data-theme="dark"] .f16-sec-label{background:#172554;color:#BFDBFE;border-color:#1E3A8A}
+html[data-theme="dark"] .f16-chip{background:rgba(96,165,250,.12);color:#BFDBFE;border-color:rgba(96,165,250,.2)}
 
 /* Slightly better reading rhythm in lessons */
 #view .card.prose h2{margin-top:0}
@@ -370,7 +385,7 @@ html[data-theme="dark"] a { color: #F5C27A; }
 #view .q .check{margin:4px 0}
 #view .feedback{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #E5E7EB;font-size:.92rem}
 #view .feedback:empty{display:none}
-:root[data-theme="dark"] #view .feedback{background:#0F172A;border-color:#334155}
+html[data-theme="dark"] #view .feedback{background:#0F172A;border-color:#334155}
 
 
 /* Inline copy button for code-like callouts */
