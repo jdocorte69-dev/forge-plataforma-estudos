@@ -161,6 +161,8 @@ button.secondary, .f8-secondary, .f9-btn-secondary, .f16-btn-secondary {
   background: var(--f16-surface); color: var(--f16-text); border-color: var(--f16-border-strong);
 }
 button.secondary:hover, .f8-secondary:hover, .f9-btn-secondary:hover { background: var(--f16-surface-2); }
+button.secondary.active, button.secondary[aria-pressed="true"]{background:var(--f16-primary-soft);color:#92400E;border-color:color-mix(in srgb,var(--f16-primary) 35%, var(--f16-border-strong));box-shadow:inset 0 0 0 1px rgba(180,83,9,.08)}
+html[data-theme="dark"] button.secondary.active, html[data-theme="dark"] button.secondary[aria-pressed="true"]{color:#F5C27A;background:#3A2A16;border-color:#7A5A2E;}
 button.ghost, .f8-textlink, .f9-btn-ghost, .f16-btn-ghost {
   background: transparent; color: var(--f16-muted); border-color: transparent;
 }
@@ -192,9 +194,9 @@ html[data-theme="dark"] input::placeholder { color: #8E9BAA; }
   font-size: .78rem; font-weight: 700; line-height: 1;
   border: 1px solid var(--f16-border); background: var(--f16-surface-2); color: var(--f16-muted);
 }
-.pill.good, .badge.good { background: var(--f16-success-soft); color: var(--f16-success); border-color: transparent; }
+.pill.good, .pill.success, .badge.good { background: var(--f16-success-soft); color: var(--f16-success); border-color: transparent; }
 .pill.warn, .badge.warn { background: var(--f16-warn-soft); color: var(--f16-warn); border-color: transparent; }
-.pill.bad, .badge.bad { background: var(--f16-danger-soft); color: var(--f16-danger); border-color: transparent; }
+.pill.bad, .pill.danger, .badge.bad { background: var(--f16-danger-soft); color: var(--f16-danger); border-color: transparent; }
 .pill.info { background: var(--f16-primary-soft); color: #92400E; border-color: transparent; }
 html[data-theme="dark"] .pill.info { color: #F5C27A; }
 
@@ -613,3 +615,31 @@ html[data-theme="dark"] .card.section > .actions:last-child{border-top-color:#24
 .f8-hero-card .sub, .focus-hero .sub{max-width:720px}
 .f8-hero-card .actions, .focus-hero .actions{margin-top:16px}
 .f7-hero, .f9-hero{background:linear-gradient(180deg, var(--f16-surface) 0%, color-mix(in srgb, var(--f16-primary-soft) 35%, var(--f16-surface)) 100%);border:1px solid var(--f16-border);border-radius:var(--f16-radius);box-shadow:var(--f16-shadow-sm)}
+
+
+/* Review / flashcards / mistakes polish */
+.flash{background:linear-gradient(180deg,var(--f16-surface),color-mix(in srgb,var(--f16-primary-soft) 28%, var(--f16-surface)));border:1px solid color-mix(in srgb,var(--f16-primary) 18%, var(--f16-border));border-radius:16px;padding:28px 24px;min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:var(--f16-shadow-sm);cursor:pointer;transition:transform var(--f16-transition),box-shadow var(--f16-transition),border-color var(--f16-transition)}
+.flash:hover{transform:translateY(-1px);box-shadow:var(--f16-shadow);border-color:color-mix(in srgb,var(--f16-primary) 30%, var(--f16-border))}
+.flash:focus-visible{outline:2px solid var(--f16-focus)!important;outline-offset:3px!important}
+.flash strong{font-size:1.2rem;line-height:1.45;color:var(--f16-text)}
+.flash .muted.small{color:var(--f16-muted)}
+#flashAnswer.callout{margin-top:12px}
+.mistake-item .row{align-items:flex-start;gap:10px}
+.mistake-item .row b{flex:1;line-height:1.45}
+.mistake-item select.field{max-width:340px}
+.mistake-item .actions{margin-top:12px}
+
+/* Modal content parity (modals live outside #view) */
+.modal table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--f16-border);border-radius:12px;overflow:hidden;background:var(--f16-surface);margin:12px 0;font-size:.92rem}
+.modal th,.modal td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--f16-border);overflow-wrap:anywhere}
+.modal thead th{background:var(--f16-surface-2);color:var(--f16-muted);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800}
+.modal tbody th{font-weight:700;color:var(--f16-text);width:28%}
+.modal tfoot th,.modal tfoot td{background:color-mix(in srgb,var(--f16-primary-soft) 45%, var(--f16-surface));font-weight:700;border-bottom:0}
+.modal tbody tr:last-child td,.modal tbody tr:last-child th{border-bottom:0}
+.modal caption{caption-side:top;text-align:left;padding:0 0 8px;color:var(--f16-muted);font-size:.82rem}
+.modal ul,.modal ol{margin:10px 0;padding-left:20px}
+.modal li{margin:6px 0}
+.modal .callout{background:#FBFCFD;border:1px solid #E6EBF1;border-radius:12px;padding:14px 16px;margin:12px 0}
+html[data-theme="dark"] .modal .callout{background:#111B2C;border-color:#2A3952}
+.modal .feedback{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #E5E7EB;font-size:.92rem}
+html[data-theme="dark"] .modal .feedback{background:#0F172A;border-color:#334155}
