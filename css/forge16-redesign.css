@@ -4,6 +4,7 @@
 
 :root,
 html[data-theme="light"] {
+  color-scheme: light;
   /* Paleta base (claro) */
   --f16-bg: #FAFAF8;
   --f16-surface: #FFFFFF;
@@ -59,6 +60,9 @@ html[data-theme="light"] {
   --transition: var(--f16-transition);
   --font-sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --f16-accent: var(--f16-primary);
+  --f16-accent-strong: #92400E;
+  --f16-accent-rgb: 180, 83, 9;
   /* Forge 8/9 tokens */
   --f8-bg: var(--f16-bg); --f8-surface: var(--f16-surface); --f8-surface-2: var(--f16-surface-2);
   --f8-text: var(--f16-text); --f8-muted: var(--f16-muted); --f8-border: var(--f16-border);
@@ -74,6 +78,7 @@ html[data-theme="light"] {
   --f9-shadow: var(--f16-shadow); --f9-code: #F6F8FA;
 }
 html[data-theme="dark"] {
+  color-scheme: dark;
   --f16-bg: #0F1724;
   --f16-surface: #162033;
   --f16-surface-2: #1B273B;
@@ -161,7 +166,7 @@ button.secondary, .f8-secondary, .f9-btn-secondary, .f16-btn-secondary {
   background: var(--f16-surface); color: var(--f16-text); border-color: var(--f16-border-strong);
 }
 button.secondary:hover, .f8-secondary:hover, .f9-btn-secondary:hover { background: var(--f16-surface-2); }
-button.secondary.active, button.secondary[aria-pressed="true"]{background:var(--f16-primary-soft);color:#92400E;border-color:color-mix(in srgb,var(--f16-primary) 35%, var(--f16-border-strong));box-shadow:inset 0 0 0 1px rgba(180,83,9,.08)}
+button.secondary.active, button.secondary[aria-pressed="true"]{background:var(--f16-primary-soft);color:var(--f16-accent-strong);border-color:color-mix(in srgb,var(--f16-primary) 35%, var(--f16-border-strong));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--f16-primary) 12%, transparent)}
 html[data-theme="dark"] button.secondary.active, html[data-theme="dark"] button.secondary[aria-pressed="true"]{color:#F5C27A;background:#3A2A16;border-color:#7A5A2E;}
 button.ghost, .f8-textlink, .f9-btn-ghost, .f16-btn-ghost {
   background: transparent; color: var(--f16-muted); border-color: transparent;
@@ -197,13 +202,13 @@ html[data-theme="dark"] input::placeholder { color: #8E9BAA; }
 .pill.good, .pill.success, .badge.good { background: var(--f16-success-soft); color: var(--f16-success); border-color: transparent; }
 .pill.warn, .badge.warn { background: var(--f16-warn-soft); color: var(--f16-warn); border-color: transparent; }
 .pill.bad, .pill.danger, .badge.bad { background: var(--f16-danger-soft); color: var(--f16-danger); border-color: transparent; }
-.pill.info { background: var(--f16-primary-soft); color: #92400E; border-color: transparent; }
+.pill.info { background: var(--f16-primary-soft); color: var(--f16-accent-strong); border-color: transparent; }
 html[data-theme="dark"] .pill.info { color: #F5C27A; }
 
 /* Progresso */
 .bar { height: 10px; background: var(--f16-surface-3); border: 1px solid var(--f16-border); border-radius: 999px; overflow: hidden; }
 .bar > i, .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--f16-primary), #D97706); border-radius: 999px; transition: width 240ms ease; min-width: 0; }
-.track-card .bar > i, .track-card .bar > span { background: linear-gradient(90deg, var(--track-color, var(--f16-primary)), color-mix(in srgb, var(--track-color, var(--f16-primary)) 72%, white)); }
+.track-card .bar > i, .track-card .bar > span { background: linear-gradient(90deg, var(--track-color, var(--f16-primary)), color-mix(in srgb, var(--track-color, var(--f16-primary)) 72%, var(--f16-surface))); }
 .progress-track { background: var(--f16-surface-3); border-radius: 999px; overflow: hidden; height: 10px; }
 .progress-fill { background: linear-gradient(90deg, var(--f16-primary), #D97706); height: 100%; }
 
@@ -641,3 +646,9 @@ html[data-theme="dark"] .card.section > .actions:last-child{border-top-color:#24
 html[data-theme="dark"] .modal .callout{background:#111B2C;border-color:#2A3952}
 .modal .feedback{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--f16-surface-2);border:1px solid var(--f16-border);font-size:.92rem}
 html[data-theme="dark"] .modal .feedback{background:#0F172A;border-color:#334155}
+
+
+/* Inline code / keyboard polish */
+#view :not(pre) > code{font-family:var(--font-mono);font-size:.88em;padding:.15em .42em;border-radius:6px;background:color-mix(in srgb,var(--f16-surface-3) 75%, var(--f16-surface));border:1px solid var(--f16-border);color:var(--f16-text);word-break:break-word}
+html[data-theme="dark"] #view :not(pre) > code{background:#1A263A}
+button[disabled],button[aria-disabled="true"]{opacity:.58;cursor:not-allowed;box-shadow:none}
