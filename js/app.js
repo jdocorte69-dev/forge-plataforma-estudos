@@ -392,9 +392,9 @@ function dashboardPage(v) {
 <div id="f7HeroRoot">
   <section class="f8-hero-card focus-hero" aria-labelledby="f7HeroTitle">
     <div>
-      <p class="f8-kicker">Continuar · exatamente onde você parou</p>
+      <p class="f8-kicker">Continuar de onde você parou</p>
       <h1 id="f7HeroTitle">Sua próxima aula</h1>
-      <p data-resume-desc>A etapa salva será retomada ao entrar no modo foco.</p>
+      <p data-resume-desc>A etapa salva será retomada quando você entrar no modo foco.</p>
       <div class="f8-actions"><button type="button" class="f8-primary" data-resume-cta>Retomar aula →</button></div>
     </div>
     <div class="f7-hero-ring" data-value="0%" style="--f7-progress:0" role="img" aria-label="Progresso geral: 0%">
@@ -561,7 +561,7 @@ function syncResumeHero() {
   if (desc) {
     desc.textContent = lesson && CURRICULUM[lesson.track]
       ? `${CURRICULUM[lesson.track].name} · ${lesson.moduleName} · etapa salva pronta para continuar.`
-      : "Sua próxima etapa será retomada ao entrar no modo foco.";
+      : "Sua próxima etapa será retomada quando você entrar no modo foco.";
   }
   const ring = hero.querySelector(".f7-hero-ring");
   if (ring) {
