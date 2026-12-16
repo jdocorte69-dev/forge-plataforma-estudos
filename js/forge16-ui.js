@@ -302,7 +302,7 @@
           nextBtn.type = 'button';
           nextBtn.className = 'secondary';
           nextBtn.dataset.f16NextLesson = '1';
-          nextBtn.textContent = 'Próxima aula →';
+          nextBtn.textContent = 'Próxima aula';
           nextBtn.addEventListener('click', function () { window.openLesson(nextL.id); });
           actionsRow.appendChild(nextBtn);
         }
