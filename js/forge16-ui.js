@@ -49,7 +49,7 @@
   }
 
   function enhanceDashboard() {
-    var v = qs("#view"); if (!v || qs(".f16-home-grid", v)) return;
+    var v = qs("#view"); if (!v) return;
     var hero = qs("#f7HeroRoot", v);
     if (!hero || !(qs('[data-dash="done"]', v) || /Painel/i.test(document.title || ""))) return;
     var s = gs() || {}, d = due(), tg = today(), streak = s.streak || 0;
@@ -65,27 +65,47 @@
       rb.onclick = function (e) { e.preventDefault(); if (typeof window.openLesson === "function") window.openLesson(next.id); };
     }
 
-    var g = document.createElement("div");
-    g.className = "f16-home-grid";
-    g.innerHTML =
-      '<section class="f16-home-card" aria-label="Meta de hoje"><h2><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/></svg>Meta de hoje</h2><div class="f16-stat-row"><div class="big">' + tg.done + '<span class="muted" style="font-size:.9rem;font-weight:600"> / ' + tg.goal + ' min</span></div></div><div class="f16-muted-line">Sessões curtas contam. O importante é voltar.</div><div class="f16-actions"><button class="secondary" type="button" onclick="ForgeNav.go(\'settings\')">Ajustar meta</button></div></section>' +
-      '<section class="f16-home-card" aria-label="Revisões de hoje"><h2><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg>Revisões de hoje</h2><div class="big">' + d + '</div><div class="f16-muted-line">' + (d > 0 ? 'Cartões prontos para revisar agora.' : 'Nada pendente agora. Bom momento para avançar.') + '</div><div class="f16-actions"><button class="' + (d > 0 ? '' : 'secondary') + '" type="button" onclick="ForgeNav.go(\'review\')">' + (d > 0 ? 'Revisar agora' : 'Abrir revisões') + '</button></div></section>' +
-      '<section class="f16-home-card" aria-label="Sequência"><h2><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Sequência</h2><div class="big">' + streak + ' <span class="muted" style="font-size:.9rem;font-weight:600">dia' + (streak === 1 ? '' : 's') + '</span></div><div class="f16-muted-line">' + (streak > 0 ? 'Voltar todo dia constrói domínio.' : 'Comece hoje com uma aula curta.') + '</div><div class="f16-actions"><button class="secondary" type="button" onclick="ForgeNav.go(\'tracks\')">Ver trilhas</button></div></section>';
+    var g = qs(".f16-home-grid", v);
+    if (!g) {
+      g = document.createElement("div");
+      g.className = "f16-home-grid";
+      g.innerHTML =
+        '<section class="f16-home-card" data-f16-card="goal" aria-label="Meta de hoje"><h2><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/></svg>Meta de hoje</h2><div class="f16-stat-row"><div class="big" data-f16-goal-value></div></div><div class="f16-muted-line">Sessões curtas contam. O importante é voltar.</div><div class="f16-actions"><button class="secondary" type="button" onclick="ForgeNav.go(\'settings\')">Ajustar meta</button></div></section>' +
+        '<section class="f16-home-card" data-f16-card="reviews" aria-label="Revisões de hoje"><h2><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg>Revisões de hoje</h2><div class="big" data-f16-review-value></div><div class="f16-muted-line" data-f16-review-line></div><div class="f16-actions"><button data-f16-review-btn type="button" onclick="ForgeNav.go(\'review\')">Abrir revisões</button></div></section>' +
+        '<section class="f16-home-card" data-f16-card="streak" aria-label="Sequência"><h2><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Sequência</h2><div class="big" data-f16-streak-value></div><div class="f16-muted-line" data-f16-streak-line></div><div class="f16-actions"><button class="secondary" type="button" onclick="ForgeNav.go(\'tracks\')">Ver trilhas</button></div></section>';
 
-    var anchor = qs("#f7HubRoot", v) || hero;
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(g, anchor.nextSibling);
+      var anchor = qs("#f7HubRoot", v) || hero;
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(g, anchor.nextSibling);
+    }
+
+    var goalEl = qs('[data-f16-goal-value]', g);
+    if (goalEl) goalEl.innerHTML = tg.done + '<span class="muted" style="font-size:.9rem;font-weight:600"> / ' + tg.goal + ' min</span>';
+    var revEl = qs('[data-f16-review-value]', g);
+    if (revEl) revEl.textContent = String(d);
+    var revLine = qs('[data-f16-review-line]', g);
+    if (revLine) revLine.textContent = d > 0 ? 'Cartões prontos para revisar agora.' : 'Nada pendente agora. Bom momento para avançar.';
+    var revBtn = qs('[data-f16-review-btn]', g);
+    if (revBtn) { revBtn.textContent = d > 0 ? 'Revisar agora' : 'Abrir revisões'; revBtn.className = d > 0 ? '' : 'secondary'; }
+    var streakEl = qs('[data-f16-streak-value]', g);
+    if (streakEl) streakEl.innerHTML = streak + ' <span class="muted" style="font-size:.9rem;font-weight:600">dia' + (streak === 1 ? '' : 's') + '</span>';
+    var streakLine = qs('[data-f16-streak-line]', g);
+    if (streakLine) streakLine.textContent = streak > 0 ? 'Voltar todo dia constrói domínio.' : 'Comece hoje com uma aula curta.';
 
     var doneEl = qs('[data-dash="done"]', v);
     var doneN = doneEl ? (parseInt(doneEl.textContent, 10) || 0) : (s.done || []).length;
-    if (doneN === 0 && !qs(".f16-start-here", v)) {
+    var startHere = qs('.f16-start-here', v);
+    if (doneN === 0 && !startHere) {
       var st = document.createElement("div");
       st.className = "card f16-start-here";
       st.style.marginTop = "16px";
       st.innerHTML = '<h2>Comece por aqui</h2><p class="muted">Caminho simples para ganhar ritmo:</p><ol style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><strong>Escolha uma trilha</strong> (Matemática ou Linux são bons pontos de partida).</li><li><strong>Faça 1 aula curta</strong> e marque como concluída.</li><li><strong>Revise amanhã</strong> — a revisão automática cuida do momento certo.</li></ol><div class="actions" style="margin-top:14px"><button type="button" onclick="ForgeNav.go(\'choose\')">Escolher minha aula</button><button type="button" class="secondary" onclick="ForgeNav.go(\'tracks\')">Ver trilhas</button></div>';
       g.parentNode.insertBefore(st, g.nextSibling);
+    } else if (doneN > 0 && startHere) {
+      startHere.style.display = 'none';
+    } else if (doneN === 0 && startHere) {
+      startHere.style.display = '';
     }
   }
-
   function enhanceTracks() {
     var v = qs("#view"); if (!v) return;
     qsa(".track-card").forEach(function (card) {
