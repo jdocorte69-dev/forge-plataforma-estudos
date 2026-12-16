@@ -313,7 +313,13 @@
     lesson.dataset.f16LessonKey = key;
   }
 
-  function enhance() { try { bindThemeIcon(); enhanceNavIcons(); enhanceDashboard(); enhanceTracks(); enhanceLesson(); } catch (e) {} }
+  function enhance() {
+    try { if (typeof bindThemeIcon === 'function') bindThemeIcon(); } catch (e) { console.error('[F16 theme]', e); }
+    try { if (typeof enhanceNavIcons === 'function') enhanceNavIcons(); } catch (e) { console.error('[F16 navicons]', e); }
+    try { enhanceDashboard(); } catch (e) { console.error('[F16 dash]', e); }
+    try { enhanceTracks(); } catch (e) { console.error('[F16 tracks]', e); }
+    try { enhanceLesson(); } catch (e) { console.error('[F16 lesson]', e); }
+  }
   var raf = null;
   function schedule() { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { raf = null; enhance(); }); }
   window.Forge16UI = { enhance: enhance, schedule: schedule };
