@@ -660,30 +660,3 @@ html[data-theme="dark"] .modal .feedback{background:#0F172A;border-color:#334155
 #view :not(pre) > code{font-family:var(--font-mono);font-size:.88em;padding:.15em .42em;border-radius:6px;background:color-mix(in srgb,var(--f16-surface-3) 75%, var(--f16-surface));border:1px solid var(--f16-border);color:var(--f16-text);word-break:break-word}
 html[data-theme="dark"] #view :not(pre) > code{background:#1A263A}
 button[disabled],button[aria-disabled="true"]{opacity:.58;cursor:not-allowed;box-shadow:none}
-
-
-/* Dashboard cleanup: keep one clear hierarchy */
-#view #f8HomeRoot, #view #f7MapRoot, #view #f7HubRoot, #view #f9HomeRoot { display: none !important; }
-#view .f16-home-grid { margin-top: 22px; }
-#view .f16-start-here { margin-top: 18px !important; }
-#view .f16-home-card { min-height: 100%; }
-#view .f16-home-card .f16-actions button { min-width: 140px; }
-#view .section > h2 { margin-bottom: 12px; }
-#view .card.section { padding: 22px; }
-#view .grid { gap: 16px; }
-#view .card[data-track] { padding: 18px; }
-#view .card[data-track] .bar { margin-top: 10px; margin-bottom: 8px; }
-#view .card[data-track] .secondary { width: fit-content; }
-
-/* Tracks page */
-.track-card .row { align-items: center; gap: 12px; }
-.track-card .row h2 { margin: 0; font-family: var(--font-serif); font-size: 1.45rem; }
-.track-card .track-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items:center; justify-content:center; background: color-mix(in srgb, var(--track-color, var(--f16-primary)) 10%, transparent); color: var(--track-color, var(--f16-primary)); }
-.track-card .pill { margin-left: auto; }
-
-/* Bottom nav compact polish */
-.bottom-nav button { gap: 2px; }
-
-/* Reduce visual noise */
-#view .card .small.muted { line-height: 1.6; }
-#view .eyebrow { margin-bottom: 8px; }
