@@ -394,8 +394,8 @@ function dashboardPage(v) {
     <div>
       <p class="f8-kicker">Continuar de onde você parou</p>
       <h1 id="f7HeroTitle">Sua próxima aula</h1>
-      <p data-resume-desc>A etapa salva será retomada quando você entrar no modo foco.</p>
-      <div class="f8-actions"><button type="button" class="f8-primary" data-resume-cta>Retomar aula →</button></div>
+      <p data-resume-desc">A etapa salva será retomada quando você entrar no modo foco.</p>
+      <div class="f8-actions"><button type="button" class="f8-primary" data-resume-cta>Retomar aula</button></div>
     </div>
     <div class="f7-hero-ring" data-value="0%" style="--f7-progress:0" role="img" aria-label="Progresso geral: 0%">
       <svg viewBox="0 0 92 92" aria-hidden="true" focusable="false">
@@ -421,10 +421,10 @@ ${typeof Gamification !== "undefined" ? Gamification.dashboardWidgets() : ""}
 ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 
 <div class="actions" style="margin-bottom:16px;flex-wrap:wrap">
-  <button onclick="Features.openPlacementTest()">◈ Teste de nivelamento</button>
-  <button onclick="Features.openPeriodicExam()">✍ Prova periódica</button>
-  <button onclick="Features.openTrackExam()">🎯 Prova por disciplina</button>
-  <button onclick="Features.openMixedTraining()">🔀 Treino intercalado (Mix)</button>
+  <button class="secondary" onclick="Features.openPlacementTest()">Teste de nivelamento</button>
+  <button class="secondary" onclick="Features.openPeriodicExam()">Prova periódica</button>
+  <button class="secondary" onclick="Features.openTrackExam()">Prova por disciplina</button>
+  <button class="secondary" onclick="Features.openMixedTraining()">Treino intercalado</button>
   ${s.placementDone ? `<span class="pill">Nivelamento concluído · ${s.placementResult?.percentage ?? 0}%</span>` : ""}
 </div>
 
@@ -607,7 +607,7 @@ function tracksPage(v) {
   v.innerHTML = `
 <div class="eyebrow">Currículo progressivo</div>
 <h1 class="h1">Trilhas e aulas</h1>
-<p class="sub">Aulas numeradas em sequência. A próxima aula fica disponível ao concluir a anterior; você também pode tentar uma prova de avanço.</p>
+<p class="sub">Aulas numeradas em sequência. A próxima aula fica disponível ao concluir a anterior; você também pode tentar uma prova para avançar.</p>
 <div class="actions">
   <label class="sr-only" for="lessonSearch">Buscar aula, assunto ou matéria</label>
   <input class="field" id="lessonSearch" placeholder="Buscar aula, assunto ou matéria..." oninput="filterLessons(this.value)">
