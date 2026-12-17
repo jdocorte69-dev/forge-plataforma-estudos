@@ -1787,7 +1787,7 @@ function settingsPage(v) {
   <h2>Conforto de leitura</h2>
   <p class="muted small">Texto em ${Number(Storage.getSetting("fontScale")) || 15}px. Use A− / A+ para ajustar sem quebrar o layout.</p>
   <div class="actions" style="justify-content:flex-start">
-    <button class="secondary" onclick="ForgeComfort.setFont(${Number(Storage.getSetting('fontScale')) - 1})" aria-label="Diminuir tamanho do texto">A−</button>
+    <button class="secondary" onclick="ForgeComfort.setFont(${Number(Storage.getSetting('fontScale')) - 1})" aria-label="Diminuir tamanho do texto">A-</button>
     <button class="secondary" onclick="ForgeComfort.setFont(15)" aria-label="Restaurar tamanho do texto">A</button>
     <button class="secondary" onclick="ForgeComfort.setFont(${Number(Storage.getSetting('fontScale')) + 1})" aria-label="Aumentar tamanho do texto">A+</button>
     <label class="check"><input type="checkbox" ${Storage.getSetting("highContrast") ? "checked" : ""} onchange="ForgeComfort.setContrast(this.checked)"> Alto contraste</label>
