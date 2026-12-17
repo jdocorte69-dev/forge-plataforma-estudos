@@ -1689,3 +1689,28 @@ html[data-theme="dark"] .book-result.bad { background: rgba(165,28,48,.1) !impor
   .reader-shell { grid-template-columns: 1fr !important; }
   .book-detail-grid { grid-template-columns: 1fr !important; }
 }
+
+/* Polish v2.34 - choose lesson (f13) + mastery */
+.f13-page { gap: 18px; }
+.f13-hero, .f13-card, .f13-item, .f13-persistent-rec { border-radius: 16px; }
+.f13-item { border: 1px solid var(--border); background: var(--surface); padding: 14px; margin-bottom: 10px; }
+.f13-item-main { gap: 12px; align-items: flex-start; }
+.f13-item-title { margin: 0 0 4px; font-family: var(--font-serif); }
+.f13-item-obj, .f13-muted { color: var(--muted); }
+.f13-bar, .bar { overflow: hidden; }
+.f13-kicker, .f13-mini-name { color: var(--muted); }
+.f13-actions, .f13-inline-actions, .f13-item-actions { gap: 10px; flex-wrap: wrap; }
+.f13-empty, .f13-empty-state-hint { color: var(--muted); padding: 16px; border: 1px dashed var(--border); border-radius: 14px; background: var(--surface-2); }
+.f13-disclosure { border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; background: var(--surface); }
+.f13-disclosure > summary { cursor: pointer; font-weight: 600; }
+.mastery-map .card, .mastery-card { border-radius: 16px; }
+html[data-theme="dark"] .f13-item,
+html[data-theme="dark"] .f13-disclosure,
+html[data-theme="dark"] .book-question { background: #141d2d !important; border-color: #2a3a55 !important; }
+html[data-theme="dark"] .f13-empty,
+html[data-theme="dark"] .f13-empty-state-hint { background: #121b2b !important; border-color: #2a3a55 !important; }
+@media (max-width: 720px) {
+  .f13-item-main { flex-direction: column; }
+  .f13-item-actions { width: 100%; }
+  .f13-item-actions > * { width: 100%; }
+}
