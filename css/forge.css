@@ -1605,3 +1605,23 @@ html[data-theme="dark"] .study-question { background: #141d2d !important; border
 @media (max-width: 720px) {
   .book-detail .book-meta > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* Polish v2.29 - plan/features/widgets */
+.plan-schedule { width: 100%; border-collapse: collapse; }
+.plan-schedule th, .plan-schedule td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.plan-schedule th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.plan-milestone { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.plan-milestone:last-child { border-bottom: 0; }
+.plan-phase { border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: var(--surface); }
+.plan-phase__head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.plan-phase__n { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); font-weight: 700; flex: 0 0 auto; }
+.plan-phase__text h3 { margin: 0 0 4px; font-size: 1rem; }
+.plan-phase__text p { margin: 0; }
+.timer-display { font-variant-numeric: tabular-nums; }
+#view .q { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface); margin-bottom: 12px; }
+#view .q p { margin-top: 0; }
+html[data-theme="dark"] .plan-phase { background: #141d2d !important; border-color: #2a3a55 !important; }
+html[data-theme="dark"] #view .q { background: #141d2d !important; border-color: #2a3a55 !important; }
+@media (max-width: 720px) {
+  .plan-phase__head { flex-direction: column; }
+}
