@@ -763,3 +763,146 @@ html[data-theme="dark"] .focus-hero {
 
 /* Bottom mobile nav labels readable */
 .bottom-nav button { font-size: .72rem !important; gap: 4px; }
+
+/* ---------- 12. Polish v2.2 - refinement pass ---------- */
+
+/* Hero ring: match brand, not blue */
+.f7-hero-ring .f7-ring-track { stroke: color-mix(in srgb, var(--text) 10%, transparent) !important; }
+.f7-hero-ring .f7-ring-value { stroke: var(--primary) !important; }
+.f7-hero-ring::after { color: var(--text) !important; }
+
+/* Hero meta/actions spacing */
+.f8-hero-card, .focus-hero { align-items: center; gap: 24px !important; }
+.f8-hero-card > div:first-child { min-width: 0; }
+.f8-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Start-here card: clearer hierarchy */
+.f16-start-here { padding: 24px !important; }
+.f16-start-here h2 { font-family: var(--font-serif); font-size: 1.45rem; letter-spacing: -0.01em; }
+.f16-start-here ol li { margin: 6px 0; }
+.f16-start-here .actions { margin-top: 16px !important; gap: 10px; }
+
+/* Dashboard section cards: quieter chrome */
+#view .card.section > h2,
+#view .card > h2 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+#view .card.section > p.muted,
+#view .card > p.muted { margin-top: -2px; margin-bottom: 14px; }
+
+/* Make stat numbers feel intentional */
+.stat, .f16-stat { padding: 18px !important; }
+.stat .n, .stat strong { font-size: 1.8rem !important; line-height: 1.1; }
+.stat .label, .stat span.muted { font-size: .86rem; }
+
+/* Track cards */
+.track-card {
+  padding: 20px !important;
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease) !important;
+}
+.track-card:hover { transform: translateY(-2px); }
+.track-card h2, .track-card h3 { font-size: 1.2rem !important; margin: 0; }
+.track-card .track-meta { margin-top: 10px; }
+.track-card .actions { margin-top: 14px; gap: 8px; }
+.track-card .actions button { min-height: 40px; padding: 9px 14px; font-size: .88rem; }
+.track-card .pill { font-size: .74rem; }
+
+/* Search field */
+#lessonSearch, input[placeholder*="Buscar"] {
+  max-width: 100%;
+}
+.pagehead .field, .page-head .field { margin-top: 14px; }
+
+/* Progress block */
+.progress-card .bar, .card .bar { margin-top: 10px; }
+
+/* Recommendation / mission cards */
+.card.section .actions { padding-top: 12px; border-top: 1px solid var(--border); margin-top: 14px; }
+.card.section .actions:empty { display: none; border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* Bottom nav polish */
+.bottom-nav button {
+  min-height: 52px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--muted) !important;
+}
+.bottom-nav button.active, .bottom-nav button[aria-current="page"] {
+  color: var(--primary) !important;
+  background: transparent !important;
+}
+.bottom-nav button .f16-ico { opacity: .8; }
+.bottom-nav button.active .f16-ico { opacity: 1; }
+
+/* Links */
+a { color: var(--primary); text-underline-offset: 3px; }
+a:hover { color: var(--primary-hover); }
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px;
+}
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+
+/* Empty/loading states */
+.muted small, small.muted { color: var(--muted); }
+
+/* Scroll margin for sticky top */
+[id] { scroll-margin-top: 80px; }
+
+/* Slightly nicer hero on wide screens */
+@media (min-width: 980px) {
+  .f8-hero-card, .focus-hero { padding: 32px 32px !important; }
+  .f8-hero-card h1, .focus-hero h1 { font-size: 2.35rem !important; max-width: 14ch; }
+}
+
+/* Mobile tightening */
+@media (max-width: 640px) {
+  .stat .n, .stat strong { font-size: 1.55rem !important; }
+  .track-card { padding: 16px !important; }
+  .f16-start-here { padding: 18px !important; }
+  .f16-start-here h2 { font-size: 1.3rem; }
+}
+
+/* Dark-mode specific refinements */
+html[data-theme="dark"] .bar {
+  background: rgba(255,255,255,.08) !important;
+}
+html[data-theme="dark"] .bottom-nav button { color: #9AAAC0 !important; }
+html[data-theme="dark"] .bottom-nav button.active,
+html[data-theme="dark"] .bottom-nav button[aria-current="page"] { color: var(--primary) !important; }
+
+/* Polish v2.3 - final clarity pass */
+.f7-hero-ring .f7-ring-track { stroke: rgba(127,127,127,.18) !important; }
+.f7-hero-ring .f7-ring-value { stroke: var(--primary) !important; stroke-linecap: round; }
+.f7-hero-ring { filter: none !important; }
+
+.track-card .actions button.secondary,
+.track-card .actions .btn-ghost {
+  background: transparent !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+}
+.track-card .actions button.secondary:hover,
+.track-card .actions .btn-ghost:hover {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+.pagehead p, .page-head p, .pagehead .sub, .page-head .sub { color: var(--muted); max-width: 46rem; }
+.search-row, .tracks-tools { gap: 12px; }
+
+.brand small { color: var(--muted) !important; font-weight: 500; }
+#pageTitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.card .muted strong { color: var(--text); }
+.f16-start-here .actions .secondary { background: var(--surface) !important; }
+
+@media (max-width: 640px) {
+  .bottom-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .top .topright { gap: 8px; }
+  .top .topright .pill { display: none !important; }
+}
