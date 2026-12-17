@@ -1498,3 +1498,25 @@ button[style*="var(--bad)"]:hover { filter: brightness(.96); }
 #view .grid2 .card p b { font-variant-numeric: tabular-nums; }
 .study-panel .actions { margin-top: 12px; }
 .study-panel .field { margin-top: 6px; }
+
+/* Polish v2.25 - dark/mobile/nav/modals */
+html[data-theme="dark"] .bottom-nav {
+  background: rgba(15,23,36,.92) !important;
+  border-top-color: #2a3a55 !important;
+  box-shadow: 0 -8px 24px rgba(0,0,0,.28) !important;
+}
+html[data-theme="dark"] .bottom-nav a,
+html[data-theme="dark"] .bottom-nav button { color: #9fb0c7 !important; }
+html[data-theme="dark"] .bottom-nav a.active,
+html[data-theme="dark"] .bottom-nav button.active { color: #ff8f9f !important; background: rgba(165,28,48,.14) !important; }
+html[data-theme="dark"] .modal .field,
+html[data-theme="dark"] .modal select,
+html[data-theme="dark"] .modal textarea { background: #121b2b !important; }
+html[data-theme="dark"] .lesson.locked { opacity: .72; }
+html[data-theme="dark"] .bar { background: #22314a !important; }
+#view .card .row { flex-wrap: wrap; gap: 8px; }
+.modal .actions { margin-top: 14px; }
+@media (max-width: 720px) {
+  .modal { padding: 18px !important; }
+  #view .grid2, #view .grid3 { gap: 12px; }
+}
