@@ -600,11 +600,17 @@ html .f8-secondary, html .secondary, html button.secondary, html .btn-ghost { bo
 .f8-group-sub { display: none !important; }
 .f8-group-label { font-size: .72rem !important; font-weight: 800 !important; letter-spacing: .08em !important; color: var(--faint) !important; }
 .f8-group-head { padding: 10px 8px !important; border-radius: 10px !important; }
-.nav button[data-page] {
+html body .nav button[data-page],
+html body .f8-subnav button[data-page],
+html body .nav .f8-external {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
   border-radius: 10px !important;
   color: var(--muted) !important;
   font-weight: 600 !important;
   min-height: 40px !important;
+  box-shadow: none !important;
 }
 .nav button[data-page]:hover { background: var(--surface-2) !important; color: var(--text) !important; }
 .nav button[data-page].active,
@@ -905,4 +911,127 @@ html[data-theme="dark"] .bottom-nav button[aria-current="page"] { color: var(--p
   .bottom-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
   .top .topright { gap: 8px; }
   .top .topright .pill { display: none !important; }
+}
+
+/* Polish v2.4 - dashboard rhythm + controls */
+button:disabled, .btn:disabled, button[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#searchBtn[disabled] { color: var(--muted) !important; }
+
+.f8-hero-card, .focus-hero { position: relative; overflow: hidden; }
+.f8-hero-card::before, .focus-hero::before {
+  content: "";
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 260px; height: 260px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+#view .f16-start-here + .grid4,
+#view .f16-start-here + .grid3,
+#view .f16-start-here + .grid2 { margin-top: 2px; }
+
+.track-card .track-top, .track-card .row { align-items: flex-start; gap: 12px; }
+.track-card .track-top h2, .track-card .row h2 { margin: 0; }
+.track-card p.muted { margin-top: 10px; }
+
+.progress-row, .track-progress { display: flex; align-items: center; gap: 12px; }
+.progress-row .bar, .track-progress .bar { flex: 1; }
+
+/* make dashboard widgets feel secondary */
+#view .xp-card, #view .pomodoro-card, #view .tmv-card, #view .anti-procrast-card {
+  border-style: solid;
+}
+#view .xp-card .bar, #view .progress-card .bar { height: 8px !important; }
+
+/* cleaner section headings */
+.section h2, .card.section h2 { display: flex; align-items: center; gap: 10px; }
+
+/* mobile: hero CTA full width */
+@media (max-width: 640px) {
+  .f8-hero-card .f8-actions, .focus-hero .f8-actions { width: 100%; }
+  .f8-hero-card .f8-actions .f8-primary,
+  .focus-hero .f8-actions .f8-primary,
+  .f8-hero-card .f8-actions button,
+  .focus-hero .f8-actions button { width: 100%; }
+}
+
+/* Polish v2.5 - quiet dashboard + cleaner controls */
+#view > .grid4 .card,
+#view > .grid3 .card { min-height: 100%; }
+
+/* Dashboard quick stats/cards: calmer */
+#view .stat .label, #view .stat small, #view .stat .muted { color: var(--muted) !important; }
+#view .stat strong, #view .stat .n { color: var(--text) !important; }
+
+/* Make action rows wrap nicely */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .pill { margin-left: auto; }
+
+/* Topbar buttons */
+#menuBtn, #searchBtn, #themeBtn {
+  border-radius: 10px !important;
+}
+#searchBtn span { font-weight: 600; }
+
+/* Sidebar brand */
+.brand strong { color: var(--text); }
+.brand span { color: var(--muted) !important; }
+
+/* Track list cards */
+.track-card .bar { margin-top: 10px; }
+.track-card .meta, .track-card .muted { line-height: 1.55; }
+.track-card .actions button.primary,
+.track-card .actions .f8-primary {
+  min-width: 132px;
+}
+
+/* Inputs/search */
+#lessonSearch { width: 100%; }
+.search-row input, .search-row .field { flex: 1; }
+
+/* Footer/bottom-nav safe area */
+.bottom-nav { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+
+/* Light theme refinement */
+html[data-theme="light"] .f8-hero-card,
+html[data-theme="light"] .focus-hero {
+  background: linear-gradient(180deg, #FFF8F7 0%, #FFFFFF 100%) !important;
+}
+html[data-theme="light"] .f16-start-here {
+  background: linear-gradient(180deg, #FFF8F7 0%, #FFFFFF 100%) !important;
+}
+
+/* Dark theme refinement */
+html[data-theme="dark"] .track-icon { background: #1B273B !important; }
+
+/* Polish v2.6 - micro-clarity */
+.f8-hero-card h1, .focus-hero h1 { text-wrap: balance; }
+[data-resume-desc] { line-height: 1.65; }
+
+.track-card .actions button:not(.secondary):not(.btn-ghost) {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border-color: var(--primary) !important;
+}
+.track-card .actions button:not(.secondary):not(.btn-ghost):hover {
+  background: var(--primary-hover) !important;
+}
+
+#view .card.section .row h2 { margin: 0; }
+#view .card.section .row { align-items: center; gap: 12px; }
+
+.pill { white-space: nowrap; }
+.small.muted, .muted.small { line-height: 1.55; }
+
+@media (max-width: 640px) {
+  .track-card .actions { flex-direction: column; align-items: stretch; }
+  .track-card .actions button { width: 100%; }
+  .actions .pill { margin-left: 0; }
 }
