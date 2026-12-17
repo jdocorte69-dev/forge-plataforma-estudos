@@ -394,7 +394,7 @@ function dashboardPage(v) {
     <div>
       <p class="f8-kicker">Continuar de onde você parou</p>
       <h1 id="f7HeroTitle">Sua próxima aula</h1>
-      <p data-resume-desc">A etapa salva será retomada quando você entrar no modo foco.</p>
+      <p data-resume-desc>A etapa salva será retomada quando você entrar no modo foco.</p>
       <div class="f8-actions"><button type="button" class="f8-primary" data-resume-cta>Retomar aula</button></div>
     </div>
     <div class="f7-hero-ring" data-value="0%" style="--f7-progress:0" role="img" aria-label="Progresso geral: 0%">
