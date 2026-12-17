@@ -1625,3 +1625,29 @@ html[data-theme="dark"] #view .q { background: #141d2d !important; border-color:
 @media (max-width: 720px) {
   .plan-phase__head { flex-direction: column; }
 }
+
+/* Polish v2.30 - plan table dark/mobile + exam results */
+#planSchedule { overflow: hidden; }
+.plan-schedule td .check { align-items: flex-start; }
+html[data-theme="dark"] .plan-schedule th,
+html[data-theme="dark"] .plan-schedule td { border-bottom-color: #2a3a55 !important; }
+html[data-theme="dark"] .plan-milestone { border-bottom-color: #2a3a55 !important; }
+#view .q .muted.small { margin-top: -2px; }
+#view form .actions { margin-top: 14px; }
+@media (max-width: 720px) {
+  .plan-schedule th, .plan-schedule td { padding: 8px 8px; font-size: .92rem; }
+  #view .q { padding: 12px; }
+}
+
+/* Polish v2.31 - dashboard progress + settings backup */
+#view .card .row strong { font-size: .98rem; }
+#view .card .row + .bar { margin-top: 8px; }
+#view .actions label.secondary input[type="file"] { display: none; }
+#view .actions label.secondary { display: inline-flex; align-items: center; justify-content: center; }
+#view .callout p:last-child, #view .callout ul:last-child { margin-bottom: 0; }
+#view .muted.small code { font-size: .82em; }
+html[data-theme="dark"] #view .q label.check { border-color: transparent; }
+@media (max-width: 720px) {
+  #view .card .row { align-items: flex-start; }
+  #view .card .row .pill { margin-left: auto; }
+}
