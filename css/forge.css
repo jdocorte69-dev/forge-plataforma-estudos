@@ -1180,6 +1180,67 @@ html[data-theme="dark"] .track-icon { background: #1B273B !important; }
   background: var(--surface) !important;
 }
 
+/* Polish v2.10 - lesson page */
+.lesson-header h1 { margin-bottom: 10px; }
+.lesson-header .sub { max-width: 52rem; }
+.lesson-header .actions { margin-top: 14px; }
+
+.lesson-layout { gap: 20px; align-items: start; }
+.lesson-layout .card { border-radius: 16px; }
+
+.prose { color: var(--text); }
+.prose p, .prose li { color: var(--muted); line-height: 1.75; }
+.prose strong { color: var(--text); }
+.prose h2, .prose h3 { font-family: var(--font-serif); letter-spacing: -0.01em; color: var(--text); }
+.prose h2 { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
+.prose code { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.prose pre {
+  background: #111827 !important;
+  color: #E5EDF7 !important;
+  border: 1px solid #24324A !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+}
+.prose pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+
+.exercise-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.q {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 92%, var(--surface-2));
+}
+.q p { margin: 0 0 10px; color: var(--text); line-height: 1.65; }
+.q .row { gap: 10px; }
+.q .check { align-items: flex-start; gap: 10px; color: var(--muted); }
+.q .check input { margin-top: 3px; }
+.q .feedback { margin-top: 10px; font-size: .92rem; line-height: 1.6; }
+.q .feedback.good { color: #1F8A5B; }
+.q .feedback.bad { color: #C4475A; }
+
+.callout {
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+  background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface));
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.callout p { margin: 6px 0 0; }
+
+#flashAnswer { margin-top: 12px; }
+.flash {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.flash:hover { border-color: var(--border-2); }
+
+@media (max-width: 900px) {
+  .lesson-layout { grid-template-columns: 1fr !important; }
+}
+
+
 /* direct view header rhythm (tracks etc.) */
 #view > .eyebrow + h1,
 #view > .eyebrow + .h1 { margin-top: 8px; margin-bottom: 10px; }
