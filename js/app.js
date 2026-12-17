@@ -273,12 +273,36 @@ function render() {
     study: v => { if (typeof StudyPage !== "undefined") StudyPage.renderPage(v); else v.innerHTML = '<p class="muted">Módulo de estudo guiado indisponível.</p>'; },
     domain: v => { v.innerHTML = `<div class="eyebrow">Avaliação por evidência</div><h1 class="h1">Mapa de domínio</h1><p class="sub">Domínio não é XP: cada selo 8/10 exige explicação, exercícios, aplicação, laboratório e revisão posterior.</p>` + (typeof Mastery !== "undefined" ? Mastery.panelHTML() : '<p class="muted">Módulo de domínio indisponível.</p>'); },
     choose: v => {
-      if (typeof ChooseLesson !== "undefined" && typeof ChooseLesson.render === "function") ChooseLesson.render(v);
-      else v.innerHTML = '<p class="muted">Módulo "Escolher minha aula" indisponível. Recarregue a página.</p>';
+      const renderChoose = () => {
+        if (typeof ChooseLesson !== "undefined" && typeof ChooseLesson.render === "function") {
+          ChooseLesson.render(v);
+        } else {
+          v.innerHTML = '<p class="muted">Carregando módulo "Escolher minha aula"…</p>';
+          const s = document.createElement('script');
+          s.src = 'js/choose-lesson.js';
+          s.onload = () => { if (typeof ChooseLesson !== "undefined") ChooseLesson.render(v); else v.innerHTML = '<p class="muted">Não foi possível carregar o módulo "Escolher minha aula".</p>'; };
+          s.onerror = () => { v.innerHTML = '<p class="muted">Não foi possível carregar o módulo "Escolher minha aula".</p>'; };
+          document.head.appendChild(s);
+        }
+      };
+      renderChoose();
     },
     adaptive: v => {
-      if (typeof AdaptiveTutorUI !== "undefined" && typeof AdaptiveTutorUI.renderPage === "function") AdaptiveTutorUI.renderPage(v);
-      else v.innerHTML = '<p class="muted">Módulo de aprendizado adaptativo indisponível. Recarregue a página.</p>';
+      const renderAdaptive = () => {
+        const api = window.AdaptiveCenter || window.AdaptiveEngineV14;
+        if (api && typeof api.render === "function") { api.render(v); return; }
+        v.innerHTML = '<p class="muted">Carregando aprendizado adaptativo…</p>';
+        const s = document.createElement('script');
+        s.src = 'js/adaptive-engine.js';
+        s.onload = () => {
+          const a = window.AdaptiveCenter || window.AdaptiveEngineV14;
+          if (a && typeof a.render === "function") a.render(v);
+          else v.innerHTML = '<p class="muted">Não foi possível carregar o módulo de aprendizado adaptativo.</p>';
+        };
+        s.onerror = () => { v.innerHTML = '<p class="muted">Não foi possível carregar o módulo de aprendizado adaptativo.</p>'; };
+        document.head.appendChild(s);
+      };
+      renderAdaptive();
     },
     mental: v => { if (typeof MentalGym !== "undefined") MentalGym.renderPage(v); else v.innerHTML = '<p class="muted">Academia mental indisponível.</p>'; },
     trilha13: v => { if (typeof Forge9UI !== "undefined") Forge9UI.renderTrilha(v, "13"); else v.innerHTML = '<p class="muted">Trilha 13 indisponível.</p>'; },
@@ -1912,6 +1936,7 @@ const DEFERRED_SCRIPTS = [
   "js/mastery-engine.js",
   "js/knowledge-graph.js",
   "js/adaptive-tutor.js",
+  "js/adaptive-engine.js",
   "js/choose-lesson.js",
   "js/whiteboard.js",
   "js/forge10-ui.js",
