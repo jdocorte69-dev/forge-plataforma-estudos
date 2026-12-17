@@ -1566,3 +1566,24 @@ html[data-theme="dark"] #view kbd {
 html[data-theme="dark"] #view th,
 html[data-theme="dark"] #view td { border-bottom-color: #2a3a55 !important; }
 html[data-theme="dark"] .callout { background: rgba(165,28,48,.08); border-color: rgba(165,28,48,.22); }
+
+/* Polish v2.27 - final touchups */
+#view .code, #view pre code { font-size: .88rem; line-height: 1.65; }
+#view .stat { font-family: var(--font-serif); }
+#view .lesson.locked .icon { opacity: .55; }
+html[data-theme="dark"] .secondary,
+html[data-theme="dark"] button.secondary {
+  background: #182235 !important;
+  color: #e7edf7 !important;
+  border-color: #344765 !important;
+}
+html[data-theme="dark"] .secondary:hover,
+html[data-theme="dark"] button.secondary:hover { background: #1e2b42 !important; }
+html[data-theme="dark"] .ghost,
+html[data-theme="dark"] button.ghost { color: #c8d5e6 !important; }
+html[data-theme="dark"] .ghost:hover,
+html[data-theme="dark"] button.ghost:hover { background: rgba(255,255,255,.05) !important; color: #f1f5fb !important; }
+@media (max-width: 720px) {
+  #view .h1 { font-size: 1.85rem; }
+  .focus-time { font-size: 2.2rem !important; }
+}
