@@ -1666,3 +1666,26 @@ html[data-theme="dark"] #view .progress { background: #22314a !important; }
 @media (max-width: 720px) {
   #view .grid2 .card, #view .grid3 .card { padding: 16px; }
 }
+
+/* Polish v2.33 - book reader/mastery/choose */
+.reader-shell { gap: 18px; }
+.reader-stage, .reader-side { border-radius: 16px; }
+.reader-toolbar { gap: 10px; flex-wrap: wrap; }
+.reader-search input { min-width: 0; }
+.reader-page-wrap { border-radius: 12px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); }
+.reader-search-results { margin-top: 10px; max-height: 220px; overflow: auto; }
+.reader-text-layer { line-height: 1.7; }
+.book-question { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface); margin-bottom: 12px; }
+.book-result { border-radius: 12px; padding: 10px 12px; margin-top: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+.book-result.good { border-color: #cfe6d8; background: #f3faf6; }
+.book-result.bad { border-color: #f0d4d8; background: #fff7f8; }
+.mastery-map, .mastery-card, .choice-card { border-radius: 16px; }
+html[data-theme="dark"] .reader-page-wrap { background: #0f1828 !important; border-color: #2a3a55 !important; }
+html[data-theme="dark"] .book-question,
+html[data-theme="dark"] .book-result { background: #141d2d !important; border-color: #2a3a55 !important; }
+html[data-theme="dark"] .book-result.good { background: rgba(46,160,98,.1) !important; border-color: rgba(46,160,98,.28) !important; }
+html[data-theme="dark"] .book-result.bad { background: rgba(165,28,48,.1) !important; border-color: rgba(165,28,48,.28) !important; }
+@media (max-width: 900px) {
+  .reader-shell { grid-template-columns: 1fr !important; }
+  .book-detail-grid { grid-template-columns: 1fr !important; }
+}
