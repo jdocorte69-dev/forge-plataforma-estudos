@@ -1463,7 +1463,7 @@ function mistakesPage(v) {
     counts[m.category || ""] = (counts[m.category || ""] || 0) + 1;
     if (!m.corrected && m.nextReview && m.nextReview <= today) due++;
   });
-  const labels = { "": "Sem classificar", E1: "E1 Base", E2: "E2 Conceito", E3: "E3 Execução/TDAH" };
+  const labels = { "": "Sem classificar", E1: "E1 Base", E2: "E2 Conceito", E3: "E3 Execução", E4: "E4 Atenção/TDAH" };
 
   v.innerHTML = `
 <div class="eyebrow">Aprender com o erro</div>
