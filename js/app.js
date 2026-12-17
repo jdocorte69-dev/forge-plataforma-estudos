@@ -1590,7 +1590,7 @@ function libraryPage(v) {
       <div class="row"><span class="pill">${escHtml(x[0])}</span><span class="pill info">${escHtml(x[4] || "Todos")}</span></div>
       <h3>${escHtml(x[1])}</h3>
       <p class="muted">${escHtml(x[2])}</p>
-      <a class="resource-link" href="${escHtml(x[3])}" target="_blank" rel="noopener">Abrir recurso ↗</a>
+      <a class="resource-link" href="${escHtml(x[3])}" target="_blank" rel="noopener">Abrir recurso →</a>
     </div>
   `).join("")}
 </div>
@@ -1755,7 +1755,7 @@ function settingsPage(v) {
 </div>
 <div class="card section">
   <h2>Conforto de leitura</h2>
-  <p class="muted small">Texto em ${Number(Storage.getSetting("fontScale")) || 15}px. Use A− / A+ para ajustar sem quebrar o layout.</p>
+  <p class="muted small">Texto em ${Number(Storage.getSetting("fontScale")) || 15}px. Use A- / A+ para ajustar sem quebrar o layout.</p>
   <div class="actions" style="justify-content:flex-start">
     <button class="secondary" onclick="ForgeComfort.setFont(${Number(Storage.getSetting('fontScale')) - 1})" aria-label="Diminuir tamanho do texto">A-</button>
     <button class="secondary" onclick="ForgeComfort.setFont(15)" aria-label="Restaurar tamanho do texto">A</button>

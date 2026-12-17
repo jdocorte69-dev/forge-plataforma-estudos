@@ -1354,3 +1354,16 @@ html[data-theme="dark"] .track-icon { background: #1B273B !important; }
 .pill.ok { background: #ecf7f0 !important; color: #1f6a41 !important; border: 1px solid #cfe6d8 !important; }
 .pill.warn { background: #fff8e8 !important; color: #8a5a00 !important; border: 1px solid #f0dfb8 !important; }
 .pill.info { background: #f6eef0 !important; color: var(--primary) !important; border: 1px solid #ead7db !important; }
+
+/* Polish v2.13 - library/projects/modals */
+.route-card, .project-card { border-radius: 16px !important; }
+.route-card .linklike, .linklike { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.modal { border-radius: 18px !important; border: 1px solid var(--border) !important; box-shadow: 0 24px 60px rgba(28,25,23,.18) !important; }
+.modal h2, .modal h3 { font-family: var(--font-serif); }
+#lessonList .section { padding: 20px; }
+#lessonList .bar { margin: 10px 0 16px; }
+#lessonList h3.muted { margin: 18px 0 10px; font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; }
+.track-card .row { align-items: center; gap: 12px; margin-bottom: 6px; }
+.track-card .track-icon { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); font-size: 1.1rem; }
+.resource-link { color: var(--primary); font-weight: 600; text-decoration: none; }
+.resource-link:hover { text-decoration: underline; }
