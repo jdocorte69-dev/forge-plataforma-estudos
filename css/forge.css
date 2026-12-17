@@ -542,3 +542,224 @@ code, pre, .f16-code-pre { font-family: var(--font-mono); }
   background: var(--primary); color: var(--on-primary);
   padding: 10px 16px; border-radius: 0 0 12px 0; font-weight: 700;
 }
+
+/* ---------- 11. Polish v2: calm premium, contraste, consistência ---------- */
+:root, html[data-theme="light"] {
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .06);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+}
+html[data-theme="dark"] {
+  --shadow: 0 1px 2px rgba(0,0,0,.28), 0 12px 30px rgba(0,0,0,.28);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.24);
+}
+
+/* Mata glow azul legado (forge7/10) e sombras inconsistentes */
+html .f8-primary, html .f12-primary, html .f16-btn-primary, html .primary, html button.primary,
+html [data-resume-cta], html .f8-hero-card .f8-primary, html a.btn.primary,
+html:not([data-theme="light"]) :is(.f8-primary, .f9-btn--primary, .btn-primary),
+html[data-theme="dark"] :is(.f8-primary, .f9-btn--primary, .btn-primary),
+html[data-theme="light"] :is(.f8-primary, .f9-btn--primary, .btn-primary) {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--primary) 55%, transparent) !important;
+}
+html .f8-primary:hover, html .f12-primary:hover, html .f16-btn-primary:hover,
+html .primary:hover, html button.primary:hover, html [data-resume-cta]:hover,
+html:not([data-theme="light"]) :is(.f8-primary, .f9-btn--primary, .btn-primary):hover,
+html[data-theme="dark"] :is(.f8-primary, .f9-btn--primary, .btn-primary):hover {
+  background: var(--primary-hover) !important;
+  color: var(--on-primary) !important;
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--primary) 62%, transparent) !important;
+  transform: translateY(-1px);
+}
+html .f8-secondary, html .secondary, html button.secondary, html .btn-ghost { box-shadow: none !important; }
+
+/* Topo limpo */
+.top {
+  background: color-mix(in srgb, var(--bg) 86%, transparent) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border) !important;
+}
+.top strong#pageTitle {
+  font-family: var(--font-sans) !important;
+  font-size: .98rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  color: var(--text) !important;
+}
+
+/* Sidebar mais calma */
+.side {
+  background: color-mix(in srgb, var(--surface) 94%, var(--bg)) !important;
+  border-right: 1px solid var(--border) !important;
+}
+.brand { padding: 4px 6px 14px !important; margin-bottom: 10px !important; border-bottom: 1px solid var(--border) !important; }
+.brand strong { font-size: 1.35rem !important; letter-spacing: -0.01em; }
+.f8-group-sub { display: none !important; }
+.f8-group-label { font-size: .72rem !important; font-weight: 800 !important; letter-spacing: .08em !important; color: var(--faint) !important; }
+.f8-group-head { padding: 10px 8px !important; border-radius: 10px !important; }
+.nav button[data-page] {
+  border-radius: 10px !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  min-height: 40px !important;
+}
+.nav button[data-page]:hover { background: var(--surface-2) !important; color: var(--text) !important; }
+.nav button[data-page].active,
+.nav button[data-page][aria-current="page"],
+.nav button.active[data-page] {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: transparent !important;
+  box-shadow: inset 3px 0 0 var(--primary) !important;
+  font-weight: 700 !important;
+}
+.nav button[data-page].active .f16-ico,
+.nav button[data-page][aria-current="page"] .f16-ico { color: var(--primary) !important; opacity: 1 !important; }
+
+/* Hero sólido e editorial */
+.f8-hero-card, .focus-hero {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 90%, var(--primary-soft)) 0%, var(--surface) 100%) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+.f8-hero-card .f8-kicker, .focus-hero .f8-kicker {
+  letter-spacing: .08em !important;
+  color: var(--muted) !important;
+  font-size: .76rem !important;
+}
+.f8-hero-card h1, .focus-hero h1 { letter-spacing: -0.02em; line-height: 1.12; }
+[data-resume-desc] { color: var(--muted) !important; font-size: 1rem !important; max-width: 40rem; }
+
+/* Cards consistentes */
+.card, .track-card, .f16-home-card, .f16-stat, .stat-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.card:hover, .track-card:hover, .f16-home-card:hover { box-shadow: var(--shadow) !important; }
+.card h2, .card h3, .track-card h2, .track-card h3 { letter-spacing: -0.01em; }
+
+/* Start-here card */
+.f16-start-here {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 50%, var(--surface)) 0%, var(--surface) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--border)) !important;
+}
+.f16-start-here h2 { margin-bottom: 6px; }
+.f16-start-here ol { color: var(--muted); margin-top: 8px; }
+.f16-start-here li strong { color: var(--text); }
+
+/* Stats / números */
+.stat .n, .stat strong, .f16-stat .n { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* Barras de progresso */
+.bar {
+  background: color-mix(in srgb, var(--text) 8%, transparent) !important;
+  border: 0 !important;
+  height: 10px !important;
+}
+.bar > span, .bar > i { box-shadow: none !important; }
+
+/* Trilhas */
+.track-icon {
+  width: 42px !important; height: 42px !important;
+  border-radius: 12px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  font-size: 1.1rem !important;
+}
+.track-meta { gap: 10px !important; align-items: center !important; }
+.pill {
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface-2) !important;
+  color: var(--muted) !important;
+  font-weight: 700 !important;
+}
+
+/* Ritmo da página */
+.content { max-width: 1280px; }
+.pagehead h1, .page-head h1, .page-header h1 { font-family: var(--font-serif); letter-spacing: -0.02em; }
+.eyebrow { color: var(--primary) !important; font-weight: 800 !important; letter-spacing: .08em !important; }
+
+/* Inputs */
+.field, input[type="search"], input[type="text"], select, textarea {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-2) !important;
+  min-height: 46px;
+}
+.field:focus, input:focus, select:focus, textarea:focus {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border-2)) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent) !important;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  background: color-mix(in srgb, var(--surface) 94%, transparent) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border) !important;
+}
+.bottom-nav button.active, .bottom-nav button[aria-current="page"] { color: var(--primary) !important; }
+
+/* Leitura */
+.prose, .lesson-content, .spec-prose { font-size: 1.02rem; line-height: 1.78; }
+.prose h2, .prose h3, .lesson-content h2, .lesson-content h3 { font-family: var(--font-serif); letter-spacing: -0.01em; margin-top: 1.5em; }
+
+/* Contraste no dark */
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .card > p.muted,
+html[data-theme="dark"] [data-resume-desc] { color: #B7C5D8 !important; }
+html[data-theme="dark"] .f8-group-label { color: #93A5BC !important; }
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .track-card,
+html[data-theme="dark"] .f16-home-card {
+  background: #162033 !important;
+}
+html[data-theme="dark"] .f8-hero-card,
+html[data-theme="dark"] .focus-hero {
+  background: linear-gradient(180deg, #1A263B 0%, #162033 100%) !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .f8-hero-card, .focus-hero { padding: 20px !important; }
+  .f8-hero-card h1, .focus-hero h1 { font-size: 1.9rem !important; }
+  .content { padding: 16px 14px calc(24px + env(safe-area-inset-bottom)) !important; }
+  .top { padding: 10px 14px !important; }
+}
+
+/* Extra polish v2.1 - hierarchy and calm */
+#view { display: flex; flex-direction: column; gap: 18px; }
+#view > .f8-hero-card, #view > .focus-hero { margin-bottom: 4px; }
+.f8-hero-card .f8-actions, .focus-hero .f8-actions { margin-top: 18px; }
+.f8-primary[data-resume-cta] { min-width: 180px; }
+
+#view .grid2, #view .grid3, #view .grid4 { gap: 16px; }
+#view .card.section { padding: 22px; }
+#view .card.section > h2 { font-size: 1.25rem; margin-bottom: 10px; }
+
+/* Make secondary actions quieter */
+#view .actions button.secondary, #view .actions .secondary {
+  background: transparent !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+}
+#view .actions button.secondary:hover, #view .actions .secondary:hover {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: var(--border-2) !important;
+}
+
+/* Soften heavy widgets so hero/start-here lead */
+#view .xp-card, #view .tmv-card, #view .pomodoro-card { background: color-mix(in srgb, var(--surface) 96%, var(--bg)) !important; }
+#view .xp-card h2, #view .tmv-card h2, #view .pomodoro-card h2 { font-size: 1.1rem; }
+
+/* Track page header */
+.pagehead, .page-head { margin-bottom: 8px; }
+.pagehead .sub, .page-head .sub { max-width: 720px; }
+
+/* Bottom mobile nav labels readable */
+.bottom-nav button { font-size: .72rem !important; gap: 4px; }
