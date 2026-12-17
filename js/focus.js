@@ -335,7 +335,7 @@
     let body = "";
 
     if (key === "goal") {
-      body = `<div class="eyebrow">Etapa 1 de 8 · começo da sessão</div>
+      body = `<div class="eyebrow">Etapa 1 de 8 — começo da sessão</div>
         <h2>${esc(l.title)}</h2>
         <p class="lead">${esc(l.objective)}</p>
         <div class="focus-goals">
@@ -346,7 +346,7 @@
         <div class="callout"><b>Pré-requisito:</b> ${esc(l.prereq)}</div>
         <p class="small muted">Você pode dividir esta aula em blocos de 5, 10, 15 ou 25 minutos no painel acima.</p>`;
     } else if (key === "short") {
-      body = `<div class="eyebrow">Etapa 2 de 8 · ideia em poucas linhas</div>
+      body = `<div class="eyebrow">Etapa 2 de 8 — ideia em poucas linhas</div>
         <h2>Explicação curta</h2>
         <p class="lead">${l.intuition}</p>
         <details class="focus-deep">
@@ -356,7 +356,7 @@
         <p class="small muted">Não precisa abrir o aprofundamento agora. Você pode voltar a ele depois do exercício.</p>`;
     } else if (key === "visual") {
       const ex = (l.examples && l.examples[0]) || ["Exemplo", l.objective];
-      body = `<div class="eyebrow">Etapa 3 de 8 · visualizar antes de formalizar</div>
+      body = `<div class="eyebrow">Etapa 3 de 8 — visualizar antes de formalizar</div>
         <h2>Exemplo visual</h2>
         <div class="focus-visual">
           <div class="focus-visual-label">IDEIA CENTRAL</div>
@@ -367,7 +367,7 @@
         <p class="small muted">Se a fórmula não aparecer formatada, o conteúdo ainda pode ser lido em texto. Isso acontece quando o KaTeX não carrega.</p>`;
     } else if (key === "solved") {
       const exs = l.examples || [];
-      body = `<div class="eyebrow">Etapa 4 de 8 · ver o raciocínio completo</div>
+      body = `<div class="eyebrow">Etapa 4 de 8 — ver o raciocínio completo</div>
         <h2>Exemplo resolvido</h2>
         ${exs.length ? exs.map((e, i) => `<details class="focus-deep" ${i === 0 ? "open" : ""}>
           <summary>Exemplo ${i + 1}: ${esc(e[0])}</summary>
@@ -378,7 +378,7 @@
     } else if (key === "practice") {
       const q = (l.exercises || [])[0];
       const sq = q ? microQuestion(l, q, 0) : null;
-      body = `<div class="eyebrow">Etapa 5 de 8 · praticar agora</div>
+      body = `<div class="eyebrow">Etapa 5 de 8 — praticar agora</div>
         <h2>Pequeno exercício</h2>
         ${sq ? `<div class="q" id="microQ">
           <p><b>1.</b> ${esc(sq.question)}</p>
@@ -391,7 +391,7 @@
     } else if (key === "check") {
       const q = (l.exercises || [])[1];
       const sq = q ? microQuestion(l, q, 1) : null;
-      body = `<div class="eyebrow">Etapa 6 de 8 · verificar entendimento</div>
+      body = `<div class="eyebrow">Etapa 6 de 8 — verificar entendimento</div>
         <h2>Verificação de entendimento</h2>
         ${sq ? `<div class="q">
           <p><b>2.</b> ${esc(sq.question)}</p>
@@ -402,17 +402,17 @@
           <div class="feedback" id="microFb"></div>
         </div>` : "<p>Use a pergunta da etapa anterior para verificar seu entendimento.</p>"}
         <label style="display:block;margin-top:18px" for="microExplain">Explique em uma frase, sem consultar o texto</label>
-        <textarea class="field" id="microExplain" placeholder="Ex.: serve paraConverter..." rows="3">${esc((Storage.get().feynman || {})["focus-" + l.id] || "")}</textarea>
+        <textarea class="field" id="microExplain" placeholder="Ex.: serve para..." rows="3">${esc((Storage.get().feynman || {})["focus-" + l.id] || "")}</textarea>
         <div class="actions"><button class="secondary" onclick="Focus.saveExplanation()">Salvar explicação</button></div>`;
     } else if (key === "summary") {
       const items = summaryItems(l);
-      body = `<div class="eyebrow">Etapa 7 de 8 · fechar o loop</div>
+      body = `<div class="eyebrow">Etapa 7 de 8 — fechar o loop</div>
         <h2>Resumo da aula</h2>
         <div class="focus-summary">${items.map(it => `<div class="focus-summary-item"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>`).join("")}</div>
         <div class="callout"><b>Referência para consulta:</b> ${l.reference}</div>`;
     } else {
       const nx = nextLesson(l);
-      body = `<div class="eyebrow">Etapa 8 de 8 · continuidade</div>
+      body = `<div class="eyebrow">Etapa 8 de 8 — continuidade</div>
         <h2>Próxima etapa</h2>
         <p>Você percorreu as oito etapas desta aula. Para fixar, faça as 10 questões completas e registre uma explicação própria.</p>
         <div class="actions" style="flex-wrap:wrap">
