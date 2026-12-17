@@ -628,14 +628,14 @@ function tracksPage(v) {
           const done = s.done.includes(id);
           return `
           <div class="lesson ${!prevDone && !done ? "locked" : ""}" data-search="${(t.name + " " + m.name + " " + l.title).toLowerCase()}">
-            <div class="icon">${done ? "✅" : prevDone ? "📘" : "🔒"}</div>
+            <div class="icon">${done ? "✓" : prevDone ? "○" : "•"}</div>
             <div class="grow">
               <h3>${idx + 1}. ${l.title}</h3>
               <p>${l.objective}</p>
               <span class="pill">${done ? "Concluída" : prevDone ? "Disponível" : "Bloqueada"}</span>
             </div>
             <button ${!prevDone && !done ? "disabled" : ""} onclick="openLesson('${id}')">${done ? "Revisar" : "Estudar"}</button>
-            <button class="secondary" ${!prevDone && !done ? "disabled" : ""} onclick="Focus.open('${id}','tracks')">◉ Foco</button>
+            <button class="secondary" ${!prevDone && !done ? "disabled" : ""} onclick="Focus.open('${id}','tracks')">Foco</button>
             ${!prevDone && !done ? `<button class="ghost" onclick="proofUnlock('${id}')">Pular com prova</button>` : ""}
           </div>`;
         }).join("")}
