@@ -1771,3 +1771,24 @@ html[data-theme="dark"] .summary-link:hover { background: #182235 !important; }
   .summary-reader__top { flex-direction: column; align-items: flex-start; }
   .summary-toolbar { width: 100%; }
 }
+
+/* Polish v2.38 - spec page (f12) + details/summary */
+.f12-card, .f12-gate, .f12-list, .f12-template { border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+.f12-accordion { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); margin-bottom: 10px; overflow: hidden; }
+.f12-accordion > summary { padding: 12px 14px; cursor: pointer; font-weight: 600; list-style: none; }
+.f12-accordion[open] > summary { border-bottom: 1px solid var(--border); }
+.f12-accordion > :not(summary) { padding: 0 14px 14px; }
+.f12-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.f12-copy { border-radius: 8px; }
+details.f13-disclosure > summary { list-style: none; }
+details.f13-disclosure > summary::-webkit-details-marker { display: none; }
+html[data-theme="dark"] .f12-card,
+html[data-theme="dark"] .f12-gate,
+html[data-theme="dark"] .f12-list,
+html[data-theme="dark"] .f12-template,
+html[data-theme="dark"] .f12-accordion { background: #141d2d !important; border-color: #2a3a55 !important; }
+html[data-theme="dark"] .f12-accordion[open] > summary { border-bottom-color: #2a3a55 !important; }
+@media (max-width: 720px) {
+  .f12-hero, .f12-card { padding: 16px; }
+  .f12-grid, .f12-mini-grid, .f12-chips { gap: 10px; }
+}
