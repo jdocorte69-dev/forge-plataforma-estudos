@@ -1,0 +1,17 @@
+/* FORGE — Tema Floresta (verde profundo)
+   Carregar DEPOIS do forge.css (e do forge-plus.css, se usar).
+   Só troca a cor de ação; o resto do design system fica.
+   Reverter = apagar a linha do <link> desta folha. */
+:root,
+html[data-theme="light"] {
+  --primary: #1E7A4C;
+  --primary-hover: #17653E;
+  --primary-soft: #E6F4EC;
+  --on-primary: #FFFFFF;
+}
+html[data-theme="dark"] {
+  --primary: #6FD3A0;
+  --primary-hover: #8FE0B4;
+  --primary-soft: #14301F;
+  --on-primary: #0C2015;
+}

@@ -1,0 +1,17 @@
+/* FORGE — Tema Oceano (azul profundo + teal)
+   Carregar DEPOIS do forge.css (e do forge-plus.css, se usar).
+   Só troca a cor de ação; o resto do design system fica.
+   Reverter = apagar a linha do <link> desta folha. */
+:root,
+html[data-theme="light"] {
+  --primary: #1D5FA8;
+  --primary-hover: #174E8C;
+  --primary-soft: #E7F0FA;
+  --on-primary: #FFFFFF;
+}
+html[data-theme="dark"] {
+  --primary: #7FB3E8;
+  --primary-hover: #9AC4F0;
+  --primary-soft: #1B2C47;
+  --on-primary: #0E1A2A;
+}

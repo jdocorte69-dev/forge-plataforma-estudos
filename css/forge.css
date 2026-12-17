@@ -1,0 +1,544 @@
+/* ============================================================
+   FORGE — Design System único (2026-12-16, Xodó)
+   ------------------------------------------------------------
+   Uma paleta, uma tipografia, um sistema de componentes.
+   Carregar POR ÚLTIMO no <head>, depois de todas as folhas
+   antigas: esta camada remapeia TODOS os tokens legados
+   (--bg, --accent, --f8-*, --f9-*, --f16-*) para os tokens
+   novos, então as camadas velhas herdam a coerência em vez
+   de brigar com ela. Substitui os links quebrados
+   forge13-choose.css e forge14-adaptive.css (404).
+   Reverter = apagar a linha do <link> desta folha.
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Superfícies e texto */
+  --bg:        #FAF8F4;   /* marfim quente */
+  --surface:   #FFFFFF;
+  --surface-2: #F4F1EA;
+  --surface-3: #ECE7DC;
+  --text:      #1B2333;
+  --muted:     #5C6879;
+  --faint:     #8A94A6;
+  --border:    #E4DED2;
+  --border-2:  #CFC7B6;
+
+  /* Ação (uma só cor primária no site inteiro) */
+  --primary:       #A51C30;  /* crimson acadêmico — já é o theme-color */
+  --primary-hover: #8E1829;
+  --primary-soft:  #F8ECEC;
+  --on-primary:    #FFFFFF;
+
+  /* Estados (soft = fundo tintado claro no tema claro) */
+  --success: #177245;  --success-soft: #E6F4EC;
+  --warn:    #9A5B00;  --warn-soft:    #FBF0DC;
+  --danger:  #B4232F;  --danger-soft:  #FBEAEA;
+  --info:    #2456A6;  --info-soft:    #E8EFF9;
+  --focus:   #1D4ED8;
+
+  /* Forma e movimento */
+  --radius:    16px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(27,35,51,.05);
+  --shadow:    0 1px 2px rgba(27,35,51,.05), 0 12px 32px rgba(27,35,51,.07);
+  --ease: 180ms ease;
+
+  /* Tipografia */
+  --font-sans:  "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono:  ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Cores por matéria (cartões e barras) */
+  --track-math:  #2F5DAA;
+  --track-c:     #1F6F78;
+  --track-linux: #2E7D5B;
+  --track-sys:   #7A5C3E;
+  --track-net:   #2B7A8C;
+  --track-db:    #6B5CA5;
+  --track-sw:    #C06A2B;
+  --track-cyber: #3A6EA5;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg:        #0E1521;
+  --surface:   #151F30;
+  --surface-2: #1B2940;
+  --surface-3: #233350;
+  --text:      #EDF2F8;
+  --muted:     #A6B4C7;
+  --faint:     #7C8DA3;
+  --border:    #283850;
+  --border-2:  #3A4F6E;
+
+  --primary:       #E07A86;
+  --primary-hover: #E98D98;
+  --primary-soft:  #38202A;
+  --on-primary:    #1C1013;
+
+  --success: #4CC38A;  --success-soft: #14301F;
+  --warn:    #F2C36B;  --warn-soft:    #382B12;
+  --danger:  #FF8A9A;  --danger-soft:  #3A1D24;
+  --info:    #8AB4F8;  --info-soft:    #1B2C47;
+  --focus:   #93C5FD;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.25);
+  --shadow:    0 1px 2px rgba(0,0,0,.25), 0 12px 32px rgba(0,0,0,.35);
+}
+
+/* ---------- 2. Remapeamento dos tokens legados ----------
+   É isto que acaba com a guerra de paletas: qualquer regra
+   antiga que use --accent, --f8-accent, --f16-primary etc.
+   passa a enxergar os valores novos. */
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --panel: var(--surface);
+  --panel2: var(--surface-2);
+  --line: var(--border);
+  --accent: var(--primary);
+  --accent-hover: var(--primary-hover);
+  --accent-contrast: var(--on-primary);
+  --accent2: var(--track-c);
+  --good: var(--success);
+  --bad: var(--danger);
+  --pill-info: var(--info);
+  --pill-success: var(--success);
+  --font: var(--font-sans);
+  --font-heading: var(--font-serif);
+  --transition: var(--ease);
+
+  --f16-bg: var(--bg); --f16-surface: var(--surface);
+  --f16-surface-2: var(--surface-2); --f16-surface-3: var(--surface-3);
+  --f16-text: var(--text); --f16-muted: var(--muted);
+  --f16-border: var(--border); --f16-border-strong: var(--border-2);
+  --f16-primary: var(--primary); --f16-primary-hover: var(--primary-hover);
+  --f16-primary-soft: var(--primary-soft); --f16-on-primary: var(--on-primary);
+  --f16-focus: var(--focus);
+  --f16-success: var(--success); --f16-success-soft: var(--success-soft);
+  --f16-warn: var(--warn); --f16-warn-soft: var(--warn-soft);
+  --f16-danger: var(--danger); --f16-danger-soft: var(--danger-soft);
+  --f16-radius: var(--radius); --f16-radius-sm: var(--radius-sm);
+  --f16-shadow: var(--shadow); --f16-shadow-sm: var(--shadow-sm);
+  --f16-transition: var(--ease);
+  --f16-accent: var(--primary); --f16-accent-strong: var(--primary);
+  --f16-track-math: var(--track-math); --f16-track-c: var(--track-c);
+  --f16-track-linux: var(--track-linux); --f16-track-sys: var(--track-sys);
+  --f16-track-net: var(--track-net); --f16-track-db: var(--track-db);
+  --f16-track-sw: var(--track-sw); --f16-track-cyber: var(--track-cyber);
+
+  --f8-bg: var(--bg); --f8-surface: var(--surface); --f8-surface-2: var(--surface-2);
+  --f8-text: var(--text); --f8-muted: var(--muted); --f8-border: var(--border);
+  --f8-accent: var(--primary); --f8-accent-text: var(--primary);
+  --f8-accent-solid: var(--primary); --f8-on-accent: var(--on-primary);
+  --f8-success: var(--success); --f8-warn: var(--warn);
+  --f8-glow: var(--primary-soft); --f8-track: var(--surface-3);
+  --f8-shadow: var(--shadow); --f8-code: var(--surface-2);
+
+  --f9-bg: var(--bg); --f9-surface: var(--surface); --f9-surface-2: var(--surface-2);
+  --f9-text: var(--text); --f9-muted: var(--muted); --f9-border: var(--border);
+  --f9-accent: var(--primary); --f9-accent-text: var(--primary);
+  --f9-accent-solid: var(--primary); --f9-on-accent: var(--on-primary);
+  --f9-success: var(--success); --f9-warn: var(--warn);
+  --f9-glow: var(--primary-soft); --f9-track: var(--surface-3);
+  --f9-shadow: var(--shadow); --f9-code: var(--surface-2);
+}
+
+/* ---------- 3. Base e tipografia ---------- */
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--primary-soft); }
+
+h1, .h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.2vw, 2.7rem);
+  line-height: 1.12; letter-spacing: -.02em; font-weight: 700;
+  margin: 0 0 10px;
+}
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  line-height: 1.25; letter-spacing: -.01em; font-weight: 700;
+  margin: 0 0 10px;
+}
+h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 700; margin: 0 0 8px; }
+p, li { line-height: 1.72; }
+.sub, .muted, .small.muted { color: var(--muted); }
+.eyebrow, .f8-kicker {
+  color: var(--primary); font-size: .74rem; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+a { color: var(--primary); text-underline-offset: 2px; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 4. Layout: sidebar calma, topbar, conteúdo ---------- */
+.app { background: var(--bg); }
+.side {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+.brand {
+  font-family: var(--font-serif); font-size: 1.9rem; font-weight: 700;
+  letter-spacing: -.03em; color: var(--text);
+}
+.brand span { color: var(--primary); }
+.tag { color: var(--muted); font-size: .85rem; margin-top: 2px; }
+
+.top {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  min-height: 62px;
+}
+#pageTitle {
+  font-family: var(--font-serif); font-size: 1.18rem;
+  font-weight: 700; letter-spacing: -.01em; color: var(--text);
+}
+.main { background: var(--bg); padding-bottom: 32px; }
+.content { max-width: 1140px; margin: 0 auto; padding: 24px; }
+@media (max-width: 980px) {
+  .content { padding: 16px; }
+  .main { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Navegação: sem caixas dentro de caixas. Grupo vira rótulo
+   pequeno; o subtítulo do grupo some (era ruído visual);
+   item ativo ganha barra lateral + fundo suave. */
+.nav { gap: 18px; }
+.f8-nav-group {
+  border: 0; border-radius: 0; background: transparent;
+  box-shadow: none; overflow: visible;
+}
+.f8-group-head {
+  background: transparent !important; border: 0 !important;
+  box-shadow: none !important; transform: none !important;
+  min-height: 32px; padding: 4px 12px; border-radius: 8px;
+  color: var(--faint) !important; text-align: left; width: 100%;
+}
+.f8-group-head:hover { background: var(--surface-2) !important; }
+.f8-group-label {
+  font-size: .72rem; font-weight: 800;
+  letter-spacing: .09em; text-transform: uppercase;
+}
+.f8-group-sub { display: none; }
+.f8-subnav {
+  padding: 2px 0 0; gap: 2px; border-top: 0; background: transparent;
+  display: flex; flex-direction: column;
+}
+.nav button[data-page], .f8-subnav button[data-page], .nav .f8-external {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 42px; padding: 9px 12px; border-radius: 10px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--muted); font-family: var(--font-sans);
+  font-size: .94rem; font-weight: 600; text-align: left;
+  box-shadow: none; position: relative;
+  transition: background-color var(--ease), color var(--ease);
+}
+.nav button[data-page]:hover, .nav .f8-external:hover {
+  background: var(--surface-2); color: var(--text); transform: none;
+}
+.nav button[data-page].active, .f8-subnav button[data-page].active {
+  background: var(--primary-soft); color: var(--text);
+  border-color: transparent;
+}
+.nav button[data-page].active::before {
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px;
+  width: 3px; border-radius: 3px; background: var(--primary);
+}
+.f16-ico {
+  width: 18px; height: 18px; flex: 0 0 18px;
+  stroke: currentColor; fill: none; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.f16-nav-label { flex: 1; min-width: 0; }
+
+/* Bottom nav (mobile) */
+.bottom-nav {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+.bottom-nav button {
+  min-height: 48px; min-width: 44px; gap: 4px; padding: 8px 4px;
+  color: var(--muted); font-size: .68rem; font-weight: 600;
+  border-radius: 10px; transform: none !important;
+  background: transparent; border: 0;
+}
+.bottom-nav button.active { color: var(--primary); background: transparent; }
+
+/* ---------- 5. Botões: um primário, o resto quieto ---------- */
+button, .btn, .f8-primary, .f8-secondary, .f9-btn, .f12-primary {
+  min-height: 44px; padding: 10px 18px; border-radius: 12px;
+  border: 1px solid transparent; font: inherit;
+  font-weight: 650; font-size: .95rem; line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease),
+              color var(--ease), transform var(--ease);
+}
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+button:not(.secondary):not(.ghost):not(.f8-secondary):not(.f8-textlink):not(.f8-choice):not(.f8-goal):not(.f8-group-head):not(.f8-top-btn):not(.f8-info):not(.f9-btn-ghost):not(.f9-btn-secondary):not(.f9-chip):not(.f9-tab):not(.f9-filter):not([data-page]),
+.f8-primary, .f12-primary, .f16-btn-primary {
+  background: var(--primary); color: var(--on-primary);
+  border-color: var(--primary);
+}
+button:not(.secondary):not(.ghost):not(.f8-secondary):not(.f8-textlink):not(.f8-choice):not(.f8-goal):not(.f8-group-head):not(.f8-top-btn):not(.f8-info):not(.f9-btn-ghost):not(.f9-btn-secondary):not(.f9-chip):not(.f9-tab):not(.f9-filter):not([data-page]):hover,
+.f8-primary:hover, .f12-primary:hover {
+  background: var(--primary-hover); border-color: var(--primary-hover);
+}
+button.secondary, .f8-secondary, .f9-btn-secondary, .f16-btn-secondary {
+  background: var(--surface); color: var(--text);
+  border-color: var(--border-2);
+}
+button.secondary:hover, .f8-secondary:hover, .f9-btn-secondary:hover {
+  background: var(--surface-2);
+}
+button.secondary.active, button.secondary[aria-pressed="true"] {
+  background: var(--primary-soft); color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border-2));
+}
+button.ghost, .f8-textlink, .f9-btn-ghost, .f16-btn-ghost {
+  background: transparent; color: var(--muted); border-color: transparent;
+}
+button.ghost:hover, .f8-textlink:hover, .f9-btn-ghost:hover {
+  color: var(--text); background: var(--surface-2);
+}
+
+/* Escolhas do onboarding: cartão clicável calmo, seleção óbvia */
+.f8-choice, .f8-goal {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-2); border-radius: var(--radius);
+  padding: 16px; text-align: left; min-height: 64px;
+}
+.f8-choice:hover, .f8-goal:hover { border-color: var(--primary); background: var(--surface); }
+.f8-choice[aria-pressed="true"], .f8-goal[aria-pressed="true"] {
+  border-color: var(--primary); background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.f8-choice small, .f8-goal small { color: var(--muted); display: block; margin-top: 4px; }
+
+/* ---------- 6. Inputs ---------- */
+input, select, textarea {
+  min-height: 44px; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--border-2); background: var(--surface);
+  color: var(--text); font: inherit;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+input::placeholder { color: var(--faint); }
+
+/* ---------- 7. Cartões e superfícies ---------- */
+.card, .stat-card, .track-card, .project-card, .bug-card,
+.term, .modal, .f8-hero-card, .f16-home-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card { padding: 22px; }
+.card h2, .card h3 { margin-top: 0; }
+
+/* Herói: uma ação principal, sem gradiente gritando */
+.f8-hero-card, .focus-hero {
+  border-top: 4px solid var(--primary);
+  padding: 28px; box-shadow: var(--shadow);
+}
+.f8-hero-card::after { display: none; }
+.f8-primary[data-resume-cta] {
+  min-width: 200px; padding: 14px 24px; font-size: 1.02rem;
+  border-radius: 14px;
+}
+.f7-ring-track { stroke: var(--surface-3); fill: none; stroke-width: 8; }
+.f7-ring-value {
+  stroke: var(--primary); fill: none; stroke-width: 8;
+  stroke-linecap: round;
+}
+
+/* Estatísticas */
+.grid2 { display: grid; gap: 16px; }
+@media (min-width: 700px) { .grid2 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.grid3 { display: grid; gap: 16px; }
+@media (min-width: 900px) { .grid3 { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.grid4 { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 900px) { .grid4 { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+@media (max-width: 420px) { .grid4 { grid-template-columns: 1fr; } }
+
+.stat {
+  font-size: 2rem; font-weight: 800; line-height: 1.1;
+  color: var(--text); font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em; margin-top: 4px;
+}
+.stat .muted.small { font-size: .95rem; font-weight: 600; }
+.card > .muted.small:first-child {
+  display: block; margin-bottom: 6px; font-size: .72rem;
+  font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Cartões de matéria */
+.track-grid { display: grid; gap: 16px; }
+@media (min-width: 760px)  { .track-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1080px) { .track-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.track-card {
+  padding: 20px; border-top: 4px solid var(--track-color, var(--primary));
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+.track-card:hover {
+  transform: translateY(-2px); box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--track-color, var(--primary)) 35%, var(--border));
+}
+.track-card h3 { display: flex; align-items: center; gap: 10px; font-size: 1.12rem; }
+.track-card .f16-track-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex: 0 0 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--track-color, var(--primary)) 12%, transparent);
+  color: var(--track-color, var(--primary));
+  font-weight: 800; font-size: .85rem;
+}
+.track-card .f16-meta {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  margin: 10px 0 12px; color: var(--muted); font-size: .87rem;
+}
+.track-card .f16-meta strong { color: var(--text); }
+.track-card.f16-track-done { border-top-color: var(--success); }
+
+/* ---------- 8. Progresso, pills, chips ---------- */
+.bar, .progress-track {
+  height: 10px; background: var(--surface-3);
+  border-radius: 999px; overflow: hidden;
+}
+.bar > i, .bar > span, .progress-fill {
+  display: block; height: 100%; border-radius: 999px;
+  background: var(--primary); transition: width 240ms ease; min-width: 0;
+}
+.track-card .bar > i, .track-card .bar > span {
+  background: var(--track-color, var(--primary));
+}
+
+.pill, .badge, .chip, .f9-chip, .f16-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 28px; padding: 4px 11px; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; line-height: 1;
+  border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted);
+}
+.pill.good, .pill.success, .badge.good {
+  background: var(--success-soft); color: var(--success); border-color: transparent;
+}
+.pill.warn, .badge.warn {
+  background: var(--warn-soft); color: var(--warn); border-color: transparent;
+}
+.pill.bad, .pill.danger, .badge.bad {
+  background: var(--danger-soft); color: var(--danger); border-color: transparent;
+}
+.pill.info {
+  background: var(--info-soft); color: var(--info); border-color: transparent;
+}
+.f16-chip {
+  background: var(--primary-soft); color: var(--primary); border-color: transparent;
+}
+
+/* ---------- 9. Aula: leitura confortável ---------- */
+#view .card.prose, #view .lesson { max-width: 78ch; }
+#view .card.prose h2, #view .lesson h2 { margin-top: 1.4em; }
+#view .card.prose h2:first-child { margin-top: 0; }
+.callout, .f16-block {
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; margin: 12px 0; background: var(--surface);
+}
+.f16-block.concept   { border-left: 4px solid var(--info); }
+.f16-block.example   { border-left: 4px solid var(--track-c); }
+.f16-block.attention { border-left: 4px solid var(--warn); background: var(--warn-soft); }
+.f16-block.tip       { border-left: 4px solid var(--track-db); }
+.f16-block.exercise  { border-left: 4px solid var(--primary); }
+.f16-learn-box {
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  border-radius: 12px; padding: 16px 18px; margin: 14px 0 18px;
+}
+.f16-summary {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; margin: 20px 0;
+}
+#view .q {
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; margin: 12px 0; background: var(--surface);
+}
+#view .feedback {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: .92rem;
+}
+#view .feedback:empty { display: none; }
+code, pre, .f16-code-pre { font-family: var(--font-mono); }
+.f16-code-wrap {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface-2); overflow: hidden; margin: 12px 0;
+}
+.f16-code-pre { margin: 0; padding: 14px 16px; overflow: auto; font-size: .88rem; line-height: 1.7; }
+
+/* Ciclo FORGE e onboarding */
+.f8-cycle {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 12px 16px; margin: 0 0 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--muted); font-size: .9rem;
+}
+.f8-cycle strong { color: var(--text); }
+.f8-cycle ol { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding-left: 18px; }
+.f8-onboard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.f8-choice-grid { display: grid; gap: 12px; margin: 16px 0; }
+@media (min-width: 760px) { .f8-choice-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.f8-steps-rail { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.f8-step-pill {
+  padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+}
+.f8-step-pill[data-current="true"] {
+  background: var(--primary-soft); color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+/* Toast e modal */
+.toast {
+  background: var(--text); color: var(--bg);
+  border-radius: 12px; padding: 12px 16px; box-shadow: var(--shadow);
+  font-weight: 600;
+}
+.modal-overlay { background: rgba(14, 21, 33, .5); backdrop-filter: blur(3px); }
+
+/* ---------- 10. Movimento e acessibilidade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important; transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.skip-link {
+  background: var(--primary); color: var(--on-primary);
+  padding: 10px 16px; border-radius: 0 0 12px 0; font-weight: 700;
+}
