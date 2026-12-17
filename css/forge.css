@@ -1344,3 +1344,13 @@ html[data-theme="dark"] .track-icon { background: #1B273B !important; }
   .focus-rail { position: static !important; flex-direction: row !important; overflow-x: auto; padding-bottom: 4px; }
   .focus-rail button { min-width: 140px; }
 }
+
+/* Polish v2.12 - review, flashcards, mistakes */
+.flash { border: 1px solid var(--border) !important; background: linear-gradient(180deg, var(--surface), var(--surface-2)) !important; box-shadow: var(--shadow) !important; }
+.flash:hover { border-color: rgba(165,28,48,.25) !important; box-shadow: var(--shadow-lg) !important; transform: translateY(-1px); }
+#flashAnswer { color: var(--text); line-height: 1.7; }
+.review-stat, .mistake-meta { color: var(--muted); }
+#view .grid3 .card .stat, #view .grid .card .stat { color: var(--primary); }
+.pill.ok { background: #ecf7f0 !important; color: #1f6a41 !important; border: 1px solid #cfe6d8 !important; }
+.pill.warn { background: #fff8e8 !important; color: #8a5a00 !important; border: 1px solid #f0dfb8 !important; }
+.pill.info { background: #f6eef0 !important; color: var(--primary) !important; border: 1px solid #ead7db !important; }
