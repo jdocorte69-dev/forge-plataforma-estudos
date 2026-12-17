@@ -1714,3 +1714,22 @@ html[data-theme="dark"] .f13-empty-state-hint { background: #121b2b !important; 
   .f13-item-actions { width: 100%; }
   .f13-item-actions > * { width: 100%; }
 }
+
+/* Polish v2.35 - gamification/plan/form touchups */
+.xp-card, .tmv-card, .pomodoro-card { border-radius: 16px; }
+.xp-card .stat { margin: 6px 0; }
+.tmv-card .check { margin-top: 10px; align-items: flex-start; }
+.pomodoro-card .actions { margin-top: 10px; }
+.plan-form { display: grid; gap: 12px; }
+.plan-form .field { width: 100%; }
+.plan-list { margin: 10px 0 0; padding-left: 20px; }
+.plan-milestones { display: grid; gap: 10px; }
+#view .card > .row:first-child h2 { margin: 0; }
+#view .card > .row:first-child { margin-bottom: 8px; }
+html[data-theme="dark"] .xp-card,
+html[data-theme="dark"] .tmv-card,
+html[data-theme="dark"] .pomodoro-card { background: var(--surface) !important; }
+@media (max-width: 720px) {
+  .plan-form { gap: 10px; }
+  .pomodoro-card .actions > * { flex: 1 1 auto; }
+}
