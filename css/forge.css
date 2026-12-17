@@ -1187,6 +1187,75 @@ html[data-theme="dark"] .track-icon { background: #1B273B !important; }
 #view > .h1 + .sub { margin-bottom: 16px; max-width: 52rem; }
 #view > .actions { margin: 14px 0 18px; }
 
+/* Polish v2.9 - settings/progress + modal/forms */
+#view .grid2 { align-items: stretch; }
+#view .grid2 > .card,
+#view .grid3 > .card,
+#view .grid4 > .card { height: 100%; }
+
+#view .card h2 { margin-bottom: 10px; }
+#view .card h2 + .muted.small { margin-top: -4px; margin-bottom: 14px; display: block; }
+
+#view label.muted.small { display: block; margin-bottom: 6px; font-weight: 600; color: var(--muted); }
+#view input.field,
+#view select.field,
+#view textarea.field {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Make settings action rows breathe */
+#view .card .actions { margin-top: 14px; }
+#view .card .actions label.secondary,
+#view .card .actions .secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Danger action */
+#view button[style*="var(--bad)"],
+#view .danger,
+#view button.danger {
+  background: #B83A4B !important;
+  border-color: #B83A4B !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+#view button[style*="var(--bad)"]:hover,
+#view .danger:hover,
+#view button.danger:hover {
+  background: #9F3140 !important;
+  border-color: #9F3140 !important;
+}
+
+/* Modal polish */
+.modal {
+  border-radius: 16px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.22) !important;
+  background: var(--surface) !important;
+}
+.modal h2, .modal h3 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+.modal .actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.modal .field { margin-top: 8px; }
+
+/* Backdrop */
+#modalOverlay, .modal-overlay {
+  background: rgba(15, 23, 42, .42) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Small muted helper text */
+.small.muted, p.muted.small { line-height: 1.6; }
+
+/* Make long settings cards less cramped on mobile */
+@media (max-width: 640px) {
+  #view .card .actions { flex-direction: column; align-items: stretch; }
+  #view .card .actions > * { width: 100%; }
+  #view .card .actions label.secondary { justify-content: center; }
+}
+
 
 @media (max-width: 720px) {
   .lesson { grid-template-columns: auto 1fr; }
