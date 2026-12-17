@@ -1324,3 +1324,23 @@ html[data-theme="dark"] .track-icon { background: #1B273B !important; }
   .lesson > button, .lesson > .ghost { grid-column: 2; width: 100%; }
   .lesson .grow { grid-column: 2; }
 }
+
+/* Polish v2.11 - focus mode */
+.focus-shell { gap: 16px; }
+.focus-head .pill { background: var(--surface-2) !important; border: 1px solid var(--border) !important; color: var(--muted) !important; }
+.focus-timer { border-radius: 16px !important; }
+.focus-time { font-family: var(--font-serif); letter-spacing: -0.02em; }
+.focus-bar { height: 8px !important; }
+.focus-rail button { border-radius: 10px !important; }
+.focus-rail button.active { box-shadow: inset 3px 0 0 var(--primary) !important; }
+.focus-step { border-radius: 16px !important; }
+.focus-step .lead { max-width: 48rem; }
+.focus-visual, .focus-deep, .focus-summary-item { border-radius: 14px !important; }
+.focus-formula { font-size: 1.5rem !important; }
+.flash { border-radius: 16px !important; }
+
+@media (max-width: 900px) {
+  .focus-main { grid-template-columns: 1fr !important; }
+  .focus-rail { position: static !important; flex-direction: row !important; overflow-x: auto; padding-bottom: 4px; }
+  .focus-rail button { min-width: 140px; }
+}
