@@ -1473,3 +1473,28 @@ html[data-theme="dark"] .modal-backdrop { background: rgba(6,10,18,.62) !importa
 html[data-theme="dark"] .resource-link:hover,
 html[data-theme="dark"] .linklike:hover { color: #ffb0bd !important; }
 html[data-theme="dark"] .tabs button.active { box-shadow: inset 0 0 0 1px rgba(165,28,48,.35); }
+
+/* Polish v2.23 - study page */
+.study-privacy { border-radius: 14px; }
+.study-panel .card { border-radius: 16px; }
+.study-step { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); margin-bottom: 10px; overflow: hidden; }
+.study-step-head { padding: 12px 14px; gap: 10px; }
+.study-step-body { padding: 0 14px 14px; }
+.study-quote { border-left: 3px solid var(--primary); padding: 10px 12px; background: var(--surface-2); border-radius: 0 10px 10px 0; margin: 10px 0; }
+.study-provenance { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; margin: 10px 0; }
+.study-question { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface); }
+.study-answer { margin-top: 10px; }
+html[data-theme="dark"] .study-quote,
+html[data-theme="dark"] .study-provenance { background: #121b2b !important; border-color: #2a3a55 !important; }
+@media (max-width: 720px) {
+  .study-step-head { flex-wrap: wrap; }
+  .study-provenance { align-items: flex-start; }
+}
+
+/* Polish v2.24 - settings/danger/misc */
+button[style*="var(--bad)"] { border: 1px solid transparent !important; box-shadow: none !important; }
+button[style*="var(--bad)"]:hover { filter: brightness(.96); }
+#view .grid2 .card p { margin: 6px 0; }
+#view .grid2 .card p b { font-variant-numeric: tabular-nums; }
+.study-panel .actions { margin-top: 12px; }
+.study-panel .field { margin-top: 6px; }
