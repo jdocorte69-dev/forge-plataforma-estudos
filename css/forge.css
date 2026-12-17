@@ -1520,3 +1520,49 @@ html[data-theme="dark"] .bar { background: #22314a !important; }
   .modal { padding: 18px !important; }
   #view .grid2, #view .grid3 { gap: 12px; }
 }
+
+/* Polish v2.26 - code/callout/blockquote/table dark+light */
+#view .code, #view pre {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+#view .code { padding: 14px 16px; overflow-x: auto; }
+#view blockquote {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 12px 12px 0;
+  color: var(--text);
+}
+#view kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .85em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+#view table { width: 100%; border-collapse: collapse; }
+#view th, #view td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+#view th { font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+#view tr:hover td { background: color-mix(in srgb, var(--primary) 3%, transparent); }
+.callout { border-radius: 14px; }
+html[data-theme="dark"] #view .code,
+html[data-theme="dark"] #view pre {
+  background: #0f1828 !important;
+  border-color: #2a3a55 !important;
+  color: #dce8fb !important;
+}
+html[data-theme="dark"] #view blockquote {
+  background: #121b2b !important;
+  border-left-color: #d04a5e !important;
+}
+html[data-theme="dark"] #view kbd {
+  background: #182235 !important;
+  border-color: #2a3a55 !important;
+  color: #e7edf7 !important;
+}
+html[data-theme="dark"] #view th,
+html[data-theme="dark"] #view td { border-bottom-color: #2a3a55 !important; }
+html[data-theme="dark"] .callout { background: rgba(165,28,48,.08); border-color: rgba(165,28,48,.22); }
