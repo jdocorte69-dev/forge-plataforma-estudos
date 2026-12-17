@@ -207,16 +207,35 @@ function render() {
     dashboard: "Painel geral",
     tracks: "Trilhas e aulas",
     lesson: "Aula",
-    "deep-lesson": "Aula · Universo Narrado",
+    "deep-lesson": "Aula do Universo Narrado",
     focus: "Modo foco",
     plan: "Meu plano de formação",
-    lab: "Laboratórios · Física, Química e Big-O",
+    lab: "Laboratórios — Física, Química e Big-O",
     whiteboard: "Quadro branco vetorial",
     projects10: "Portfólio FORGE 10",
     mastery10: "Domínio N0–N8",
-    "master-exam": "Simulado Master · 50 questões",
-    /* FORGE 12.0 — especificação pedagógica navegável dentro do app. */
-    spec: "Método FORGE · N0–N8"
+    "master-exam": "Simulado Master — 50 questões",
+    spec: "Método FORGE — N0–N8",
+    choose: "Escolher minha aula",
+    adaptive: "Aprendizado adaptativo",
+    study: "Aprenda a estudar",
+    review: "Revisão espaçada",
+    mistakes: "Caderno de erros",
+    feynman: "Técnica Feynman",
+    domain: "Mapa de domínio",
+    library: "Biblioteca",
+    book: "Livro",
+    reader: "Leitor",
+    questions: "Questões do livro",
+    studio: "Sala unificada",
+    summaries: "Resumos",
+    stellar: "Stellar IDE",
+    tools: "Ferramentas",
+    diagnostic: "Diagnóstico",
+    "book-summary": "Resumo do livro",
+    "linear-math": "Matemática linear",
+    openclaw: "OpenClaw",
+    settings: "Progresso e backup"
   };
 
   const pageTitle = document.getElementById("pageTitle");
@@ -243,7 +262,7 @@ function render() {
     lesson: renderLesson,
     "deep-lesson": v => {
       if (typeof Forge8UI !== "undefined") Forge8UI.mountLesson(v);
-      else v.innerHTML = '<p class="muted">Aula indisponível.</p>';
+      else v.innerHTML = '<p class="muted">Aula indisponível no momento.</p>';
     },
     focus: v => { if (typeof Focus !== "undefined") Focus.renderPage(v); },
     plan: v => { if (typeof Plan !== "undefined") Plan.renderPage(v); },
@@ -253,19 +272,13 @@ function render() {
     feynman: feynmanPage,
     study: v => { if (typeof StudyPage !== "undefined") StudyPage.renderPage(v); else v.innerHTML = '<p class="muted">Módulo de estudo guiado indisponível.</p>'; },
     domain: v => { v.innerHTML = `<div class="eyebrow">Avaliação por evidência</div><h1 class="h1">Mapa de domínio</h1><p class="sub">Domínio não é XP: cada selo 8/10 exige explicação, exercícios, aplicação, laboratório e revisão posterior.</p>` + (typeof Mastery !== "undefined" ? Mastery.panelHTML() : '<p class="muted">Módulo de domínio indisponível.</p>'); },
-    // FORGE 8.0 — uma única rota com quatro abas; as rotas legadas continuam
-    // disponíveis para compatibilidade e para os atalhos já existentes.
-    library: v => { if (typeof Forge8UI !== "undefined") Forge8UI.renderLibrary(v); else libraryPage(v); },
-    richlib: v => { if (typeof LibraryRich !== "undefined") v.innerHTML = LibraryRich.pageHTML(); },
-    books: v => { if (typeof BooksPage !== "undefined") BooksPage.renderPage(v); },
-    summaries: v => { if (typeof SummariesPage !== "undefined") SummariesPage.renderPage(v); else v.innerHTML = '<p class="muted">Resumos indisponíveis.</p>'; },
-    // FORGE 9.0 — OMEGA / AssaadFlix: catálogo, resumões, trilhas e academia.
-    flix: v => { if (typeof Forge9UI !== "undefined") Forge9UI.renderCatalog(v); else v.innerHTML = '<p class="muted">Catálogo indisponível.</p>'; },
-    "book-summary": v => {
-      if (typeof Forge9UI === "undefined") { v.innerHTML = '<p class="muted">Resumo indisponível.</p>'; return; }
-      const book = typeof Forge9UI.currentBook === "function" ? Forge9UI.currentBook() : null;
-      if (!book) { goToPage("flix"); return; }
-      Forge9UI.renderBook(v, book.id);
+    choose: v => {
+      if (typeof ChooseLesson !== "undefined" && typeof ChooseLesson.render === "function") ChooseLesson.render(v);
+      else v.innerHTML = '<p class="muted">Módulo "Escolher minha aula" indisponível. Recarregue a página.</p>';
+    },
+    adaptive: v => {
+      if (typeof AdaptiveTutorUI !== "undefined" && typeof AdaptiveTutorUI.renderPage === "function") AdaptiveTutorUI.renderPage(v);
+      else v.innerHTML = '<p class="muted">Módulo de aprendizado adaptativo indisponível. Recarregue a página.</p>';
     },
     mental: v => { if (typeof MentalGym !== "undefined") MentalGym.renderPage(v); else v.innerHTML = '<p class="muted">Academia mental indisponível.</p>'; },
     trilha13: v => { if (typeof Forge9UI !== "undefined") Forge9UI.renderTrilha(v, "13"); else v.innerHTML = '<p class="muted">Trilha 13 indisponível.</p>'; },
@@ -287,6 +300,7 @@ function render() {
     book: v => { if (typeof BookReader !== "undefined") BookReader.renderDetail(v); else v.innerHTML = '<p class="muted">Biblioteca indisponível.</p>'; },
     reader: v => { if (typeof BookReader !== "undefined") BookReader.renderReader(v); else v.innerHTML = '<p class="muted">Leitor indisponível.</p>'; },
     questions: v => { if (typeof BookReader !== "undefined") BookReader.renderQuestions(v); else v.innerHTML = '<p class="muted">Questões indisponíveis.</p>'; },
+    summaries: v => { if (typeof SummariesPage !== "undefined") SummariesPage.renderPage(v); else v.innerHTML = '<p class="muted">Resumos indisponíveis.</p>'; },
     glossary: v => { if (typeof Glossary !== "undefined") v.innerHTML = Glossary.pageHTML(); },
     catalog: v => { if (typeof LabCatalog !== "undefined") v.innerHTML = LabCatalog.pageHTML(); },
     projects: projectsPage,
@@ -1871,6 +1885,7 @@ const DEFERRED_SCRIPTS = [
   "js/data-db.js",
   "js/data-labs-a.js",
   "js/data-labs-b.js",
+  "js/data-labs-cyber.js",
   "js/data-library-extra.js",
   "js/data-linux-advanced.js",
   "js/data-security-systems.js",
@@ -1880,6 +1895,7 @@ const DEFERRED_SCRIPTS = [
   "js/sim-logic.js",
   "js/sim-cpu.js",
   "js/sim-ai.js",
+  "js/sim-cyber.js",
   /* FORGE 4.0 — widgets e novos simuladores (fora do caminho crítico). */
   "js/dashboard-widgets.js",
   "js/sim-oral.js",
@@ -1896,6 +1912,7 @@ const DEFERRED_SCRIPTS = [
   "js/mastery-engine.js",
   "js/knowledge-graph.js",
   "js/adaptive-tutor.js",
+  "js/choose-lesson.js",
   "js/whiteboard.js",
   "js/forge10-ui.js",
   /* Treinamento Master (módulos A/B/C + 50 questões). */
