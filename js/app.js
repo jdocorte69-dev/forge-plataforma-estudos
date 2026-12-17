@@ -212,36 +212,6 @@ function render() {
     plan: "Meu plano de formação",
     lab: "Laboratórios",
     review: "Revisão espaçada",
-    mistakes: "Caderno de erros",
-    feynman: "Técnica Feynman",
-    study: "Aprenda a estudar",
-    domain: "Mapa de domínio",
-    library: "Biblioteca",
-    richlib: "Biblioteca rica",
-    books: "Livros em PDF",
-    summaries: "Livros & Resumos",
-    flix: "AssaadFlix · Biblioteca",
-    "book-summary": "Resumo · Síntese Feynman",
-    mental: "Academia de Cálculo Mental",
-    trilha13: "Trilha 13 · Cálculo Mental",
-    trilha14: "Trilha 14 · Letras, Filosofia e Fé",
-    porque: "O Porquê de Tudo",
-    protocol: "Protocolo de estudo",
-    stellar: "Mapa estelar",
-    tools: "Ferramentas vivas",
-    oral: "Prova oral",
-    bugs: "Caça-bugs",
-    crypto: "Laboratório crypto",
-    book: "Biblioteca · Detalhe do livro",
-    reader: "Leitor PDF interno",
-    questions: "Questões do livro",
-    glossary: "Glossário",
-    catalog: "Catálogo de laboratórios",
-    projects: "Projetos integradores",
-    settings: "Progresso e backup",
-    /* FORGE 10.0 — oito áreas aditivas. */
-    graph: "Grafo de conhecimento",
-    studio: "Sala de estudo unificada",
     labs10: "Laboratórios · Física, Química e Big-O",
     whiteboard: "Quadro branco vetorial",
     projects10: "Portfólio FORGE 10",
@@ -718,11 +688,11 @@ function renderLesson() {
   v.innerHTML = `
 <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
   <button class="ghost" onclick="page='tracks';render()">← Voltar às trilhas</button>
-  <button onclick="Focus.open('${l.id}','lesson')">◉ Estudar no modo foco</button>
+  <button onclick="Focus.open('${l.id}','lesson')">▶ Estudar no modo foco</button>
 </div>
 <div class="eyebrow" style="margin-top:20px">${CURRICULUM[l.track].name} · ${l.moduleName}</div>
 <h1 class="h1">${l.title}</h1>
-<p><span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Dominada com Evidência" : declared ? "Declarada · falta evidência" : "Em estudo"}</span></p>
+<p><span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Dominada com Evidência" : "Em estudo"}</span></p>
 <div class="grid2">
   <div class="card"><b>Objetivo</b><p>${l.objective}</p></div>
   <div class="card"><b>Pré-requisitos</b><p>${l.prereq}</p></div>
@@ -759,7 +729,7 @@ ${l.genesis ? `
   <div id="exerciseList">
     ${shuffled.map((sq, i) => `
       <div class="q" id="q-${i}">
-        <p><span class="pill">${i < 3 ? "Nível 1 · Fundamentos" : i < 7 ? "Nível 2 · Aplicação" : "Nível 3 · Desafio"}</span> ${i + 1}. ${sq.question}</p>
+        <p><span class="pill">${i < 3 ? "Nível 1 — Fundamentos" : i < 7 ? "Nível 2 — Aplicação" : "Nível 3 — Desafio"}</span> ${i + 1}. ${sq.question}</p>
         <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
           ${sq.options.map((a, j) => `<label class="check"><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}
         </div>
@@ -829,7 +799,7 @@ function gradeLesson() {
     <div class="callout"><b>Resultado: ${score}/10</b><p>${score >= 8 ? "Bom domínio inicial. Explique o raciocínio sem consultar o texto." : "Revise os conceitos e tente novamente."}</p>
     <p class="small muted">Melhor resultado nesta aula: ${rec.best}/10 · ${rec.attempts} ${rec.attempts === 1 ? "tentativa" : "tentativas"} registrada${rec.attempts === 1 ? "" : "s"}.</p></div>`;
   Storage.save();
-  const alreadyAwarded = (s.xpLog || []).some(x => String(x.reason).startsWith("Exercícios") || String(x.reason).includes(`sem consulta em ${l.id}`));
+  const alreadyAwarded = (s.xpLog || []).some(x => String(x.reason).startsWith("Exercícios") && String(x.reason).includes(l.id));
   if (score >= 8 && !alreadyAwarded) {
     const result = Storage.awardXP(40, `Exercícios ${score}/10 sem consulta em ${l.id}`);
     toast(result.leveledUp ? `+40 XP · Nível ${result.level} alcançado.` : "+40 XP por domínio ≥ 80%.");
@@ -856,8 +826,8 @@ function completeLesson(id) {
     const best = Number((s.assessments[id] || {}).best) || 0;
     const explanation = String(s.feynman[id] || "").trim();
     const missing = [];
-    if (best < 8) missing.push(`nota ≥ 8/10 (melhor atual: ${best}/10)`);
-    if (explanation.length < 30) missing.push(`síntese Feynman de ≥ 30 caracteres (atual: ${explanation.length})`);
+    if (best < 8) missing.push(`nota >= 8/10 (melhor atual: ${best}/10)`);
+    if (explanation.length < 30) missing.push(`síntese Feynman de >= 30 caracteres (atual: ${explanation.length})`);
 
     if (missing.length) {
       // XP de esforço é preservado; o selo de domínio depende de evidência.
@@ -1493,7 +1463,7 @@ function mistakesPage(v) {
     counts[m.category || ""] = (counts[m.category || ""] || 0) + 1;
     if (!m.corrected && m.nextReview && m.nextReview <= today) due++;
   });
-  const labels = { "": "Sem classificar", E1: "E1 Base", E2: "E2 Conceito", E3: "E3 Execução", E4: "E4 Atenção/TDAH" };
+  const labels = { "": "Sem classificar", E1: "E1 Base", E2: "E2 Conceito", E3: "E3 Execução/TDAH" };
 
   v.innerHTML = `
 <div class="eyebrow">Aprender com o erro</div>
