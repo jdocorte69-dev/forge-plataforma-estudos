@@ -1408,3 +1408,19 @@ html[data-theme="dark"] .track-icon { background: #1B273B !important; }
 #view .card > .actions:last-child { margin-top: 14px; }
 #view code { padding: 2px 6px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
 #view pre code { padding: 0; border: 0; background: transparent; }
+
+/* Polish v2.18 - small utilities */
+button.linklike { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+button.linklike:hover { text-decoration: underline; }
+#view .card > .callout:last-child { margin-bottom: 0; }
+#view .card .row + .flash { margin-top: 10px; }
+
+/* Polish v2.19 - settings/labs/mobile */
+#view .grid2 .card label.muted.small { display:block; margin-bottom: 6px; }
+#view .tabs button { white-space: nowrap; }
+@media (max-width: 720px) {
+  #view .tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  #view .tabs button { flex: 0 0 auto; }
+  .termline { flex-direction: column; align-items: stretch; }
+  .termline span { font-size: .82rem; }
+}
