@@ -1733,3 +1733,25 @@ html[data-theme="dark"] .pomodoro-card { background: var(--surface) !important; 
   .plan-form { gap: 10px; }
   .pomodoro-card .actions > * { flex: 1 1 auto; }
 }
+
+/* Polish v2.36 - choose-lesson buttons + table overflow safety */
+.f13-hero { border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+.f13-btn-primary { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+.f13-btn-primary:hover { filter: brightness(.96); }
+.f13-btn-secondary, .f13-btn-ghost { border-radius: 10px; }
+.f13-rec-card, .f13-mini, .f13-stat { border-radius: 14px; }
+#view table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#view table thead, #view table tbody, #view table tr { width: 100%; }
+#view .card pre { max-width: 100%; overflow-x: auto; }
+#view .callout strong { color: inherit; }
+html[data-theme="dark"] .f13-hero,
+html[data-theme="dark"] .f13-rec-card,
+html[data-theme="dark"] .f13-mini,
+html[data-theme="dark"] .f13-stat { background: #141d2d !important; border-color: #2a3a55 !important; }
+html[data-theme="dark"] .f13-btn-secondary,
+html[data-theme="dark"] .f13-btn-ghost { background: #182235 !important; color: #e7edf7 !important; border-color: #344765 !important; }
+@media (max-width: 720px) {
+  .f13-hero { padding: 18px; }
+  .f13-actions { flex-direction: column; align-items: stretch; }
+  .f13-actions > * { width: 100%; }
+}
