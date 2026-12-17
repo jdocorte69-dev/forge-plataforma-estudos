@@ -98,7 +98,7 @@
       var st = document.createElement("div");
       st.className = "card f16-start-here";
       st.style.marginTop = "16px";
-      st.innerHTML = '<h2>Comece por aqui</h2><p class="muted">Caminho simples para ganhar ritmo:</p><ol style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><strong>Escolha uma trilha</strong> (Matemática ou Linux são bons pontos de partida).</li><li><strong>Faça 1 aula curta</strong> e marque como concluída.</li><li><strong>Revise amanhã</strong> — a revisão automática cuida do momento certo.</li></ol><div class="actions" style="margin-top:14px"><button type="button" onclick="ForgeNav.go(\'choose\')">Escolher minha aula</button><button type="button" class="secondary" onclick="ForgeNav.go(\'tracks\')">Ver trilhas</button></div>';
+      st.innerHTML = '<h2>Comece por aqui</h2><p class="muted">Caminho simples para ganhar ritmo:</p><ol style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><strong>Escolha uma trilha</strong> (Matemática ou Linux são bons pontos de partida).</li><li><strong>Faça 1 aula curta</strong> e marque como concluída.</li><li><strong>Revise amanhã</strong> - a revisão automática cuida do momento certo.</li></ol><div class="actions" style="margin-top:14px"><button type="button" onclick="ForgeNav.go(\'choose\')">Escolher minha aula</button><button type="button" class="secondary" onclick="ForgeNav.go(\'tracks\')">Ver trilhas</button></div>';
       g.parentNode.insertBefore(st, g.nextSibling);
     } else if (doneN > 0 && startHere) {
       startHere.style.display = 'none';
