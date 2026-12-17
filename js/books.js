@@ -63,7 +63,7 @@
   ${book.original && book.original !== book.title ? `<p class="muted small">Original: ${esc(book.original)}</p>` : ""}
   <p class="small">${esc(book.note || "")}</p>
   <p class="muted small">${esc(book.author)} · ${esc(book.level)}</p>
-  <p class="small book-card-status" data-book-id="${esc(id)}"><span class="muted">Situação: consultando biblioteca local…</span></p>
+  <p class="small book-card-status" data-book-id="${esc(id)}"><span class="muted">Situação: consultando biblioteca local.</span></p>
   <div class="actions">
     <button type="button" onclick="BookUI.open('${esc(id)}')" aria-label="Abrir detalhes e biblioteca interna de ${esc(book.title)}">Abrir na biblioteca FORGE →</button>
     <button type="button" class="secondary study-book-btn" onclick="Study.startFromBook(${Number(index) || 0})" aria-label="Iniciar sessão de estudo guiado de ${esc(book.title)}">Estudar com o tutor</button>
@@ -115,7 +115,7 @@
 <div class="eyebrow">Fontes legais e gratuitas</div>
 <h1 class="h1">Livros em PDF</h1>
 <p class="sub">Obras de domínio público ou com licença aberta, linkadas diretamente à fonte oficial: OpenStax, TLDP, IETF e documentação dos projetos. Regra anti-paralisia: escolha <b>um</b> livro principal por trilha e estude com as aulas e laboratórios do Forge.</p>
-<p class="callout small">Abra um livro para baixar/importar o PDF, ler no leitor interno e gerar questões com origem rastreável. A fonte oficial aparece apenas como referência legítima; links externos não substituem o estudo dentro do FORGE.</p>
+<p class="callout small">Abra um livro para baixar/importar o PDF, ler não substituem o estudo dentro do FORGE.</p>
 <label class="field" style="display:block;margin-bottom:12px">
   <span class="small">Buscar por título, autor, área ou licença</span>
   <input id="booksSearch" class="field" type="search" placeholder="Ex.: cálculo, HTTP, PostgreSQL..." autocomplete="off"
