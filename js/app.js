@@ -960,16 +960,16 @@ function labPage(v) {
 <h1 class="h1">Laboratórios</h1>
 <p class="sub">Ambientes didáticos locais. O terminal é uma simulação segura; o código C pode ser compilado no seu Linux real.</p>
 <div class="tabs">
-  <button class="${labTab === "linux" ? "active" : ""}" onclick="labTab='linux';render()">🐧 Linux</button>
-  <button class="${labTab === "c" ? "active" : ""}" onclick="labTab='c';render()">Ｃ C</button>
-  <button class="${labTab === "math" ? "active" : ""}" onclick="labTab='math';render()">∑ Matemática</button>
-  <button class="${labTab === "eng" ? "active" : ""}" onclick="labTab='eng';render()">⚙ Engenharia</button>
-  <button class="${labTab === "net" ? "active" : ""}" onclick="labTab='net';render()">🌐 Redes</button>
-  <button class="${labTab === "db" ? "active" : ""}" onclick="labTab='db';render()">🗄️ Banco de dados</button>
-   <button class="${labTab === "logic" ? "active" : ""}" onclick="labTab='logic';render()">🏗️ Lógica (T10)</button>
-   <button class="${labTab === "cpu" ? "active" : ""}" onclick="labTab='cpu';render()">⚙️ CPU (T11)</button>
-   <button class="${labTab === "ai" ? "active" : ""}" onclick="labTab='ai';render()">🧠 IA (T12)</button>
-  <button class="${labTab === "cat" ? "active" : ""}" onclick="labTab='cat';render()">📚 Catálogo (${typeof LabCatalog !== "undefined" ? LabCatalog.stats().total : 0})</button>
+  <button class="${labTab === "linux" ? "active" : ""}" onclick="labTab='linux';render()">Linux</button>
+  <button class="${labTab === "c" ? "active" : ""}" onclick="labTab='c';render()">C</button>
+  <button class="${labTab === "math" ? "active" : ""}" onclick="labTab='math';render()">Matemática</button>
+  <button class="${labTab === "eng" ? "active" : ""}" onclick="labTab='eng';render()">Engenharia</button>
+  <button class="${labTab === "net" ? "active" : ""}" onclick="labTab='net';render()">Redes</button>
+  <button class="${labTab === "db" ? "active" : ""}" onclick="labTab='db';render()">Banco de dados</button>
+   <button class="${labTab === "logic" ? "active" : ""}" onclick="labTab='logic';render()">Lógica (T10)</button>
+   <button class="${labTab === "cpu" ? "active" : ""}" onclick="labTab='cpu';render()">CPU (T11)</button>
+   <button class="${labTab === "ai" ? "active" : ""}" onclick="labTab='ai';render()">IA (T12)</button>
+  <button class="${labTab === "cat" ? "active" : ""}" onclick="labTab='cat';render()">Catálogo (${typeof LabCatalog !== "undefined" ? LabCatalog.stats().total : 0})</button>
 </div>
 <div id="logicSimRoot"></div><div id="cpuSimRoot"></div><div id="aiSimRoot"></div>
 ${labTab === "cat" && typeof LabCatalog !== "undefined" ? LabCatalog.pageHTML()
