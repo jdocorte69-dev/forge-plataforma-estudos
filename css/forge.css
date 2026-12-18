@@ -1816,3 +1816,83 @@ html[data-theme="dark"] .f16-home-card { background: #141d2d !important; border-
   .f8-actions { flex-direction: column; align-items: stretch; }
   .f8-actions > * { width: 100%; }
 }
+
+
+/* ===== Fase 3: Trilhas + Aula (leitura confort�vel, passos, feedback) ===== */
+.tracks-actions { align-items: stretch; }
+.tracks-actions .field { flex: 1 1 260px; min-width: 0; }
+.tracks-list { display: flex; flex-direction: column; gap: 14px; }
+.track-card { padding: 0; overflow: hidden; }
+.track-summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 18px 20px; cursor: pointer; min-height: 56px; }
+.track-summary::-webkit-details-marker { display: none; }
+.track-summary-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.track-summary-title { font-size: 1.1rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.track-summary-meta { color: var(--muted); font-size: .92rem; }
+.track-summary-meta strong { color: var(--text); }
+.track-summary-chevron { color: var(--muted); font-size: 1rem; transition: transform .18s ease; margin-left: auto; }
+.track-card[open] .track-summary-chevron { transform: rotate(180deg); }
+.track-body { padding: 0 20px 20px; border-top: 1px solid var(--border); }
+.track-bar { margin: 14px 0 6px; }
+.track-module-title { margin: 18px 0 10px; font-size: .95rem; }
+.track-lessons { display: flex; flex-direction: column; gap: 10px; }
+
+.lesson { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.lesson:hover { background: var(--surface-2); }
+.lesson.locked { opacity: .82; }
+.lesson.is-done { border-color: color-mix(in srgb, var(--success) 28%, var(--border)); }
+.lesson .icon { width: 28px; height: 28px; flex: 0 0 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: .9rem; margin-top: 2px; }
+.lesson.is-done .icon { background: var(--success-soft); color: var(--success); }
+.lesson .grow { min-width: 0; flex: 1; }
+.lesson-title { margin: 0; font-size: 1rem; line-height: 1.4; color: var(--text); }
+.lesson-num { color: var(--muted); font-weight: 600; margin-right: 4px; }
+.lesson-objective { margin: 6px 0 8px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+.lesson-status { margin-top: 2px; }
+.lesson-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; justify-content: flex-end; margin-left: auto; }
+.lesson-actions button { min-height: 44px; }
+
+/* Aula: passos */
+.lesson-steps { padding: 18px 20px; }
+.lesson-steps-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.lesson-steps-title { margin: 4px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.lesson-steps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.lesson-step-link { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); text-decoration: none; font-size: .9rem; line-height: 1.35; }
+.lesson-step-link:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); background: var(--surface); }
+.lesson-step-num { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); font-size: .78rem; font-weight: 800; }
+.lesson-step-label { min-width: 0; }
+.lesson-step-kicker { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--primary); }
+.genesis-step { scroll-margin-top: 90px; padding-top: 4px; }
+#lesson-step-exercises, #lesson-step-feynman, #lesson-complete-card { scroll-margin-top: 90px; }
+
+/* Leitura confort�vel na aula */
+#view[data-page="lesson"] .card.prose { max-width: 74ch; }
+#view[data-page="lesson"] .card.prose p,
+#view[data-page="lesson"] .card.prose li { line-height: 1.75; font-size: 1rem; }
+#view[data-page="lesson"] .card.prose h2 { margin-top: 0; margin-bottom: 10px; line-height: 1.3; }
+#view[data-page="lesson"] .card.prose .genesis-step + .genesis-step { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+
+/* Feedback de conclus�o */
+.lesson-complete-feedback { min-height: 1.2em; margin: 10px 0 4px; padding: 0; border-radius: 10px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.lesson-complete-feedback:empty { display: none; }
+.lesson-complete-feedback.is-done { display: block; padding: 12px 14px; background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
+.lesson-complete-feedback.is-warn { display: block; padding: 12px 14px; background: var(--warn-soft); color: #92400e; border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
+html[data-theme="dark"] .lesson-complete-feedback.is-warn { color: #fcd34d; }
+.lesson-complete-card .actions { margin-top: 12px; }
+
+@media (max-width: 760px) {
+  .track-summary { padding: 16px; }
+  .track-body { padding: 0 16px 16px; }
+  .lesson { flex-direction: column; align-items: stretch; }
+  .lesson .icon { margin-top: 0; }
+  .lesson-actions { justify-content: stretch; margin-left: 0; }
+  .lesson-actions button { flex: 1 1 140px; }
+  .lesson-steps-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .tracks-actions { flex-direction: column; align-items: stretch; }
+  .tracks-actions .field, .tracks-actions button { width: 100%; }
+  .lesson-actions { flex-direction: column; }
+  .lesson-actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track-summary-chevron { transition: none; }
+}

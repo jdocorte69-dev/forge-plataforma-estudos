@@ -610,44 +610,64 @@ function openTrack(k) {
 
 function tracksPage(v) {
   const s = Storage.get();
+  const doneSet = new Set(Array.isArray(s.done) ? s.done : []);
   v.innerHTML = `
-<div class="eyebrow">Currículo progressivo</div>
+<div class="eyebrow">Curr�culo progressivo</div>
 <h1 class="h1">Trilhas e aulas</h1>
-<p class="sub">Aulas numeradas em sequência. A próxima aula fica disponível ao concluir a anterior; você também pode tentar uma prova para avançar.</p>
-<div class="actions">
-  <label class="sr-only" for="lessonSearch">Buscar aula, assunto ou matéria</label>
-  <input class="field" id="lessonSearch" placeholder="Buscar aula, assunto ou matéria..." oninput="filterLessons(this.value)">
+<p class="sub">Escolha uma trilha e d� o pr�ximo passo. A pr�xima aula fica dispon�vel ao concluir a anterior.</p>
+<div class="actions tracks-actions">
+  <label class="sr-only" for="lessonSearch">Buscar aula, assunto ou mat�ria</label>
+  <input class="field" id="lessonSearch" placeholder="Buscar aula, assunto ou mat�ria..." oninput="filterLessons(this.value)">
   <button onclick="cumulativeExam()">Prova cumulativa</button>
   <button class="secondary" onclick="Features.openTrackExam()">Prova por disciplina</button>
 </div>
-<div id="lessonList">
-  ${Object.entries(CURRICULUM).map(([k, t]) => `
-    <div class="section track-card" id="track-${k}" data-track="${k}">
-      <div class="row"><span class="track-icon" aria-hidden="true">${t.icon}</span><h2>${t.name}</h2><span class="pill">${trackProgress(k)}% concluído</span></div>
-      <div class="bar"><i style="width:${trackProgress(k)}%"></i></div>
-      ${t.modules.map((m, mi) => `
-        <h3 class="muted">${mi + 1}. ${m.name}</h3>
-        ${m.lessons.map((l, li) => {
-          const id = `${k}-${mi}-${li}`;
-          const idx = lessons.findIndex(x => x.id === id);
-          const prevDone = idx === 0 || lessons[idx - 1].track !== k || s.done.includes(lessons[idx - 1].id);
-          const done = s.done.includes(id);
-          return `
-          <div class="lesson ${!prevDone && !done ? "locked" : ""}" data-search="${(t.name + " " + m.name + " " + l.title).toLowerCase()}">
-            <div class="icon">${done ? "✓" : prevDone ? "○" : "•"}</div>
-            <div class="grow">
-              <h3>${idx + 1}. ${l.title}</h3>
-              <p>${l.objective}</p>
-              <span class="pill">${done ? "Concluída" : prevDone ? "Disponível" : "Bloqueada"}</span>
-            </div>
-            <button ${!prevDone && !done ? "disabled" : ""} onclick="openLesson('${id}')">${done ? "Revisar" : "Estudar"}</button>
-            <button class="secondary" ${!prevDone && !done ? "disabled" : ""} onclick="Focus.open('${id}','tracks')">Foco</button>
-            ${!prevDone && !done ? `<button class="ghost" onclick="proofUnlock('${id}')">Pular com prova</button>` : ""}
-          </div>`;
-        }).join("")}
-      `).join("")}
-    </div>
-  `).join("")}
+<div id="lessonList" class="tracks-list">
+  ${Object.entries(CURRICULUM).map(([k, t]) => {
+    const trackLessons = lessons.filter(x => x.track === k);
+    const doneCount = trackLessons.filter(x => doneSet.has(x.id)).length;
+    const pct = trackProgress(k);
+    return `
+    <details class="section track-card" id="track-${k}" data-track="${k}" ${pct > 0 && pct < 100 ? "open" : ""}>
+      <summary class="track-summary">
+        <span class="track-icon" aria-hidden="true">${t.icon || "??"}</span>
+        <span class="track-summary-main">
+          <span class="track-summary-title">${t.name}</span>
+          <span class="track-summary-meta"><strong>${pct}%</strong> conclu�do � ${doneCount}/${trackLessons.length} aulas</span>
+        </span>
+        <span class="track-summary-chevron" aria-hidden="true">?</span>
+      </summary>
+      <div class="track-body">
+        <div class="bar track-bar" role="progressbar" aria-label="Progresso da trilha ${escHtml(t.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+        ${t.modules.map((m, mi) => `
+          <h3 class="muted track-module-title">${mi + 1}. ${m.name}</h3>
+          <div class="track-lessons">
+          ${m.lessons.map((l, li) => {
+            const id = `${k}-${mi}-${li}`;
+            const idx = lessons.findIndex(x => x.id === id);
+            const prevDone = idx === 0 || lessons[idx - 1].track !== k || doneSet.has(lessons[idx - 1].id);
+            const done = doneSet.has(id);
+            const locked = !prevDone && !done;
+            const status = done ? "Conclu�da" : (locked ? "Bloqueada" : "Dispon�vel");
+            return `
+            <article class="lesson ${locked ? "locked" : ""} ${done ? "is-done" : ""}" data-search="${(t.name + " " + m.name + " " + l.title).toLowerCase()}">
+              <div class="icon" aria-hidden="true">${done ? "?" : (locked ? "??" : "�")}</div>
+              <div class="grow">
+                <h3 class="lesson-title"><span class="lesson-num">${idx + 1}.</span> ${l.title}</h3>
+                <p class="lesson-objective">${l.objective}</p>
+                <span class="pill lesson-status ${done ? "success" : (locked ? "" : "info")}">${status}</span>
+              </div>
+              <div class="lesson-actions">
+                <button ${locked ? "disabled" : ""} onclick="openLesson('${id}')">${done ? "Revisar" : "Estudar"}</button>
+                <button class="secondary" ${locked ? "disabled" : ""} onclick="Focus.open('${id}','tracks')">Foco</button>
+                ${locked ? `<button class="ghost" onclick="proofUnlock('${id}')">Pular com prova</button>` : ""}
+              </div>
+            </article>`;
+          }).join("")}
+          </div>
+        `).join("")}
+      </div>
+    </details>`;
+  }).join("")}
 </div>`;
 }
 
@@ -711,6 +731,7 @@ function renderLesson() {
   const declared = Array.isArray(s.declared) && s.declared.includes(l.id);
   document.getElementById("pageTitle").textContent = "Aula";
   const v = document.getElementById("view");
+  if (v) v.dataset.page = "lesson";
 
   // Ordem das alternativas é estável por aula/questão; a correção usa o mesmo mapa.
   window._lessonShuffles = window._lessonShuffles || {};
@@ -721,51 +742,81 @@ function renderLesson() {
     return sq;
   });
 
+  const lessonSteps = l.genesis
+    ? l.genesis.map(g => ({ n: g.step, label: g.label, id: "lesson-step-" + g.step })).concat([{ n: 6, label: "Erros e laborat�rio", id: "lesson-step-6" }])
+    : [
+        { n: 1, label: "Intui��o", id: "lesson-step-1" },
+        { n: 2, label: "Explica��o", id: "lesson-step-2" },
+        { n: 3, label: "Exemplos", id: "lesson-step-3" },
+        { n: 4, label: "Erros comuns", id: "lesson-step-4" },
+        { n: 5, label: "Laborat�rio", id: "lesson-step-5" },
+        { n: 6, label: "Refer�ncia", id: "lesson-step-6" }
+      ];
+  const lessonTotalSteps = lessonSteps.length + 2; // + exerc�cios + Feynman
+  const lessonTrackName = (typeof CURRICULUM !== "undefined" && CURRICULUM[l.track] && CURRICULUM[l.track].name) ? CURRICULUM[l.track].name : l.track;
   v.innerHTML = `
 <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
-  <button class="ghost" onclick="page='tracks';render()">← Voltar às trilhas</button>
-  <button onclick="Focus.open('${l.id}','lesson')">▶ Estudar no modo foco</button>
+  <button class="ghost" onclick="page='tracks';render()">? Voltar �s trilhas</button>
+  <button onclick="Focus.open('${l.id}','lesson')">Estudar no modo foco</button>
 </div>
-<div class="eyebrow" style="margin-top:20px">${CURRICULUM[l.track].name} · ${l.moduleName}</div>
-<h1 class="h1">${l.title}</h1>
-<p><span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Dominada com Evidência" : "Em estudo"}</span></p>
+<div class="eyebrow" style="margin-top:20px">${escHtml(lessonTrackName)} � ${escHtml(l.moduleName || "")}</div>
+<h1 class="h1">${escHtml(l.title)}</h1>
+<p><span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Dominada com evid�ncia" : "Em estudo"}</span></p>
 <div class="grid2">
-  <div class="card"><b>Objetivo</b><p>${l.objective}</p></div>
-  <div class="card"><b>Pré-requisitos</b><p>${l.prereq}</p></div>
+  <div class="card"><b>Objetivo</b><p>${escHtml(l.objective || "")}</p></div>
+  <div class="card"><b>Pr�-requisitos</b><p>${escHtml(l.prereq || "")}</p></div>
 </div>
 
+<nav class="lesson-steps card section" aria-label="Passos da aula">
+  <div class="lesson-steps-head">
+    <div>
+      <p class="eyebrow" style="margin:0">Seu caminho nesta aula</p>
+      <p class="lesson-steps-title">${lessonTotalSteps} passos, um de cada vez</p>
+    </div>
+    <span class="pill info">${done ? "Conclu�da" : "Em andamento"}</span>
+  </div>
+  <ol class="lesson-steps-list">
+    ${lessonSteps.map(s => `<li><a class="lesson-step-link" href="#${s.id}"><span class="lesson-step-num">${s.n}</span><span class="lesson-step-label">${escHtml(s.label)}</span></a></li>`).join("")}
+    <li><a class="lesson-step-link" href="#lesson-step-exercises"><span class="lesson-step-num">${lessonSteps.length + 1}</span><span class="lesson-step-label">Exerc�cios</span></a></li>
+    <li><a class="lesson-step-link" href="#lesson-step-feynman"><span class="lesson-step-num">${lessonSteps.length + 2}</span><span class="lesson-step-label">Explicar com suas palavras</span></a></li>
+  </ol>
+</nav>
+
 ${l.genesis ? `
-<div class="section card prose genesis" aria-label="Pedagogia das 5 Camadas da Gênese">
-  <p class="eyebrow">Pedagogia das 5 Camadas da Gênese</p>
-  ${l.genesis.map(g => `<section class="genesis-step" data-step="${g.step}">
+<div class="section card prose genesis" aria-label="Conte�do da aula">
+  <p class="eyebrow">Conte�do da aula</p>
+  ${l.genesis.map(g => `<section class="genesis-step" id="lesson-step-${g.step}" data-step="${g.step}">
+    <p class="lesson-step-kicker">Passo ${g.step} de ${lessonTotalSteps}</p>
     <h2>${g.step}. ${g.label}</h2>
     <p>${escHtml(g.text).replace(/\n/g, "<br>")}</p>
   </section>`).join("")}
-  <section class="genesis-step" data-step="6">
-    <h2>6. Erros comuns e laboratório</h2>
-    <ul>${l.errors.map(e => `<li>${escHtml(e)}</li>`).join("") || "<li>Não há erros registrados para esta aula.</li>"}</ul>
+  <section class="genesis-step" id="lesson-step-6" data-step="6">
+    <p class="lesson-step-kicker">Passo 6 de ${lessonTotalSteps}</p>
+    <h2>6. Erros comuns e laborat�rio</h2>
+    <ul>${l.errors.map(e => `<li>${escHtml(e)}</li>`).join("") || "<li>N�o h� erros registrados para esta aula.</li>"}</ul>
     <div class="callout">${escHtml(l.lab)}</div>
     <p class="small muted">${escHtml(l.reference)}</p>
   </section>
 </div>` : `
 <div class="section card prose">
-  <h2>1. Intuição</h2><p>${l.intuition}</p>
-  <h2>2. Explicação conceitual</h2><p>${l.explain}</p>
-  <h2>3. Exemplos resolvidos</h2>
-  ${l.examples.map((e, i) => `<div class="callout"><b>Exemplo ${i + 1}: ${e[0]}</b><p>${e[1]}</p></div>`).join("")}
-  <h2>4. Erros comuns</h2>
-  <ul>${l.errors.map(e => `<li>${e}</li>`).join("")}</ul>
-  <h2>5. Mini-laboratório</h2><div class="callout">${l.lab}</div>
-  <h2>6. Referência</h2><p>${l.reference}</p>
+  <section class="genesis-step" id="lesson-step-1" data-step="1"><p class="lesson-step-kicker">Passo 1 de ${lessonTotalSteps}</p><h2>1. Intui��o</h2><p>${l.intuition}</p></section>
+  <section class="genesis-step" id="lesson-step-2" data-step="2"><p class="lesson-step-kicker">Passo 2 de ${lessonTotalSteps}</p><h2>2. Explica��o</h2><p>${l.explain}</p></section>
+  <section class="genesis-step" id="lesson-step-3" data-step="3"><p class="lesson-step-kicker">Passo 3 de ${lessonTotalSteps}</p><h2>3. Exemplos resolvidos</h2>
+  ${l.examples.map((e, i) => `<div class="callout"><b>Exemplo ${i + 1}: ${e[0]}</b><p>${e[1]}</p></div>`).join("")}</section>
+  <section class="genesis-step" id="lesson-step-4" data-step="4"><p class="lesson-step-kicker">Passo 4 de ${lessonTotalSteps}</p><h2>4. Erros comuns</h2>
+  <ul>${(l.errors||[]).map(e => `<li>${e}</li>`).join("")}</ul></section>
+  <section class="genesis-step" id="lesson-step-5" data-step="5"><p class="lesson-step-kicker">Passo 5 de ${lessonTotalSteps}</p><h2>5. Mini-laborat�rio</h2><div class="callout">${l.lab}</div></section>
+  <section class="genesis-step" id="lesson-step-6" data-step="6"><p class="lesson-step-kicker">Passo 6 de ${lessonTotalSteps}</p><h2>6. Refer�ncia</h2><p>${l.reference}</p></section>
 </div>`}
 
-<div class="card section">
-  <h2>7. Exercícios — 10 questões</h2>
-  <p class="muted small">Responda antes de revelar a solução. Questões erradas entram no caderno de erros.</p>
+<div class="card section" id="lesson-step-exercises">
+  <p class="lesson-step-kicker">Passo ${lessonSteps.length + 1} de ${lessonTotalSteps}</p>
+  <h2>Exerc�cios � 10 quest�es</h2>
+  <p class="muted small">Responda antes de revelar a solu��o. Quest�es erradas entram no caderno de erros.</p>
   <div id="exerciseList">
     ${shuffled.map((sq, i) => `
       <div class="q" id="q-${i}">
-        <p><span class="pill">${i < 3 ? "Nível 1 — Fundamentos" : i < 7 ? "Nível 2 — Aplicação" : "Nível 3 — Desafio"}</span> ${i + 1}. ${sq.question}</p>
+        <p><span class="pill">${i < 3 ? "N�vel 1 � Fundamentos" : i < 7 ? "N�vel 2 � Aplica��o" : "N�vel 3 � Desafio"}</span> ${i + 1}. ${sq.question}</p>
         <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
           ${sq.options.map((a, j) => `<label class="check"><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}
         </div>
@@ -774,24 +825,30 @@ ${l.genesis ? `
     `).join("")}
   </div>
   <div class="actions">
-    <button onclick="gradeLesson()">Corrigir exercícios</button>
-    <button class="secondary" onclick="revealAnswers()">Revelar soluções</button>
+    <button onclick="gradeLesson()">Corrigir exerc�cios</button>
+    <button class="secondary" onclick="revealAnswers()">Revelar solu��es</button>
   </div>
-  <div id="scoreBox"></div>
+  <div id="scoreBox" aria-live="polite"></div>
 </div>
 
-<div class="card section">
-  <h2>8. Técnica Feynman</h2>
-  <p class="muted">Explique o conceito principal com suas palavras, como se estivesse ensinando a uma pessoa iniciante.</p>
-  <textarea class="field" id="feynmanText" placeholder="Minha explicação...">${(s.feynman[l.id] || "").replace(/</g, "&lt;")}</textarea>
-  <div class="actions"><button class="secondary" onclick="saveFeynman('${l.id}')">Salvar explicação</button></div>
+<div class="card section" id="lesson-step-feynman">
+  <p class="lesson-step-kicker">Passo ${lessonSteps.length + 2} de ${lessonTotalSteps}</p>
+  <h2>Explique com suas palavras</h2>
+  <p class="muted">Explique o conceito principal como se estivesse ensinando algu�m que est� come�ando.</p>
+  <textarea class="field" id="feynmanText" placeholder="Minha explica��o...">${(s.feynman[l.id] || "").replace(/</g, "&lt;")}</textarea>
+  <div class="actions"><button class="secondary" onclick="saveFeynman('${l.id}')">Salvar explica��o</button></div>
 </div>
 
 ${typeof Mastery !== "undefined" ? Mastery.lessonBlockHTML(l.id) : ""}
 
-<div class="actions">
-  <button onclick="completeLesson('${l.id}')">${done ? "Aula já concluída" : "Marcar aula como concluída"}</button>
-  <button class="secondary" onclick="addStudyCards('${l.track}')">Adicionar flashcards da matéria</button>
+<div class="card section lesson-complete-card" id="lesson-complete-card">
+  <h2>Concluir esta aula</h2>
+  <p class="muted">${done ? "Voc� j� concluiu esta aula. Pode revisar quando quiser." : "Quando sentir que entendeu, marque como conclu�da. Isso registra seu progresso."}</p>
+  <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "? Aula conclu�da. Bom trabalho." : ""}</div>
+  <div class="actions">
+    <button id="btnCompleteLesson" onclick="completeLesson('${l.id}')">${done ? "Aula j� conclu�da" : "Marcar aula como conclu�da"}</button>
+    <button class="secondary" onclick="addStudyCards('${l.track}')">Adicionar flashcards da mat�ria</button>
+  </div>
 </div>`;
   renderMath();
 }
@@ -863,23 +920,33 @@ function completeLesson(id) {
     const explanation = String(s.feynman[id] || "").trim();
     const missing = [];
     if (best < 8) missing.push(`nota >= 8/10 (melhor atual: ${best}/10)`);
-    if (explanation.length < 30) missing.push(`síntese Feynman de >= 30 caracteres (atual: ${explanation.length})`);
+    if (explanation.length < 30) missing.push(`explica��o com pelo menos 30 caracteres (atual: ${explanation.length})`);
 
     if (missing.length) {
-      // XP de esforço é preservado; o selo de domínio depende de evidência.
+      // XP de esfor�o preservado; selo de dom�nio depende de evid�ncia.
       if (!s.declared.includes(id)) s.declared.push(id);
       Storage.save();
-      toast("Progresso parcial salvo como 'Declarada'. Para dominar: " + missing.join(" e ") + ".");
-      if (page === "lesson") render();
+      const msg = "Progresso salvo. Para concluir, falta: " + missing.join(" e ") + ".";
+      toast("Quase l� � veja o que falta para concluir.");
+      const fb = document.getElementById("lessonCompleteFeedback");
+      if (fb) { fb.className = "lesson-complete-feedback is-warn"; fb.textContent = msg; }
+      const btn = document.getElementById("btnCompleteLesson");
+      if (btn) btn.textContent = "Tentar concluir de novo";
       return;
     }
     s.done.push(id);
     s.declared = s.declared.filter(x => x !== id);
     Storage.save();
-    toast("Domínio registrado com evidência. Próxima aula liberada.");
+    toast("Aula conclu�da! Pr�xima aula liberada.");
+    const fb = document.getElementById("lessonCompleteFeedback");
+    if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "? Aula conclu�da. Bom trabalho! A pr�xima aula foi liberada."; }
+    page = "tracks";
+    render();
+    return;
   }
-  page = "tracks";
-  render();
+  const fb = document.getElementById("lessonCompleteFeedback");
+  if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "? Esta aula j� est� conclu�da. Voc� pode revisar quando quiser."; }
+  toast("Esta aula j� est� conclu�da.");
 }
 
 function proofUnlock(id) {
