@@ -1,0 +1,286 @@
+/* ============================================================
+   FORGE — data-labs-cyber.js
+   Laboratórios internos de Cybersecurity (simulados no navegador).
+
+   Estes laboratórios são SIMULAÇÕES didáticas. A execução real dos
+   mesmos temas está em lab/cybersecurity/ (WSL2/Ubuntu), com scripts
+   isolados e limpeza própria. O campo executionType declara isso.
+   ============================================================ */
+
+window.LAB_CATALOG = (window.LAB_CATALOG || []).concat([
+  {
+    id: "cyber-hash-integridade",
+    title: "Hash e integridade de arquivos",
+    area: "Cybersecurity",
+    level: "Base",
+    prerequisites: ["Leitura de arquivos", "Noção de função e entrada/saída"],
+    objective: "Calcular SHA-256 de texto ou arquivo, comparar com um valor de referência e explicar por que um único byte alterado muda o resultado.",
+    concepts: ["função de hash", "SHA-256", "integridade", "colisão", "canal confiável"],
+    environment: "Simulador interno da FORGE com Web Crypto (SHA-256 real no navegador). Para execução em terminal, use lab/cybersecurity/hash-integridade/ no WSL2.",
+    safety: "Simulação local. Não envie arquivos pessoais nem dados sensíveis ao simulador; use texto ou arquivo de teste.",
+    steps: [
+      "Abra o simulador de hash e calcule o SHA-256 do texto 'forge'.",
+      "Altere uma única letra e calcule novamente; compare os dois resumos.",
+      "Se quiser, selecione um arquivo pequeno de teste e calcule o hash.",
+      "Cole um hash esperado e verifique se coincide; registre a conclusão."
+    ],
+    expectedResult: "Dois hashes diferentes para entradas diferentes e uma comparação explícita entre valor calculado e valor de referência.",
+    evidence: "Registre o texto usado, os dois hashes e a conclusão sobre integridade.",
+    commonErrors: ["Comparar hashes ignorando maiúsculas/espaços", "Usar MD5 como se fosse seguro", "Confundir hash com criptografia reversível"],
+    reflection: ["Por que o hash não prova sozinho que o arquivo é confiável?", "O que muda se o valor de referência vier do mesmo site do download?"],
+    rubric: "Rubrica 0–2 em 5 dimensões (objetivo, conceitos, execução, evidência, reflexão): total 10; aprovação com 8/10.",
+    extensions: ["Comparar SHA-256 e SHA-1 em um exemplo didático", "Verificar o hash de uma ISO baixada de fonte oficial"],
+    executionType: "simulado",
+    simulator: "hash"
+  },
+  {
+    id: "cyber-permissoes",
+    title: "Permissões Linux e menor privilégio",
+    area: "Cybersecurity",
+    level: "Base",
+    prerequisites: ["Noção de arquivo e diretório", "Usuário e grupo no Linux"],
+    objective: "Traduzir permissões rwx para octal e vice-versa, e justificar uma configuração de menor privilégio para um cenário.",
+    concepts: ["rwx", "octal", "dono", "grupo", "outros", "umask", "menor privilégio"],
+    environment: "Simulador interno de permissões. Execução real em lab/cybersecurity/permissoes/ com diretório temporário e limpeza.",
+    safety: "Simulação local. Não aplique chmod 777 em diretórios do sistema; no laboratório real, use apenas diretório temporário.",
+    steps: [
+      "Converta 640, 750 e 777 para rwx e observe quem pode ler, escrever e executar.",
+      "Monte uma permissão para um arquivo que o dono lê/escreve e o grupo apenas lê.",
+      "Explique por que 777 em um diretório de projeto é excessivo.",
+      "Registre a configuração final e o risco evitado."
+    ],
+    expectedResult: "Conversões corretas e justificativa de menor privilégio para o cenário proposto.",
+    evidence: "Registre as permissões escolhidas, a conversão e a justificativa.",
+    commonErrors: ["Esquecer que x em diretório significa atravessar", "Usar 777 para resolver qualquer erro", "Ignorar o grupo ao definir acesso"],
+    reflection: ["Qual a diferença entre ler um arquivo e atravessar um diretório?", "Quando 750 é melhor que 755?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Calcular umask para um cenário", "Comparar ACL com permissões tradicionais"],
+    executionType: "simulado",
+    simulator: "permissions"
+  },
+  {
+    id: "cyber-logs",
+    title: "Análise de logs e detecção de força bruta",
+    area: "Cybersecurity",
+    level: "Intermediário",
+    prerequisites: ["Leitura de linhas de log", "Noção de IP e porta"],
+    objective: "Analisar um log de autenticação sintético, contar falhas por origem e identificar um padrão compatível com força bruta.",
+    concepts: ["log", "timestamp", "falha de autenticação", "força bruta", "limiar", "falso positivo"],
+    environment: "Simulador interno com log sintético. Execução real em lab/cybersecurity/logs/ com analyze.sh.",
+    safety: "Use apenas logs sintéticos ou do seu próprio laboratório. Não analise logs de terceiros sem autorização.",
+    steps: [
+      "Cole ou carregue o log de exemplo no simulador.",
+      "Execute a análise e observe contagem por IP e por usuário.",
+      "Identifique o IP com mais falhas e verifique se houve sucesso posterior.",
+      "Escreva uma conclusão e um próximo passo de investigação."
+    ],
+    expectedResult: "Contagem correta, identificação do padrão e conclusão que diferencia evidência de suposição.",
+    evidence: "Registre o IP, a contagem, o padrão observado e a limitação da conclusão.",
+    commonErrors: ["Contar apenas o total diário", "Ignorar sucesso após falhas", "Concluir ataque sem verificar contexto"],
+    reflection: ["Por que um único IP com muitas falhas pode ser legítimo?", "Que dado adicional confirmaria a hipótese?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Detectar password spraying", "Comparar limiar fixo com linha de base"],
+    executionType: "simulado",
+    simulator: "logs"
+  },
+  {
+    id: "cyber-firewall",
+    title: "Configuração de firewall e política padrão",
+    area: "Cybersecurity",
+    level: "Intermediário",
+    prerequisites: ["IP, porta e protocolo", "Noção de regra allow/deny"],
+    objective: "Escrever regras de firewall para um servidor de laboratório e avaliar pacotes segundo a primeira regra que casa.",
+    concepts: ["política padrão", "allowlist", "denylist", "stateful", "nftables"],
+    environment: "Simulador interno de avaliação de regras. Execução real com validação de sintaxe em lab/cybersecurity/firewall/ (nunca aplica no host).",
+    safety: "Simulação. Não altere o firewall do Windows, do WSL2 ou do Docker sem autorização e sessão de recuperação.",
+    steps: [
+      "Crie regras para permitir TCP 443 de qualquer origem e SSH apenas da rede de gestão.",
+      "Defina a política padrão como deny.",
+      "Avalie pacotes de teste e verifique qual regra casou.",
+      "Explique o risco de uma regra ampla demais."
+    ],
+    expectedResult: "Regras coerentes, política padrão deny e avaliação correta de pelo menos três pacotes.",
+    evidence: "Registre as regras, os pacotes testados e a justificativa da política padrão.",
+    commonErrors: ["Negar tudo sem liberar resposta de conexões estabelecidas", "Aplicar regra remota sem acesso alternativo", "Criar allow any para 'funcionar'"],
+    reflection: ["Por que a ordem das regras importa?", "O que é uma regra stateful e por que ela reduz erros?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Escrever regras IPv6", "Comparar nftables e ufw"],
+    executionType: "simulado",
+    simulator: "firewall"
+  },
+  {
+    id: "cyber-phishing",
+    title: "Análise de phishing com amostras controladas",
+    area: "Cybersecurity",
+    level: "Base",
+    prerequisites: ["Noção de e-mail e URL", "Conceito de engenharia social"],
+    objective: "Identificar sinais de phishing em mensagens de treinamento e escolher um canal independente de verificação.",
+    concepts: ["phishing", "pretexting", "urgência", "domínio", "verificação independente"],
+    environment: "Simulador interno com amostras fictícias controladas.",
+    safety: "Amostras fictícias. Não clique em links reais nem forneça credenciais; o objetivo é reconhecer, não interagir.",
+    steps: [
+      "Leia as três mensagens de treinamento.",
+      "Marque os sinais suspeitos de cada uma.",
+      "Escolha o canal de verificação independente correto.",
+      "Registre a decisão e o que faria se fosse real."
+    ],
+    expectedResult: "Sinais identificados corretamente e verificação por canal independente em todas as amostras.",
+    evidence: "Registre os sinais encontrados e o canal escolhido para cada mensagem.",
+    commonErrors: ["Julgar pelo logotipo", "Clicar para verificar", "Fornecer código de MFA por telefone"],
+    reflection: ["Por que urgência é um sinal tão comum?", "Qual verificação funciona mesmo se o e-mail estiver comprometido?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Criar um checklist para a equipe", "Comparar phishing e smishing"],
+    executionType: "simulado",
+    simulator: "phishing"
+  },
+  {
+    id: "cyber-tls",
+    title: "Certificados e validação TLS",
+    area: "Cybersecurity",
+    level: "Intermediário",
+    prerequisites: ["HTTPS", "Noção de chave pública e assinatura"],
+    objective: "Interpretar campos de um certificado e decidir se uma conexão TLS seria aceita, simulando nome, validade e cadeia.",
+    concepts: ["certificado X.509", "cadeia de confiança", "validade", "SAN", "revogação"],
+    environment: "Simulador interno de validação. Execução real com openssl em lab/cybersecurity/tls-certificados/.",
+    safety: "Simulação. Não intercepte tráfego de terceiros; use certificados de teste gerados localmente.",
+    steps: [
+      "Preencha nome esperado, titular, validade e cadeia.",
+      "Execute a validação simulada e leia o motivo de aceitar ou rejeitar.",
+      "Crie um caso de certificado expirado e outro de nome divergente.",
+      "Explique por que o cadeado não prova idoneidade do site."
+    ],
+    expectedResult: "Decisões corretas para pelo menos três cenários e explicação dos limites do certificado.",
+    evidence: "Registre os cenários, as decisões e a justificativa.",
+    commonErrors: ["Achar que HTTPS garante site honesto", "Ignorar validade", "Aceitar autoassinado em produção sem política"],
+    reflection: ["O que é forward secrecy?", "Por que a cadeia precisa terminar em uma raiz confiável?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Inspecionar um certificado real com openssl", "Comparar TLS 1.2 e 1.3"],
+    executionType: "simulado",
+    simulator: "tls"
+  },
+  {
+    id: "cyber-riscos",
+    title: "Identificação e priorização de riscos",
+    area: "Cybersecurity",
+    level: "Base",
+    prerequisites: ["Conceitos de ativo, ameaça e vulnerabilidade"],
+    objective: "Classificar riscos por probabilidade e impacto e justificar a ordem de tratamento.",
+    concepts: ["ativo", "ameaça", "vulnerabilidade", "probabilidade", "impacto", "risco residual"],
+    environment: "Simulador interno de matriz de risco.",
+    safety: "Simulação com dados fictícios; não registre dados pessoais reais.",
+    steps: [
+      "Cadastre cinco riscos de um laboratório doméstico.",
+      "Atribua probabilidade e impacto de 1 a 3.",
+      "Ordene e escolha dois para tratar primeiro.",
+      "Registre a decisão e o risco residual."
+    ],
+    expectedResult: "Matriz coerente, priorização justificada e risco residual declarado.",
+    evidence: "Registre a tabela e a justificativa das duas prioridades.",
+    commonErrors: ["Tratar toda vulnerabilidade como crítica", "Ignorar custo da mitigação", "Não registrar aceitação de risco"],
+    reflection: ["Quando aceitar um risco é decisão correta?", "Como o contexto muda a prioridade?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Adicionar custo de mitigação", "Comparar risco inerente e residual"],
+    executionType: "simulado",
+    simulator: "risk"
+  },
+  {
+    id: "cyber-threat-modeling",
+    title: "Threat modeling com STRIDE",
+    area: "Cybersecurity",
+    level: "Avançado",
+    prerequisites: ["Fluxo de dados", "Noção de autenticação e autorização"],
+    objective: "Modelar uma aplicação de três camadas e produzir ameaças STRIDE com controle e teste para cada uma.",
+    concepts: ["STRIDE", "fronteira de confiança", "fluxo de dados", "ameaça", "controle", "teste"],
+    environment: "Simulador interno de matriz STRIDE. Execução real em lab/cybersecurity/threat-modeling/ com validador.",
+    safety: "Use uma aplicação fictícia; não publique detalhes de sistemas reais.",
+    steps: [
+      "Descreva os componentes e as fronteiras de confiança.",
+      "Para cada categoria STRIDE, registre uma ameaça plausível.",
+      "Associe um controle e um teste de verificação.",
+      "Identifique a ameaça de maior prioridade e justifique."
+    ],
+    expectedResult: "Matriz com pelo menos seis ameaças distintas, controles e testes verificáveis.",
+    evidence: "Registre a matriz e a justificativa da prioridade.",
+    commonErrors: ["Listar ameaças genéricas sem cenário", "Não marcar fronteiras", "Não ligar ameaça a teste"],
+    reflection: ["Por que a fronteira de confiança concentra risco?", "Como validar que o controle funciona?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Aplicar LINDDUN para privacidade", "Comparar STRIDE e ataque por árvore"],
+    executionType: "simulado",
+    simulator: "threat"
+  },
+  {
+    id: "cyber-incidentes",
+    title: "Resposta a incidentes: ordem das ações",
+    area: "Cybersecurity",
+    level: "Avançado",
+    prerequisites: ["Ciclo NIST de resposta", "Noção de evidência"],
+    objective: "Ordenar ações de resposta a um incidente simulado e justificar a preservação de evidência.",
+    concepts: ["detecção", "contenção", "erradicação", "recuperação", "cadeia de custódia"],
+    environment: "Simulador interno de ordenação de ações.",
+    safety: "Incidente fictício; não execute contenção em sistemas reais.",
+    steps: [
+      "Leia o cenário de credencial comprometida.",
+      "Ordene as ações propostas.",
+      "Verifique a ordem e leia a explicação.",
+      "Registre uma ação que preserva evidência e uma que a destrói."
+    ],
+    expectedResult: "Ordem compatível com o ciclo NIST e justificativa de preservação.",
+    evidence: "Registre a ordem final e a justificativa.",
+    commonErrors: ["Reiniciar antes de coletar memória", "Conter sem comunicar", "Encerrar sem lições aprendidas"],
+    reflection: ["Quando conter vem antes de preservar?", "Quem decide a contenção?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Escrever um playbook", "Simular comunicação com liderança"],
+    executionType: "simulado",
+    simulator: "incident"
+  },
+  {
+    id: "cyber-hardening",
+    title: "Hardening de servidor Linux",
+    area: "Cybersecurity",
+    level: "Intermediário",
+    prerequisites: ["Usuários, SSH e permissões", "Noção de serviço e porta"],
+    objective: "Avaliar um checklist de hardening e calcular a cobertura, identificando os itens de maior impacto.",
+    concepts: ["hardening", "SSH", "sudo", "atualização", "firewall", "superfície"],
+    environment: "Simulador interno de checklist. Execução real em lab/cybersecurity/linux-hardening/ (auditoria read-only).",
+    safety: "Simulação. Não altere SSH ou firewall do host; mudanças reais só em VM descartável.",
+    steps: [
+      "Marque os itens já configurados no cenário.",
+      "Calcule a cobertura e veja os itens críticos pendentes.",
+      "Escolha três para corrigir primeiro e justifique.",
+      "Registre como reverter cada mudança."
+    ],
+    expectedResult: "Cobertura calculada, prioridades justificadas e plano de reversão.",
+    evidence: "Registre o checklist, a pontuação e o plano.",
+    commonErrors: ["Alterar SSH remoto sem testar nova sessão", "Dar sudo ALL", "Desabilitar senha sem chave funcionando"],
+    reflection: ["Qual item reduz mais superfície?", "Por que o rollback faz parte do hardening?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Comparar com CIS Benchmark", "Automatizar auditoria read-only"],
+    executionType: "simulado",
+    simulator: "hardening"
+  },
+  {
+    id: "cyber-ctf-defensivo",
+    title: "CTF defensivo: caça ao padrão no log",
+    area: "Cybersecurity",
+    level: "Avançado",
+    prerequisites: ["Análise de logs", "Noção de força bruta e IOC"],
+    objective: "Resolver um desafio defensivo local identificando o IP com padrão de password spraying e validando a resposta.",
+    concepts: ["CTF", "IOC", "password spraying", "evidência", "escopo"],
+    environment: "Simulador interno com log sintético. Desafio real em lab/cybersecurity/ctf-defensivo/.",
+    safety: "Desafio controlado. Não teste alvos externos; a flag é local e fictícia.",
+    steps: [
+      "Analise o log do desafio.",
+      "Identifique o IP que tentou poucas senhas em muitas contas.",
+      "Informe o IP e a conta que teve sucesso após as falhas.",
+      "Valide a resposta no verificador e registre a evidência."
+    ],
+    expectedResult: "IP e conta corretos, com justificativa baseada nas linhas do log.",
+    evidence: "Registre o IP, a conta, as linhas de evidência e a validação.",
+    commonErrors: ["Confundir brute force com spraying", "Ignorar sucesso após falhas", "Testar alvos fora do escopo"],
+    reflection: ["Por que spraying escapa de limiares por conta?", "Como transformar o achado em regra de detecção?"],
+    rubric: "Rubrica 0–2 em 5 dimensões: total 10; aprovação com 8/10.",
+    extensions: ["Criar regra Sigma conceitual", "Escrever relatório de uma página"],
+    executionType: "simulado",
+    simulator: "ctf"
+  }
+]);
