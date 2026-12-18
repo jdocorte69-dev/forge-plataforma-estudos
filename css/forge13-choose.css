@@ -21,7 +21,7 @@ html[data-theme="dark"] {
   --f13-accent-solid: var(--f9-accent-solid, #38bdf8);
   --f13-success: var(--f9-success, #6ee7b7);
   --f13-warn: var(--f9-warn, #fdba74);
-  --f13-on-accent: #04121f;
+  --f13-on-accent: #1c1013;
   --f13-radius: 16px;
   --f13-radius-sm: 10px;
   --f13-shadow: 0 18px 40px rgba(0, 0, 0, .28);
@@ -30,7 +30,7 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="light"] {
-  --f13-on-accent: #ffffff;
+  --f13-on-accent: #1c1013;
   --f13-shadow: 0 14px 32px rgba(15, 23, 42, .1);
   --f13-glow: color-mix(in srgb, var(--f13-accent) 8%, transparent);
   --f13-soft: color-mix(in srgb, var(--f13-accent) 6%, transparent);
