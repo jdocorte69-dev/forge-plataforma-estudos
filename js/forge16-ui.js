@@ -99,7 +99,7 @@
       st.className = "card f16-start-here";
       st.style.marginTop = "16px";
       st.innerHTML = '<h2>Comece por aqui</h2><p class="muted">Caminho simples para ganhar ritmo:</p><ol style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><strong>Escolha uma trilha</strong> (Matemática ou Linux são bons pontos de partida).</li><li><strong>Faça 1 aula curta</strong> e marque como concluída.</li><li><strong>Revise amanhã</strong> - a revisão automática cuida do momento certo.</li></ol><div class="actions" style="margin-top:14px"><button type="button" onclick="ForgeNav.go(\'choose\')">Escolher minha aula</button><button type="button" class="secondary" onclick="ForgeNav.go(\'tracks\')">Ver trilhas</button></div>';
-      g.parentNode.insertBefore(st, g.nextSibling);
+      try { if (g.parentNode) g.parentNode.insertBefore(st, g.nextSibling); } catch(_) {}
     } else if (doneN > 0 && startHere) {
       startHere.style.display = 'none';
     } else if (doneN === 0 && startHere) {
@@ -124,25 +124,36 @@
         var iconEl = document.createElement("span");
         iconEl.className = "f16-track-icon";
         iconEl.textContent = (t.icon || (t.name || id).charAt(0) || "•");
-        h3.insertBefore(iconEl, h3.firstChild);
+        try { h3.insertBefore(iconEl, h3.firstChild); } catch (_) {}
       }
       var meta = card.querySelector(".f16-meta");
       if (!meta) {
         meta = document.createElement("div");
         meta.className = "f16-meta";
         var bar = card.querySelector(".bar");
-        if (bar) card.insertBefore(meta, bar); else card.appendChild(meta);
+        if (bar && bar.parentNode === card) { try { card.insertBefore(meta, bar); } catch(_) { card.appendChild(meta); } } else { card.appendChild(meta); }
       }
       var aulaWord = total === 1 ? 'aula' : 'aulas';
       var status = (n ? '<span>Próxima: ' + esc(n.title).slice(0, 40) + (n.title.length > 40 ? '…' : '') + '</span>' : (total > 0 ? '<span>Trilha concluída ✓</span>' : '<span>Em breve</span>'));
       meta.innerHTML = '<span><strong>' + doneN + '</strong>/' + total + ' ' + aulaWord + '</span><span>' + pct + '% concluído</span>' + status;
 
       var actions = card.querySelector(".f16-card-actions");
-      if (!actions && btn) {
-        actions = document.createElement("div");
-        actions.className = "f16-card-actions";
-        if (btn.parentNode) btn.parentNode.insertBefore(actions, btn);
-        actions.appendChild(btn);
+      // Fase 3: trilha reestruturada (summary/body). N?o mover bot??es de aula.
+      if (card.querySelector('.track-summary')) {
+        var barOnly = card.querySelector('.bar');
+        if (barOnly) { barOnly.setAttribute('role','progressbar'); barOnly.setAttribute('aria-label','Progresso da trilha'); barOnly.setAttribute('aria-valuemin','0'); barOnly.setAttribute('aria-valuemax','100'); barOnly.setAttribute('aria-valuenow', String(pct)); }
+        var fillOnly = card.querySelector('.bar > i, .bar > span');
+        if (fillOnly) { fillOnly.style.background = "linear-gradient(90deg," + color + ", " + color + "cc)"; fillOnly.style.width = pct + "%"; }
+        card.classList.toggle('f16-track-done', total > 0 && doneN >= total);
+        return;
+      }
+      if (!actions && btn && btn.parentNode) {
+        var pNode = btn.parentNode;
+        if (pNode === card || pNode.parentNode === card) {
+          actions = document.createElement("div");
+          actions.className = "f16-card-actions";
+          try { pNode.insertBefore(actions, btn); actions.appendChild(btn); } catch (_) { /* estrutura inesperada */ }
+        }
       }
       var completed = total > 0 && doneN >= total;
       card.classList.toggle('f16-track-done', completed);
