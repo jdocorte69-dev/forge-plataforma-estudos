@@ -439,3 +439,25 @@ html.high-contrast .f14-counts li {
     filter: none;
   }
 }
+
+
+/* Fase 2: resumo + fila de revis�o acion�vel */
+.f14-queue { border-color: color-mix(in srgb, var(--f14-success) 28%, var(--f14-border)); }
+.f14-queue-summary { display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 4px; padding:0; list-style:none; }
+.f14-queue-summary li { display:flex; align-items:baseline; gap:6px; min-width:0; padding:8px 12px; border:1px solid var(--f14-border); border-radius:10px; background:var(--f14-surface-2); color:var(--f14-muted); font-size:.88rem; }
+.f14-queue-summary strong { color:var(--f14-text); font-size:1.1rem; line-height:1; }
+.f14-queue-list { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.f14-queue-item { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--f14-border); border-radius:12px; background:var(--f14-surface-2); }
+.f14-queue-item strong { display:block; color:var(--f14-text); margin-bottom:2px; }
+.f14-queue-item .f14-muted { font-size:.88rem; }
+.f14-queue-count { flex:0 0 auto; min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:6px 10px; border-radius:999px; background:color-mix(in srgb, var(--f14-accent) 16%, transparent); color:var(--f14-accent-text); font-weight:800; font-size:1rem; border:1px solid color-mix(in srgb, var(--f14-accent) 35%, var(--f14-border)); }
+.f14-queue-count-muted { background:transparent; color:var(--f14-muted); }
+.f14-queue-empty { margin-top:12px; padding:16px; border:1px dashed color-mix(in srgb, var(--f14-success) 45%, var(--f14-border)); border-radius:12px; background:color-mix(in srgb, var(--f14-success) 7%, var(--f14-surface-2)); }
+.f14-queue-empty-title { margin:0 0 4px; color:var(--f14-text); font-size:1.05rem; font-weight:700; line-height:1.35; }
+.f14-queue-actions { margin-top:14px; }
+@media (max-width: 520px) {
+  .f14-queue-item { flex-direction:column; align-items:flex-start; }
+  .f14-queue-actions .f14-btn { width:100%; justify-content:center; }
+}
+html.high-contrast .f14-queue-empty,
+html.high-contrast .f14-queue-count { border-color: currentColor; background: transparent; }

@@ -724,12 +724,64 @@
     if (typeof global.goToPage === "function") global.goToPage("choose");
   }
 
+  function reviewNow() {
+    const q = reviewQueue(global.Storage && typeof global.Storage.get === "function" ? global.Storage.get() : null);
+    if (q.cardsDue > 0) {
+      if (typeof global.goToPage === "function") global.goToPage("review");
+    } else if (q.mistakesDue > 0 || q.mistakesOpen > 0) {
+      if (typeof global.goToPage === "function") global.goToPage("mistakes");
+    } else {
+      if (typeof global.goToPage === "function") global.goToPage("review");
+    }
+  }
+
+  function openMistakes() {
+    if (typeof global.goToPage === "function") global.goToPage("mistakes");
+  }
+
   /* ---------- interface ---------- */
 
   function esc(value) {
     return String(value == null ? "" : value)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function todayISO(now) {
+    const d = new Date(now || Date.now());
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function reviewQueue(state) {
+    const s = state && typeof state === "object" ? state : {};
+    const now = Date.now();
+    const today = todayISO(now);
+    let cardsDue = 0;
+    try {
+      if (global.Exercises && typeof global.Exercises.getSpacedCards === "function") {
+        cardsDue = global.Exercises.getSpacedCards().length;
+      } else {
+        const cards = s.cards && typeof s.cards === "object" ? s.cards : {};
+        const decks = (typeof global.FLASHCARDS !== "undefined" && global.FLASHCARDS && typeof global.FLASHCARDS === "object") ? global.FLASHCARDS : null;
+        if (decks) {
+          Object.keys(decks).forEach(track => {
+            const list = Array.isArray(decks[track]) ? decks[track] : [];
+            list.forEach((_, i) => {
+              const rec = cards[track + "-" + i] || { level: 0, due: 0 };
+              if (!rec.due || rec.due <= now) cardsDue++;
+            });
+          });
+        }
+      }
+    } catch (_) { cardsDue = 0; }
+    const mistakes = Array.isArray(s.mistakes) ? s.mistakes : [];
+    let mistakesDue = 0;
+    mistakes.forEach(m => {
+      if (!m || m.corrected) return;
+      if (m.nextReview && String(m.nextReview) <= today) mistakesDue++;
+    });
+    const mistakesOpen = mistakes.filter(m => m && !m.corrected).length;
+    return { cardsDue, mistakesDue, mistakesOpen, total: cardsDue + mistakesDue, today };
   }
 
   function safeId(value) {
@@ -743,6 +795,7 @@
     const attention = attentionPoints(state, lessons, { now: rec.generatedAt });
     const progress = evolution(state, lessons, { now: rec.generatedAt });
     const activeRule = primary ? primary.strategy : "learn";
+    const queue = reviewQueue(state);
 
     const hero = primary
       ? `<section class="f14-hero" aria-labelledby="f14HeroTitle">
@@ -757,9 +810,9 @@
           </dl>
           <h3 class="f14-subtitle">Evidências usadas</h3>
           <ul class="f14-evidence">${primary.evidence.length
-            ? primary.evidence.map(item => `<li><strong>${esc(item.label)}</strong> — ${esc(item.detail)} <span class="f14-source">${esc(item.source)}</span></li>`).join("")
+            ? primary.evidence.map(item => `<li><strong>${esc(item.label)}</strong> — ${esc(item.detail)}</li>`).join("")
             : `<li>Ainda não há registros de estudo. Esta é uma sugestão inicial baseada no currículo real.</li>`}</ul>
-          ${primary.missingData.length ? `<p class="f14-missing"><strong>Dados que faltam:</strong> ${primary.missingData.map(esc).join("; ")}.</p>` : ""}
+          ${primary.missingData.length ? `<p class="f14-missing"><strong>O que falta registrar:</strong> ${primary.missingData.map(esc).join("; ")}.</p>` : ""}
           <div class="f14-actions">
             <button type="button" class="f14-btn f14-btn-primary" onclick="AdaptiveCenter.accept()">${esc(primary.suggestedAction.label)} <span aria-hidden="true">&rarr;</span></button>
             <button type="button" class="f14-btn f14-btn-secondary" onclick="AdaptiveCenter.ignore()">Ignorar esta sugestão</button>
@@ -769,6 +822,34 @@
             `<li><span class="f14-chip">${esc(STRATEGIES[item.strategy].label)}</span> ${esc(item.lessonTitle)} — ${esc(item.reason)}</li>`).join("")}</ul></details>` : ""}
         </section>`
       : `<section class="f14-empty"><h2 class="f14-hero-title" id="f14HeroTitle" tabindex="-1">Sem aulas disponíveis</h2><p>O currículo está vazio.</p></section>`;
+
+    const queueItems = [];
+    if (queue.cardsDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Cart??es para revisar</strong><p class="f14-muted">${queue.cardsDue} ${queue.cardsDue === 1 ? "cartuo pronto" : "cart??es prontos"} para refor??ar a mem??ria.</p></div><span class="f14-queue-count" aria-label="${queue.cardsDue} cart??es">${queue.cardsDue}</span></li>`);
+    if (queue.mistakesDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Erros para refazer</strong><p class="f14-muted">${queue.mistakesDue} ${queue.mistakesDue === 1 ? "erro marcado" : "erros marcados"} para revisar hoje.</p></div><span class="f14-queue-count" aria-label="${queue.mistakesDue} erros">${queue.mistakesDue}</span></li>`);
+    else if (queue.mistakesOpen > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Erros em acompanhamento</strong><p class="f14-muted">${queue.mistakesOpen} ${queue.mistakesOpen === 1 ? "erro registrado" : "erros registrados"}; eles aparecem aqui na data de refazer.</p></div><span class="f14-queue-count f14-queue-count-muted" aria-label="${queue.mistakesOpen} em acompanhamento">${queue.mistakesOpen}</span></li>`);
+    const queueSummary = `<ul class="f14-queue-summary" aria-label="Resumo da revis�o">
+          <li><strong>${queue.cardsDue}</strong> ${queue.cardsDue === 1 ? "cart�o" : "cart�es"}</li>
+          <li><strong>${queue.mistakesDue}</strong> ${queue.mistakesDue === 1 ? "erro para refazer" : "erros para refazer"}</li>
+        </ul>`;
+    const queueBlock = `<section class="f14-section f14-queue" aria-labelledby="f14QueueTitle">
+        <p class="f14-kicker">Fila de revis�o</p>
+        <h2 class="f14-section-title" id="f14QueueTitle">O que revisar agora</h2>
+        <p class="f14-muted">Resumo simples do que vale revisar hoje. Voc� decide quando come�ar.</p>
+        ${queueSummary}
+        ${queueItems.length
+          ? `<ul class="f14-queue-list">${queueItems.join("")}</ul>
+             <div class="f14-actions f14-queue-actions">
+               <button type="button" class="f14-btn f14-btn-primary" onclick="AdaptiveCenter.reviewNow()">Revisar agora <span aria-hidden="true">&rarr;</span></button>
+               <button type="button" class="f14-btn f14-btn-secondary" onclick="AdaptiveCenter.openMistakes()">Ver erros</button>
+             </div>`
+          : `<div class="f14-queue-empty" role="status" aria-live="polite">
+               <p class="f14-queue-empty-title">Nada para revisar agora. Voc� est� em dia &#127881;</p>
+               <p class="f14-muted">Quando houver cart�es ou erros para refazer, eles aparecem aqui.</p>
+               <div class="f14-actions f14-queue-actions">
+                 <button type="button" class="f14-btn f14-btn-secondary" onclick="AdaptiveCenter.chooseFreely()">Escolher uma aula</button>
+               </div>
+             </div>`}
+      </section>`;
 
     const domainLabels = [
       ["seen", "Visto"], ["done", "Concluído"], ["practiced", "Praticado"],
@@ -824,7 +905,7 @@
       <p class="f14-kicker">Aprendizado adaptativo</p>
       <h1 class="f14-title" tabindex="-1">Seu próximo passo de estudo</h1>
       <p class="f14-sub">Uma sugestão explicável, baseada apenas nos seus registros da FORGE. Você continua no controle.</p>
-      ${hero}${domainBlock}${attentionBlock}${evolutionBlock}${strategyBlock}
+      ${hero}${queueBlock}${domainBlock}${attentionBlock}${evolutionBlock}${strategyBlock}
       <p class="f14-footnote">Tudo permanece no seu navegador. Sem servidor, sem IA externa e sem coleta de dados.</p>
     </div>`;
   }
@@ -842,7 +923,7 @@
     NS, STRATEGIES, PRIORITY,
     recommend, suggest, analyzeDomain, attentionPoints, evolution,
     normalizeNamespace, emptyNamespace, buildContext, buildCandidates,
-    executeAction, accept, ignore, chooseFreely,
+    executeAction, accept, ignore, chooseFreely, reviewNow, openMistakes,
     render, pageHTML, renderView() {
       const view = typeof document !== "undefined" ? document.getElementById("view") : null;
       if (view) render(view);
