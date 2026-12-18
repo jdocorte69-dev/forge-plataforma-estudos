@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v94";
+const VERSION = "forge-v95";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
