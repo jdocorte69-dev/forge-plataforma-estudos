@@ -27,7 +27,29 @@ let lessons = buildAllLessons();
 function trackProgress(k) {
   const ids = lessons.filter(x => x.track === k).map(x => x.id);
   const done = ids.filter(id => Storage.get().done.includes(id)).length;
-  return ids.length ? Math.round(done / ids.length * 100) : 0;
+  return _safePct(done, ids.length);
+}
+
+function getForgeCounts() {
+  // Fonte ?nica: dados servidos/carregados no runtime.
+  const tracks = (typeof CURRICULUM !== 'undefined' && CURRICULUM) ? Object.keys(CURRICULUM).length : 0;
+  const lessonList = Array.isArray(lessons) ? lessons : [];
+  const lessonCount = lessonList.length;
+  let exerciseCount = 0;
+  for (const l of lessonList) exerciseCount += Array.isArray(l.exercises) ? l.exercises.length : 0;
+  const booksLoaded = Array.isArray(window.BOOKS);
+  const books = booksLoaded ? window.BOOKS.length : null; // null = ainda n?o carregado (evita flash de total menor)
+  const summaries = (() => {
+    const idx = window.FORGE_SUMMARIES_INDEX;
+    if (!idx) return null; // ainda n?o carregado
+    if (Number.isFinite(Number(idx.totalSummaries))) return Number(idx.totalSummaries);
+    if (Array.isArray(idx.items)) return idx.items.length;
+    if (Array.isArray(idx.summaries)) return idx.summaries.length;
+    if (Array.isArray(idx.books)) return idx.books.reduce((a,b)=>a + (Array.isArray(b.summaries)?b.summaries.length:0), 0);
+    return 0;
+  })();
+  const pdfs = books; // PDFs do cat?logo = livros/fontes com PDF
+  return { tracks, lessons: lessonCount, exercises: exerciseCount, books, summaries, pdfs, booksLoaded: !!booksLoaded, summariesLoaded: !!window.FORGE_SUMMARIES_INDEX };
 }
 
 function totalDone() {
@@ -377,14 +399,24 @@ let currentLesson = null;
 let labTab = "linux";
 let reviewIndex = 0;
 
+function _safePct(done, total) {
+  const t = Number(total) || 0;
+  const d = Number(done) || 0;
+  if (t <= 0) return 0;
+  return Math.max(0, Math.min(100, Math.round((d / t) * 100)));
+}
+
 function dashboardPage(v) {
   const s = Storage.get();
-  const weekStart = new Date();
-  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
-  const startStr = weekStart.toISOString().slice(0, 10);
-  const wk = Object.entries(s.dayLog || {})
-    .filter(([d]) => d >= startStr)
-    .reduce((acc, [, h]) => acc + h, 0);
+  const wkRaw = (window.Storage && typeof Storage.getWeeklyHours === 'function')
+    ? Storage.getWeeklyHours()
+    : Object.entries(s.dayLog || {}).reduce((acc, [, h]) => acc + (Number(h) || 0), 0);
+  const wk = Number.isFinite(Number(wkRaw)) ? Number(wkRaw) : 0;
+  const weeklyGoal = (Number(s.weeklyGoal) > 0) ? Number(s.weeklyGoal) : 7;
+  const counts = getForgeCounts();
+  const totalLessons = counts.lessons;
+  const doneLessons = totalDone();
+  const overallPct = _safePct(doneLessons, totalLessons);
 
   /* FORGE 7.0/8.0 — ciclo, herói, mapa e hub vêm antes do painel legado.
      O herói já está no HTML inicial (LCP no primeiro paint). Nas voltas ao
@@ -446,29 +478,42 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 
 <div class="grid">
   <div class="card">
-    <div class="muted small">Aulas concluídas</div>
-    <div class="stat"><span data-dash="done">${totalDone()}</span> <span class="muted small">/ <span data-dash="total">${lessons.length}</span></span></div>
-    <div class="bar"><i data-dash="done-bar" style="width:${totalDone() / lessons.length * 100}%"></i></div>
+    <div class="muted small">Aulas conclu?das</div>
+    <div class="stat"><span data-dash="done">${doneLessons}</span> <span class="muted small">/ <span data-dash="total">${totalLessons}</span></span></div>
+    <div class="bar"><i data-dash="done-bar" style="width:${overallPct}%"></i></div>
   </div>
   <div class="card">
-    <div class="muted small">Sequência atual</div>
-    <div class="stat">${s.streak || 0} <span class="small muted">dias</span></div>
-    <div class="small muted">Registre uma sessão por dia.</div>
+    <div class="muted small">Sequ?ncia atual</div>
+    <div class="stat">${Number(s.streak)||0} <span class="small muted">dias</span></div>
+    <div class="small muted">Registre uma sess?o por dia.</div>
   </div>
   <div class="card">
     <div class="muted small">Horas registradas</div>
-    <div class="stat">${s.hours.toFixed(1)}h</div>
+    <div class="stat">${(Number(s.hours)||0).toFixed(1)}h</div>
     <div class="small muted">Tempo total de estudo.</div>
   </div>
   <div class="card">
     <div class="muted small">Meta semanal</div>
-    <div class="stat">${wk.toFixed(1)}<span class="small muted"> / ${s.weeklyGoal}h</span></div>
-    <div class="bar"><i style="width:${Math.min(100, wk / s.weeklyGoal * 100)}%"></i></div>
+    <div class="stat">${(Number.isFinite(wk)?wk:0).toFixed(1)}<span class="small muted"> / ${weeklyGoal}h</span></div>
+    <div class="bar"><i style="width:${Math.max(0, Math.min(100, weeklyGoal > 0 ? (wk / weeklyGoal * 100) : 0))}%"></i></div>
+  </div>
+</div>
+
+<div class="card section" id="forgeCountsCard">
+  <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <h2 style="margin:0">N?meros do conte?do (fonte ?nica)</h2>
+    <span class="pill" id="forgeCountsTracks">${getForgeCounts().tracks} mat?rias</span>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><div class="muted small">Aulas</div><div class="stat" id="forgeCountLessons">${getForgeCounts().lessons}</div></div>
+    <div class="card"><div class="muted small">Exerc?cios</div><div class="stat" id="forgeCountExercises">${getForgeCounts().exercises}</div></div>
+    <div class="card"><div class="muted small">Resumos</div><div class="stat" id="forgeCountSummaries">${getForgeCounts().summaries == null ? '?' : getForgeCounts().summaries}</div></div>
+    <div class="card"><div class="muted small">Livros / PDFs</div><div class="stat" id="forgeCountBooks">${getForgeCounts().books == null ? '?' : getForgeCounts().books}</div></div>
   </div>
 </div>
 
 <div class="section">
-  <h2>Progresso por matéria</h2>
+  <h2>Progresso por mat?ria</h2>
   <div class="grid">
     ${Object.entries(CURRICULUM).map(([k, t]) => `
       <div class="card" data-track="${k}">
@@ -513,6 +558,7 @@ function refreshDashboardCounts() {
   const v = document.getElementById("view");
   if (!v) return;
   const done = totalDone(), total = lessons.length;
+  const overallPct = _safePct(done, total);
   const setText = (sel, value) => {
     const el = v.querySelector(sel);
     if (el) el.textContent = value;
@@ -520,19 +566,27 @@ function refreshDashboardCounts() {
   setText('[data-dash="done"]', String(done));
   setText('[data-dash="total"]', String(total));
   const doneBar = v.querySelector('[data-dash="done-bar"]');
-  if (doneBar) doneBar.style.width = `${total ? done / total * 100 : 0}%`;
+  if (doneBar) doneBar.style.width = overallPct + '%';
   const doneIds = Storage.get().done;
   Object.keys(CURRICULUM).forEach(k => {
-    const card = v.querySelector(`[data-track="${k}"]`);
+    const card = v.querySelector('[data-track="' + k + '"]');
     if (!card) return;
     const pct = trackProgress(k);
     const pctEl = card.querySelector('[data-dash="pct"]');
-    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (pctEl) pctEl.textContent = pct + '%';
     const bar = card.querySelector('[data-dash="bar"]');
-    if (bar) bar.style.width = `${pct}%`;
+    if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
     const countEl = card.querySelector('[data-dash="count"]');
-    if (countEl) countEl.textContent = `${lessons.filter(x => x.track === k && doneIds.includes(x.id)).length} de ${lessons.filter(x => x.track === k).length} aulas concluídas`;
+    if (countEl) countEl.textContent = lessons.filter(x => x.track === k && doneIds.includes(x.id)).length + ' de ' + lessons.filter(x => x.track === k).length + ' aulas conclu?das';
   });
+  // Contadores de conte?do (fonte ?nica) ? atualiza ap?s scripts diferidos (books/summaries).
+  const counts = getForgeCounts();
+  const setCount = (id, value) => { const el = v.querySelector('#' + id); if (el && value != null) el.textContent = String(value); };
+  setCount('forgeCountsTracks', counts.tracks + ' mat?rias');
+  setCount('forgeCountLessons', counts.lessons);
+  setCount('forgeCountExercises', counts.exercises);
+  if (counts.summaries != null) setCount('forgeCountSummaries', counts.summaries);
+  if (counts.books != null) setCount('forgeCountBooks', counts.books);
   syncResumeHero();
 }
 
@@ -2036,6 +2090,19 @@ function loadDeferredScripts(list, index = 0) {
       // reconstruir a lista aqui, a página de trilhas encontra IDs órfãos.
       () => { lessons = buildAllLessons(); },
       () => { refreshDashboardCounts(); },
+      () => {
+        // Ap?s m?dulos diferidos (books/summaries), sincroniza contadores do painel.
+        if (page !== "dashboard") return;
+        const v = document.getElementById("view");
+        if (!v || typeof getForgeCounts !== "function") return;
+        const counts = getForgeCounts();
+        const setCount = (id, value) => { const el = v.querySelector('#' + id); if (el && value != null) el.textContent = String(value); };
+        setCount('forgeCountsTracks', counts.tracks + ' mat?rias');
+        setCount('forgeCountLessons', counts.lessons);
+        setCount('forgeCountExercises', counts.exercises);
+        if (counts.summaries != null) setCount('forgeCountSummaries', counts.summaries);
+        if (counts.books != null) setCount('forgeCountBooks', counts.books);
+      },
       () => {
         if (page === "dashboard" && typeof ForgeWidgets4 !== "undefined") {
           ForgeWidgets4.mount(document.getElementById("view"));

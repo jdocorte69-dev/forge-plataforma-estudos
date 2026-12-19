@@ -324,7 +324,7 @@ function defaultState() {
     // Novo padrão FORGE 3.0: OLED escuro. Usuários antigos mantêm o tema salvo.
     theme: "dark",
     labDone: [],
-    lastVisit: new Date().toISOString().slice(0, 10),
+    lastVisit: isoDay(),
     placementDone: false,
     placementResult: null,
     timerSessions: [],
@@ -507,23 +507,41 @@ let state = null;
 
 function isoDay(date = new Date()) {
   const d = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(d.getTime())) return isoDay(new Date());
+  try {
+    const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' });
+    const parts = fmt.formatToParts(d);
+    const get = (type) => parts.find(p => p.type === type)?.value;
+    const y = get('year'); const m = get('month'); const day = get('day');
+    if (y && m && day) return y + '-' + m + '-' + day;
+  } catch (e) { /* fallback */ }
+  // Fallback: UTC (nunca deve acontecer em navegadores modernos).
   return d.toISOString().slice(0, 10);
 }
 
-function addDaysISO(iso, days) {
-  const d = iso ? new Date(`${String(iso).slice(0, 10)}T12:00:00`) : new Date();
-  d.setDate(d.getDate() + days);
-  return isoDay(d);
+function _isoDayFromYMD(y, m, d) {
+  const dt = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d), 12, 0, 0));
+  return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
 }
 
-// Chave da semana ISO (segunda-feira como início). Usada para o escudo semanal.
+function addDaysISO(iso, days) {
+  const base = String(iso || isoDay()).slice(0, 10);
+  const m = base.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const dt = m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12, 0, 0)) : new Date();
+  dt.setUTCDate(dt.getUTCDate() + Number(days || 0));
+  return _isoDayFromYMD(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+}
+
+// Chave da semana ISO (segunda-feira como in?cio). Usada para o escudo semanal.
 function weekKey(date = new Date()) {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const base = (date instanceof Date) ? isoDay(date) : String(date || isoDay()).slice(0, 10);
+  const m = base.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const d = m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12, 0, 0)) : new Date();
   const day = d.getUTCDay() || 7;
   d.setUTCDate(d.getUTCDate() + 4 - day);
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
   const week = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
-  return `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+  return d.getUTCFullYear() + '-W' + String(week).padStart(2, '0');
 }
 
 function levelFromXP(xp) {
@@ -546,6 +564,28 @@ function levelFloor(level) {
 }
 
 // Normaliza estados antigos e incompletos sem descartar dados já salvos.
+function _migrateDayPointersToLocalTZ(out) {
+  // Migra??o aditiva/segura (sem apagar hist?rico): corrige apenas ponteiros de
+  // "dia corrente" gravados no crit?rio UTC antigo (virada ?s 21h no Brasil).
+  // dayLog/mistakes/xpLog/timerSessions permanecem intactos.
+  try {
+    if (!out || typeof out !== 'object') return out;
+    if (!out.settings || typeof out.settings !== 'object' || Array.isArray(out.settings)) out.settings = { ...(defaultState().settings || {}) };
+    if (out.settings.dayTzMigrationV1 === 'America/Sao_Paulo') return out;
+    const now = new Date();
+    const todayLocal = isoDay(now);
+    const todayUTC = now.toISOString().slice(0, 10);
+    // S? ajusta quando h? diverg?ncia real UTC x local (janela cr?tica).
+    if (todayLocal !== todayUTC) {
+      if (String(out.lastVisit || '').slice(0,10) === todayUTC) out.lastVisit = todayLocal;
+      if (String(out.tmvDate || '').slice(0,10) === todayUTC) out.tmvDate = todayLocal;
+    }
+    // Marca??o aditiva documentada (campo novo dentro de settings existente).
+    out.settings.dayTzMigrationV1 = 'America/Sao_Paulo';
+  } catch (e) { /* nunca derruba */ }
+  return out;
+}
+
 function normalizeState(raw) {
   const fresh = defaultState();
   // `Number(null)` é 0 (finito): uma semente ausente precisa ser tratada
@@ -573,6 +613,9 @@ function normalizeState(raw) {
     const bucket = out.progress[key];
     out.progress[key] = bucket && typeof bucket === "object" && !Array.isArray(bucket) ? bucket : {};
   }
+
+  // Migra??o aditiva dia local (America/Sao_Paulo) ? preserva hist?rico.
+  _migrateDayPointersToLocalTZ(out);
   for (const key of ["oral_exam_history", "bug_hunt_history"]) {
     out[key] = Array.isArray(out[key]) ? out[key].slice(-200) : [];
   }
@@ -1666,11 +1709,12 @@ function saveState(newState = state, opts = {}) {
     }
 
     state.updated_at = Date.now();
-    state.version = CURRENT_VERSION;
+    // Preserva estados de vers?o futura (n?o rebaixar); vers?es antigas migram para atual.
+    if (!(Number(state.version) > CURRENT_VERSION)) state.version = CURRENT_VERSION;
     // Valida???o de schema antes de gravar: um estado corrompido em mem??ria nunca
     // substitui um backup ??ntegro no localStorage.
-    const errors = Number(state.version) >= CURRENT_VERSION
-      ? validateStateV10(state) : validateStateV7(state);
+    const errors = (Number(state.version) === CURRENT_VERSION)
+      ? validateStateV10(state) : (Number(state.version) < CURRENT_VERSION ? validateStateV7(state) : []);
     if (errors.length && Number(state.version) === CURRENT_VERSION) {
       console.warn("Estado v10 inv?lido n?o gravado:", errors.slice(0, 5));
       _emitSaveStatus('error', 'estado inv?lido');
@@ -1774,7 +1818,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `forge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `forge-backup-${isoDay()}.json`;
   a.click();
   URL.revokeObjectURL(url);
   toast("Backup exportado com sucesso!");
@@ -1840,7 +1884,7 @@ function importData(file) {
         _writeLastGood(serialized, STORE_KEY);
         _emitSaveStatus('saved', '');
         const after = getStateSummary(state);
-        toast('Progresso importado com sucesso' + (importedVersion < CURRENT_VERSION ? ' (v' + importedVersion + ' → v' + CURRENT_VERSION + ')' : '') + '!');
+        toast('Progresso importado com sucesso' + (importedVersion < CURRENT_VERSION ? ' (v' + importedVersion + ' \u2192 v' + CURRENT_VERSION + ')' : '') + '!');
         resolve({ ok: true, before, after, versionFrom: importedVersion, versionTo: CURRENT_VERSION, backupKey });
       } catch (err) {
         // N?o tocar no estado atual em caso de erro.
@@ -1859,22 +1903,31 @@ function importData(file) {
   });
 }
 
-function addHours(hours, date = new Date().toISOString().slice(0, 10)) {
-  if (hours <= 0 || hours > 12) return false;
-  state.hours = (state.hours || 0) + hours;
-  state.dayLog[date] = (state.dayLog[date] || 0) + hours;
+function addHours(hours, date = isoDay()) {
+  const n = Number(hours);
+  if (!(n > 0 && n <= 12) || !Number.isFinite(n)) return false;
+  const day = String(date || isoDay()).slice(0, 10);
+  state.hours = (Number(state.hours) || 0) + n;
+  state.dayLog[day] = (Number(state.dayLog[day]) || 0) + n;
   updateStreak();
   saveState();
   return true;
 }
 
+function _startOfWeekISO(todayIso) {
+  const m = String(todayIso || isoDay()).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const dt = m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12, 0, 0)) : new Date();
+  const day = dt.getUTCDay() || 7; // 1..7 (seg..dom)
+  dt.setUTCDate(dt.getUTCDate() - (day - 1));
+  return _isoDayFromYMD(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+}
+
 function getWeeklyHours() {
-  const weekStart = new Date();
-  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
-  const startStr = weekStart.toISOString().slice(0, 10);
+  // Semana local (seg-dom) baseada no dia local (America/Sao_Paulo).
+  const startStr = _startOfWeekISO(isoDay());
   return Object.entries(state.dayLog || {})
-    .filter(([d]) => d >= startStr)
-    .reduce((sum, [, h]) => sum + h, 0);
+    .filter(([d]) => String(d || '').slice(0,10) >= startStr)
+    .reduce((sum, [, h]) => sum + (Number(h) || 0), 0);
 }
 
 function markLessonDone(lessonId) {
@@ -1886,18 +1939,40 @@ function markLessonDone(lessonId) {
   return false;
 }
 
+function _xpAwardedForReason(reason) {
+  const r = String(reason || '');
+  if (!r) return false;
+  const log = (state && state.xpLog) || [];
+  if (log.some(x => String(x && x.reason || '') === r)) return true;
+  // Regra de neg?cio: exerc?cio d? XP 1x por aula (repetir n?o duplica).
+  if (r.startsWith('Exerc?cios ') ) {
+    const m = r.match(/ em ([^s]+)s*$/);
+    const lessonId = m ? m[1] : null;
+    if (lessonId) return log.some(x => {
+      const rr = String(x && x.reason || '');
+      return rr.startsWith('Exerc?cios ') && rr.includes(' ' + lessonId);
+    });
+  }
+  return false;
+}
+
 function awardXP(amount, reason) {
   const gain = Math.max(0, Math.round(Number(amount) || 0));
-  if (!gain) return { gained: 0, level: state.level || 1, leveledUp: false };
-  const before = levelFromXP(state.xp || 0);
-  state.xp = (state.xp || 0) + gain;
+  const reasonKey = String(reason || "Atividade");
+  if (!gain) return { gained: 0, level: (state && state.level) || 1, leveledUp: false, skipped: true };
+  // Idempot?ncia por motivo: evita dupla contagem ao repetir exerc?cio/a??o.
+  if (_xpAwardedForReason(reasonKey)) {
+    return { gained: 0, level: (state && state.level) || 1, leveledUp: false, skipped: true, reason: reasonKey };
+  }
+  const before = levelFromXP((state && state.xp) || 0);
+  state.xp = ((state && state.xp) || 0) + gain;
   state.level = levelFromXP(state.xp);
-  state.xpLog.push({ date: new Date().toISOString(), amount: gain, reason: String(reason || "Atividade") });
+  state.xpLog.push({ date: new Date().toISOString(), amount: gain, reason: reasonKey });
   if (state.xpLog.length > 200) state.xpLog = state.xpLog.slice(-200);
   saveState();
   const leveledUp = state.level > before;
   if (typeof Gamification !== "undefined" && Gamification.refreshUI) Gamification.refreshUI();
-  return { gained: gain, level: state.level, leveledUp };
+  return { gained: gain, level: state.level, leveledUp, skipped: false };
 }
 
 function addMistake(lessonId, track, question, answer, category = "") {
@@ -2017,13 +2092,22 @@ function getSetting(key) {
 }
 
 function recordTimerSession(minutes, track, type = "study") {
+  const mins = Math.max(0, Math.round(Number(minutes) || 0));
+  if (!mins) return false;
+  const day = isoDay();
   state.timerSessions.push({
     date: new Date().toISOString(),
-    duration: minutes,
+    duration: mins,
     track,
     type
   });
+  // Timer conta nas estat?sticas (fonte: dayLog/hours) sem dupla contagem manual:
+  // registra horas no mesmo dia local.
+  state.hours = (Number(state.hours) || 0) + (mins / 60);
+  state.dayLog[day] = (Number(state.dayLog[day]) || 0) + (mins / 60);
+  updateStreak();
   saveState();
+  return true;
 }
 
 function recordMentalMath(correct, timeMs, difficulty) {
