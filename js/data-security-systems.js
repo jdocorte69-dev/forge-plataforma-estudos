@@ -44,7 +44,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Classifica corretamente incidentes nos três eixos.", "Reescreve uma frase vaga como requisito verificável."],
             tags: ["segurança", "CIA", "fundamentos", "requisitos"],
             estimatedEffort: 35
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Confidencialidade, integridade e disponibilidade antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Confidencialidade, integridade e disponibilidade, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens"],
+          pitfalls: ["Tratar segurança como sinônimo apenas de sigilo.","Escrever requisitos como 'ser seguro' sem condição observável.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Ativo, ameaça, vulnerabilidade, risco e controle",
           "Diferenciar os elementos de uma análise de risco e estimar prioridades sem confundir causa com consequência.",
           "Triângulo CIA e noção de requisito verificável.",
@@ -76,7 +79,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Diferencia os cinco conceitos em exemplos novos.", "Produz uma matriz simples com justificativa de prioridade."],
             tags: ["risco", "ameaça", "vulnerabilidade", "controle"],
             estimatedEffort: 45
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Ativo, ameaça, vulnerabilidade, risco e controle antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Ativo, ameaça, vulnerabilidade, risco e controle, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Chamar qualquer bug de 'vulnerabilidade' sem indicar o ativo afetado.","Confundir ameaça com vulnerabilidade: o agente não é a fraqueza.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Superfície de ataque e menor privilégio",
           "Reduzir pontos de entrada e limitar o que cada componente pode fazer mesmo após uma falha.",
           "Ativo, ameaça, vulnerabilidade e controle.",
@@ -108,7 +114,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Enumera a superfície de ataque de um serviço simples.", "Reescreve permissões amplas em uma política default deny."],
             tags: ["menor privilégio", "superfície", "controle", "fundamentos"],
             estimatedEffort: 40
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Superfície de ataque e menor privilégio antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Superfície de ataque e menor privilégio, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens","Valide no servidor (tipo/tamanho/faixa)","Use allowlist, não blocklist"],
+          pitfalls: ["Dar acesso administrativo 'só para facilitar' e nunca revogar.","Achar que esconder uma porta resolve o risco sem autenticação ou validação.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Defesa em profundidade e segurança por padrão",
           "Combinar camadas de controle e escolher padrões seguros para reduzir a chance de uma única falha virar incidente.",
           "Superfície de ataque, menor privilégio e noção de controle.",
@@ -140,7 +149,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Identifica ponto único de falha em um desenho de controle.", "Propõe configuração inicial segura para um serviço novo."],
             tags: ["defesa em profundidade", "default", "fail-safe", "arquitetura"],
             estimatedEffort: 40
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Defesa em profundidade e segurança por padrão antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Defesa em profundidade e segurança por padrão, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Valide no servidor (tipo/tamanho/faixa)","Use allowlist, não blocklist","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Confiar apenas na validação do navegador.","Repetir a mesma checagem em duas camadas e chamar isso de defesa em profundidade.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     },
     {
@@ -177,7 +189,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Explica por que sistemas reais misturam os dois tipos de cifra.", "Reconhece nonce e tag em uma descrição de modo autenticado."],
             tags: ["criptografia", "AES", "AEAD", "chaves", "educativo"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Cifra simétrica e cifra assimétrica antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Cifra simétrica e cifra assimétrica, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","openssl rand -hex 32","sha256sum arquivo","Use TLS; não invente cifra","Valide no servidor (tipo/tamanho/faixa)"],
+          pitfalls: ["Cifrar sem autenticar e supor que o receptor perceberá alterações.","Reutilizar nonce com a mesma chave por preguiça de gerenciar estado.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Hash criptográfico, HMAC e assinatura digital",
           "Distinguir funções de hash, código de autenticação e assinatura, escolhendo cada uma para a finalidade correta.",
           "Cifra simétrica e assimétrica; noção de integridade.",
@@ -209,7 +224,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Escolhe corretamente entre hash, HMAC e assinatura para um cenário.", "Justifica a rejeição de MD5 e SHA-1."],
             tags: ["hash", "HMAC", "assinatura", "integridade"],
             estimatedEffort: 50
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Hash criptográfico, HMAC e assinatura digital antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Hash criptográfico, HMAC e assinatura digital, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","openssl rand -hex 32","sha256sum arquivo","Use TLS; não invente cifra"],
+          pitfalls: ["Usar hash puro para autenticar mensagem.","Escolher MD5 ou SHA-1 em projeto novo.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Troca de chaves, certificados, PKI e TLS",
           "Entender como duas pontas que nunca se encontram estabelecem chave e identidade sem confiar cegamente na rede.",
           "Cifra assimétrica e assinatura digital; noção de rede cliente-servidor.",
@@ -241,7 +259,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Descreve o handshake sem confundir troca e autenticação.", "Interpreta uma cadeia de certificados básica."],
             tags: ["TLS", "PKI", "certificado", "rede", "diffie-hellman"],
             estimatedEffort: 60
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Troca de chaves, certificados, PKI e TLS antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Troca de chaves, certificados, PKI e TLS, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","openssl rand -hex 32","sha256sum arquivo","Use TLS; não invente cifra","Valide no servidor (tipo/tamanho/faixa)"],
+          pitfalls: ["Aceitar certificado inválido para 'resolver' erro temporário.","Confundir cifragem com autenticação da outra ponta.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Aleatoriedade criptográfica e armazenamento de senhas",
           "Usar fontes de aleatoriedade adequadas e armazenar senhas com funções desenhadas para esse fim.",
           "Hash e HMAC; noção de segredo e autenticação.",
@@ -273,7 +294,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Escolhe CSPRNG para segredos e nonces.", "Descreve o fluxo de cadastro e login com KDF, salt e comparação segura."],
             tags: ["senha", "CSPRNG", "Argon2id", "salt", "autenticação"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Aleatoriedade criptográfica e armazenamento de senhas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Aleatoriedade criptográfica e armazenamento de senhas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","openssl rand -hex 32","sha256sum arquivo","Use TLS; não invente cifra","Armazene senha com hash forte (bcrypt/argon2)"],
+          pitfalls: ["Gerar token de redefinição com Math.random.","Usar o mesmo salt para todos os usuários.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Regras de ouro e implementações didáticas",
           "Fixar a fronteira entre estudo de criptografia e uso real, evitando código próprio em produção.",
           "Cifra simétrica, hash, TLS e armazenamento de senhas.",
@@ -305,7 +329,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Nunca propõe algoritmo próprio para uso real.", "Reconhece erro de uso mesmo quando algoritmo é correto."],
             tags: ["regras", "educativo", "chaves", "bibliotecas", "produção"],
             estimatedEffort: 40
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Regras de ouro e implementações didáticas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Regras de ouro e implementações didáticas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Reaproveitar código de aula em serviço real.","Guardar chave no mesmo repositório do código.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     },
     {
@@ -342,7 +369,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Explica a cadeia tamanho inválido → alocação errada → cópia fora do limite.", "Usa sanitizers em um teste de memória."],
             tags: ["memória", "C", "overflow", "use-after-free", "sanitizer"],
             estimatedEffort: 60
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Overflow de buffer, overflow de inteiro e use-after-free antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Overflow de buffer, overflow de inteiro e use-after-free, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Confiar que o compilador sempre avisa sobre overflow de inteiro.","Achar que linguagem com GC elimina todos os problemas de memória do sistema.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Injeção e path traversal",
           "Impedir que dados de entrada sejam interpretados como código ou como caminho de arquivo não autorizado.",
           "Validação de entrada e noção de consulta ou comando interpretado.",
@@ -374,7 +404,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Reescreve uma consulta concatenada em parametrizada.", "Valida um caminho dentro da raiz autorizada."],
             tags: ["injeção", "SQL", "path traversal", "validação", "entrada"],
             estimatedEffort: 50
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Injeção e path traversal antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Injeção e path traversal, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Valide no servidor (tipo/tamanho/faixa)","Use allowlist, não blocklist","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Escapar aspas manualmente em vez de usar parâmetros.","Remover '../' uma única vez e considerar o problema resolvido.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Autenticação fraca e autorização incorreta",
           "Separar provar identidade de decidir permissões e reconhecer falhas comuns em ambas.",
           "Hash e senhas; noção de sessão e papel.",
@@ -406,7 +439,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Classifica falhas de autenticação e autorização em cenários novos.", "Escreve teste que tenta acesso entre usuários."],
             tags: ["autenticação", "autorização", "IDOR", "sessão", "MFA"],
             estimatedEffort: 50
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Autenticação fraca e autorização incorreta antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Autenticação fraca e autorização incorreta, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Confiar em campo hidden ou em papel enviado pelo navegador.","Usar contador sequencial como identificador de sessão.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Segredos, dependências e validação de entrada",
           "Evitar exposição de credenciais, controlar dependências vulneráveis e tratar entrada como dado não confiável.",
           "Superfície de ataque e noção de build.",
@@ -438,7 +474,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Move segredo de código para mecanismo apropriado e rotaciona.", "Explica o papel do lockfile e da SBOM."],
             tags: ["segredos", "dependências", "SBOM", "validação", "entrada"],
             estimatedEffort: 50
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Segredos, dependências e validação de entrada antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Segredos, dependências e validação de entrada, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens","Valide no servidor (tipo/tamanho/faixa)","Use allowlist, não blocklist"],
+          pitfalls: ["Colocar chave de API em arquivo do navegador 'porque é só teste'.","Achar que lockfile elimina necessidade de acompanhar advisories.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Tratamento de erros e falhas seguras",
           "Falhar sem vazar informação nem abrir acesso, mantendo diagnóstico útil para a equipe.",
           "Validação de entrada e noção de log.",
@@ -470,7 +509,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Separa mensagem pública de detalhe interno.", "Justifica escolha fail-safe em autenticação e autorização."],
             tags: ["erros", "fail-safe", "logs", "enumeração", "sanitização"],
             estimatedEffort: 45
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Tratamento de erros e falhas seguras antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Tratamento de erros e falhas seguras, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Exibir stack trace em produção.","Permitir acesso quando a checagem de autorização lança exceção.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     },
     {
@@ -507,7 +549,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Produz plano com autorização, escopo, objetivo e parada antes de executar.", "Nunca propõe ação contra sistema sem autorização."],
             tags: ["laboratório", "autorização", "VM", "escopo", "isolamento"],
             estimatedEffort: 40
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Ambiente isolado e regras de engajamento antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Ambiente isolado e regras de engajamento, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Testar comando aprendido contra site público 'só para ver'.","Publicar porta de laboratório na rede sem necessidade.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Registro, execução e limpeza do laboratório",
           "Documentar comandos e evidências durante a prática e restaurar o ambiente ao final.",
           "Ambiente isolado e regras de engajamento.",
@@ -539,7 +584,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Entrega diário completo com autorização, escopo, objetivo, comandos e limpeza.", "Para imediatamente ao sair do escopo."],
             tags: ["laboratório", "diário", "limpeza", "evidência", "relatório"],
             estimatedEffort: 45
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Registro, execução e limpeza do laboratório antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Registro, execução e limpeza do laboratório, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens"],
+          pitfalls: ["Executar sequência longa sem registrar cada comando.","Guardar print com token real de outro ambiente.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     },
     {
@@ -576,7 +624,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Produz diagrama com fronteiras e lista STRIDE ligada a controles.", "Atualiza o modelo ao introduzir nova integração."],
             tags: ["STRIDE", "ameaças", "DFD", "design", "SDLC"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Modelagem de ameaças com STRIDE antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Modelagem de ameaças com STRIDE, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Fazer modelagem apenas depois do incidente.","Listar ameaças sem associar controle e teste.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("SBOM e cadeia de suprimentos de software",
           "Inventariar componentes e entender como versões, assinaturas e procedência afetam a segurança.",
           "Dependências e lockfile; noção de build.",
@@ -608,7 +659,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Gera e interpreta uma SBOM simples.", "Descreve pelo menos três riscos da cadeia de suprimentos."],
             tags: ["SBOM", "dependências", "suprimento", "CycloneDX", "SPDX"],
             estimatedEffort: 50
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de SBOM e cadeia de suprimentos de software antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em SBOM e cadeia de suprimentos de software, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Gerar SBOM uma vez e nunca atualizar.","Instalar pacote com nome parecido sem verificar editor e downloads.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("SAST, DAST e revisão de código",
           "Combinar análise estática, análise dinâmica e olhar humano com expectativas realistas.",
           "Validação de entrada, injeção e tratamento de erros.",
@@ -640,7 +694,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Escolhe SAST ou DAST conforme a pergunta.", "Faz triagem com impacto, evidência e critério de aceite."],
             tags: ["SAST", "DAST", "revisão", "testes", "triage"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de SAST, DAST e revisão de código antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em SAST, DAST e revisão de código, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Valide no servidor (tipo/tamanho/faixa)","Use allowlist, não blocklist"],
+          pitfalls: ["Tratar todos os alertas de SAST como confirmados.","Rodar DAST apenas em produção sem critério de parada.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Segredos de CI e resposta a incidentes",
           "Proteger o pipeline e preparar a equipe para detectar, conter e aprender com incidentes.",
           "Segredos e dependências; noção de pipeline e logs.",
@@ -672,7 +729,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Configura permissões mínimas em pipeline de exemplo.", "Escreve plano de resposta com contenção, evidências e lições."],
             tags: ["CI", "segredos", "incidente", "runbook", "pipeline"],
             estimatedEffort: 60
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Segredos de CI e resposta a incidentes antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Segredos de CI e resposta a incidentes, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens","Valide no servidor (tipo/tamanho/faixa)","Use allowlist, não blocklist"],
+          pitfalls: ["Expor segredos de produção a qualquer job de pull request.","Apagar evidências antes de entender o alcance.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     },
     {
@@ -709,7 +769,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Escolhe log, métrica ou traço conforme a pergunta.", "Produz log estruturado sem dados sensíveis."],
             tags: ["observabilidade", "logs", "métricas", "traces", "SLO"],
             estimatedEffort: 50
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Logs estruturados, métricas, traces e correlação antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Logs estruturados, métricas, traces e correlação, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Registrar token ou senha para 'facilitar depuração'.","Usar apenas média de latência.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Reprodução mínima, hipótese e causa raiz",
           "Conduzir depuração como experimento controlado em vez de tentativas aleatórias.",
           "Logs estruturados e noção de hipótese.",
@@ -741,7 +804,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Entrega reprodução mínima executável.", "Documenta hipótese, previsão e resultado de cada experimento."],
             tags: ["depuração", "causa raiz", "experimento", "regressão", "logs"],
             estimatedEffort: 45
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Reprodução mínima, hipótese e causa raiz antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Reprodução mínima, hipótese e causa raiz, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Alterar várias configurações ao mesmo tempo e atribuir o resultado ao chute certo.","Encerrar após reiniciar o serviço.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     },
     {
@@ -778,7 +844,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Desenha pipeline com etapas ordenadas e artefato rastreável.", "Explica separação entre deploy e ativação."],
             tags: ["CI", "CD", "artefato", "build", "feature flag"],
             estimatedEffort: 45
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Pipeline de build, testes e artefatos imutáveis antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Pipeline de build, testes e artefatos imutáveis, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","openssl rand -hex 32","sha256sum arquivo","Use TLS; não invente cifra","Valide no servidor (tipo/tamanho/faixa)"],
+          pitfalls: ["Recompilar em cada ambiente 'para pegar a versão mais recente'.","Manter pipeline que só compila.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Ambientes, deploy e rollback",
           "Planejar mudanças com caminho de volta e critérios explícitos de sucesso.",
           "Pipeline de build e noção de configuração.",
@@ -810,7 +879,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Produz plano com critério de abort e rollback testado.", "Explica compatibilidade em mudanças de esquema."],
             tags: ["deploy", "rollback", "canário", "ambientes", "configuração"],
             estimatedEffort: 50
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Ambientes, deploy e rollback antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Ambientes, deploy e rollback, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Usar dump real de produção em homologação sem mascaramento.","Achar que rollback de código resolve mudança incompatível de banco.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     },
     {
@@ -847,7 +919,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Lista falhas parciais em um fluxo simples.", "Escolhe relógio e timeout adequados para medição."],
             tags: ["distribuído", "latência", "timeout", "relógios", "confiabilidade"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Falhas parciais, latência e relógios antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Falhas parciais, latência e relógios, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Confiar que ordem de chegada é ordem de ocorrência.","Usar média de latência para definir timeout.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Replicação, consenso e consistência",
           "Entender o Trade-off entre disponibilidade, durabilidade e concordância entre réplicas.",
           "Falhas parciais e noção de armazenamento.",
@@ -879,7 +954,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Calcula quórum simples e tolerância a falha.", "Escolhe modelo de consistência com justificativa de requisito."],
             tags: ["replicação", "consenso", "quórum", "consistência", "distribuído"],
             estimatedEffort: 60
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Replicação, consenso e consistência antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Replicação, consenso e consistência, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Achar que replicação assíncrona garante durabilidade imediata.","Prometer consistência forte sem pagar custo de coordenação.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Idempotência, retries, backoff e filas",
           "Projetar operações repetidas por segurança e evitar que recuperação vire sobrecarga.",
           "Falhas parciais e noção de fila.",
@@ -911,7 +989,10 @@ CURRICULUM.security = {
             masteryCriteria: ["Desenha retry com limite, backoff e jitter.", "Garante deduplicação em consumidor de fila."],
             tags: ["idempotência", "retry", "backoff", "filas", "distribuído"],
             estimatedEffort: 55
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Idempotência, retries, backoff e filas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Idempotência, retries, backoff e filas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Retentar POST de criação sem chave deduplicadora.","Usar backoff fixo e sem jitter em milhares de clientes.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
     }
   ]
@@ -952,7 +1033,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Simplifica expressão booleana pequena.", "Desenha registrador com flip-flops e explica o papel do clock."],
             tags: ["lógica", "portas", "flip-flop", "clock", "arquitetura"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Lógica digital, portas e circuitos sequenciais antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Lógica digital, portas e circuitos sequenciais, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Supor que a saída de circuito combinacional muda instantaneamente.","Esquecer que entrada flutuante pode gerar valor indefinido.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("ALU, memória e barramentos",
           "Entender como dados são processados, armazenados e transportados dentro do computador.",
           "Registradores e lógica combinacional.",
@@ -984,7 +1068,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Descreve ciclo de instrução com ALU e memória.", "Interpreta mapa de memória simples."],
             tags: ["ALU", "barramento", "memória", "ISA", "CPU"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de ALU, memória e barramentos antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em ALU, memória e barramentos, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Valide no servidor (tipo/tamanho/faixa)","Use allowlist, não blocklist"],
+          pitfalls: ["Confundir endereço de memória com conteúdo armazenado.","Supor que barramento mais largo sempre elimina gargalos.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("ISA, assembly e convenção de chamada",
           "Ler assembly básico e explicar o contrato entre código de máquina e software.",
           "Ciclo de instrução, registradores e endereçamento.",
@@ -1016,7 +1103,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Interpreta pequeno trecho de assembly com registradores e memória.", "Explica papel de montador e ligador."],
             tags: ["ISA", "assembly", "ABI", "RISC", "CISC"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de ISA, assembly e convenção de chamada antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em ISA, assembly e convenção de chamada, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Achar que RISC sempre produz programa menor.","Supor que o montador resolve bibliotecas externas.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Pipeline, cache e hierarquia de memória",
           "Explicar por que paralelismo interno e caches melhoram vazão e onde aparecem penalidades.",
           "Ciclo de instrução e barramentos.",
@@ -1048,7 +1138,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Explica hazard e uma solução.", "Justifica padrão de acesso com base em localidade."],
             tags: ["pipeline", "cache", "hazard", "memória", "desempenho"],
             estimatedEffort: 60
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Pipeline, cache e hierarquia de memória antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Pipeline, cache e hierarquia de memória, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Achar que pipeline reduz latência de cada instrução.","Ignorar custo de erro de cache em código sensível a desempenho.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Interrupções, DMA e multicore",
           "Entender como CPU reage a eventos externos e como transferências e núcleos afetam o sistema.",
           "Pipeline, barramentos e noção de periférico.",
@@ -1080,7 +1173,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Descreve ciclo de atendimento de interrupção com salvamento de contexto.", "Explica ganho e risco de DMA."],
             tags: ["interrupção", "DMA", "multicore", "coerência", "eventos"],
             estimatedEffort: 55
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Interrupções, DMA e multicore antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Interrupções, DMA e multicore, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Fazer processamento pesado dentro do handler.","Configurar DMA sem verificar limites de memória.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
   },
   {
@@ -1117,7 +1213,10 @@ CURRICULUM.systems.modules.push(
           masteryCriteria: ["Calcula V, I, R e P em circuito simples.", "Explica efeito da carga em divisor de tensão."],
           tags: ["Ohm", "série", "paralelo", "potência", "multímetro"],
           estimatedEffort: 50
-        }),
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de Tensão, corrente, resistência e Lei de Ohm antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Tensão, corrente, resistência e Lei de Ohm, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Medir corrente colocando multímetro em paralelo com a fonte.","Calcular resistor sem conferir potência dissipada.","Segurança por obscuridade.","Confiar só no cliente."]}),
       L("Capacitores, indutores, diodos e transistores",
         "Reconhecer o comportamento básico de componentes que guardam energia ou controlam corrente.",
         "Lei de Ohm e noção de sinal analógico.",
@@ -1149,7 +1248,10 @@ CURRICULUM.systems.modules.push(
           masteryCriteria: ["Prevê comportamento de RC simples.", "Explica papel de diodo e transistor em circuito de chaveamento."],
           tags: ["capacitor", "indutor", "diodo", "transistor", "CMOS"],
           estimatedEffort: 60
-        }),
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de Capacitores, indutores, diodos e transistores antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Capacitores, indutores, diodos e transistores, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Ligar LED diretamente à fonte sem limitação de corrente.","Deixar entrada CMOS flutuante.","Segurança por obscuridade.","Confiar só no cliente."]}),
       L("Sinais analógicos, digitais, ADC e DAC",
         "Relacionar o mundo contínuo dos sensores aos valores discretos processados pelo software.",
         "Lei de Ohm e componentes passivos.",
@@ -1181,7 +1283,10 @@ CURRICULUM.systems.modules.push(
           masteryCriteria: ["Calcula passo e código de conversores simples.", "Escolhe taxa de amostragem com margem."],
           tags: ["ADC", "DAC", "amostragem", "analógico", "digital"],
           estimatedEffort: 55
-        })
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de Sinais analógicos, digitais, ADC e DAC antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Sinais analógicos, digitais, ADC e DAC, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Achar que mais bits eliminam ruído e erro de calibração.","Amostrar abaixo de 2f e esperar reconstruir o sinal.","Segurança por obscuridade.","Confiar só no cliente."]})
     ]
   },
   {
@@ -1218,7 +1323,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Configura GPIO com resistor e pull adequados.", "Calcula contagem de timer para intervalo simples."],
             tags: ["GPIO", "timer", "PWM", "microcontrolador", "hardware"],
             estimatedEffort: 60
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Microcontroladores, GPIO, timers e PWM antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Microcontroladores, GPIO, timers e PWM, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Alimentar LED diretamente do pino sem resistor.","Deixar entrada digital sem pull-up ou pull-down.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("UART, SPI e I²C",
           "Escolher e descrever protocolos seriais simples com base em velocidade, número de fios e endereçamento.",
           "Noção de bits, clock e GPIO.",
@@ -1250,7 +1358,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Compara UART, SPI e I²C por fios, clock e endereçamento.", "Interpreta configuração 8N1 e endereço de sensor."],
             tags: ["UART", "SPI", "I2C", "serial", "comunicação"],
             estimatedEffort: 55
-          }),
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de UART, SPI e I²C antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em UART, SPI e I²C, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log."],
+          pitfalls: ["Conectar TX a TX e RX a RX sem cruzar as linhas.","Usar SPI com modos de clock diferentes entre mestre e escravo.","Segurança por obscuridade.","Confiar só no cliente."]}),
         L("Debouncing, interrupções, consumo e RTOS introdutório",
           "Lidar com tempo, eventos e recursos limitados em firmware pequeno.",
           "GPIO, timers e noção de interrupção da arquitetura.",
@@ -1282,7 +1393,10 @@ CURRICULUM.systems.modules.push(
             masteryCriteria: ["Implementa debounce sem bloquear o loop principal.", "Explica custo e benefício de RTOS em projeto pequeno."],
             tags: ["debounce", "interrupção", "energia", "RTOS", "depuração"],
             estimatedEffort: 60
-          })
+          ,
+          tdahTips: ["Faça 1 exemplo mínimo de Debouncing, interrupções, consumo e RTOS introdutório antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Debouncing, interrupções, consumo e RTOS introdutório, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Usar delay longo dentro de handler de interrupção.","Confiar em uma única leitura de botão sem debounce.","Segurança por obscuridade.","Confiar só no cliente."]})
       ]
   },
   {
@@ -1319,7 +1433,10 @@ CURRICULUM.systems.modules.push(
           masteryCriteria: ["Implementa fluxo completo sensor → filtro → log → serial.", "Apresenta ensaio reproduzível com parâmetros declarados."],
           tags: ["projeto", "sensor", "filtro", "log", "serial"],
           estimatedEffort: 90
-        }),
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de Projeto: sensor → filtro → log → serial antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Projeto: sensor → filtro → log → serial, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Imprimir todas as amostras sem controle e depois culpar o sensor pela lentidão.","Achar que filtrar elimina erro sistemático de calibração.","Segurança por obscuridade.","Confiar só no cliente."]}),
       L("Documentação de limitações elétricas e de segurança",
         "Registrar fronteiras do projeto para que outra pessoa possa reproduzi-lo sem danificar hardware ou expor segredos.",
         "Projeto anterior; Lei de Ohm e fundamentos de segurança.",
@@ -1351,7 +1468,10 @@ CURRICULUM.systems.modules.push(
           masteryCriteria: ["Documenta limites elétricos com valores medidos ou assumidos.", "Lista riscos de segurança e não os esconde."],
           tags: ["documentação", "limitações", "segurança", "elétrica", "projeto"],
           estimatedEffort: 60
-        })
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de Documentação de limitações elétricas e de segurança antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Documentação de limitações elétricas e de segurança, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Modele ameaça e superfície.","Aplique controle mínimo eficaz.","Verifique por teste/log.","Armazene senha com hash forte (bcrypt/argon2)","Expirar/rotacionar tokens","Registre quem/quando/o quê (sem segredo)","Monitore falhas de auth"],
+          pitfalls: ["Publicar foto com fios e credenciais reais sem revisão.","Dizer que o projeto é seguro apenas porque roda em rede local.","Segredo hardcoded no código/repo.","Segurança por obscuridade.","Confiar só no cliente."]})
     ]
   }
 );
