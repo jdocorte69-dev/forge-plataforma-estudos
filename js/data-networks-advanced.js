@@ -31,7 +31,10 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Comprime e expande endereços sem perder grupos.", "Justifica a contagem de 8 grupos após a compressão.", "Reconhece o prefixo de documentação."],
           tags: ["IPv6", "endereçamento", "hexadecimal"],
           estimatedEffort: 25
-        }),
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de IPv6: representação hexadecimal e compressão antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em IPv6: representação hexadecimal e compressão, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>"],
+          pitfalls: ["Usar :: duas vezes no mesmo endereço, criando ambiguidade.","Achar que a compressão altera o valor numérico do endereço.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Escopos IPv6: unicast, multicast e link-local",
         "Classificar endereços IPv6 por escopo e explicar por que não há broadcast.",
@@ -55,7 +58,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Diferencia unicast, anycast e multicast.", "Identifica o escopo pelo prefixo.", "Explica a ausência de broadcast."],
           tags: ["IPv6", "escopo", "multicast"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que escopos ipv6: unicast, multicast e link-local funciona assim: O escopo indica onde o endereço é válido: no enlace, em uma rede local ou na Internet. Passo a passo do mecanismo: O IPv6 define unicast global (2000::/3), equivalente ao IPv4 público, e unique local (fc00::/7), usado em redes privadas e não roteável na Internet pública. O endereço link-local começa por fe80::/10 e só é válido naquele enlace; como a mesma prefixo pode existir em várias interfaces, o Linux exige um índice de interface, escrito fe80::1%eth0, para desambiguar. O loopback é ::1 e o endereço :: é o não especificado.\n\nO multicast ocupa ff00::/8 e substitui o broadcast. Endereços como ff02::1 (todos os nós do enlace) e ff02::2 (todos os roteadores) alcançam... Consequência prática: ao aplicar unicast global (Endereço roteável na Internet, pertencente ao bloco 2000::/3.), o comportamento fica previsível — por exemplo em `Escolha o escopo`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Escopos IPv6: unicast, multicast e link-local antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Escopos IPv6: unicast, multicast e link-local, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","dig +short exemplo.com"],
+          pitfalls: ["Tentar rotear um endereço fe80:: entre enlaces sem especificar a interface.","Procurar um endereço de broadcast IPv6.","Culpar rede quando é resolução de nome.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("SLAAC, Neighbor Discovery e DHCPv6",
         "Explicar como um host IPv6 configura endereço e descobre vizinhos e roteadores.",
@@ -79,7 +86,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Sequencia corretamente RS, RA e DAD.", "Distingue SLAAC de DHCPv6.", "Explica o papel do NDP."],
           tags: ["IPv6", "SLAAC", "NDP"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que slaac, neighbor discovery e dhcpv6 funciona assim: No IPv6 o roteador anuncia a rede e o host monta seu próprio endereço; o NDP substitui o ARP. Passo a passo do mecanismo: O SLAAC (Stateless Address Autoconfiguration, RFC 4862) começa com o host enviando Router Solicitation ao grupo ff02::2. O roteador responde com Router Advertisement a ff02::1, informando o prefixo /64, o gateway e flags como M (use DHCPv6 stateful) e O (obtenha outros parâmetros via DHCPv6). O host combina o prefixo recebido com um identificador de interface de 64 bits, gerado historicamente por EUI-64 a partir do MAC, ou, mais comum hoje, por endereços temporários aleatórios de privacidade (RFC 4941).\n\nAntes de usar o endereço, o host executa Duplicate... Consequência prática: ao aplicar SLAAC (Autoconfiguração sem estado em que o host deriva seu endereço a partir do prefixo anunciado pelo roteador.), o comportamento fica previsível — por exemplo em `Host chega à rede`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de SLAAC, Neighbor Discovery e DHCPv6 antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em SLAAC, Neighbor Discovery e DHCPv6, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que SLAAC precisa obrigatoriamente de DHCPv6.","Usar um endereço link-local sem índice de interface.","Culpar rede quando é resolução de nome.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Cabeçalho IPv6 e cabeçalhos de extensão",
         "Interpretar os campos do cabeçalho IPv6 e entender fragmentação e opções.",
@@ -104,7 +115,10 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Nomeia os oito campos do cabeçalho básico.", "Explica PMTUD sem roteadores fragmentando.", "Descreve a cadeia de cabeçalhos de extensão."],
           tags: ["IPv6", "cabeçalho", "PMTUD"],
           estimatedEffort: 30
-        }),
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de Cabeçalho IPv6 e cabeçalhos de extensão antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Cabeçalho IPv6 e cabeçalhos de extensão, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Esperar que um roteador fragmente IPv6 como faz em IPv4.","Contar os 40 bytes do cabeçalho dentro do Payload Length.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Transição e coexistência IPv4/IPv6",
         "Comparar estratégias para executar IPv4 e IPv6 durante a migração.",
@@ -128,7 +142,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Distingue dual-stack, túnel e tradução.", "Explica a parceria NAT64/DNS64.", "Reconhece limites de MTU em túneis."],
           tags: ["IPv6", "migração", "NAT64"],
           estimatedEffort: 30
-        })
+        ,
+          derivation: "Por que transição e coexistência ipv4/ipv6 funciona assim: A transição não é um interruptor: as duas pilhas coexistem e cada técnica resolve um tipo de limite. Passo a passo do mecanismo: Dual-stack é a estratégia mais direta: hosts e redes executam IPv4 e IPv6 ao mesmo tempo e escolhem o protocolo conforme o destino. O resolvedor devolve registros A e AAAA; algoritmos como Happy Eyeballs tentam as duas famílias e ficam com a que responde primeiro, evitando que um AAAA quebrado trave a aplicação.\n\nQuando só há IPv4 no caminho, usa-se túnel: o pacote IPv6 é encapsulado dentro de IPv4 (6in4, GRE) e desencapsulado no outro extremo. Técnicas antigas como 6to4 e Teredo existiram para atravessar NAT, mas têm uso limitado e não devem ser conside... Consequência prática: ao aplicar dual-stack (Configuração na qual hosts e roteadores executam IPv4 e IPv6 simultaneamente.), o comportamento fica previsível — por exemplo em `Dual-stack`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Transição e coexistência IPv4/IPv6 antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Transição e coexistência IPv4/IPv6, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","dig +short exemplo.com"],
+          pitfalls: ["Achar que ativar IPv6 desliga automaticamente o IPv4.","Considerar que todo AAAA publicado é alcançável na prática.","Culpar rede quando é resolução de nome.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   },
   {
@@ -156,7 +174,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Lê os campos principais de ip route.", "Explica a resolução do next-hop.", "Distingue rota conectada, estática e dinâmica."],
           tags: ["roteamento", "tabela de rotas", "gateway"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que tabela de rotas e gateway padrão funciona assim: A tabela de rotas é um mapa: para cada destino ela diz por qual saída o pacote deve começar a viagem. Passo a passo do mecanismo: Uma entrada de rota traz prefixo de destino e máscara, gateway ou next-hop, interface de saída (dev), endereço de origem preferido, métrica, protocolo que instalou a rota, escopo e tabela de roteamento. No Linux, ip route mostra essas colunas. Rotas connected surgem de interfaces ativas; estáticas são configuradas pelo administrador; dinâmicas são aprendidas por OSPF, BGP, RIP ou IS-IS.\n\nPara um destino na mesma rede, o next-hop é o próprio destino e o host resolve seu MAC com ARP (IPv4) ou NDP (IPv6). Para fora da rede, o next-hop é o gateway padrão: 0.... Consequência prática: ao aplicar tabela de rotas (Conjunto de entradas com destino, next-hop, interface e métrica usado para encaminhar pacotes.), o comportamento fica previsível — por exemplo em `Leia ip route`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Tabela de rotas e gateway padrão antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Tabela de rotas e gateway padrão, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Escolher a rota pela menor métrica antes de aplicar o prefixo mais longo.","Fazer ARP do destino final quando ele está fora da rede local.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Longest-prefix match: cada passo em binário",
         "Aplicar a regra do prefixo mais longo com cálculo binário explícito, inclusive em IPv6.",
@@ -181,7 +203,10 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Mostra a máscara em binário antes do AND.", "Conta os bits para justificar o vencedor.", "Aplica o mesmo critério a IPv6."],
           tags: ["CIDR", "longest prefix", "binário"],
           estimatedEffort: 40
-        }),
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de Longest-prefix match: cada passo em binário antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Longest-prefix match: cada passo em binário, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>"],
+          pitfalls: ["Comparar máscaras como decimais comuns e achar que 255.255.255.192 é maior que /24 por ter valor decimal maior.","Escolher a métrica antes do comprimento do prefixo.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Roteamento estático, OSPF e BGP",
         "Diferenciar rotas configuradas de rotas aprendidas e descrever OSPF e BGP em nível introdutório.",
@@ -205,7 +230,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Distingue estático de dinâmico.", "Descreve Hello, LSA e Dijkstra no OSPF.", "Explica AS_PATH e política no BGP."],
           tags: ["OSPF", "BGP", "roteamento dinâmico"],
           estimatedEffort: 35
-        }),
+        ,
+          derivation: "Por que roteamento estático, ospf e bgp funciona assim: Estático é escrito à mão; dinâmico é negociado: OSPF decide dentro da organização, BGP entre organizações. Passo a passo do mecanismo: Rotas estáticas são explícitas e previsíveis, úteis em topologias pequenas ou como fallback. Rotas dinâmicas são anunciadas por protocolos que recalculam o caminho quando a topologia muda. Quando dois protocolos anunciam o mesmo prefixo, a distância administrativa decide a confiança: valores típicos em Cisco são connected 0, static 1, eBGP 20, OSPF 110, RIP 120 e iBGP 200; a métrica só entra quando a distância empata.\n\nOSPF (RFC 2328) é link-state e funciona dentro de um sistema autônomo. Vizinhos formam adjacência com Hello, elegem DR e BDR em redes mul... Consequência prática: ao aplicar rota estática (Rota configurada explicitamente, sem negociação com outros roteadores.), o comportamento fica previsível — por exemplo em `OSPF convergindo`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Roteamento estático, OSPF e BGP antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Roteamento estático, OSPF e BGP, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>"],
+          pitfalls: ["Escolher rotas apenas pelo valor de métrica, ignorando o comprimento do prefixo e a distância administrativa.","Achar que OSPF e BGP fazem o mesmo trabalho.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("ICMP e traceroute",
         "Usar mensagens ICMP para explicar ping, traceroute e falhas de encaminhamento.",
@@ -229,7 +258,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Diferencia Time Exceeded de Destination Unreachable.", "Explica o algoritmo de TTL crescente.", "Enuncia explicitamente a limitação do ping."],
           tags: ["ICMP", "ping", "traceroute"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que icmp e traceroute funciona assim: O IP não avisa falhas sozinho: o ICMP é o mensageiro que devolve a notícia ao remetente. Passo a passo do mecanismo: O ICMP (RFC 792 para IPv4; RFC 4443 para ICMPv6) carrega Type, Code e Checksum. No IPv4, Echo Request é type 8 e Echo Reply é type 0; Time Exceeded é type 11, code 0 quando o TTL expira; Destination Unreachable é type 3, com códigos como 3 para porta inalcançável e 4 para fragmentação necessária com DF ligado. No IPv6, Echo Request/Reply são types 128/129 e Packet Too Big é type 2.\n\nO ping envia Echo Request e mede o intervalo até o Echo Reply, informando sequência, TTL recebido e tempo de ida e volta. Ele testa alcance ICMP, não porta TCP: um servidor c... Consequência prática: ao aplicar ICMP (Protocolo de diagnóstico e sinalização que acompanha o IP.), o comportamento fica previsível — por exemplo em `Leia ping -c 4`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de ICMP e traceroute antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em ICMP e traceroute, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Afirmar que ping testa uma porta TCP.","Concluir que um host está desligado só porque ping é bloqueado.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Encapsulamento em movimento: dado, segmento, pacote, frame",
         "Acompanhar uma mensagem da aplicação até os sinais do enlace e de volta no receptor.",
@@ -253,7 +286,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Ordena corretamente as quatro unidades.", "Explica o que cada cabeçalho acrescenta.", "Distingue simulado de capturado."],
           tags: ["encapsulamento", "camadas", "animação"],
           estimatedEffort: 25
-        })
+        ,
+          derivation: "Por que encapsulamento em movimento: dado, segmento, pacote, frame funciona assim: A cada camada a mensagem ganha um envelope novo; a animação da Forge deve mostrar essa sequência na ordem certa. Passo a passo do mecanismo: A aplicação produz dados, por exemplo uma requisição HTTP. O transporte acrescenta um cabeçalho TCP com portas, sequência e ACK, formando um segmento; com UDP, o resultado é um datagrama UDP. A camada de rede acrescenta o cabeçalho IP com origem, destino, TTL e protocolo, formando o pacote ou datagrama IP. A camada de enlace acrescenta MAC de origem e destino, EtherType e FCS, formando o frame Ethernet, que a camada física converte em sinais.\n\nNo receptor, o caminho é invertido: o frame é validado pelo FCS, o cabeçalho de enlace é removido, o IP é entreg... Consequência prática: ao aplicar segmento (Unidade da camada de transporte com cabeçalho TCP e dados da aplicação.), o comportamento fica previsível — por exemplo em `Uma requisição`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Encapsulamento em movimento: dado, segmento, pacote, frame antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Encapsulamento em movimento: dado, segmento, pacote, frame, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que o MAC de destino permanece o mesmo de ponta a ponta.","Supor que o roteador desencapsula até a aplicação para encaminhar.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   },
   {
@@ -281,7 +318,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Nomeia os quatro campos do cabeçalho.", "Lista o que UDP não garante.", "Cita aplicações típicas."],
           tags: ["UDP", "transporte", "portas"],
           estimatedEffort: 20
-        }),
+        ,
+          derivation: "Por que udp: datagramas, portas e cabeçalho de 8 bytes funciona assim: UDP é um envelope simples: entrega a mensagem se der, sem prometer ordem, entrega ou repetição. Passo a passo do mecanismo: O UDP (RFC 768) tem cabeçalho fixo de $8$ bytes com quatro campos de $16$ bits: portas de origem e destino, Length (cabeçalho mais dados) e Checksum. O checksum é opcional em IPv4 e obrigatório em IPv6 e calcula também um pseudo-cabeçalho com endereços IP, protocolo e comprimento, detectando erros e entrega ao destino errado.\n\nCada mensagem de aplicação vira um datagrama independente. Não há handshake, número de sequência, confirmação, retransmissão, controle de fluxo nem de congestionamento. O receptor pode receber duplicatas, perdas e mensagens fora de... Consequência prática: ao aplicar datagrama UDP (Mensagem independente com cabeçalho de 8 bytes, sem estado de conexão.), o comportamento fica previsível — por exemplo em `Consulta DNS`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de UDP: datagramas, portas e cabeçalho de 8 bytes antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em UDP: datagramas, portas e cabeçalho de 8 bytes, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que UDP corrompe dados silenciosamente: o checksum detecta erros, mas não retransmite.","Supor que UDP garante ordem porque a rede é confiável.","Culpar rede quando é resolução de nome.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP."]}),
 
       L("TCP: campos do cabeçalho e números de sequência",
         "Interpretar campo por campo o cabeçalho TCP e contar sequência por byte, não por pacote.",
@@ -306,7 +347,10 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Calcula o próximo número de sequência.", "Interpreta as principais flags.", "Diferencia janela de MSS."],
           tags: ["TCP", "cabeçalho", "sequência"],
           estimatedEffort: 30
-        }),
+        ,
+          tdahTips: ["Faça 1 exemplo mínimo de TCP: campos do cabeçalho e números de sequência antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em TCP: campos do cabeçalho e números de sequência, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Contar sequência por segmento em vez de por byte.","Achar que ACK=6001 confirma o byte 6001.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Handshake, encerramento e TIME_WAIT",
         "Descrever abertura e fechamento de conexão TCP e justificar o estado TIME_WAIT.",
@@ -330,7 +374,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Escreve seq e ack corretos no handshake.", "Distingue FIN, RST e shutdown.", "Justifica os dois motivos do TIME_WAIT."],
           tags: ["TCP", "handshake", "TIME_WAIT"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que handshake, encerramento e time_wait funciona assim: TCP começa com três mensagens e termina com quatro: a cortesia da confirmação evita ambiguidade. Passo a passo do mecanismo: No three-way handshake, o cliente envia SYN com ISN aleatório e opções como MSS e Window Scale; o servidor responde SYN-ACK com seu próprio ISN e ACK=x+1; o cliente envia ACK=y+1. A conexão entra em ESTABLISHED. ISNs aleatórios evitam que segmentos de uma conexão antiga sejam confundidos com os de uma nova.\n\nO encerramento costuma usar quatro mensagens: o lado que fecha envia FIN, o outro confirma com ACK, envia seu próprio FIN e recebe o ACK final. shutdown(SHUT_WR) permite meio-fechamento: o lado ainda pode receber dados. Um RST aborta a conexão imedia... Consequência prática: ao aplicar three-way handshake (Sequência SYN, SYN-ACK, ACK que estabelece uma conexão TCP.), o comportamento fica previsível — por exemplo em `Handshake em campos`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Handshake, encerramento e TIME_WAIT antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Handshake, encerramento e TIME_WAIT, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Contar o handshake como quatro mensagens.","Tratar TIME_WAIT como erro que precisa ser eliminado a qualquer custo.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Retransmissão, ACK e controle de fluxo",
         "Explicar recuperação de perdas e como o receptor protege seu buffer.",
@@ -354,7 +402,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Explica ACK cumulativo.", "Distingue RTO de fast retransmit.", "Justifica a janela zero e as sondas."],
           tags: ["TCP", "retransmissão", "fluxo"],
           estimatedEffort: 35
-        }),
+        ,
+          derivation: "Por que retransmissão, ack e controle de fluxo funciona assim: TCP retransmite o que não foi confirmado e limita o envio ao que o receptor consegue armazenar. Passo a passo do mecanismo: O remetente mantém uma janela de dados não confirmados e calcula o RTO (Retransmission Timeout) a partir de estimativas do RTT. Se o ACK não chega antes do RTO, o segmento é reenviado; após novas falhas, o timeout costuma crescer exponencialmente. Três ACKs duplicados indicam provável perda de um segmento isolado e disparam fast retransmit, geralmente seguidos de fast recovery. SACK permite informar blocos recebidos fora de ordem e evita retransmitir o que já chegou.\n\nO ACK é cumulativo: confirmar 6001 cobre todos os bytes anteriores. O campo Window anun... Consequência prática: ao aplicar RTO (Tempo de espera antes de retransmitir um segmento não confirmado, derivado do RTT.), o comportamento fica previsível — por exemplo em `Perda recuperada`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Retransmissão, ACK e controle de fluxo antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Retransmissão, ACK e controle de fluxo, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha."],
+          pitfalls: ["Achar que um ACK confirma apenas o último segmento recebido.","Confundir controle de fluxo com controle de congestionamento.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Controle de congestionamento",
         "Entender como o TCP ajusta a taxa de envio para não sobrecarregar a rede.",
@@ -378,7 +430,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Distingue slow start de congestion avoidance.", "Explica AIMD.", "Relaciona janela, RTT e vazão."],
           tags: ["TCP", "congestionamento", "cwnd"],
           estimatedEffort: 35
-        })
+        ,
+          derivation: "Por que controle de congestionamento funciona assim: O TCP sonda a rede com cuidado: aumenta a taxa quando há sucesso e recua quando há perda. Passo a passo do mecanismo: A janela de congestionamento (cwnd) limita quantos bytes podem estar em voo além do limite do receptor. No slow start, cwnd começa pequena e dobra a cada RTT enquanto estiver abaixo de ssthresh: o crescimento é exponencial, apesar do nome. Ao atingir ssthresh, entra congestion avoidance, com crescimento aditivo, aproximadamente um MSS por RTT. A perda é interpretada como sinal de congestionamento em redes tradicionais.\n\nNa perda por três ACKs duplicados, TCP Reno reduz ssthresh, retransmite o segmento e entra em fast recovery, sem voltar ao início. Na ex... Consequência prática: ao aplicar cwnd (Janela de congestionamento que limita os dados não confirmados por estimativa da capacidade da rede.), o comportamento fica previsível — por exemplo em `Evolução da janela`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Controle de congestionamento antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Controle de congestionamento, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que slow start é lento: ele cresce exponencialmente por RTT.","Tratar toda perda como congestionamento sem considerar erros de enlace ou políticas modernas.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   },
   {
@@ -406,7 +462,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Ordena raiz, TLD e autoritativo.", "Distingue recursivo de iterativo.", "Explica o papel do cache."],
           tags: ["DNS", "hierarquia", "resolução"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que hierarquia dns e resolução recursiva funciona assim: Nenhum servidor sabe tudo: a resposta vem de uma cadeia de delegações, começando na raiz. Passo a passo do mecanismo: O namespace DNS é uma árvore invertida. A raiz é representada por um ponto; abaixo dela ficam domínios de topo (TLDs) como .com, .br e .org, e abaixo destes os domínios autoritativos, como example.com. Cada zona é delegada a servidores NS; um servidor autoritativo responde pelo que está na sua zona, mas não conhece todas as zonas do mundo.\n\nO resolvedor stub do sistema operacional recebe a pergunta da aplicação e repassa a um resolvedor recursivo, normalmente do provedor, da rede local ou de um serviço público. O resolvedor recursivo faz a consulta itera... Consequência prática: ao aplicar raiz DNS (Topo da hierarquia, representado por ., que delega os domínios de topo.), o comportamento fica previsível — por exemplo em `Resolva www.example.com`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Hierarquia DNS e resolução recursiva antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Hierarquia DNS e resolução recursiva, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que a raiz conhece o IP de todos os sites.","Confundir consulta recursiva do cliente com iteração do resolvedor.","Culpar rede quando é resolução de nome.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP."]}),
 
       L("Registros DNS e formato das mensagens",
         "Interpretar A, AAAA, CNAME, MX, NS, TXT, PTR e os campos de uma mensagem DNS.",
@@ -430,7 +490,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Reconhece os sete registros pedidos.", "Lê os flags principais do Header.", "Explica a função do Additional."],
           tags: ["DNS", "registros", "mensagem"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que registros dns e formato das mensagens funciona assim: Cada registro é uma linha com nome, tipo, classe, TTL e dados; a mensagem DNS organiza essas linhas em seções. Passo a passo do mecanismo: Uma mensagem DNS tem Header com ID (correlaciona pergunta e resposta), flags QR, Opcode, AA (autoritativa), TC (truncada), RD (recursão desejada), RA (recursão disponível) e RCODE (NOERROR, NXDOMAIN, SERVFAIL), além dos contadores QDCOUNT, ANCOUNT, NSCOUNT e ARCOUNT. Seguem as seções Question, Answer, Authority e Additional.\n\nCada resource record contém Name, Type, Class, TTL, RDLENGTH e RDATA. Os tipos mais comuns: A devolve IPv4; AAAA devolve IPv6; CNAME é apelido para outro nome e não pode conviver com outros dados no mesmo nome; MX indica servidor de... Consequência prática: ao aplicar resource record (Registro DNS com nome, tipo, classe, TTL e dados.), o comportamento fica previsível — por exemplo em `Leia uma resposta`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Registros DNS e formato das mensagens antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Registros DNS e formato das mensagens, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Colocar CNAME junto com A no mesmo nome.","Esperar que MX aponte diretamente para um endereço IP.","Culpar rede quando é resolução de nome.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("TTL, cache e consultas negativas",
         "Prever por quanto tempo uma resposta DNS pode ser reutilizada e quais efeitos o cache produz.",
@@ -454,7 +518,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Calcula reutilização de cache pelo TTL.", "Explica NXDOMAIN cacheado.", "Cita pelo menos uma defesa contra envenenamento."],
           tags: ["DNS", "TTL", "cache"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que ttl, cache e consultas negativas funciona assim: TTL é um prazo de validade: ele acelera consultas, mas atrasa mudanças. Passo a passo do mecanismo: Cada resposta traz um TTL em segundos. O resolvedor decrementa o tempo restante e serve o registro do cache enquanto ele não expira; quando chega a zero, uma nova consulta é feita. Por isso alterar um A record pode demorar o TTL antigo mais o tempo de propagação de caches intermediários para ser visto por todos. Reduzir o TTL antes de uma migração facilita a troca; aumentá-lo depois reduz carga nos autoritativos.\n\nRespostas negativas também são cacheadas. Se um nome não existe, o resolvedor guarda NXDOMAIN pelo tempo definido no campo Minimum ou SOA Nega... Consequência prática: ao aplicar TTL (Tempo de vida de um registro em cache, definido pelo administrador da zona.), o comportamento fica previsível — por exemplo em `Migração`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de TTL, cache e consultas negativas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em TTL, cache e consultas negativas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","dig +short exemplo.com","resolvectl status"],
+          pitfalls: ["Achar que DNS é sempre instantâneo.","Ignorar o cache do navegador ao testar uma mudança.","Culpar rede quando é resolução de nome.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("DNS sobre TLS e HTTPS",
         "Comparar DNS clássico, DoT, DoH e DoQ e explicar o que cada um protege.",
@@ -478,7 +546,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Distingue DoT, DoH e DoQ.", "Explica limites de privacidade.", "Separa criptografia de transporte e autenticidade de dados."],
           tags: ["DNS", "DoH", "DoT", "privacidade"],
           estimatedEffort: 30
-        })
+        ,
+          derivation: "Por que dns sobre tls e https funciona assim: Criptografar a consulta esconde o conteúdo do DNS, mas não resolve todas as formas de rastreamento. Passo a passo do mecanismo: O DNS clássico envia perguntas e respostas em texto claro na porta 53, normalmente sobre UDP. Isso permite que observadores da rede leiam quais domínios um host consulta e até alterem respostas. O DNS sobre TLS (DoT, RFC 7858) usa TLS na porta 853, com uma conexão separada e facilmente identificável pelo número de porta. O DNS sobre HTTPS (DoH, RFC 8484) transporta mensagens DNS dentro de requisições HTTP sobre TLS na porta 443, misturando-as com o tráfego web comum. Há ainda DoQ (RFC 9250), que usa QUIC sobre UDP.\n\nTodos continuam usando o mesmo formato... Consequência prática: ao aplicar DoT (DNS sobre TLS, normalmente na porta 853, com conexão TLS dedicada ao resolvedor.), o comportamento fica previsível — por exemplo em `Escolha de transporte`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de DNS sobre TLS e HTTPS antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em DNS sobre TLS e HTTPS, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que DoH torna a navegação anônima.","Supor que DNSSEC criptografa consultas.","Culpar rede quando é resolução de nome.","Ignorar validação de certificado/SNI.","Confundir DNS com conectividade IP."]})
     ]
   },
   {
@@ -506,7 +578,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Monta uma requisição válida.", "Diferencia corpo de cabeçalhos.", "Explica keep-alive."],
           tags: ["HTTP", "requisição", "headers"],
           estimatedEffort: 20
-        }),
+        ,
+          derivation: "Por que anatomia de uma requisição e resposta http funciona assim: HTTP é uma conversa em texto estruturado: uma pergunta com cabeçalhos e, às vezes, corpo; uma resposta com status e corpo. Passo a passo do mecanismo: Uma requisição HTTP/1.1 começa com Method, target e versão, por exemplo GET /aula?id=3 HTTP/1.1. Seguem headers linha a linha, uma linha vazia e o corpo, quando presente. A resposta começa com a versão, código de status e reason phrase, por exemplo HTTP/1.1 200 OK, depois headers e corpo. O header Host é obrigatório em HTTP/1.1 porque um mesmo endereço IP pode servir vários domínios.\n\nContent-Length informa o tamanho exato do corpo em bytes; Transfer-Encoding: chunked permite enviar pedaços quando o tamanho final ainda não é conhecido. Content-Type descr... Consequência prática: ao aplicar request line (Primeira linha da requisição, com método, alvo e versão do protocolo.), o comportamento fica previsível — por exemplo em `Requisição simples`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Anatomia de uma requisição e resposta HTTP antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Anatomia de uma requisição e resposta HTTP, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que Host é opcional em HTTP/1.1.","Confundir Content-Length com o tamanho total da resposta incluindo headers.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Métodos e códigos de status",
         "Escolher métodos HTTP adequados e interpretar as famílias de status.",
@@ -530,7 +606,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Associa método e uso típico.", "Classifica as cinco famílias de status.", "Interpreta 304 corretamente."],
           tags: ["HTTP", "métodos", "status"],
           estimatedEffort: 20
-        }),
+        ,
+          derivation: "Por que métodos e códigos de status funciona assim: Método diz o que se quer fazer; status diz o que o servidor decidiu fazer. Passo a passo do mecanismo: GET recupera um recurso e não deve ter efeito colateral significativo; HEAD pede os mesmos headers sem corpo; POST cria ou processa dados; PUT substitui o recurso no URI informado; PATCH aplica alteração parcial; DELETE remove; OPTIONS descreve métodos permitidos. GET, HEAD, OPTIONS e PUT são considerados seguros ou idempotentes em graus diferentes: idempotente significa que repetir a mesma operação produz o mesmo estado final, não necessariamente a mesma resposta.\n\nOs status se agrupam em cinco famílias: 1xx informacional (100 Continue, 101 Switching Pr... Consequência prática: ao aplicar método idempotente (Método cuja repetição não altera o estado final do servidor além da primeira execução.), o comportamento fica previsível — por exemplo em `Envio de formulário`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Métodos e códigos de status antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Métodos e códigos de status, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","curl -I https://host","openssl s_client -connect host:443 -servername host"],
+          pitfalls: ["Usar GET para operações que alteram estado.","Achar que 404 é erro do servidor.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Headers, cookies e cache HTTP",
         "Explicar cabeçalhos importantes, sessões por cookie e validação de cache.",
@@ -554,7 +634,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Configura cookie com atributos seguros.", "Distingue no-cache de no-store.", "Explica revalidação 304."],
           tags: ["HTTP", "cookies", "cache"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que headers, cookies e cache http funciona assim: O HTTP é sem estado: cookies e cache são mecanismos para reconstruir contexto e evitar trabalho repetido. Passo a passo do mecanismo: Set-Cookie cria um cookie no cliente com atributos Name=Value, Domain, Path, Expires ou Max-Age, Secure (somente HTTPS), HttpOnly (inacessível a JavaScript) e SameSite (Lax, Strict ou None; None exige Secure). O navegador devolve o cookie em Cookie nas requisições seguintes. Cookies de sessão expiram ao fechar o navegador; persistentes têm validade definida. O servidor costuma guardar o estado real da sessão no servidor e enviar apenas um identificador.\n\nO cache reduz latência e carga. Cache-Control: max-age=600 define frescor por 600 segundos; no-cache ... Consequência prática: ao aplicar cookie (Pequeno dado enviado pelo servidor e devolvido pelo navegador para manter estado entre requisições.), o comportamento fica previsível — por exemplo em `Cookie de sessão`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Headers, cookies e cache HTTP antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Headers, cookies e cache HTTP, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Guardar tokens em cookie sem Secure e HttpOnly."," Usar cache compartilhado para respostas personalizadas sem private ou Vary: Cookie.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("HTTP/1.1, HTTP/2 e HTTP/3",
         "Comparar versões do HTTP e explicar os problemas de desempenho que cada uma resolve.",
@@ -578,7 +662,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Compara as três versões.", "Explica os dois tipos de head-of-line blocking.", "Distingue HPACK de QPACK."],
           tags: ["HTTP", "HTTP/2", "HTTP/3", "QUIC"],
           estimatedEffort: 35
-        }),
+        ,
+          derivation: "Por que http/1.1, http/2 e http/3 funciona assim: As versões mudam como mensagens são transportadas, mas preservam a semântica de métodos, status e headers. Passo a passo do mecanismo: HTTP/1.1 usa texto sobre TCP e conexões persistentes. Várias requisições podem ser enviadas em sequência, mas cada resposta precisa chegar na ordem: em uma página com muitos recursos, uma requisição lenta bloqueia as seguintes, o chamado head-of-line blocking da camada de aplicação. Pipelining existe, porém é pouco usado.\n\nHTTP/2 (RFC 9113) mantém TCP e TLS, mas troca texto por framing binário. Mensagens são divididas em frames pertencentes a streams identificadas por número, permitindo multiplexação: várias requisições e respostas progridem na mesma con... Consequência prática: ao aplicar HTTP/1.1 (Versão textual sobre TCP, com conexões persistentes e respostas ordenadas.), o comportamento fica previsível — por exemplo em `Página com muitos recursos`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de HTTP/1.1, HTTP/2 e HTTP/3 antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em HTTP/1.1, HTTP/2 e HTTP/3, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que HTTP/2 mudou métodos e códigos de status.","Supor que HTTP/3 roda diretamente sobre TCP.","Confundir porta fechada com filtro/firewall.","Ignorar validação de certificado/SNI.","Confundir DNS com conectividade IP."]}),
 
       L("TLS e cadeia de confiança",
         "Descrever o handshake TLS conceitualmente e explicar a validação de certificados.",
@@ -602,7 +690,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Descreve ClientHello e ServerHello em termos gerais.", "Explica a cadeia e o SAN.", "Distingue TLS de autorização de aplicação."],
           tags: ["TLS", "certificados", "HTTPS"],
           estimatedEffort: 40
-        })
+        ,
+          derivation: "Por que tls e cadeia de confiança funciona assim: O certificado responde 'quem é você'; o handshake combina essa prova com uma chave secreta para a conversa. Passo a passo do mecanismo: No TLS 1.3 (RFC 8446), o cliente envia ClientHello com versão, valor aleatório, suítes de cifras e extensões como SNI e ALPN. O servidor responde ServerHello escolhendo parâmetros e envia seu certificado, prova de posse da chave privada e parâmetros de key share com ECDHE. O segredo de sessão é derivado do Diffie-Hellman efêmero, garantindo forward secrecy: comprometer a chave privada depois não revela sessões passadas. Mensagens são autenticadas e o registro protege os dados com cifra simétrica AEAD.\n\nA cadeia de confiança normalmente tem certificado fo... Consequência prática: ao aplicar certificado folha (Certificado apresentado pelo servidor, contendo chave pública e identidade do site.), o comportamento fica previsível — por exemplo em `Validação`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de TLS e cadeia de confiança antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em TLS e cadeia de confiança, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","curl -I https://host","openssl s_client -connect host:443 -servername host"],
+          pitfalls: ["Achar que certificado HTTPS prova que o site é confiável em todos os sentidos.","Aceitar certificado autoassinado sem entender a consequência.","Ignorar validação de certificado/SNI.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   },
   {
@@ -630,7 +722,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Interpreta endereço, prefixo, escopo e MTU.", "Explica cada coluna de ip route.", "Relaciona ip neigh a ARP/NDP."],
           tags: ["ip", "diagnóstico", "Linux"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que ip addr, ip route e ip neigh: campo por campo funciona assim: Antes de culpar a aplicação, descubra o que a própria máquina sabe sobre interfaces, rotas e vizinhos. Passo a passo do mecanismo: ip addr mostra cada interface com índice e nome, estado administrativo e operacional (UP/DOWN, LOWER_UP), MTU, qdisc, endereço MAC (link/ether), endereços inet e inet6 com prefixo, escopo (global, link, host), valid_lft e preferred_lft para DHCPv6. O loopback lo merece atenção: tráfego para 127.0.0.1 nunca sai da máquina.\n\nip route lista destino, via (gateway), dev (interface), src (origem preferida), proto (kernel, dhcp, static, ospf...), metric e, em tabelas adicionais, table. 'default' significa 0.0.0.0/0 ou ::/0. ip neigh mostra o cache de vizinhos: ... Consequência prática: ao aplicar ip addr (Comando que mostra interfaces, endereços, MTU e estado administrativo e operacional.), o comportamento fica previsível — por exemplo em `Leia uma interface`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de ip addr, ip route e ip neigh: campo por campo antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em ip addr, ip route e ip neigh: campo por campo, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>"],
+          pitfalls: ["Confundir estado administrativo UP com LOWER_UP, que indica sinal físico presente.","Achar que ip neigh mostra portas TCP.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("ss -tulpen: sockets, portas e processos",
         "Listar sockets em escuta e conexões estabelecidas, interpretando todas as colunas.",
@@ -654,7 +750,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Explica todas as colunas principais.", "Diferencia LISTEN de ESTAB.", "Afirma explicitamente a limitação do ping."],
           tags: ["ss", "portas", "ping"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que ss -tulpen: sockets, portas e processos funciona assim: ss responde 'quem está ouvindo e quem está conectado'; ping não faz essa pergunta. Passo a passo do mecanismo: ss -tulpen combina -t (TCP), -u (UDP), -l (somente escuta), -p (processo), -e (informação estendida) e -n (sem resolver nomes). Colunas típicas: Netid, State, Recv-Q e Send-Q, Local Address:Port, Peer Address:Port e Process. Em TCP, State pode ser LISTEN, ESTAB, SYN-SENT, TIME-WAIT, CLOSE-WAIT ou outros estados da máquina de estados; em UDP, costuma ser UNCONN.\n\nRecv-Q e Send-Q mostram bytes na fila: em LISTEN, Recv-Q pode indicar conexões aceitas pelo kernel e ainda não retiradas pela aplicação; em ESTAB, mostram dados não lidos ou não enviados. Filas g... Consequência prática: ao aplicar ss (Ferramenta Linux que lista sockets TCP, UDP, UNIX e seus estados.), o comportamento fica previsível — por exemplo em `Leia uma linha`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de ss -tulpen: sockets, portas e processos antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em ss -tulpen: sockets, portas e processos, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Usar ping para afirmar que uma porta está aberta.","Interpretar *:443 como endereço remoto concreto.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("ping e traceroute: interpretando saída e limites",
         "Medir perda e latência com ping e ler saltos com traceroute sem extrapolar o resultado.",
@@ -678,7 +778,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Lê perda, RTT e TTL.", "Interpreta corretamente '*'.", "Nunca apresenta ping como teste de porta."],
           tags: ["ping", "traceroute", "ICMP"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que ping e traceroute: interpretando saída e limites funciona assim: ping responde 'o IP respondeu?' e traceroute responde 'por quais roteadores passou?'; nenhum dos dois responde 'a porta X está aberta?' Passo a passo do mecanismo: ping -c 4 1.1.1.1 envia quatro Echo Requests. A saída traz tamanho, endereço de origem do reply, icmp_seq (sequência), ttl recebido e time (RTT daquele pacote). O resumo mostra packets transmitted, received, percentual de perda e estatísticas min/avg/max/mdev do RTT. Perda pode indicar congestionamento, filtragem de ICMP ou rota instável; ttl menor que o inicial revela quantos saltos o pacote atravessou, mas o valor inicial varia por sistema operacional.\n\ntraceroute example.com imprime número do salto, nome e IP do roteador e três tempos. Com a variante ... Consequência prática: ao aplicar icmp_seq (Número de sequência da mensagem Echo usada para associar pedido e resposta.), o comportamento fica previsível — por exemplo em `Resumo de ping`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de ping e traceroute: interpretando saída e limites antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em ping e traceroute: interpretando saída e limites, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Dizer que ping confirma porta TCP aberta.","Interpretar '*' como necessariamente roteador fora do ar.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("dig e curl -v: DNS e HTTP campo por campo",
         "Interpretar a saída detalhada de consultas DNS e requisições HTTP.",
@@ -702,7 +806,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Lê HEADER e ANSWER do dig.", "Interpreta marcadores do curl -v.", "Separa DNS, TCP, TLS e HTTP."],
           tags: ["dig", "curl", "diagnóstico"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que dig e curl -v: dns e http campo por campo funciona assim: dig mostra o que o DNS respondeu; curl -v mostra o que o cliente negociou e recebeu. Passo a passo do mecanismo: dig example.com separa a saída em HEADER, QUESTION, ANSWER, AUTHORITY e ADDITIONAL. O HEADER traz opcode, status (NOERROR, NXDOMAIN, SERVFAIL), id, flags como rd, ra, qr e aa e contadores. Cada linha de ANSWER traz nome, TTL, classe, tipo e valor; Query time, SERVER e WHEN indicam quem respondeu e quanto tempo levou. dig +short reduz a saída; dig +trace percorre a hierarquia; dig MX ou AAAA consulta tipos específicos.\n\ncurl -v marca negociações com '*', dados enviados com '>' e recebidos com '<'. A saída inclui tentativa de conexão TCP, resolução de nome... Consequência prática: ao aplicar dig HEADER (Bloco inicial da resposta dig com flags, status e contadores de seções.), o comportamento fica previsível — por exemplo em `Leia dig`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de dig e curl -v: DNS e HTTP campo por campo antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em dig e curl -v: DNS e HTTP campo por campo, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que status NOERROR significa que o site está no ar.","Confundir headers HTTP com headers TLS.","Culpar rede quando é resolução de nome.","Confundir porta fechada com filtro/firewall.","Ignorar validação de certificado/SNI."]}),
 
       L("tcpdump: captura, filtros e interpretação de linhas",
         "Capturar e ler pacotes com tcpdump, distinguindo filtro de captura de filtro de exibição.",
@@ -726,7 +834,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Escreve filtros BPF simples.", "Interpreta flags, seq, ack e win.", "Respeita o limite de captura autorizada."],
           tags: ["tcpdump", "captura", "filtros"],
           estimatedEffort: 35
-        })
+        ,
+          derivation: "Por que tcpdump: captura, filtros e interpretação de linhas funciona assim: tcpdump mostra o que realmente chegou à interface, não o que a aplicação acha que enviou. Passo a passo do mecanismo: tcpdump -i any -nn captura em todas as interfaces sem resolver nomes. -c limita a quantidade, -w salva em arquivo pcap e -r relê. Filtros de captura usam a sintaxe BPF, por exemplo 'tcp port 443', 'host 1.1.1.1' ou 'icmp'; são aplicados pelo kernel antes da leitura e reduzem volume. Filtros de exibição são recursos de ferramentas como o Wireshark, aplicados depois da captura.\n\nUma linha TCP típica traz timestamp, origem.porta > destino.porta, flags, seq, ack, win, options e length. Flags podem ser S (SYN), S. (SYN-ACK), . (ACK), P (PSH), F (FIN) e R (RST... Consequência prática: ao aplicar tcpdump (Ferramenta de linha de comando que captura e interpreta pacotes de rede.), o comportamento fica previsível — por exemplo em `Handshake em uma linha`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de tcpdump: captura, filtros e interpretação de linhas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em tcpdump: captura, filtros e interpretação de linhas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Confundir filtro de captura com filtro de exibição.","Interpretar length=0 como 'pacote vazio': ele tem cabeçalhos, apenas sem dados de aplicação.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   },
   {
@@ -754,7 +866,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Distingue os dois tipos de filtro.", "Navega pelos três painéis.", "Afirma a natureza simulada dos exemplos."],
           tags: ["Wireshark", "filtros", "captura"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que interface, captura e filtros no wireshark funciona assim: Capturar é escolher o que entra no arquivo; filtrar é escolher o que aparece na tela. Passo a passo do mecanismo: A janela principal do Wireshark tem lista de pacotes, árvore de protocolos em detalhes e painel de bytes brutos (hex dump). A captura pode ser iniciada em uma interface específica; no Linux, permissões ou capacidades são necessárias. Filtros de captura usam BPF, como 'port 53' ou 'host 10.0.0.1', e são aplicados antes de gravar. Filtros de exibição usam linguagem própria, como dns, tcp.flags.syn == 1, ip.addr == 10.0.0.1 ou http.request.method == 'GET', e podem ser alterados sem recapturar.\n\nFiltros de exibição permitem combinações com &&, || e !; expres... Consequência prática: ao aplicar filtro de captura (Expressão BPF aplicada antes da gravação, limitando quais pacotes entram no arquivo.), o comportamento fica previsível — por exemplo em `Escolha o filtro`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Interface, captura e filtros no Wireshark antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Interface, captura e filtros no Wireshark, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Usar sintaxe de filtro de exibição como filtro de captura.","Achar que Follow TCP Stream descriptografa HTTPS.","Culpar rede quando é resolução de nome.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP."]}),
 
       L("Laboratórios 1 e 2: consulta DNS e handshake TCP",
         "Executar os laboratórios 1 e 2 observando DNS e a abertura de uma conexão TCP.",
@@ -778,7 +894,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Identifica Question e Answer.", "Reconstroi SYN, SYN-ACK e ACK.", "Explica a relação entre os labs."],
           tags: ["Wireshark", "DNS", "handshake"],
           estimatedEffort: 40
-        }),
+        ,
+          derivation: "Por que laboratórios 1 e 2: consulta dns e handshake tcp funciona assim: Os dois primeiros laboratórios mostram uma pergunta de nome e o diálogo que abre uma conversação confiável. Passo a passo do mecanismo: Laboratório 1 — capturar consulta DNS. Em ambiente controlado, limpe o cache DNS do sistema, inicie a captura com filtro 'udp.port == 53 || tcp.port == 53' e acesse um nome de domínio. Identifique a Question com o nome consultado, o ID da transação, flags RD/RA e a Answer com tipo, TTL e endereço. Compare o endereço devolvido com o usado na conexão seguinte. Dados simulados da Forge servem para treinar a leitura; não são captura real.\n\nLaboratório 2 — observar handshake TCP. Filtre por tcp.flags.syn == 1 || tcp.flags.reset == 1 ou use a conversa com o en... Consequência prática: ao aplicar lab 1 DNS (Laboratório de captura e interpretação de uma consulta e resposta DNS.), o comportamento fica previsível — por exemplo em `Lab 1`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Laboratórios 1 e 2: consulta DNS e handshake TCP antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Laboratórios 1 e 2: consulta DNS e handshake TCP, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Procurar o handshake dentro de Follow TCP Stream, que mostra dados de aplicação.","Ignorar o TTL da resposta DNS.","Culpar rede quando é resolução de nome.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP."]}),
 
       L("Laboratórios 3 e 4: TLS e HTTP versus HTTPS",
         "Analisar uma conexão TLS e comparar o que é visível em HTTP e HTTPS.",
@@ -802,7 +922,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Identifica ClientHello e certificados.", "Explica Application Data.", "Diferencia o que é visível nos dois casos."],
           tags: ["Wireshark", "TLS", "HTTPS"],
           estimatedEffort: 45
-        }),
+        ,
+          derivation: "Por que laboratórios 3 e 4: tls e http versus https funciona assim: O mesmo navegador pode gerar tráfego muito diferente no Wireshark, dependendo de TLS estar ativo. Passo a passo do mecanismo: Laboratório 3 — analisar conexão TLS. Filtre TCP pelo port 443 e localize ClientHello e ServerHello. Observe versão TLS, cipher suites oferecidas e escolhida, extensões como SNI e ALPN e a cadeia de certificados enviada pelo servidor. Em TLS 1.3, boa parte das mensagens após o key share aparece criptografada; o analista vê registros TLS Application Data, não headers HTTP em claro. Isso é esperado, não falha da captura.\n\nLaboratório 4 — comparar HTTP e HTTPS em ambiente controlado. Acesse uma página HTTP e outra HTTPS em servidores de teste próprios ou au... Consequência prática: ao aplicar lab 3 TLS (Laboratório de leitura de ClientHello, ServerHello e certificados no Wireshark.), o comportamento fica previsível — por exemplo em `Lab 3`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Laboratórios 3 e 4: TLS e HTTP versus HTTPS antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Laboratórios 3 e 4: TLS e HTTP versus HTTPS, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que o Wireshark consegue ler headers HTTPS sem chaves ou exportação de segredo.","Confundir SNI com o conteúdo da requisição HTTP.","Confundir porta fechada com filtro/firewall.","Ignorar validação de certificado/SNI.","Confundir DNS com conectividade IP."]}),
 
       L("Laboratório 5: identificar retransmissões",
         "Reconhecer retransmissões por RTO e por ACKs duplicados em uma captura.",
@@ -826,7 +950,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Localiza sequência repetida.", "Distingue RTO de fast retransmit.", "Cita causas possíveis sem culpabilidade automática."],
           tags: ["Wireshark", "TCP", "retransmissão"],
           estimatedEffort: 35
-        }),
+        ,
+          derivation: "Por que laboratório 5: identificar retransmissões funciona assim: O Wireshark mostra o sintoma: o mesmo número de sequência voltando a aparecer. Passo a passo do mecanismo: Laboratório 5 — identificar retransmissões. Em uma captura didática, filtre tcp e procure pacotes com o mesmo sequence number e mesmo payload enviados mais de uma vez. O Wireshark costuma rotular 'TCP Retransmission' quando o intervalo excede o RTO estimado e 'TCP Fast Retransmission' quando há ACKs duplicados suficientes. Também aparecem 'Dup ACK' e, quando ativados, blocos SACK.\n\nA interpretação começa pela ordem: se o segmento 2001-3000 reaparece após três ACKs com ack=2001, a causa provável é perda daquele segmento e recuperação rápida. Se reaparece ... Consequência prática: ao aplicar lab 5 retransmissões (Laboratório de identificação de reenvios e ACKs duplicados em captura.), o comportamento fica previsível — por exemplo em `Retransmissão rápida`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Laboratório 5: identificar retransmissões antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Laboratório 5: identificar retransmissões, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que retransmissão sempre indica bug da aplicação.","Ignorar ACKs duplicados ao classificar a causa.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Laboratórios 6 e 7: MTU e ARP",
         "Investigar MTU com mensagens ICMP e observar ARP em uma captura.",
@@ -850,7 +978,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Calcula tamanho com cabeçalhos.", "Interpreta ICMP fragmentation needed.", "Distingue ARP de NDP."],
           tags: ["Wireshark", "MTU", "ARP"],
           estimatedEffort: 45
-        })
+        ,
+          derivation: "Por que laboratórios 6 e 7: mtu e arp funciona assim: Um laboratório explica por que pacotes grandes morrem; o outro mostra como o IP encontra o MAC. Passo a passo do mecanismo: Laboratório 6 — investigar MTU. Em ambiente controlado, envie pacotes com tamanhos crescentes e DF (Don't Fragment) ligado, por exemplo ping -M do -s 1472 destino em IPv4 com MTU 1500: 1472 bytes de dados + 8 ICMP + 20 IP = 1500. Se um enlace no caminho tiver MTU menor, o roteador devolve ICMP Destination Unreachable com code 4 (fragmentation needed) e informa o MTU. No Wireshark, procure essas mensagens e compare o tamanho do frame com o MTU esperado. A origem então reduz o tamanho: é a PMTUD. Em túneis, o overhead reduz o MTU efetivo.\n\nLaboratório 7 — ... Consequência prática: ao aplicar lab 6 MTU (Laboratório que usa DF e ICMP para descobrir o maior pacote que atravessa o caminho.), o comportamento fica previsível — por exemplo em `Lab 6`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Laboratórios 6 e 7: MTU e ARP antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Laboratórios 6 e 7: MTU e ARP, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>"],
+          pitfalls: ["Esquecer que ICMP e cabeçalhos contam no cálculo do tamanho do pacote.","Fazer ARP de um endereço fora da sub-rede local.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   },
   {
@@ -878,7 +1010,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Ordena corretamente as chamadas.", "Explica bind, listen e accept.", "Verifica erros e fecha descritores."],
           tags: ["C", "sockets", "servidor TCP"],
           estimatedEffort: 40
-        }),
+        ,
+          derivation: "Por que servidor tcp: socket, setsockopt, bind, listen, accept funciona assim: O servidor abre uma porta, anuncia disponibilidade e aceita conexões uma a uma ou com concorrência. Passo a passo do mecanismo: A sequência é socket() -> setsockopt() quando apropriado -> bind() -> listen() -> accept() -> recv()/read() -> send()/write() -> shutdown() -> close(). socket(AF_INET, SOCK_STREAM, 0) cria um descritor TCP IPv4; AF_INET6 e sockaddr_in6 fazem o equivalente em IPv6. SO_REUSEADDR antes do bind permite reabrir a porta rapidamente após reinício, sem confundir com compartilhamento mágico de listeners.\n\nbind() associa endereço local e porta. INADDR_ANY (0.0.0.0) escuta todas as interfaces; 127.0.0.1 apenas loopback. htons() converte a porta para network byte or... Consequência prática: ao aplicar socket (Chamada que cria um ponto de comunicação e devolve um descritor.), o comportamento fica previsível — por exemplo em `Ordem correta`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Servidor TCP: socket, setsockopt, bind, listen, accept antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Servidor TCP: socket, setsockopt, bind, listen, accept, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Chamar listen antes do bind.","Achar que backlog limita o número total de clientes conectados.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Cliente TCP: getaddrinfo, socket, connect, send, recv, close",
         "Implementar um cliente TCP independente de IPv4 ou IPv6 usando getaddrinfo.",
@@ -902,7 +1038,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Percorre a lista de addrinfo.", "Trata erros de connect.", "Libera recursos corretamente."],
           tags: ["C", "cliente TCP", "getaddrinfo"],
           estimatedEffort: 40
-        }),
+        ,
+          derivation: "Por que cliente tcp: getaddrinfo, socket, connect, send, recv, close funciona assim: O cliente não deve assumir que o nome resolve para IPv4: getaddrinfo entrega uma lista de candidatos. Passo a passo do mecanismo: getaddrinfo(host, porta, &hints, &res) preenche uma lista ligada de addrinfo. Em hints, ai_family pode ser AF_UNSPEC, ai_socktype SOCK_STREAM e ai_flags AI_ADDRCONFIG; percorrer a lista permite tentar IPv6 e IPv4 conforme a disponibilidade. Para cada candidato, chama-se socket(res->ai_family, res->ai_socktype, res->ai_protocol) e connect() com res->ai_addr e res->ai_addrlen. Se connect falha, tenta o próximo candidato.\n\nDepois de conectado, send() e recv() operam sobre o descritor. Em TCP, o limite de uma chamada não é uma mensagem da aplicação: send pod... Consequência prática: ao aplicar getaddrinfo (Função que converte nome e serviço em uma lista de endereços prontos para socket.), o comportamento fica previsível — por exemplo em `Loop de candidatos`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Cliente TCP: getaddrinfo, socket, connect, send, recv, close antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Cliente TCP: getaddrinfo, socket, connect, send, recv, close, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Assumir que getaddrinfo devolve sempre um único IPv4.","Esquecer freeaddrinfo.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Retorno parcial, EINTR, timeouts e desconexão",
         " Escrever loops corretos de leitura e escrita e reagir a interrupções e timeouts.",
@@ -926,7 +1066,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Implementa loop de envio parcial.", "Repete chamadas interrompidas.", "Distingue EOF, timeout e reset."],
           tags: ["C", "sockets", "EINTR"],
           estimatedEffort: 45
-        }),
+        ,
+          derivation: "Por que retorno parcial, eintr, timeouts e desconexão funciona assim: Uma chamada bem-sucedida não significa que a mensagem inteira foi transferida. Passo a passo do mecanismo: recv() devolve o número de bytes lidos, 0 quando o peer encerrou de forma ordenada e -1 em erro. send() devolve quantos bytes foram aceitos no buffer do kernel, podendo ser menor que o pedido. Por isso um envio confiável usa um loop que avança o ponteiro e decrementa o restante até zero; uma leitura exata semelhante precisa repetir recv até completar o tamanho desejado ou detectar fim de conexão.\n\nChamadas bloqueantes podem ser interrompidas por sinal: retornam -1 com errno EINTR. A atitude correta é repetir a chamada, não tratá-la como falha de rede. Pa... Consequência prática: ao aplicar retorno parcial (Situação em que send ou recv transferem menos bytes do que os solicitados.), o comportamento fica previsível — por exemplo em `Loop de envio`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Retorno parcial, EINTR, timeouts e desconexão antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Retorno parcial, EINTR, timeouts e desconexão, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Tratar recv==0 como erro em vez de fim de conexão.","Abortar a operação ao ver EINTR.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Framing, protocolo e limites de buffer",
         "Definir onde uma mensagem termina e proteger o parser contra entradas malformadas.",
@@ -950,7 +1094,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Extrai quadros de buffer parcial.", "Valida comprimento antes de alocar.", "Justifica a ordem de rede."],
           tags: ["C", "framing", "protocolo"],
           estimatedEffort: 45
-        }),
+        ,
+          derivation: "Por que framing, protocolo e limites de buffer funciona assim: TCP é um fluxo de bytes: sem framing, duas mensagens colam ou uma mensagem chega pela metade. Passo a passo do mecanismo: Framing é a regra que delimita mensagens. Opções comuns: prefixo de comprimento fixo, por exemplo 4 bytes big-endian com o tamanho do payload; delimitador como nova linha, desde que escapado quando aparecer dentro dos dados; ou mensagens de tamanho fixo. O receptor precisa manter um buffer acumulado, pois uma chamada recv pode trazer metade de uma mensagem, uma mensagem inteira ou várias. O parser consome quadros completos e preserva o resto para a próxima leitura.\n\nO formato deve ser explícito: use htonl()/ntohl() para o prefixo de comprimento, defina c... Consequência prática: ao aplicar framing (Regra que define os limites de cada mensagem em um fluxo de bytes.), o comportamento fica previsível — por exemplo em `Duas mensagens em uma leitura`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Framing, protocolo e limites de buffer antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Framing, protocolo e limites de buffer, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ss -tulpn","curl -v http://host","tcpdump -ni any port 80 (lab)"],
+          pitfalls: ["Assumir que uma recv corresponde a uma mensagem lógica.","Alocar memória usando comprimento informado pelo peer sem limite.","Confundir porta fechada com filtro/firewall.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("shutdown, close, erros e concorrência",
         "Encerrar conexões corretamente e escolher um modelo de concorrência para o servidor.",
@@ -974,7 +1122,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Distingue shutdown de close.", "Trata erros com contexto.", "Compara modelos de concorrência."],
           tags: ["C", "sockets", "concorrência"],
           estimatedEffort: 40
-        })
+        ,
+          derivation: "Por que shutdown, close, erros e concorrência funciona assim: Fechar bem é parte do protocolo; atender vários clientes exige uma estratégia explícita. Passo a passo do mecanismo: shutdown(fd, SHUT_WR) envia FIN e permite continuar lendo a resposta do peer; SHUT_RD desativa a leitura local, e SHUT_RDWR combina os dois. close() libera o descritor, mas pode não enviar FIN imediatamente se ainda houver referências ao descritor, como após fork ou dup. Encerrar com dados não lidos no buffer pode gerar RST em vez de FIN, surpreendendo o peer.\n\nCada syscall tem erros que fazem parte do desenho: EADDRINUSE no bind, EMFILE quando o processo esgota descritores, ECONNRESET quando o peer aborta, ETIMEDOUT após falha de prazo. Registrar errno ... Consequência prática: ao aplicar shutdown (Chamada que encerra uma direção da comunicação sem necessariamente fechar o descritor.), o comportamento fica previsível — por exemplo em `Meio-fechamento`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de shutdown, close, erros e concorrência antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em shutdown, close, erros e concorrência, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ss -tulpn","curl -v http://host","tcpdump -ni any port 80 (lab)"],
+          pitfalls: ["Supor que close sempre equivale a FIN gracefully.","Esquecer waitpid e acumular zumbis.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   },
   {
@@ -1002,7 +1154,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Lista ameaças por ativo.", "Distingue as propriedades CIA.", "Aplica menor privilégio a um exemplo."],
           tags: ["segurança", "ameaças", "CIA"],
           estimatedEffort: 25
-        }),
+        ,
+          derivation: "Por que superfície de ataque, ameaças e propriedades de segurança funciona assim: Segurança não é um produto único: é a escolha de quais bens proteger, contra quem e com que custo. Passo a passo do mecanismo: Superfície de ataque é o conjunto de pontos pelos quais um agente não autorizado pode interagir com o sistema: portas abertas, APIs, formulários, credenciais, dependências e configurações. Ameaças comuns incluem sniffing, spoofing, interceptação no meio do caminho, força bruta, injeção, negação de serviço e abuso de permissões excessivas.\n\nAs propriedades clássicas são confidencialidade (informação não vazia para quem não deve ler), integridade (dados não são alterados sem autorização) e disponibilidade (o serviço continua acessível quando necessário). A... Consequência prática: ao aplicar superfície de ataque (Conjunto de interfaces e pontos de entrada pelos quais o sistema pode ser atacado.), o comportamento fica previsível — por exemplo em `Serviço web`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Superfície de ataque, ameaças e propriedades de segurança antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Superfície de ataque, ameaças e propriedades de segurança, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Achar que criptografia resolve autorização.","Proteger apenas a borda externa e confiar em toda a rede interna.","Ignorar validação de certificado/SNI.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Firewall e segmentação de rede",
         "Projetar filtragem de tráfego e separação de redes para reduzir movimento lateral.",
@@ -1026,7 +1182,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Explica filtragem stateful.", "Desenha zonas com regras claras.", "Reconhece limites do firewall."],
           tags: ["firewall", "segmentação", "DMZ"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que firewall e segmentação de rede funciona assim: Firewall decide o que atravessa; segmentação decide até onde um invasor consegue chegar depois de entrar. Passo a passo do mecanismo: Um firewall pode ser packet filtering, quando avalia endereços, portas e protocolos, ou stateful, quando acompanha o estado da conexão e permite respostas a fluxos iniciados internamente. No Linux, nftables é a interface moderna; iptables e ufw ainda aparecem em muitos sistemas. A postura recomendada é negar por padrão e liberar explicitamente o necessário, com regras documentadas e testes de validação.\n\nSegmentação separa redes com VLANs, sub-redes, VRFs ou zonas de firewall. Um padrão comum é DMZ para serviços públicos, rede de servidores internos e re... Consequência prática: ao aplicar firewall stateful (Firewall que controla pacotes segundo o estado da conexão, não apenas regras estáticas.), o comportamento fica previsível — por exemplo em `Regra mínima`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Firewall e segmentação de rede antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Firewall e segmentação de rede, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","ss -tulpn"],
+          pitfalls: ["Abrir portas 'temporariamente' e nunca removê-las.","Achar que firewall substitui autenticação e patches.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("TLS, DNSSEC e VPN",
         "Comparar mecanismos de proteção de transporte, autenticidade de DNS e túneis privados.",
@@ -1050,7 +1210,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Separa TLS, DNSSEC e VPN.", "Explica cadeia de confiança DNSSEC.", "Reconhece limites de cada controle."],
           tags: ["TLS", "DNSSEC", "VPN"],
           estimatedEffort: 35
-        }),
+        ,
+          derivation: "Por que tls, dnssec e vpn funciona assim: Cada mecanismo protege um trecho diferente: aplicação, dados DNS ou conexão entre redes. Passo a passo do mecanismo: TLS protege a comunicação entre cliente e ponto de terminação, oferecendo confidencialidade, integridade e autenticação do servidor via certificados. mTLS acrescenta autenticação do cliente, comum entre serviços. A proteção vale até onde a criptografia é encerrada: em proxies ou balanceadores, o trecho seguinte pode precisar de TLS próprio.\n\nDNSSEC assina resource records com chaves da zona e permite ao resolvedor verificar origem e integridade, incluindo provas criptográficas de inexistência. Não fornece confidencialidade: as consultas continuam legívei... Consequência prática: ao aplicar mTLS (TLS com autenticação mútua, no qual cliente e servidor apresentam certificados.), o comportamento fica previsível — por exemplo em `Camadas de proteção`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de TLS, DNSSEC e VPN antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em TLS, DNSSEC e VPN, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>","dig +short exemplo.com"],
+          pitfalls: ["Achar que DNSSEC esconde consultas.","Supor que VPN elimina necessidade de firewall e autenticação.","Culpar rede quando é resolução de nome.","Ignorar validação de certificado/SNI.","Confundir DNS com conectividade IP."]}),
 
       L("Logging, monitoramento e menor privilégio",
         "Registrar eventos úteis sem vazar segredos e limitar o impacto de comprometimentos.",
@@ -1074,7 +1238,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Registra eventos com contexto sem segredos.", "Define alertas acionáveis.", "Reduz privilégios de contas de serviço."],
           tags: ["logs", "monitoramento", "menor privilégio"],
           estimatedEffort: 30
-        }),
+        ,
+          derivation: "Por que logging, monitoramento e menor privilégio funciona assim: Log bom responde perguntas em incidente; log ruim cria outro problema de segurança. Passo a passo do mecanismo: Logs de segurança devem registrar quem, quando, de onde, o que foi tentado e o resultado, com carimbo de tempo sincronizado. Devem incluir falhas de autenticação, mudanças de permissão, conexões administrativas e decisões de firewall. Nunca registre senhas, tokens, cookies de sessão nem dados pessoais desnecessários: o log passa a ser um novo ativo sensível.\n\nMonitoramento transforma eventos em sinais acionáveis. Alertas devem ter limiar claro e uma resposta prevista; caso contrário viram ruído. Retenção, rotação e controle de acesso fazem parte do proje... Consequência prática: ao aplicar log estruturado (Registro com campos consistentes e consultáveis, em vez de texto livre ambíguo.), o comportamento fica previsível — por exemplo em `Log útil`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Logging, monitoramento e menor privilégio antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Logging, monitoramento e menor privilégio, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha.","ip addr","ip route","ping -c 3 <host>"],
+          pitfalls: ["Registrar tokens e cookies em logs de depuração.","Criar alertas sem ação definida.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]}),
 
       L("Laboratórios ofensivos com autorização",
         "Definir limites éticos, legais e operacionais para prática de segurança ofensiva.",
@@ -1098,7 +1266,11 @@ CURRICULUM.networks.modules.push(
           masteryCriteria: ["Declara explicitamente a regra de autorização.", "Define escopo e critério de parada.", "Separa simulação de execução real."],
           tags: ["segurança", "ética", "autorização"],
           estimatedEffort: 25
-        })
+        ,
+          derivation: "Por que laboratórios ofensivos com autorização funciona assim: Praticar ataque é legítimo apenas dentro de escopo autorizado; fora dele é dano, não laboratório. Passo a passo do mecanismo: Regra da Forge: laboratórios ofensivos apenas em máquinas próprias, ambientes intencionalmente vulneráveis ou plataformas com autorização explícita. Isso inclui VMs isoladas que você criou, rangos de teste fornecidos por um curso e alvos em plataformas como Hack The Box ou TryHackMe. Não escaneie, teste credenciais nem explore serviços de redes de terceiros 'para aprender'.\n\nAntes de começar, registre escopo por escrito: hosts e intervalos permitidos, janelas de tempo, técnicas autorizadas, dados que podem ser coletados, critérios de parada e contato do ... Consequência prática: ao aplicar escopo autorizado (Conjunto documentado de sistemas, técnicas e horários nos quais um teste pode ser executado.), o comportamento fica previsível — por exemplo em `Escopo válido`, o resultado segue direto dessa regra e você consegue verificar de forma concreta.",
+          tdahTips: ["Faça 1 exemplo mínimo de Laboratórios ofensivos com autorização antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → faça 1 exemplo → anote o que mudou.","Se travar em Laboratórios ofensivos com autorização, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["Identifique camada OSI/TCP-IP.","Inspecione pacote/rota/DNS.","Reproduza e isole o ponto de falha."],
+          pitfalls: ["Testar alvo fora do escopo porque 'é só um ping'.","Coletar dados reais de usuários durante prática.","Confundir DNS com conectividade IP.","Ignorar MTU/latência/perda."]})
     ]
   }
 );
