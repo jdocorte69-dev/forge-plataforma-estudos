@@ -1,8 +1,8 @@
-/* Forge — service worker para uso offline */
+﻿/* Forge â€” service worker para uso offline */
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v106";
+const VERSION = "forge-v107";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -16,20 +16,20 @@ const APP_SHELL = [
   "./icon-maskable-192.png",
   "./icon-maskable-512.png",
   "./css/style.css",
-  /* FORGE 7.0 — tema cinematográfico, conteúdo didático e UI aditiva. */
+  /* FORGE 7.0 â€” tema cinematogrÃ¡fico, conteÃºdo didÃ¡tico e UI aditiva. */
   "./css/forge7.css",
-  /* FORGE 8.0 — camada aditiva, glossário, conteúdo e controlador. */
+  /* FORGE 8.0 â€” camada aditiva, glossÃ¡rio, conteÃºdo e controlador. */
   "./css/forge8.css",
-  /* FORGE 9.0 — AssaadFlix: tokens, componentes e módulos OMEGA. */
+  /* FORGE 9.0 â€” AssaadFlix: tokens, componentes e mÃ³dulos OMEGA. */
   "./css/main.css",
   "./css/components.css",
-  /* FORGE 10.0 — Mastery Engine e interface em 8 áreas. */
+  /* FORGE 10.0 â€” Mastery Engine e interface em 8 Ã¡reas. */
   "./css/forge10.css",
-  /* FORGE 12.0 — camada visual final e página da especificação. */
+  /* FORGE 12.0 â€” camada visual final e pÃ¡gina da especificaÃ§Ã£o. */
   "./css/forge12.css",
-  /* FORGE 13.0 — Escolher minha aula (aditivo, offline-first). */
+  /* FORGE 13.0 â€” Escolher minha aula (aditivo, offline-first). */
   "./css/forge13-choose.css",
-  /* FORGE 14.0 — Aprendizado Adaptativo (aditivo, offline-first). */
+  /* FORGE 14.0 â€” Aprendizado Adaptativo (aditivo, offline-first). */
   "./css/forge14-adaptive.css",
   /* FORGE 16.0 */
   "./css/forge16-redesign.css",
@@ -85,8 +85,8 @@ const APP_SHELL = [
   "./js/sim-cyber.js",
   "./js/data-library-extra.js",
   "./js/data-books.js",
-  /* PDF.js é carregado sob demanda pelo ForgePDF. O handler de fetch abaixo
-     guarda a resposta na primeira abertura; incluí-los no install compilava
+  /* PDF.js Ã© carregado sob demanda pelo ForgePDF. O handler de fetch abaixo
+     guarda a resposta na primeira abertura; incluÃ­-los no install compilava
      ~1 MB de JavaScript na thread do service worker e penalizava o TBT. */
   "./js/data-books-meta.js",
   "./js/data-forge3.js",
@@ -113,11 +113,11 @@ const APP_SHELL = [
   "./js/focus.js",
   "./js/plan.js",
   "./js/labs-extra.js",
-  /* FORGE 4.0 — command center e novos simuladores. */
+  /* FORGE 4.0 â€” command center e novos simuladores. */
   "./js/dashboard-widgets.js",
   "./js/sim-oral.js",
   "./js/sim-crypto.js",
-  /* ETAPA 4 — acervo de resumos: índice gerado, busca e leitor. */
+  /* ETAPA 4 â€” acervo de resumos: Ã­ndice gerado, busca e leitor. */
   "./js/data-summaries-index.js",
   "./js/books-summaries-index.js",
   "./js/summaries-page.js",
@@ -153,7 +153,7 @@ self.addEventListener("message", event => {
 
 /* Cache-first com stale-while-revalidate: a resposta em cache responde
    imediatamente; a rede atualiza o cache em segundo plano. Sempre local,
-   sem serviços externos e sem bloquear o primeiro paint. */
+   sem serviÃ§os externos e sem bloquear o primeiro paint. */
 function revalidate(req, cached, cacheKey) {
   return fetch(req).then(res => {
     if (res.ok) {
@@ -179,17 +179,17 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  /* O app Focus é autônomo (escopo /focus/, service worker próprio). O SW da
-     raiz não deve tocar em NENHUMA request dele — navegação, CSS, JS, SVG ou
-     manifest — senão um cache antigo poderia devolver o shell raiz nesse
+  /* O app Focus Ã© autÃ´nomo (escopo /focus/, service worker prÃ³prio). O SW da
+     raiz nÃ£o deve tocar em NENHUMA request dele â€” navegaÃ§Ã£o, CSS, JS, SVG ou
+     manifest â€” senÃ£o um cache antigo poderia devolver o shell raiz nesse
      caminho e quebrar todos os links relativos dos assets. */
   if (url.pathname.includes("/focus/")) return;
-  /* FORGE 4.0 funciona sem serviços externos: apenas arquivos da própria origem. */
+  /* FORGE 4.0 funciona sem serviÃ§os externos: apenas arquivos da prÃ³pria origem. */
   if (url.origin !== self.location.origin) return;
 
-  /* Navegação: cache-first apenas para o shell raiz. Páginas autônomas como
-     /focus/ têm service worker próprio e precisam seguir a rede (ou o cache
-     da própria request), senão o link externo reabria o index.html raiz. */
+  /* NavegaÃ§Ã£o: cache-first apenas para o shell raiz. PÃ¡ginas autÃ´nomas como
+     /focus/ tÃªm service worker prÃ³prio e precisam seguir a rede (ou o cache
+     da prÃ³pria request), senÃ£o o link externo reabria o index.html raiz. */
   if (req.mode === "navigate") {
     const scopePath = new URL(self.registration.scope).pathname;
     const relative = url.pathname.startsWith(scopePath)
@@ -202,3 +202,4 @@ self.addEventListener("fetch", event => {
 
   event.respondWith(swr(req, event));
 });
+
