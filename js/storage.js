@@ -36,6 +36,13 @@ const V7_TMP_KEY = "forge.study.v7.tmp";
 const V8_TMP_KEY = "forge.study.v8.tmp";
 const V9_TMP_KEY = "forge.study.v9.tmp";
 const V10_TMP_KEY = "forge.study.v10.tmp";
+// Aditivo (funda??o de dados): metadados de escrita para multi-aba/indicador.
+const LAST_GOOD_KEY = "forge.study.v10.lastGood";
+const CORRUPT_BACKUP_PREFIX = "forge.study.corrupt.";
+const TAB_ID = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : ('tab_' + Math.random().toString(36).slice(2));
+let lastSeenRaw = null;
+let lastSaveStatus = { state: 'idle', at: null, message: '' };
+let saveStatusListener = null;
 
 /* JSON Schema (subconjunto: type/required/properties/items/enum/min/max) usado
    para validar o estado antes de gravar e após a leitura. Nenhuma dependência
@@ -727,12 +734,112 @@ function normalizeState(raw) {
   return out;
 }
 
+function _emitSaveStatus(stateName, message = '') {
+  lastSaveStatus = { state: stateName, at: Date.now(), message };
+  try { if (typeof saveStatusListener === 'function') saveStatusListener(lastSaveStatus); } catch (e) { /* indicador n?o deve quebrar app */ }
+}
+
+function getSaveStatus() { return { ...lastSaveStatus }; }
+function onSaveStatus(fn) { saveStatusListener = typeof fn === 'function' ? fn : null; return lastSaveStatus; }
+
+function _writeLastGood(raw, sourceKey) {
+  if (!raw || typeof raw !== 'string') return null;
+  try {
+    const payload = JSON.stringify({ savedAt: new Date().toISOString(), sourceKey: sourceKey || STORE_KEY, raw });
+    localStorage.setItem(LAST_GOOD_KEY, payload);
+    return LAST_GOOD_KEY;
+  } catch (e) { return null; }
+}
+
+function _readLastGood() {
+  try {
+    const envelope = localStorage.getItem(LAST_GOOD_KEY);
+    if (!envelope) return null;
+    const parsed = JSON.parse(envelope);
+    if (!parsed || typeof parsed.raw !== 'string') return null;
+    const stateParsed = JSON.parse(parsed.raw);
+    if (!stateParsed || typeof stateParsed !== 'object') return null;
+    return { raw: parsed.raw, state: stateParsed, sourceKey: parsed.sourceKey || STORE_KEY };
+  } catch (e) { return null; }
+}
+
+function _backupCorruptRaw(raw, sourceKey) {
+  if (!raw) return null;
+  try {
+    const key = CORRUPT_BACKUP_PREFIX + backupTimestamp();
+    localStorage.setItem(key, JSON.stringify({
+      savedAt: new Date().toISOString(),
+      sourceKey: sourceKey || null,
+      raw: typeof raw === 'string' ? raw : JSON.stringify(raw),
+      reason: 'corrupt_or_migration_failure'
+    }));
+    return key;
+  } catch (e) { return null; }
+}
+
+function getStateSummary(s) {
+  const st = s && typeof s === 'object' ? s : {};
+  return {
+    version: Number(st.version) || 0,
+    done: Array.isArray(st.done) ? st.done.length : 0,
+    declared: Array.isArray(st.declared) ? st.declared.length : 0,
+    xp: Number(st.xp) || 0,
+    mistakes: Array.isArray(st.mistakes) ? st.mistakes.length : 0,
+    hours: Number(st.hours) || 0,
+    streak: Number(st.streak) || 0,
+    cards: st.cards && typeof st.cards === 'object' ? Object.keys(st.cards).length : 0
+  };
+}
+
+function mergeStates(remote, local) {
+  // Merge conservador para multi-aba: nunca perde conclus?o/progresso j? salvo.
+  const base = normalizeState(remote || {});
+  const inc = normalizeState(local || {});
+  const merged = { ...base, ...inc };
+  const uniq = (a, b) => Array.from(new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]));
+  merged.done = uniq(base.done, inc.done);
+  merged.declared = uniq(base.declared, inc.declared).filter(id => !merged.done.includes(id));
+  merged.labDone = uniq(base.labDone, inc.labDone);
+  merged.xp = Math.max(Number(base.xp) || 0, Number(inc.xp) || 0);
+  merged.level = Math.max(Number(base.level) || 1, Number(inc.level) || 1, levelFromXP(merged.xp));
+  merged.hours = Math.max(Number(base.hours) || 0, Number(inc.hours) || 0);
+  merged.pomodoros = Math.max(Number(base.pomodoros) || 0, Number(inc.pomodoros) || 0);
+  merged.streak = Math.max(Number(base.streak) || 0, Number(inc.streak) || 0);
+  merged.lastVisit = [base.lastVisit, inc.lastVisit].filter(Boolean).sort().slice(-1)[0] || base.lastVisit || inc.lastVisit;
+  merged.updated_at = Math.max(Number(base.updated_at) || 0, Number(inc.updated_at) || 0, Date.now());
+  merged.dayLog = { ...(base.dayLog || {}), ...(inc.dayLog || {}) };
+  for (const k of Object.keys(merged.dayLog)) merged.dayLog[k] = Math.max(Number((base.dayLog || {})[k]) || 0, Number((inc.dayLog || {})[k]) || 0, Number(merged.dayLog[k]) || 0);
+  merged.notes = { ...(base.notes || {}), ...(inc.notes || {}) };
+  merged.feynman = { ...(base.feynman || {}), ...(inc.feynman || {}) };
+  merged.feynmanAwarded = { ...(base.feynmanAwarded || {}), ...(inc.feynmanAwarded || {}) };
+  merged.cards = { ...(base.cards || {}), ...(inc.cards || {}) };
+  merged.mastery = { ...(base.mastery || {}), ...(inc.mastery || {}) };
+  merged.assessments = { ...(base.assessments || {}), ...(inc.assessments || {}) };
+  merged.progress = { ...(base.progress || {}), ...(inc.progress || {}) };
+  merged.progress.tracks = { ...(((base.progress || {}).tracks) || {}), ...(((inc.progress || {}).tracks) || {}) };
+  merged.progress.lessons = { ...(((base.progress || {}).lessons) || {}), ...(((inc.progress || {}).lessons) || {}) };
+  const byKey = (arr, keyFn) => {
+    const out = []; const seen = new Set();
+    for (const item of (Array.isArray(arr) ? arr : [])) { const k = keyFn(item); if (seen.has(k)) continue; seen.add(k); out.push(item); }
+    return out;
+  };
+  merged.xpLog = byKey([...(Array.isArray(base.xpLog) ? base.xpLog : []), ...(Array.isArray(inc.xpLog) ? inc.xpLog : [])], x => JSON.stringify([x && x.date, x && x.amount, x && x.reason])).slice(-200);
+  merged.pomodoroLog = byKey([...(Array.isArray(base.pomodoroLog) ? base.pomodoroLog : []), ...(Array.isArray(inc.pomodoroLog) ? inc.pomodoroLog : [])], x => JSON.stringify([x && x.date, x && x.minutes, x && x.type])).slice(-200);
+  merged.timerSessions = byKey([...(Array.isArray(base.timerSessions) ? base.timerSessions : []), ...(Array.isArray(inc.timerSessions) ? inc.timerSessions : [])], x => JSON.stringify([x && x.date, x && x.duration, x && x.track, x && x.type])).slice(-500);
+  merged.mistakes = byKey([...(Array.isArray(base.mistakes) ? base.mistakes : []), ...(Array.isArray(inc.mistakes) ? inc.mistakes : [])], x => (x && x.lesson || '') + '|' + (x && x.question || '') + '|' + (x && x.date || '')).slice(-500);
+  merged.mentalMathHistory = byKey([...(Array.isArray(base.mentalMathHistory) ? base.mentalMathHistory : []), ...(Array.isArray(inc.mentalMathHistory) ? inc.mentalMathHistory : [])], x => JSON.stringify([x && x.date, x && x.correct, x && x.timeMs, x && x.difficulty])).slice(-500);
+  merged.simLogs = byKey([...(Array.isArray(base.simLogs) ? base.simLogs : []), ...(Array.isArray(inc.simLogs) ? inc.simLogs : [])], x => JSON.stringify([x && x.at, x && x.simulator, x && x.detail])).slice(-200);
+  merged.version = CURRENT_VERSION;
+  return normalizeState(merged);
+}
+
 function loadState() {
   let stored = null;
   let storedKey = null;
+  let recovered = false;
   try {
-    // v10 é a fonte canônica. Se ainda não existir, as chaves v9/v8/v7/v5/v4/v3/v2
-    // são lidas em ordem e migradas — nenhuma delas é apagada.
+    // v10 ? a fonte can??nica. Se ainda n?o existir, as chaves v9/v8/v7/v5/v4/v3/v2
+    // s?o lidas em ordem e migradas ??" nenhuma delas ? apagada.
     stored = localStorage.getItem(STORE_KEY);
     if (stored) storedKey = STORE_KEY;
     if (!stored) {
@@ -749,24 +856,61 @@ function loadState() {
       const parsed = JSON.parse(stored);
       const version = Number(parsed.version);
       if (version > CURRENT_VERSION) {
-        // Estado de versão futura: usar sem rebaixar nem sobrescrever.
+        // Estado de vers?o futura: usar sem rebaixar nem sobrescrever.
         state = normalizeState(parsed);
+        lastSeenRaw = typeof stored === 'string' ? stored : JSON.stringify(state);
       } else if (version !== CURRENT_VERSION) {
-        state = migrateState(parsed, false, stored, storedKey);
+        // Migra??o segura: migrateState/migrateV* j? fazem backup antes de mutar.
+        // Aqui s? garantimos fallback sem derrubar o app.
+        try {
+          state = migrateState(parsed, false, stored, storedKey);
+          lastSeenRaw = localStorage.getItem(STORE_KEY) || JSON.stringify(state);
+          _writeLastGood(lastSeenRaw, STORE_KEY);
+        } catch (migErr) {
+          console.error('Erro na migra??o; preservando original e usando fallback seguro:', migErr);
+          _backupCorruptRaw(stored, storedKey);
+          recovered = true;
+          const lastGood = _readLastGood();
+          if (lastGood && Number(lastGood.state && lastGood.state.version) === CURRENT_VERSION) {
+            state = normalizeState(lastGood.state);
+            lastSeenRaw = lastGood.raw;
+            try { if (typeof toast === 'function') toast('N?o foi poss?vel migrar seus dados com seguran?a. Carregamos o ?ltimo backup seguro.'); } catch (e) {}
+          } else {
+            // Fallback seguro: preserva o que for poss?vel, mas N?O sobrescreve a chave can?nica.
+            state = normalizeState(parsed);
+            lastSeenRaw = localStorage.getItem(STORE_KEY) || null;
+            try { if (typeof toast === 'function') toast('N?o foi poss?vel migrar seus dados com seguran?a. Seu original foi preservado em backup; o app abriu em modo seguro.'); } catch (e) {}
+          }
+        }
       } else {
         state = normalizeState(parsed);
+        lastSeenRaw = typeof stored === 'string' ? stored : JSON.stringify(state);
+        _writeLastGood(lastSeenRaw, storedKey || STORE_KEY);
       }
     } else {
       state = defaultState();
+      lastSeenRaw = null;
     }
   } catch (e) {
     console.error("Erro ao carregar estado:", e);
-    // Preserva a string corrompida antes de qualquer substituição em memória.
-    backupState(stored);
-    backupRawSnapshot(stored, storedKey);
-    state = defaultState();
+    // Preserva a string corrompida antes de qualquer substitui???o em mem??ria.
+    try { backupState(stored); } catch (e2) {}
+    try { backupRawSnapshot(stored, storedKey); } catch (e2) {}
+    try { _backupCorruptRaw(stored, storedKey); } catch (e2) {}
+    recovered = true;
+    const lastGood = _readLastGood();
+    if (lastGood && Number(lastGood.state && lastGood.state.version) === CURRENT_VERSION) {
+      state = normalizeState(lastGood.state);
+      lastSeenRaw = lastGood.raw;
+      try { if (typeof toast === 'function') toast('Detectamos um problema nos dados salvos. Carregamos o ?ltimo backup seguro.'); } catch (e2) {}
+    } else {
+      state = defaultState();
+      lastSeenRaw = localStorage.getItem(STORE_KEY) || null;
+      try { if (typeof toast === 'function') toast('Detectamos um problema nos dados salvos. Um backup foi preservado e o app abriu em modo seguro.'); } catch (e2) {}
+    }
   }
-  updateStreak();
+  try { if (!recovered) updateStreak(); } catch (e) { console.warn('Falha ao atualizar streak (n?o bloqueante):', e); }
+  _emitSaveStatus('idle', '');
   return state;
 }
 
@@ -1487,25 +1631,79 @@ function getMigrationInfo() {
   } catch (e) { return null; }
 }
 
-function saveState(newState = state) {
+function _safeReadRaw(key = STORE_KEY) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function _safeParseState(raw) {
+  if (!raw || typeof raw !== 'string') return null;
   try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return parsed;
+  } catch (e) { return null; }
+}
+
+function saveState(newState = state, opts = {}) {
+  const options = opts && typeof opts === 'object' ? opts : {};
+  const silent = options.silent === true;
+  const force = options.force === true;
+  try {
+    _emitSaveStatus('saving', '');
     if (newState) state = newState;
-    if (!state) return false;
-    // Validação de schema antes de gravar: um estado corrompido em memória nunca
-    // substitui um backup íntegro no localStorage.
+    if (!state) { _emitSaveStatus('error', 'sem estado'); return false; }
+
+    // Multi-aba: se outro contexto escreveu no storage desde a ?ltima leitura/grava??o,
+    // faz merge conservador (nunca perde progresso) antes de gravar.
+    const currentRaw = _safeReadRaw(STORE_KEY);
+    if (!force && currentRaw && lastSeenRaw && currentRaw !== lastSeenRaw) {
+      const remote = _safeParseState(currentRaw);
+      if (remote) state = mergeStates(remote, state);
+    } else if (!force && currentRaw && !lastSeenRaw) {
+      // Primeira grava??o desta aba mas j? existe estado can?nico: mesclar para n?o sobrescrever.
+      const remote = _safeParseState(currentRaw);
+      if (remote) state = mergeStates(remote, state);
+    }
+
+    state.updated_at = Date.now();
+    state.version = CURRENT_VERSION;
+    // Valida???o de schema antes de gravar: um estado corrompido em mem??ria nunca
+    // substitui um backup ??ntegro no localStorage.
     const errors = Number(state.version) >= CURRENT_VERSION
       ? validateStateV10(state) : validateStateV7(state);
     if (errors.length && Number(state.version) === CURRENT_VERSION) {
-      console.warn("Estado v10 inválido não gravado:", errors.slice(0, 5));
+      console.warn("Estado v10 inv?lido n?o gravado:", errors.slice(0, 5));
+      _emitSaveStatus('error', 'estado inv?lido');
       return false;
     }
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    const serialized = JSON.stringify(state);
+    localStorage.setItem(STORE_KEY, serialized);
+    // Confirma??o de leitura: s? marca salvo se o que est? no storage bate com o que gravamos.
+    const verify = localStorage.getItem(STORE_KEY);
+    if (verify !== serialized) {
+      _emitSaveStatus('error', 'falha ao confirmar grava??o');
+      return false;
+    }
+    lastSeenRaw = serialized;
+    _writeLastGood(serialized, STORE_KEY);
+    _emitSaveStatus('saved', '');
     return true;
   } catch (e) {
     console.error("Erro ao salvar:", e);
-    if (typeof toast === "function") {
-      toast("Não foi possível salvar. Verifique espaço do navegador.");
+    _emitSaveStatus('error', e && e.name === 'QuotaExceededError' ? 'armazenamento cheio' : 'erro ao salvar');
+    if (!silent && typeof toast === "function") {
+      toast("N?o foi poss??vel salvar. Verifique espa??o do navegador.");
     }
+    return false;
+  }
+}
+
+function flushSave(reason = '') {
+  try {
+    if (!state) loadState();
+    if (!state) return false;
+    return saveState(state, { silent: true, reason });
+  } catch (e) {
     return false;
   }
 }
@@ -1513,6 +1711,28 @@ function saveState(newState = state) {
 function getState() {
   if (!state) loadState();
   return state;
+}
+
+function handleExternalStorageUpdate(newRaw) {
+  try {
+    if (!newRaw || typeof newRaw !== 'string') return false;
+    if (newRaw === lastSeenRaw) return false;
+    const remote = _safeParseState(newRaw);
+    if (!remote) return false;
+    if (!state) {
+      state = normalizeState(remote);
+      lastSeenRaw = newRaw;
+      return true;
+    }
+    // Mescla conservadora: preserva progresso local ainda n?o salvo e o remoto de outra aba.
+    state = mergeStates(remote, state);
+    lastSeenRaw = newRaw;
+    _emitSaveStatus('saved', 'sincronizado');
+    return true;
+  } catch (e) {
+    console.warn('Falha ao sincronizar estado de outra aba:', e);
+    return false;
+  }
 }
 
 function updateStreak() {
@@ -1560,44 +1780,76 @@ function exportData() {
   toast("Backup exportado com sucesso!");
 }
 
+function _validateImportEnvelope(parsed) {
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Formato inv?lido');
+  const importedState = (parsed.state && typeof parsed.state === 'object' && !Array.isArray(parsed.state)) ? parsed.state : parsed;
+  if (!importedState || typeof importedState !== 'object' || Array.isArray(importedState)) throw new Error('Formato inv?lido');
+  if (!Array.isArray(importedState.done)) throw new Error('Formato inv?lido: campo done ausente');
+  // valida??es leves para evitar lixo ?bvio sem quebrar compatibilidade de campos aditivos
+  const arrayFields = ['done','declared','mistakes','xpLog','pomodoroLog','timerSessions','mentalMathHistory','simLogs','labDone','oral_exam_history','bug_hunt_history'];
+  for (const f of arrayFields) {
+    if (f in importedState && !Array.isArray(importedState[f])) throw new Error('Formato inv?lido: ' + f);
+  }
+  const objectFields = ['cards','dayLog','feynman','notes','mastery','assessments','progress','settings','plan','focus','study','forge3','forge4','forge7','forge8','forge9','forge10'];
+  for (const f of objectFields) {
+    if (f in importedState && (typeof importedState[f] !== 'object' || importedState[f] === null || Array.isArray(importedState[f]))) {
+      throw new Error('Formato inv?lido: ' + f);
+    }
+  }
+  const importedVersion = Number(importedState.version || parsed.version || 1);
+  if (!Number.isFinite(importedVersion) || importedVersion < 1) {
+    throw new Error('Vers?o ' + importedVersion + ' inv?lida (esperado 1 a ' + CURRENT_VERSION + ')');
+  }
+  if (importedVersion > CURRENT_VERSION) {
+    const err = new Error('Vers?o ' + importedVersion + ' incompat?vel (esperado 1 a ' + CURRENT_VERSION + ')');
+    err.code = "FUTURE_VERSION";
+    err.version = importedVersion;
+    throw err;
+  }
+  return { importedState, importedVersion };
+}
+
 function importData(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
+      let backupKey = null;
+      const before = getStateSummary(getState());
       try {
         const parsed = JSON.parse(reader.result);
-        const importedState = parsed.state || parsed;
-        if (!importedState || !Array.isArray(importedState.done)) {
-          throw new Error("Formato inválido");
-        }
-        const importedVersion = Number(importedState.version || parsed.version || 1);
-        if (!Number.isFinite(importedVersion) || importedVersion < 1) {
-          throw new Error(`Versão ${importedVersion} inválida (esperado 1 a ${CURRENT_VERSION})`);
-        }
-        if (importedVersion > CURRENT_VERSION) {
-          // Leitura (loadState) preserva versões futuras sem rebaixá-las. Importação,
-          // porém, não pode rebaixar campos desconhecidos: aborta ANTES de qualquer
-          // backup/mutação, mantendo o estado atual intacto e informando o usuário.
-          const err = new Error(`Versão ${importedVersion} incompatível (esperado 1 a ${CURRENT_VERSION})`);
-          err.code = "FUTURE_VERSION";
-          err.version = importedVersion;
-          throw err;
-        }
-        // Backup do estado atual antes de substituí-lo; logs de erro sem dados sensíveis.
-        backupState({ ...(state || {}), version: (state && state.version) || CURRENT_VERSION });
-        const migrated = migrateState(importedState, true);
+        const { importedState, importedVersion } = _validateImportEnvelope(parsed);
+
+        // Pr?-valida??o/migra??o SEM tocar no estado atual.
+        const migrated = normalizeState(migrateState(importedState, true));
+        const errs = validateStateV10(migrated);
+        if (errs.length) throw new Error('Arquivo inv?lido para este esquema: ' + errs.slice(0, 3).join('; '));
+
+        // Backup do estado atual (raw can?nico) antes de qualquer substitui??o.
+        const currentRaw = _safeReadRaw(STORE_KEY) || JSON.stringify(getState() || {});
+        backupKey = _backupCorruptRaw(currentRaw, STORE_KEY);
+        try { backupState({ ...(state || {}), version: (state && state.version) || CURRENT_VERSION }); } catch (e) {}
+
+        // Commit at?mico: grava + confirma leitura antes de trocar o estado em mem?ria.
+        const serialized = JSON.stringify(migrated);
+        localStorage.setItem(STORE_KEY, serialized);
+        const verify = localStorage.getItem(STORE_KEY);
+        if (verify !== serialized) throw new Error('Falha ao confirmar grava??o da importa??o');
+
         state = migrated;
-        saveState();
-        toast(`Progresso importado com sucesso${importedVersion < CURRENT_VERSION ? ` (v${importedVersion} → v${CURRENT_VERSION})` : ""}!`);
-        resolve(true);
+        lastSeenRaw = serialized;
+        _writeLastGood(serialized, STORE_KEY);
+        _emitSaveStatus('saved', '');
+        const after = getStateSummary(state);
+        toast('Progresso importado com sucesso' + (importedVersion < CURRENT_VERSION ? ' (v' + importedVersion + ' → v' + CURRENT_VERSION + ')' : '') + '!');
+        resolve({ ok: true, before, after, versionFrom: importedVersion, versionTo: CURRENT_VERSION, backupKey });
       } catch (err) {
+        // N?o tocar no estado atual em caso de erro.
         if (err && err.code === "FUTURE_VERSION") {
-          // Incompatibilidade esperada: não é corrupção, não descarta dados locais.
-          console.warn("Importação cancelada:", err.message);
-          toast(`Importação cancelada: arquivo v${err.version} é mais novo que este aplicativo (v${CURRENT_VERSION}). Seus dados atuais foram preservados.`);
+          console.warn("Importa??o cancelada:", err.message);
+          toast('Importa??o cancelada: arquivo v' + err.version + ' ? mais novo que este aplicativo (v' + CURRENT_VERSION + '). Seus dados atuais foram preservados.');
         } else {
           console.error("Erro ao importar:", err);
-          toast("Arquivo inválido ou incompatível.");
+          toast("Arquivo inv?lido ou incompat?vel. Nada foi alterado.");
         }
         reject(err);
       }
@@ -2113,6 +2365,12 @@ function finishV9Onboarding() {
 
 window.Storage = {
   load: loadState,
+  getSaveStatus,
+  onSaveStatus,
+  flushSave,
+  mergeStates,
+  getStateSummary,
+  handleExternalStorageUpdate,
   logSimulator,
   migrate: migrateStorage,
   ensureV4,

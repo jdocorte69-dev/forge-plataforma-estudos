@@ -717,12 +717,21 @@ function legacyCumulativeExam() {
   }
 }
 
+function flushLessonSave(reason) {
+  try {
+    if (window.Storage && typeof Storage.flushSave === 'function') Storage.flushSave(reason || 'lesson-exit');
+    else if (window.Storage && typeof Storage.save === 'function') Storage.save();
+  } catch (e) { /* n?o bloquear navega??o */ }
+}
+
 function openLesson(id) {
+  try { if (window.page === 'lesson' && window.currentLesson) flushLessonSave('lesson-switch'); } catch (e) {}
   const l = lessons.find(x => x.id === id);
   if (!l) return;
   currentLesson = l;
   page = "lesson";
   renderLesson();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderLesson() {
@@ -979,6 +988,7 @@ function addStudyCards(k) {
 
 // Navegação programática usada pelos módulos de estudo (mesmo roteador da navbar).
 function goToPage(nextPage) {
+  try { if (window.page === 'lesson' && window.currentLesson) flushLessonSave('lesson-nav'); } catch (e) {}
   const navPages = [...document.querySelectorAll("#nav button[data-page]")].map(b => b.dataset.page);
   const requested = String(nextPage || "dashboard");
   page = (!navPages.length || navPages.includes(requested) || INTERNAL_PAGES.includes(requested)) ? requested : "dashboard";
@@ -2078,6 +2088,70 @@ if ("requestIdleCallback" in window) {
 
 /* Habilita uso offline quando servido por HTTP(S). Em file:// o navegador
    bloqueia service workers, então a aplicação segue funcionando normalmente. */
+/* Funda??o de dados: indicador honesto de salvamento + flush multi-aba/sa?da */
+const ForgeSaveIndicator = {
+  _el: null,
+  _timer: null,
+  init() {
+    this._el = document.getElementById("saveIndicator");
+    if (window.Storage && typeof Storage.onSaveStatus === "function") {
+      Storage.onSaveStatus((st) => this.render(st));
+      if (typeof Storage.getSaveStatus === "function") this.render(Storage.getSaveStatus());
+    } else {
+      this.render({ state: "idle" });
+    }
+  },
+  render(st) {
+    const el = this._el || document.getElementById("saveIndicator");
+    if (!el) return;
+    this._el = el;
+    const state = (st && st.state) || "idle";
+    const labels = { idle: "Salvo", saving: "Salvando?", saved: "Salvo", error: "N?o salvo" };
+    const titles = { idle: "Progresso salvo neste navegador", saving: "Salvando progresso neste navegador?", saved: "Progresso salvo neste navegador", error: "N?o foi poss?vel confirmar o salvamento" };
+    el.dataset.state = state;
+    el.textContent = labels[state] || "Salvo";
+    el.title = titles[state] || titles.idle;
+    if (this._timer) { clearTimeout(this._timer); this._timer = null; }
+    if (state === "saved") {
+      this._timer = setTimeout(() => {
+        if (el.dataset.state === "saved") { el.dataset.state = "idle"; el.textContent = "Salvo"; el.title = titles.idle; }
+      }, 1800);
+    }
+  }
+};
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("storage", (e) => {
+    try {
+      if (!e || e.key !== "forge.study.v10") return;
+      if (window.Storage && typeof Storage.handleExternalStorageUpdate === "function") {
+        const changed = Storage.handleExternalStorageUpdate(e.newValue);
+        if (changed && typeof render === "function") render();
+      }
+    } catch (err) { console.warn("Sync multi-aba falhou:", err); }
+  });
+}
+
+function _forgeFlushOnExit(reason) {
+  try { if (window.page === "lesson" && window.currentLesson) flushLessonSave(reason); } catch (e) {}
+  try { if (window.Storage && typeof Storage.flushSave === "function") Storage.flushSave(reason); } catch (e) {}
+}
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("pagehide", () => _forgeFlushOnExit("pagehide"));
+  window.addEventListener("beforeunload", () => _forgeFlushOnExit("beforeunload"));
+}
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") _forgeFlushOnExit("hidden"); });
+}
+
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => ForgeSaveIndicator.init(), { once: true });
+  } else {
+    ForgeSaveIndicator.init();
+  }
+}
+
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(err => {

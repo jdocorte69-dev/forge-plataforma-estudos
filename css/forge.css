@@ -1943,3 +1943,17 @@ html[data-theme="dark"] .lesson-complete-feedback.is-warn { color: #fcd34d; }
 @media (prefers-reduced-motion: reduce) {
   .track-summary-chevron { transition: none; }
 }
+
+
+/* Indicador de salvamento (funda??o de dados) */
+.save-indicator{
+  display:inline-flex; align-items:center; gap:6px;
+  min-height:28px; padding:4px 10px;
+  border-radius:999px; border:1px solid var(--border);
+  background:var(--surface-2); color:var(--muted);
+  font-size:.78rem; font-weight:600; line-height:1; white-space:nowrap;
+}
+.save-indicator[data-state="saving"]{ color:var(--warn, #b45309); border-color: color-mix(in srgb, var(--warn, #b45309) 28%, var(--border)); }
+.save-indicator[data-state="saved"]{ color:var(--success, #1f8a5b); border-color: color-mix(in srgb, var(--success, #1f8a5b) 28%, var(--border)); }
+.save-indicator[data-state="error"]{ color:var(--danger, #c4475a); border-color: color-mix(in srgb, var(--danger, #c4475a) 28%, var(--border)); }
+@media (max-width: 640px){ .save-indicator{ font-size:.72rem; padding:4px 8px; } }
