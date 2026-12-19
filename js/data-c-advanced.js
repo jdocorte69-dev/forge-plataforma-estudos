@@ -41,7 +41,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C9", "pré-processador", "cabeçalhos", "padrão-vs-POSIX"],
         estimatedEffort: 25
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de #include e cabeçalhos antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em #include e cabeçalhos, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","typedef struct { int x; } S;","S s = {0};"],
+          pitfalls: ["Incluir arquivos .c dentro de outros arquivos .c.","Achar que pthread.h faz parte da ISO C.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Data race (acesso compartilhado sem sincronização) é UB em C.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso)."]}),
     L("Macros com segurança",
       "Escrever macros que não quebram precedência nem avaliam argumentos duas vezes.",
       "Diretiva #include e expressões com operadores.",
@@ -77,7 +80,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C9", "macros", "pré-processador", "armadilhas"],
         estimatedEffort: 30
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Macros com segurança antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Macros com segurança, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","FILE *f=fopen(\"a.txt\",\"r\");","if(!f){perror(\"fopen\");return 1;}"],
+          pitfalls: ["Chamar uma macro com i++ quando o argumento aparece mais de uma vez no corpo.","Definir macro de várias instruções sem o agrupamento do-while (0).","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso).","Macro sem parênteses/efeito colateral avaliado duas vezes."]}),
     L("Include guards e compilação condicional",
       "Evitar inclusões repetidas e usar #if de forma previsível.",
       "Macros e cabeçalhos.",
@@ -113,7 +119,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C9", "include guard", "#if", "portabilidade"],
         estimatedEffort: 25
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Include guards e compilação condicional antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Include guards e compilação condicional, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","FILE *f=fopen(\"a.txt\",\"r\");","if(!f){perror(\"fopen\");return 1;}"],
+          pitfalls: ["Usar nome de guarda genérico como _H, repetido em vários arquivos.","Compilar alguns arquivos com uma macro de configuração e outros sem ela.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso).","Macro sem parênteses/efeito colateral avaliado duas vezes.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Compilação separada e arquivos objeto",
       "Entender unidades de tradução, símbolos e o papel dos arquivos .o.",
       "Cabeçalhos, funções e noção de ligação.",
@@ -149,7 +158,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C9", "compilação separada", ".o", "símbolos"],
         estimatedEffort: 30
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Compilação separada e arquivos objeto antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Compilação separada e arquivos objeto, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Definir a mesma função global em dois arquivos .c.","Alterar a assinatura no .c sem atualizar o cabeçalho.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso).","Cast escondendo perda de dados ou violando alinhamento/aliasing."]}),
     L("Ligador, bibliotecas estáticas e compartilhadas",
       "Compreender a ligação de símbolos e as diferenças entre bibliotecas .a e .so.",
       "Compilação separada e arquivos objeto.",
@@ -185,7 +197,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C9", "linker", "bibliotecas", "símbolos"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Ligador, bibliotecas estáticas e compartilhadas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Ligador, bibliotecas estáticas e compartilhadas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Definir uma variável global em um cabeçalho incluído por vários .c.","Esperar que -l encontre uma biblioteca fora dos caminhos de busca sem -L ou configuração equivalente.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso).","Macro sem parênteses/efeito colateral avaliado duas vezes."]}),
     L("Makefile e organização de projeto",
       "Escrever um Makefile incremental e organizar um projeto C em diretórios claros.",
       "Compilação separada e ligação.",
@@ -221,7 +236,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C9", "Makefile", "build", "organização"],
         estimatedEffort: 35
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Makefile e organização de projeto antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Makefile e organização de projeto, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","FILE *f=fopen(\"a.txt\",\"r\");","if(!f){perror(\"fopen\");return 1;}"],
+          pitfalls: ["Usar espaços no lugar da tabulação no início da receita.","Fazer clean apagar caminhos fora do diretório do projeto.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso).","Ignorar warnings (-Wall -Wextra)."]})
   ]
 });
 CURRICULUM.c.modules.push({
@@ -262,7 +280,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C10", "binário", "hexadecimal", "bits"],
         estimatedEffort: 30
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Binário, hexadecimal e operações bit a bit antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Binário, hexadecimal e operações bit a bit, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","make clean && make","gcc -Wall -Wextra -std=c17 -c modulo.c -o modulo.o"],
+          pitfalls: ["Deslocar um inteiro por 32 posições em um tipo de 32 bits.","Assumir que todo byte tem exatamente 8 bits sem consultar CHAR_BIT.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Overflow signed é UB; divisão por zero; shift inválido também é UB.","Macro sem parênteses/efeito colateral avaliado duas vezes."]}),
     L("Complemento de dois",
       "Entender a representação de inteiros com sinal e suas armadilhas.",
       "Binário, hexadecimal e largura de tipos.",
@@ -298,7 +319,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C10", "complemento de dois", "inteiros", "C17/C23"],
         estimatedEffort: 30
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Complemento de dois antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Complemento de dois, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","make clean && make","gcc -Wall -Wextra -std=c17 -c modulo.c -o modulo.o"],
+          pitfalls: ["Negar INT_MIN sem verificar o limite.","Achar que a ISO C17 garante uma única representação para inteiros com sinal.","Overflow signed é UB; divisão por zero; shift inválido também é UB.","Cast escondendo perda de dados ou violando alinhamento/aliasing.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Endianness e serialização",
       "Entender a ordem dos bytes e por que despejar estruturas não é protocolo.",
       "Binário e complemento de dois.",
@@ -334,7 +358,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C10", "endianness", "serialização", "rede"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Endianness e serialização antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Endianness e serialização, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Transmitir uma struct diretamente com fwrite e assumir que o receptor lê igual.","Converter um buffer de bytes em ponteiro para uint32_t sem garantir alinhamento.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("Ponto flutuante IEEE 754",
       "Entender precisão, arredondamento e comparação de números em ponto flutuante.",
       "Binário e conversões numéricas.",
@@ -370,7 +397,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C10", "IEEE 754", "float", "precisão"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Ponto flutuante IEEE 754 antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Ponto flutuante IEEE 754, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","make clean && make","gcc -Wall -Wextra -std=c17 -c modulo.c -o modulo.o"],
+          pitfalls: ["Comparar dois doubles com == após cálculos encadeados.","Usar float para somar dinheiro.","Macro sem parênteses/efeito colateral avaliado duas vezes.","Cast escondendo perda de dados ou violando alinhamento/aliasing.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Overflow e conversões",
       "Prever e evitar transbordos em operações inteiras e conversões.",
       "Complemento de dois e ponto flutuante.",
@@ -406,7 +436,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C10", "overflow", "conversões", "size_t"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Overflow e conversões antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Overflow e conversões, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Usar size_t como contador que decrementa até abaixo de zero.","Confiar que signed overflow vai envolver como unsigned.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar retorno de scanf/fgets; aceitar entrada malformada."]}),
     L("ABI, registradores e stack frame",
       "Relacionar código C ao que acontece na chamada de função em nível de máquina.",
       "Binário, endianness e modelo de memória da trilha inicial.",
@@ -442,7 +475,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C10", "ABI", "stack frame", "registradores"],
         estimatedEffort: 40
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de ABI, registradores e stack frame antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em ABI, registradores e stack frame, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Assumir os mesmos registradores do Linux x86-64 no Windows ou no ARM.","Achar que int sempre tem 32 bits por causa da ABI.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]})
   ]
 });
 CURRICULUM.c.modules.push({
@@ -483,7 +519,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C11", "warnings", "gcc", "clang"],
         estimatedEffort: 25
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Avisos do compilador como primeira defesa antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Avisos do compilador como primeira defesa, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","make clean && make","gcc -Wall -Wextra -std=c17 -c modulo.c -o modulo.o"],
+          pitfalls: ["Ignorar avisos sistematicamente porque o programa ainda executa.","Usar -Werror sem acompanhar mudanças de versão do compilador no CI.","Cast escondendo perda de dados ou violando alinhamento/aliasing.","Ignorar warnings (-Wall -Wextra).","Confundir = (atribuição) com == (comparação)."]}),
     L("Sanitizers ASan e UBSan",
       "Detectar erros de memória e comportamento indefinido em tempo de execução.",
       "Compilação com símbolos e avisos.",
@@ -519,7 +558,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C11", "ASan", "UBSan", "depuração"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Sanitizers ASan e UBSan antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Sanitizers ASan e UBSan, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Achar que executar sem relatório prova que não há bugs.","Usar sanitizers apenas em uma única entrada feliz.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("GDB: comandos essenciais",
       "Controlar a execução e inspecionar estado com o depurador GDB.",
       "Compilação com -g e -O0.",
@@ -555,7 +597,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C11", "GDB", "depuração", "backtrace"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de GDB: comandos essenciais antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em GDB: comandos essenciais, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Depurar sem -g e esperar ver nomes de variáveis.","Usar next quando o interesse é entrar na função chamada; nesse caso o comando é step.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Data race (acesso compartilhado sem sincronização) é UB em C.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso)."]}),
     L("Valgrind e Memcheck",
       "Usar Valgrind para encontrar acessos inválidos e vazamentos em Linux.",
       "Compilação com -g e noção de heap.",
@@ -591,7 +636,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C11", "Valgrind", "vazamentos", "Linux"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Valgrind e Memcheck antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Valgrind e Memcheck, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Tratar todo still reachable como vazamento obrigatório sem entender o contexto.","Rodar Valgrind com binário sem -g e esperar nomes de funções no relatório.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("Metodologia de depuração",
       "Transformar um comportamento misterioso em um problema reproduzível e corrigido.",
       "Avisos, sanitizers, GDB e Valgrind.",
@@ -627,7 +675,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C11", "metodologia", "regressão", "evidência"],
         estimatedEffort: 30
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Metodologia de depuração antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Metodologia de depuração, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","size_t n=strlen(s);","snprintf(buf,sizeof buf,\"%s\",s);"],
+          pitfalls: ["Alterar várias coisas ao mesmo tempo e atribuir a melhora a uma delas.","Encerrar processo com sinal forçado antes de tentar terminação graciosa e coletar evidência.","Não checar retorno de scanf/fgets; aceitar entrada malformada.","Data race (acesso compartilhado sem sincronização) é UB em C.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Contratos, assert e testes de regressão",
       "Documentar premissas e transformar comportamento esperado em testes executáveis.",
       "Funções, ponteiros e metodologia de depuração.",
@@ -663,7 +714,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C11", "contratos", "assert", "testes"],
         estimatedEffort: 30
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Contratos, assert e testes de regressão antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Contratos, assert e testes de regressão, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Usar assert para validar dados vindos de arquivo ou rede.","Confiar que alta cobertura implica ausência de bugs.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]})
   ]
 });
 CURRICULUM.c.modules.push({
@@ -704,7 +758,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C12", "vetor dinâmico", "lista ligada", "ownership"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Vetor dinâmico e lista simplesmente ligada antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Vetor dinâmico e lista simplesmente ligada, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Chamar realloc sobrescrevendo o ponteiro original e perder o bloco em caso de falha.","Liberar um nó da lista antes de salvar o ponteiro para o próximo.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Off-by-one / acesso fora dos limites; C não checa bounds."]}),
     L("Lista duplamente ligada e pilha",
       "Dominar ponteiros anteriores e a disciplina LIFO.",
       "Lista simplesmente ligada e funções recursivas.",
@@ -740,7 +797,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C12", "lista dupla", "pilha", "LIFO"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Lista duplamente ligada e pilha antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Lista duplamente ligada e pilha, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Esquecer de atualizar o ponteiro ant do nó seguinte ao inserir.","Chamar pop em pilha vazia sem checar e ler memória inválida.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Fila e deque",
       "Implementar FIFO e estruturas de duas extremidades sem deslocar elementos.",
       "Arrays, vetor dinâmico e lista duplamente ligada.",
@@ -776,7 +836,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C12", "fila", "deque", "buffer circular"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Fila e deque antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Fila e deque, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Confundir fila vazia com fila cheia quando frente e trás coincidem.","Deslocar todos os elementos a cada dequeue em vez de usar índices circulares.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Off-by-one / acesso fora dos limites; C não checa bounds."]}),
     L("Tabela hash e árvore binária de busca",
       "Comparar busca por chave com busca por ordem e entender colisões e balanceamento.",
       "Listas ligadas, vetores e funções de comparação.",
@@ -812,7 +875,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C12", "hash", "BST", "colisões"],
         estimatedEffort: 50
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Tabela hash e árvore binária de busca antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Tabela hash e árvore binária de busca, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Afirmar que busca em tabela hash é sempre O(1) sem citar distribuição e fator de carga.","Assumir que a BST está balanceada sem mecanismo que garanta a altura.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Ignorar warnings (-Wall -Wextra).","Confundir = (atribuição) com == (comparação)."]}),
     L("Heap e trie",
       "Construir fila de prioridade com heap e busca de prefixos com trie.",
       "Vetores, árvores e strings.",
@@ -848,7 +914,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C12", "heap", "trie", "prefixos"],
         estimatedEffort: 50
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Heap e trie antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Heap e trie, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","p = malloc(n*sizeof *p);","if(!p){perror(\"malloc\");exit(1);}"],
+          pitfalls: ["Usar índice de pai (i-1)/2 em heap indexado a partir de 1 sem ajustar a fórmula.","Confundir busca por prefixo com busca de palavra exata e ignorar a marca terminal.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Off-by-one / acesso fora dos limites; C não checa bounds."]}),
     L("Grafo e union-find",
       "Representar relacionamentos e manejar conjuntos disjuntos com eficiência.",
       "Listas, vetores e funções de comparação.",
@@ -884,7 +953,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C12", "grafo", "union-find", "componentes"],
         estimatedEffort: 55
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Grafo e union-find antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Grafo e union-find, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Acessar grafo desconexo assumindo que uma única travessia alcança todos os vértices.","Unir por rank sem compressão de caminho e esperar custo amortizado quase constante.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]})
   ]
 });
 CURRICULUM.c.modules.push({
@@ -925,7 +997,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C13", "POSIX", "fork", "processos"],
         estimatedEffort: 40
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Processos: fork, exec e waitpid antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Processos: fork, exec e waitpid, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Deixar o filho continuar executando o código do pai após fork sem ramificar explicitamente.","Nunca aguardar filhos terminados e acumular zombies.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("Threads e pthread",
       "Criar e sincronizar threads com a biblioteca POSIX pthread.",
       "Funções, ponteiros e noção de pilha.",
@@ -961,7 +1036,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C13", "pthread", "threads", "POSIX"],
         estimatedEffort: 40
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Threads e pthread antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Threads e pthread, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Passar endereço de variável local que morre antes da thread terminar.","Tratar pthread como padrão ISO C ou esquecer a opção de ligação da biblioteca de threads.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("Mutex e regiões críticas",
       "Proteger dados compartilhados com mutex e evitar esquecimento de unlock.",
       "Threads pthread e memória compartilhada.",
@@ -997,7 +1075,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C13", "mutex", "seção crítica", "pthread"],
         estimatedEffort: 40
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Mutex e regiões críticas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Mutex e regiões críticas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Retornar da função dentro da seção crítica sem desbloquear.","Proteger parte dos acessos ao dado e deixar outra leitura sem mutex.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("Corrida, deadlock, starvation e sincronização avançada",
       "Reconhecer falhas de concorrência e usar condições e semáforos corretamente.",
       "Mutex e threads.",
@@ -1033,7 +1114,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C13", "race", "deadlock", "condição"],
         estimatedEffort: 50
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Corrida, deadlock, starvation e sincronização avançada antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Corrida, deadlock, starvation e sincronização avançada, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","p = malloc(n*sizeof *p);","if(!p){perror(\"malloc\");exit(1);}"],
+          pitfalls: ["Usar if em vez de while ao esperar uma condição.","Manter mutex A preso enquanto esperaMutex B em outra ordem.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Data race (acesso compartilhado sem sincronização) é UB em C.","Cast escondendo perda de dados ou violando alinhamento/aliasing."]}),
     L("Sinais e terminação controlada",
       "Tratar sinais POSIX com handlers curtos e encerramento previsível.",
       "Processos, fork e waitpid.",
@@ -1069,7 +1153,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C13", "sinais", "sigaction", "EINTR"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Sinais e terminação controlada antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Sinais e terminação controlada, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","p = malloc(n*sizeof *p);","if(!p){perror(\"malloc\");exit(1);}"],
+          pitfalls: ["Chamar printf dentro de handler de sinal.","Recorrer a término forçado antes de tentar SIGTERM e coletar evidência.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Data race (acesso compartilhado sem sincronização) é UB em C."]}),
     L("Pipes, redirecionamento, mmap e multiplexação",
       "Conectar processos e esperar vários descritores sem bloquear em apenas um.",
       "Descritores de arquivo e processos POSIX.",
@@ -1105,7 +1192,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C13", "pipes", "mmap", "poll"],
         estimatedEffort: 50
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Pipes, redirecionamento, mmap e multiplexação antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Pipes, redirecionamento, mmap e multiplexação, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Esquecer de fechar a ponta de escrita no leitor e nunca receber fim de arquivo.","Chamar epoll em código que deve rodar em qualquer sistema POSIX.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Off-by-one / acesso fora dos limites; C não checa bounds."]})
   ]
 });
 CURRICULUM.c.modules.push({
@@ -1146,7 +1236,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C14", "POSIX", "file descriptor", "E/S"],
         estimatedEffort: 40
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Descritores de arquivo e E/S POSIX antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Descritores de arquivo e E/S POSIX, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Assumir que write grava todo o buffer de uma vez.","Esquecer close em caminho de erro.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("stat, diretórios e permissões",
       "Inspecionar metadados de arquivos e percorrer diretórios com princípio de menor privilégio.",
       "Descritores de arquivo e E/S POSIX.",
@@ -1182,7 +1275,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C14", "stat", "permissões", "diretórios"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de stat, diretórios e permissões antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em stat, diretórios e permissões, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","typedef struct { int x; } S;","S s = {0};"],
+          pitfalls: ["Conceder permissão universal de escrita para contornar erro de acesso.","Decidir que um arquivo é texto apenas pela extensão.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar retorno de scanf/fgets; aceitar entrada malformada.","Não checar NULL de fopen nem fechar arquivo (vazamento de recurso)."]}),
     L("Sockets e getaddrinfo",
       "Criar pontos de comunicação com endereços independentes de família.",
       "Descritores de arquivo e noção de rede.",
@@ -1218,7 +1314,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C14", "sockets", "getaddrinfo", "POSIX"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Sockets e getaddrinfo antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Sockets e getaddrinfo, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Esquecer freeaddrinfo e vazar a lista de endereços.","Assumir que o primeiro candidato sempre conecta e não iterar a lista.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("TCP e UDP: diferenças que afetam o código",
       "Escolher entre stream e datagrama e implementar envio e recepção corretos.",
       "Sockets, getaddrinfo e noção de pacotes.",
@@ -1254,7 +1353,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C14", "TCP", "UDP", "enquadramento"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de TCP e UDP: diferenças que afetam o código antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em TCP e UDP: diferenças que afetam o código, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Achar que uma chamada recv em TCP corresponde a um envio do par.","Usar UDP esperando retransmissão automática e ordem garantida.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Macro sem parênteses/efeito colateral avaliado duas vezes."]}),
     L("Servidor concorrente e protocolo de aplicação",
       "Projetar um servidor que atenda vários clientes com protocolo simples e recursos controlados.",
       "Sockets, TCP e processos ou threads.",
@@ -1290,7 +1392,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C14", "servidor", "protocolo", "concorrência"],
         estimatedEffort: 55
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Servidor concorrente e protocolo de aplicação antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Servidor concorrente e protocolo de aplicação, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","p = malloc(n*sizeof *p);","if(!p){perror(\"malloc\");exit(1);}"],
+          pitfalls: ["Passar conteúdo recebido do cliente para interpretação de comando do sistema.","Aceitar mensagens sem limite de tamanho e alocar conforme valor recebido.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar retorno de scanf/fgets; aceitar entrada malformada."]}),
     L("Timeouts, desconexões e logs",
       "Evitar bloqueios indefinidos e registrar falhas sem expor dados sensíveis.",
       "Sockets, TCP e multiplexação.",
@@ -1326,7 +1431,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C14", "timeout", "logs", "desconexão"],
         estimatedEffort: 40
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Timeouts, desconexões e logs antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Timeouts, desconexões e logs, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","size_t n=strlen(s);","snprintf(buf,sizeof buf,\"%s\",s);"],
+          pitfalls: ["Confiar em chamada bloqueante sem timeout e deixar o servidor parar.","Registrar corpo de mensagens que contêm credenciais.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Ignorar warnings (-Wall -Wextra).","Confundir = (atribuição) com == (comparação)."]})
   ]
 });
 CURRICULUM.c.modules.push({
@@ -1367,7 +1475,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C15", "C17", "C23", "portabilidade"],
         estimatedEffort: 30
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de C17, panorama de C23 e extensões antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em C17, panorama de C23 e extensões, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","make clean && make","gcc -Wall -Wextra -std=c17 -c modulo.c -o modulo.o"],
+          pitfalls: ["Achar que código POSIX compila em qualquer implementação C estritamente conformante.","Usar recurso de C23 sem verificar suporte do compilador alvo.","Data race (acesso compartilhado sem sincronização) é UB em C.","Macro sem parênteses/efeito colateral avaliado duas vezes.","Cast escondendo perda de dados ou violando alinhamento/aliasing."]}),
     L("Comportamento definido, não especificado e indefinido",
       "Classificar expressões C por garantia e evitar construções que o padrão não define.",
       "Expressões, operadores e modelo de memória.",
@@ -1403,7 +1514,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C15", "UB", "sequenciamento", "padrão"],
         estimatedEffort: 35
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Comportamento definido, não especificado e indefinido antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Comportamento definido, não especificado e indefinido, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","p = malloc(n*sizeof *p);","if(!p){perror(\"malloc\");exit(1);}"],
+          pitfalls: ["Achar que UB é apenas resultado imprevisível em tempo de execução.","Confiar na ordem de avaliação de argumentos de função.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Off-by-one / acesso fora dos limites; C não checa bounds."]}),
     L("Aliasing e alinhamento",
       "Evitar violações da regra de tipo efetivo e acessos desalinhados.",
       "Ponteiros, structs e representação de objetos.",
@@ -1439,7 +1553,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C15", "aliasing", "alinhamento", "memcpy"],
         estimatedEffort: 40
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Aliasing e alinhamento antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Aliasing e alinhamento, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Ler um float por ponteiro int * para 'ver seus bits'.","Desserializar struct por cópia direta de buffer sem checar alinhamento e padding.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Overflow signed é UB; divisão por zero; shift inválido também é UB."]}),
     L("Overflow e validação de entrada",
       "Validar limites e converter dados externos sem criar transbordos.",
       "Comportamento indefinido, conversões e size_t.",
@@ -1475,7 +1592,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C15", "validação", "overflow", "strtol"],
         estimatedEffort: 40
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Overflow e validação de entrada antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Overflow e validação de entrada, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Confiar em tamanho recebido da rede sem impor limite máximo.","Ler texto com função que ignora o tamanho do destino.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("APIs seguras por contrato e documentação de interface",
       "Projetar funções com premissas claras, erros explícitos e ownership documentado.",
       "Contratos, ponteiros e assert da trilha de qualidade.",
@@ -1511,7 +1631,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C15", "API", "contratos", "documentação"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de APIs seguras por contrato e documentação de interface antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em APIs seguras por contrato e documentação de interface, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Assumir que qualquer função com nome 'seguro' garante terminação e ausência de erro.","Deixar implícito quem libera ponteiro retornado por uma função.","Desreferenciar ponteiro NULL/não inicializado causa undefined behavior.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets."]}),
     L("Análise estática, fuzzing e revisão de código",
       "Combinar ferramentas automáticas e revisão humana para reduzir defeitos.",
       "Avisos, sanitizers e validação de entrada.",
@@ -1547,7 +1670,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["C15", "análise estática", "fuzzing", "revisão"],
         estimatedEffort: 50
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Análise estática, fuzzing e revisão de código antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Análise estática, fuzzing e revisão de código, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","size_t n=strlen(s);","snprintf(buf,sizeof buf,\"%s\",s);"],
+          pitfalls: ["Aceitar todos os alertas de uma ferramenta sem avaliar contexto.","Rodar fuzzing com dados reais ou fora de ambiente controlado.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar retorno de scanf/fgets; aceitar entrada malformada.","Ignorar warnings (-Wall -Wextra)."]})
   ]
 });
 
@@ -1590,7 +1716,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "especificação", "invariante", "corretude"],
         estimatedEffort: 45
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Especificação, invariantes e corretude antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Especificação, invariantes e corretude, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","for(size_t i=0;i<n;i++){ /* usar v[i] */ }","/* checar limites: 0 <= i < n */"],
+          pitfalls: ["Trocar a pós-condição pela descrição do código: 'incrementar i' não é uma especificação.","Declarar o invariante no fim sem provar a manutenção a cada iteração.","Não checar retorno de scanf/fgets; aceitar entrada malformada.","Ignorar warnings (-Wall -Wextra).","Confundir = (atribuição) com == (comparação)."]}),
     L("Análise de custo e notações assintóticas",
       "Contar operações dominantes e classificar o crescimento com O, Ω, Θ e amortização.",
       "Somatórios simples, função logaritmo e a aula de especificação e invariantes.",
@@ -1628,7 +1757,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "complexidade", "assintótica", "amortização"],
         estimatedEffort: 50
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Análise de custo e notações assintóticas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Análise de custo e notações assintóticas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","size_t n=strlen(s);","snprintf(buf,sizeof buf,\"%s\",s);"],
+          pitfalls: ["Afirmar que O(1) é sempre mais rápido que O(n) sem considerar constantes e tamanho da entrada.","Confundir custo amortizado com caso médio: um é garantia sobre sequência, outro depende de distribuição.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Off-by-one / acesso fora dos limites; C não checa bounds.","Não checar retorno de scanf/fgets; aceitar entrada malformada."]}),
     L("Busca e ordenação clássicas",
       "Analisar busca linear, busca binária, seleção, inserção e bolha com contagem de comparações.",
       "Vetores, laços aninhados e a aula de análise de custo.",
@@ -1665,7 +1797,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "busca", "ordenação", "comparações"],
         estimatedEffort: 50
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Busca e ordenação clássicas antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Busca e ordenação clássicas, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","for(size_t i=0;i<n;i++){ /* usar v[i] */ }","/* checar limites: 0 <= i < n */"],
+          pitfalls: ["Aplicar busca binária em vetor não ordenado e acreditar no resultado.","Calcular o meio como (esq + dir) / 2 com índices que podem estourar o intervalo do inteiro.","Off-by-one / acesso fora dos limites; C não checa bounds.","Ignorar warnings (-Wall -Wextra).","Confundir = (atribuição) com == (comparação)."]}),
     L("Ordenação eficiente e não comparativa",
       "Comparar merge sort, quicksort, heapsort, counting sort e radix sort quanto a tempo, espaço e estabilidade.",
       "Recorrências, vetores, pilha e fila de prioridade; aula anterior de ordenação clássica.",
@@ -1702,7 +1837,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "ordenação", "recorrência", "counting sort"],
         estimatedEffort: 55
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Ordenação eficiente e não comparativa antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Ordenação eficiente e não comparativa, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","p = malloc(n*sizeof *p);","if(!p){perror(\"malloc\");exit(1);}"],
+          pitfalls: ["Escolher counting sort para chaves arbitrárias ou com intervalo gigante.","Achar que quicksort é sempre Θ(n log n), ignorando o pior caso com pivô extremo.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Off-by-one / acesso fora dos limites; C não checa bounds.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Estratégias de projeto: recursão, backtracking, dinâmica e gulosos",
       "Distinguir divisão e conquista, backtracking, programação dinâmica e algoritmos gulosos.",
       "Recursão, funções, vetores e as aulas de análise de custo e ordenação eficiente.",
@@ -1741,7 +1879,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "recursão", "backtracking", "programação dinâmica", "guloso"],
         estimatedEffort: 60
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Estratégias de projeto: recursão, backtracking, dinâmica e gulosos antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Estratégias de projeto: recursão, backtracking, dinâmica e gulosos, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","size_t n=strlen(s);","snprintf(buf,sizeof buf,\"%s\",s);","for(size_t i=0;i<n;i++){ /* usar v[i] */ }","/* checar limites: 0 <= i < n */"],
+          pitfalls: ["Esquecer o caso base e estourar a pilha de chamadas.","Aplicar estratégia gulosa sem provar que a escolha local é segura.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Overflow signed é UB; divisão por zero; shift inválido também é UB.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Grafos: representação, BFS, DFS e ordenação topológica",
       "Representar grafos e usar buscas para componentes conexos e ordenação de dependências.",
       "Vetores, filas, pilhas e recursão; noções de grafo da matemática discreta.",
@@ -1780,7 +1921,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "grafos", "BFS", "DFS", "topológica"],
         estimatedEffort: 55
-      }),
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Grafos: representação, BFS, DFS e ordenação topológica antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Grafos: representação, BFS, DFS e ordenação topológica, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","size_t n=strlen(s);","snprintf(buf,sizeof buf,\"%s\",s);"],
+          pitfalls: ["Tentar ordenação topológica em grafo que contém ciclo.","Trocar a fila do BFS por pilha e ainda esperar menores caminhos em número de arestas.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Não checar retorno de scanf/fgets; aceitar entrada malformada.","Ignorar warnings (-Wall -Wextra)."]}),
     L("Grafos ponderados: caminhos mínimos, árvores geradoras e fluxo",
       "Escolher e justificar algoritmos para caminhos mínimos, árvores geradoras mínimas e fluxo máximo.",
       "BFS, DFS, fila de prioridade, programação dinâmica e algoritmos gulosos.",
@@ -1820,7 +1964,10 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "grafos", "Dijkstra", "MST", "fluxo"],
         estimatedEffort: 60
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Grafos ponderados: caminhos mínimos, árvores geradoras e fluxo antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Grafos ponderados: caminhos mínimos, árvores geradoras e fluxo, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","p = malloc(n*sizeof *p);","if(!p){perror(\"malloc\");exit(1);}"],
+          pitfalls: ["Usar Dijkstra em grafo com aresta de peso negativo.","Aplicar Kruskal em grafo direcionado esperando obter uma árvore geradora mínima.","Vazamento (sem free), double-free ou use-after-free corrompe memória.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Ignorar warnings (-Wall -Wextra)."]})
   ]
 });
 
@@ -1869,6 +2016,9 @@ CURRICULUM.c.modules.push({
         ],
         tags: ["Algoritmos", "laboratório", "instrumentação", "testes", "corretude"],
         estimatedEffort: 90
-      })
+      ,
+          tdahTips: ["Faça 1 exemplo mínimo de Laboratório de algoritmos antes de ler a teoria toda (ação primeiro).","Use bloco de 15 min: leia → rode 1 exemplo → anote o que mudou.","Se travar em Laboratório de algoritmos, reduza para o menor caso que reproduz a dúvida e só então avance."],
+          mustKnowCommands: ["gcc -Wall -Wextra -std=c17 main.c -o app","./app","printf(\"x=%d\\n\", x);","scanf(\"%d\", &x);","man 3 printf","int *p = &x;","*p = 10;"],
+          pitfalls: ["Medir tempo de parede uma vez e chamar isso de análise de complexidade.","Colocar a impressão do visualizador dentro da contagem, alterando o custo que se quer medir.","Buffer overflow / faltar terminador \\0: usar snprintf/strnlen, nunca gets.","Off-by-one / acesso fora dos limites; C não checa bounds.","Não checar retorno de scanf/fgets; aceitar entrada malformada."]})
   ]
 });

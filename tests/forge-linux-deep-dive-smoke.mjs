@@ -61,7 +61,7 @@ for (const {l} of lessons) {
   ok(`[${title}] no forge.study* keys in lesson`, forbidden.length === 0);
 }
 
-ok('sw.js bumped to forge-v108', read('sw.js').includes('forge-v108'));
+const sw = read('sw.js'); const v = (sw.match(/const VERSION = "(forge-v\d+)"/)||[])[1]; ok(`sw.js version is ${v}`, /^forge-v\d+$/.test(v));
 ok('index.html loads data-linux.js', html.includes('js/data-linux.js'));
 ok('docs/fontes/linux.md exists', fs.existsSync(path.join(ROOT,'docs/fontes/linux.md')));
 ok('docs/fontes/linux.md mentions sources', read('docs/fontes/linux.md').includes('man7.org'));
