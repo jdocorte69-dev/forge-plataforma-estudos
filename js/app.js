@@ -864,6 +864,19 @@ ${l.genesis ? `
     <div class="callout">${escHtml(l.lab)}</div>
     <p class="small muted">${escHtml(l.reference)}</p>
   </section>
+  ${(l.derivation || (l.workedExamples&&l.workedExamples.length) || (l.recallQuestions&&l.recallQuestions.length) || (l.masteryCriteria&&l.masteryCriteria.length) || (l.mustKnowCommands&&l.mustKnowCommands.length) || (l.pitfalls&&l.pitfalls.length) || (l.tdahTips&&l.tdahTips.length)) ? `
+  <section class="genesis-step" id="lesson-step-deep" data-step="7">
+    <p class="lesson-step-kicker">Aprofundamento</p>
+    <h2>7. Aprofundamento (derivação, prática e domínio)</h2>
+    ${l.derivation ? `<h3>Derivação / por que funciona</h3><p>${escHtml(l.derivation)}</p>` : ''}
+    ${(l.workedExamples && l.workedExamples.length) ? `<h3>Exemplos resolvidos</h3>${l.workedExamples.map((e,i)=>`<div class="callout"><b>Exemplo resolvido ${i+1}</b><p>${escHtml(String(e)).replace(/\n/g,'<br>')}</p></div>`).join('')}` : ''}
+    ${(l.recallQuestions && l.recallQuestions.length) ? `<h3>Perguntas de recall</h3><ul>${l.recallQuestions.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
+    ${(l.masteryCriteria && l.masteryCriteria.length) ? `<h3>Critério de domínio</h3><ul>${l.masteryCriteria.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
+    ${(l.mustKnowCommands && l.mustKnowCommands.length) ? `<h3>Comandos de cabeça</h3><p>${l.mustKnowCommands.map(c=>`<code>${escHtml(String(c))}</code>`).join(' &nbsp; ')}</p>` : ''}
+    ${(l.pitfalls && l.pitfalls.length) ? `<h3>Armadilhas comuns</h3><ul>${l.pitfalls.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
+    ${(l.tdahTips && l.tdahTips.length) ? `<h3>Dica TDAH (foco e execução)</h3><ul>${l.tdahTips.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
+    ${(l.tags && l.tags.length) ? `<p class="small muted">Tags: ${l.tags.map(t=>escHtml(String(t))).join(', ')}${l.estimatedEffort ? ` · esforço estimado: ${l.estimatedEffort} min` : ''}</p>` : (l.estimatedEffort ? `<p class="small muted">Esforço estimado: ${l.estimatedEffort} min</p>` : '')}
+  </section>` : ''}
 </div>` : `
 <div class="section card prose">
   <section class="genesis-step" id="lesson-step-1" data-step="1"><p class="lesson-step-kicker">Passo 1 de ${lessonTotalSteps}</p><h2>1. Intui��o</h2><p>${l.intuition}</p></section>
