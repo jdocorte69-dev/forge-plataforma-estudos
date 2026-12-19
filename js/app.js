@@ -461,10 +461,13 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 
 <div class="actions" style="margin-bottom:16px;flex-wrap:wrap">
   <button class="secondary" onclick="Features.openPlacementTest()">Teste de nivelamento</button>
-  <button class="secondary" onclick="Features.openPeriodicExam()">Prova periódica</button>
+  <button class="secondary" onclick="Features.openPeriodicExam()">Prova peri?dica</button>
   <button class="secondary" onclick="Features.openTrackExam()">Prova por disciplina</button>
   <button class="secondary" onclick="Features.openMixedTraining()">Treino intercalado</button>
-  ${s.placementDone ? `<span class="pill">Nivelamento concluído · ${s.placementResult?.percentage ?? 0}%</span>` : ""}
+  ${s.placementDone ? `<span class="pill">Nivelamento conclu?do ? ${s.placementResult?.percentage ?? 0}%</span>` : ""}
+  ${(() => { try { const rq = (typeof Storage !== 'undefined' && Storage.getReviewQueue) ? Storage.getReviewQueue() : null; const n = rq ? (Number(rq.total)||0) : 0; const next = rq && rq.nextDue ? rq.nextDue : null; return n > 0
+    ? `<button class="secondary" id="reviewQueueBtn" onclick="goToPage('review')">Revisar hoje: ${n}</button>`
+    : `<span class="pill" id="reviewQueuePill" title="${next ? `Pr?xima revis?o: ${next}` : 'Sem revis?es agendadas'}">Revis?o em dia${next ? ` ? pr?xima: ${next}` : ''}</span>`; } catch(e){ return ''; } })()}
 </div>
 
 <div class="grid2">
@@ -1000,8 +1003,10 @@ function completeLesson(id) {
     }
     s.done.push(id);
     s.declared = s.declared.filter(x => x !== id);
+    // Agenda revis?o futura da aula conclu?da (aditivo, sem resetar revis?o j? agendada).
+    try { if (typeof Storage.scheduleLessonReview === 'function') Storage.scheduleLessonReview(id, { days: 1, source: 'lesson-complete' }); } catch (e) { /* n?o bloqueia conclus?o */ }
     Storage.save();
-    toast("Aula conclu�da! Pr�xima aula liberada.");
+    toast("Aula conclu?da! Pr?xima aula liberada. Revis?o agendada.");
     const fb = document.getElementById("lessonCompleteFeedback");
     if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "? Aula conclu�da. Bom trabalho! A pr�xima aula foi liberada."; }
     page = "tracks";
@@ -1575,43 +1580,149 @@ function checkSolid() {
 }
 
 function reviewPage(v) {
-  const s = Storage.get();
-  const due = Exercises.getSpacedCards();
-  let item = due[reviewIndex % due.length];
+  const queue = (typeof Storage !== 'undefined' && Storage.getReviewQueue) ? Storage.getReviewQueue() : { today: (Storage && Storage.isoDay ? Storage.isoDay() : ''), total: 0, cardsDue: 0, mistakesDue: 0, lessonsDue: 0, items: [], nextDue: null };
+  const items = Array.isArray(queue.items) ? queue.items : [];
+  const total = items.length;
+  const safe = (total > 0) ? ((Number(reviewIndex) || 0) % total) : 0;
+  reviewIndex = safe;
+  const item = items[safe] || null;
+
+  const kindLabel = (k) => k === 'mistake' ? 'Erro para refazer' : (k === 'lesson' ? 'Revis?o de aula' : 'Cart?o');
+  const dueLabel = (due) => {
+    if (!due) return '';
+    if (due < queue.today) return `vencido (${due})`;
+    if (due === queue.today) return 'vence hoje';
+    return `vence em ${due}`;
+  };
+
+  function renderItem(it) {
+    if (!it) return `
+      <div class="card section" id="reviewEmpty">
+        <h2 style="margin-top:0">Nada para revisar agora. Voc? est? em dia.</h2>
+        <p class="muted">${queue.nextDue ? `Pr?xima revis?o agendada: <strong>${escHtml(String(queue.nextDue))}</strong> (dia local).` : 'Quando houver cart?es, erros ou aulas vencidos/hoje, eles aparecem aqui.'}</p>
+        <div class="actions"><button class="secondary" onclick="goToPage('adaptive')">Voltar ao Adaptativo</button><button class="ghost" onclick="goToPage('choose')">Escolher uma aula</button></div>
+      </div>`;
+
+    const meta = `${kindLabel(it.kind)} ? ${dueLabel(it.due)}`;
+    let body = '';
+    let actions = '';
+    if (it.kind === 'card') {
+      body = `
+        <div class="flash" id="flashCard" role="button" tabindex="0" aria-expanded="false" aria-label="Cart?o: ${escHtml(it.title)}. Ative para revelar a resposta." onclick="toggleFlashCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlashCard()}"><strong>${escHtml(it.title)}</strong><span class="muted small">Clique ou pressione Enter para revelar a resposta</span></div>
+        <div id="flashAnswer" class="callout hidden">${escHtml((it.payload && it.payload.a) || '')}</div>`;
+      actions = `
+        <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Dif?cil</button>
+        <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
+        <button data-review-action="easy" onclick="rateReviewItem('easy')">F?cil</button>`;
+    } else if (it.kind === 'mistake') {
+      body = `
+        <p class="muted" style="margin-top:8px"><strong>Pergunta:</strong> ${escHtml(it.title)}</p>
+        <div class="callout"><strong>Resposta de refer?ncia:</strong> ${escHtml(it.answer || '(sem resposta registrada)')}</div>
+        <p class="small muted">Dica: tente lembrar/explicar antes de marcar. Honestidade melhora a pr?xima revis?o.</p>`;
+      actions = `
+        <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Dif?cil</button>
+        <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
+        <button data-review-action="easy" onclick="rateReviewItem('easy')">F?cil</button>`;
+    } else { // lesson
+      body = `
+        <p class="muted" style="margin-top:8px">Revis?o agendada da aula conclu?da. Tente lembrar o ponto principal antes de marcar.</p>
+        <div class="callout"><strong>Aula:</strong> ${escHtml(it.title)}${it.subtitle ? `<div class="small muted" style="margin-top:4px">${escHtml(it.subtitle)}</div>` : ''}</div>`;
+      actions = `
+        <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Dif?cil</button>
+        <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
+        <button data-review-action="easy" onclick="rateReviewItem('easy')">F?cil</button>
+        <button class="ghost" onclick="openLesson('${escHtml(it.lessonId || '')}')">Abrir aula</button>`;
+    }
+
+    return `
+      <div class="card section" id="reviewCard" data-review-kind="${escHtml(it.kind)}" data-review-key="${escHtml(it.key || '')}">
+        <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="pill">${escHtml(it.subtitle || kindLabel(it.kind))}</span>
+          <span class="muted small">${escHtml(meta)}</span>
+        </div>
+        <h2 style="margin:10px 0 6px">${escHtml(it.title)}</h2>
+        ${body}
+        <div class="actions" style="margin-top:12px;flex-wrap:wrap">
+          ${actions}
+          <button class="ghost" onclick="skipReviewItem()">Pular</button>
+        </div>
+        <p class="small muted" id="reviewFeedback" aria-live="polite" style="margin-top:10px"></p>
+      </div>`;
+  }
 
   v.innerHTML = `
-<div class="eyebrow">Memória de longo prazo</div>
-<h1 class="h1">Revisão espaçada</h1>
-<p class="sub">Os intervalos são 1, 3, 7, 14 e 30 dias. Marque a dificuldade com honestidade; cartões difíceis voltam antes.</p>
+<div class="eyebrow">Mem?ria de longo prazo</div>
+<h1 class="h1">Revis?o espa?ada</h1>
+<p class="sub">Fila real do dia (dia local). Marque com honestidade: isso define a pr?xima data.</p>
 <div class="grid">
-  <div class="card"><div class="muted small">Cartões disponíveis</div><div class="stat">${Exercises.getCardStats().total}</div></div>
-  <div class="card"><div class="muted small">Para revisar agora</div><div class="stat">${due.length}</div></div>
+  <div class="card"><div class="muted small">Para revisar agora</div><div class="stat" id="reviewDueCount">${queue.total}</div></div>
+  <div class="card"><div class="muted small">Cart?es</div><div class="stat">${queue.cardsDue}</div></div>
+  <div class="card"><div class="muted small">Erros</div><div class="stat">${queue.mistakesDue}</div></div>
+  <div class="card"><div class="muted small">Aulas para rever</div><div class="stat">${queue.lessonsDue || 0}</div></div>
 </div>
-${item ? `
-<div class="card section">
-  <div class="row"><span class="pill">${CURRICULUM[item.track].name}</span><span class="muted small">Nível ${item.level}/5</span></div>
-  <div class="flash" id="flashCard" role="button" tabindex="0" aria-expanded="false" aria-label="Cartão: ${item.q}. Ative para revelar a resposta." onclick="toggleFlashCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlashCard()}"><strong>${item.q}</strong><span class="muted small">Clique ou pressione Enter para revelar a resposta</span></div>
-  <div id="flashAnswer" class="callout hidden">${item.a}</div>
-  <div class="actions">
-    <button class="secondary" onclick="rateCard('${item.key}',0)">Difícil</button>
-    <button class="secondary" onclick="rateCard('${item.key}',1)">Bom</button>
-    <button onclick="rateCard('${item.key}',2)">Fácil</button>
-    <button class="ghost" onclick="reviewIndex++;render()">Próximo sem avaliar</button>
-  </div>
-</div>` : "<div class='card'>Nenhum cartão pendente agora. Volte amanhã para revisar.</div>"}`;
+${renderItem(item)}`;
 }
 
-function toggleFlashCard() {
-  const card = document.getElementById("flashCard");
-  const answer = document.getElementById("flashAnswer");
-  if (!card || !answer) return;
-  const showing = answer.classList.toggle("hidden") === false;
-  card.setAttribute("aria-expanded", String(showing));
+function _currentReviewQueue() {
+  return (typeof Storage !== 'undefined' && Storage.getReviewQueue) ? Storage.getReviewQueue() : { total: 0, items: [], nextDue: null, today: '' };
 }
 
-function rateCard(key, r) {
-  Exercises.rateCard(key, r);
-  reviewIndex++;
+function rateReviewItem(rating) {
+  const q = _currentReviewQueue();
+  const items = Array.isArray(q.items) ? q.items : [];
+  const it = items[(Number(reviewIndex) || 0) % Math.max(1, items.length)];
+  if (!it) return;
+  let result = null;
+  try {
+    if (it.kind === 'card' && typeof Exercises !== 'undefined' && Exercises.rateCard) {
+      const map = { again: 0, hard: 0, good: 1, easy: 2 };
+      result = Exercises.rateCard(it.key, map[rating] ?? 1);
+    } else if (it.kind === 'mistake' && typeof Storage !== 'undefined' && Storage.rateMistakeReview) {
+      result = Storage.rateMistakeReview(it.index, rating);
+    } else if (it.kind === 'lesson' && typeof Storage !== 'undefined' && Storage.rateLessonReview) {
+      result = Storage.rateLessonReview(it.lessonId, rating);
+    }
+  } catch (e) {
+    console.error('rateReviewItem error', e);
+    try { toast('N?o foi poss?vel salvar esta revis?o.'); } catch (_) {}
+    return;
+  }
+
+  // Feedback honesto + pr?xima data.
+  const fb = document.getElementById('reviewFeedback');
+  let next = '';
+  if (it.kind === 'card' && result && result.due) {
+    next = Storage && Storage.isoDay ? Storage.isoDay(new Date(result.due)) : '';
+  } else if (it.kind === 'lesson' && result && result.nextReview) {
+    next = String(result.nextReview).slice(0,10);
+  } else if (it.kind === 'mistake' && result && result.result && result.result.nextReview) {
+    next = String(result.result.nextReview).slice(0,10);
+  } else {
+    const q2 = _currentReviewQueue();
+    next = q2.nextDue || '';
+  }
+  if (fb) fb.innerHTML = `<span class="good">Revis?o salva.</span> ${next ? `Pr?xima revis?o: <strong>${escHtml(next)}</strong>.` : ''}`;
+
+  // Avan?a para o pr?ximo item da fila (recalcula fila real).
+  const q2 = _currentReviewQueue();
+  const total = (q2.items || []).length;
+  if (total <= 0) {
+    reviewIndex = 0;
+  } else {
+    // mant?m ?ndice est?vel; se o item saiu da fila (foi para o futuro), o mesmo ?ndice aponta para o pr?ximo.
+    reviewIndex = ((Number(reviewIndex) || 0) % total);
+  }
+  // Re-renderiza a pr?pria tela (fica no Adaptativo/Revis?o).
+  render();
+}
+
+function skipReviewItem() {
+  const q = _currentReviewQueue();
+  const total = (q.items || []).length;
+  if (total > 0) reviewIndex = ((Number(reviewIndex) || 0) + 1) % total;
   render();
 }
 

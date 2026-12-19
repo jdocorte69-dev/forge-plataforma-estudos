@@ -725,14 +725,7 @@
   }
 
   function reviewNow() {
-    const q = reviewQueue(global.Storage && typeof global.Storage.get === "function" ? global.Storage.get() : null);
-    if (q.cardsDue > 0) {
-      if (typeof global.goToPage === "function") global.goToPage("review");
-    } else if (q.mistakesDue > 0 || q.mistakesOpen > 0) {
-      if (typeof global.goToPage === "function") global.goToPage("mistakes");
-    } else {
-      if (typeof global.goToPage === "function") global.goToPage("review");
-    }
+    if (typeof global.goToPage === "function") global.goToPage("review");
   }
 
   function openMistakes() {
@@ -748,11 +741,20 @@
   }
 
   function todayISO(now) {
+    if (global.Storage && typeof global.Storage.isoDay === "function") return global.Storage.isoDay(now ? new Date(now) : new Date());
     const d = new Date(now || Date.now());
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
   function reviewQueue(state) {
+    // Fonte ?nica (Storage.getReviewQueue) = dia local + cards + erros + revis?es de aula.
+    try {
+      if (global.Storage && typeof global.Storage.getReviewQueue === "function") {
+        const q = global.Storage.getReviewQueue();
+        const mistakesOpen = Array.isArray((state||{}).mistakes) ? (state.mistakes.filter(m => m && !m.corrected).length) : 0;
+        return { cardsDue: q.cardsDue || 0, mistakesDue: q.mistakesDue || 0, lessonsDue: q.lessonsDue || 0, mistakesOpen, total: q.total || 0, today: q.today || todayISO(), nextDue: q.nextDue || null, items: q.items || [] };
+      }
+    } catch (_) {}
     const s = state && typeof state === "object" ? state : {};
     const now = Date.now();
     const today = todayISO(now);
@@ -760,28 +762,13 @@
     try {
       if (global.Exercises && typeof global.Exercises.getSpacedCards === "function") {
         cardsDue = global.Exercises.getSpacedCards().length;
-      } else {
-        const cards = s.cards && typeof s.cards === "object" ? s.cards : {};
-        const decks = (typeof global.FLASHCARDS !== "undefined" && global.FLASHCARDS && typeof global.FLASHCARDS === "object") ? global.FLASHCARDS : null;
-        if (decks) {
-          Object.keys(decks).forEach(track => {
-            const list = Array.isArray(decks[track]) ? decks[track] : [];
-            list.forEach((_, i) => {
-              const rec = cards[track + "-" + i] || { level: 0, due: 0 };
-              if (!rec.due || rec.due <= now) cardsDue++;
-            });
-          });
-        }
       }
     } catch (_) { cardsDue = 0; }
     const mistakes = Array.isArray(s.mistakes) ? s.mistakes : [];
     let mistakesDue = 0;
-    mistakes.forEach(m => {
-      if (!m || m.corrected) return;
-      if (m.nextReview && String(m.nextReview) <= today) mistakesDue++;
-    });
+    mistakes.forEach(m => { if (!m || m.corrected) return; if (m.nextReview && String(m.nextReview) <= today) mistakesDue++; });
     const mistakesOpen = mistakes.filter(m => m && !m.corrected).length;
-    return { cardsDue, mistakesDue, mistakesOpen, total: cardsDue + mistakesDue, today };
+    return { cardsDue, mistakesDue, lessonsDue: 0, mistakesOpen, total: cardsDue + mistakesDue, today, nextDue: null, items: [] };
   }
 
   function safeId(value) {
@@ -824,17 +811,19 @@
       : `<section class="f14-empty"><h2 class="f14-hero-title" id="f14HeroTitle" tabindex="-1">Sem aulas disponíveis</h2><p>O currículo está vazio.</p></section>`;
 
     const queueItems = [];
-    if (queue.cardsDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Cart??es para revisar</strong><p class="f14-muted">${queue.cardsDue} ${queue.cardsDue === 1 ? "cartuo pronto" : "cart??es prontos"} para refor??ar a mem??ria.</p></div><span class="f14-queue-count" aria-label="${queue.cardsDue} cart??es">${queue.cardsDue}</span></li>`);
+    if (queue.cardsDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Cart?es para revisar</strong><p class="f14-muted">${queue.cardsDue} ${queue.cardsDue === 1 ? "cart?o pronto" : "cart?es prontos"} para refor?ar a mem?ria.</p></div><span class="f14-queue-count" aria-label="${queue.cardsDue} cart?es">${queue.cardsDue}</span></li>`);
     if (queue.mistakesDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Erros para refazer</strong><p class="f14-muted">${queue.mistakesDue} ${queue.mistakesDue === 1 ? "erro marcado" : "erros marcados"} para revisar hoje.</p></div><span class="f14-queue-count" aria-label="${queue.mistakesDue} erros">${queue.mistakesDue}</span></li>`);
+    if ((queue.lessonsDue || 0) > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Aulas para rever</strong><p class="f14-muted">${queue.lessonsDue} ${queue.lessonsDue === 1 ? "aula agendada" : "aulas agendadas"} para revis?o hoje.</p></div><span class="f14-queue-count" aria-label="${queue.lessonsDue} aulas">${queue.lessonsDue}</span></li>`);
     else if (queue.mistakesOpen > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Erros em acompanhamento</strong><p class="f14-muted">${queue.mistakesOpen} ${queue.mistakesOpen === 1 ? "erro registrado" : "erros registrados"}; eles aparecem aqui na data de refazer.</p></div><span class="f14-queue-count f14-queue-count-muted" aria-label="${queue.mistakesOpen} em acompanhamento">${queue.mistakesOpen}</span></li>`);
-    const queueSummary = `<ul class="f14-queue-summary" aria-label="Resumo da revis�o">
-          <li><strong>${queue.cardsDue}</strong> ${queue.cardsDue === 1 ? "cart�o" : "cart�es"}</li>
+    const queueSummary = `<ul class="f14-queue-summary" aria-label="Resumo da revis?o">
+          <li><strong>${queue.cardsDue}</strong> ${queue.cardsDue === 1 ? "cart?o" : "cart?es"}</li>
           <li><strong>${queue.mistakesDue}</strong> ${queue.mistakesDue === 1 ? "erro para refazer" : "erros para refazer"}</li>
+          <li><strong>${queue.lessonsDue || 0}</strong> ${(queue.lessonsDue || 0) === 1 ? "aula para rever" : "aulas para rever"}</li>
         </ul>`;
     const queueBlock = `<section class="f14-section f14-queue" aria-labelledby="f14QueueTitle">
-        <p class="f14-kicker">Fila de revis�o</p>
+        <p class="f14-kicker">Fila de revis?o</p>
         <h2 class="f14-section-title" id="f14QueueTitle">O que revisar agora</h2>
-        <p class="f14-muted">Resumo simples do que vale revisar hoje. Voc� decide quando come�ar.</p>
+        <p class="f14-muted">Itens vencidos/hoje (dia local). Voc? decide quando come?ar.</p>
         ${queueSummary}
         ${queueItems.length
           ? `<ul class="f14-queue-list">${queueItems.join("")}</ul>
@@ -843,8 +832,8 @@
                <button type="button" class="f14-btn f14-btn-secondary" onclick="AdaptiveCenter.openMistakes()">Ver erros</button>
              </div>`
           : `<div class="f14-queue-empty" role="status" aria-live="polite">
-               <p class="f14-queue-empty-title">Nada para revisar agora. Voc� est� em dia &#127881;</p>
-               <p class="f14-muted">Quando houver cart�es ou erros para refazer, eles aparecem aqui.</p>
+               <p class="f14-queue-empty-title">Nada para revisar agora. Voc? est? em dia.</p>
+               <p class="f14-muted">${queue.nextDue ? `Pr?xima revis?o: <strong>${esc(String(queue.nextDue))}</strong>.` : "Quando houver cart?es, erros ou aulas para refazer, eles aparecem aqui."}</p>
                <div class="f14-actions f14-queue-actions">
                  <button type="button" class="f14-btn f14-btn-secondary" onclick="AdaptiveCenter.chooseFreely()">Escolher uma aula</button>
                </div>

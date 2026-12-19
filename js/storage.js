@@ -363,7 +363,9 @@ function defaultState() {
       tutor: {},
       articles: {},
       gaps: [],
-      lastSessionKey: ""
+      lastSessionKey: "",
+      // Aditivo (fila de revis?o): revis?es futuras de aulas conclu?das (por lessonId).
+      lessonReviews: {}
     },
     // Seção 11 — TDAH e gamificação.
     xp: 0,
@@ -730,6 +732,10 @@ function normalizeState(raw) {
   }
   out.study.gaps = Array.isArray(out.study.gaps) ? out.study.gaps.slice(-200) : [];
   out.study.lastSessionKey = typeof out.study.lastSessionKey === "string" ? out.study.lastSessionKey : "";
+  // Aditivo (fila de revis?o): revis?es futuras de aulas conclu?das.
+  // Chave: lessonId. N?o altera chaves/sem?ntica existentes de forge.study.*.
+  const lr = out.study.lessonReviews;
+  out.study.lessonReviews = (lr && typeof lr === 'object' && !Array.isArray(lr)) ? lr : {};
   out.assessmentLog = Array.isArray(out.assessmentLog) ? out.assessmentLog.slice(-300) : [];
   // FORGE 3.0: mescla os espaços aditivos sem descartar progresso de simuladores.
   const forge3Raw = out.forge3 && typeof out.forge3 === "object" && !Array.isArray(out.forge3) ? out.forge3 : {};
@@ -872,6 +878,29 @@ function mergeStates(remote, local) {
   merged.mistakes = byKey([...(Array.isArray(base.mistakes) ? base.mistakes : []), ...(Array.isArray(inc.mistakes) ? inc.mistakes : [])], x => (x && x.lesson || '') + '|' + (x && x.question || '') + '|' + (x && x.date || '')).slice(-500);
   merged.mentalMathHistory = byKey([...(Array.isArray(base.mentalMathHistory) ? base.mentalMathHistory : []), ...(Array.isArray(inc.mentalMathHistory) ? inc.mentalMathHistory : [])], x => JSON.stringify([x && x.date, x && x.correct, x && x.timeMs, x && x.difficulty])).slice(-500);
   merged.simLogs = byKey([...(Array.isArray(base.simLogs) ? base.simLogs : []), ...(Array.isArray(inc.simLogs) ? inc.simLogs : [])], x => JSON.stringify([x && x.at, x && x.simulator, x && x.detail])).slice(-200);
+  // lessonReviews (aditivo): uni?o conservadora por lessonId (nunca perde revis?o futura).
+  try {
+    const blr = (((base.study || {}).lessonReviews) && typeof (base.study || {}).lessonReviews === 'object' && !Array.isArray((base.study || {}).lessonReviews)) ? (base.study || {}).lessonReviews : {};
+    const ilr = (((inc.study || {}).lessonReviews) && typeof (inc.study || {}).lessonReviews === 'object' && !Array.isArray((inc.study || {}).lessonReviews)) ? (inc.study || {}).lessonReviews : {};
+    const mlr = { ...blr, ...ilr };
+    const allLrKeys = new Set([...Object.keys(blr), ...Object.keys(ilr)]);
+    for (const k of allLrKeys) {
+      const a = blr[k] && typeof blr[k] === 'object' && !Array.isArray(blr[k]) ? blr[k] : null;
+      const b = ilr[k] && typeof ilr[k] === 'object' && !Array.isArray(ilr[k]) ? ilr[k] : null;
+      if (a && b) {
+        const an = String(a.nextReview || '').slice(0,10);
+        const bn = String(b.nextReview || '').slice(0,10);
+        if (bn > an) mlr[k] = { ...a, ...b };
+        else if (an > bn) mlr[k] = { ...b, ...a };
+        else {
+          const arc = Number(a.reviewedCount)||0, brc = Number(b.reviewedCount)||0;
+          mlr[k] = brc >= arc ? { ...a, ...b } : { ...b, ...a };
+        }
+      } else { mlr[k] = b || a || mlr[k]; }
+    }
+    if (!merged.study || typeof merged.study !== 'object') merged.study = {};
+    merged.study.lessonReviews = mlr;
+  } catch (e) { /* aditivo: nunca derruba merge */ }
   merged.version = CURRENT_VERSION;
   return normalizeState(merged);
 }
@@ -1979,6 +2008,7 @@ function addMistake(lessonId, track, question, answer, category = "") {
   const key = `${lessonId}|${question}`;
   if (!state.mistakes.some(m => `${m.lesson}|${m.question}` === key)) {
     const date = new Date().toISOString();
+    const todayLocal = isoDay();
     state.mistakes.push({
       lesson: lessonId,
       track,
@@ -1989,7 +2019,8 @@ function addMistake(lessonId, track, question, answer, category = "") {
       // Ponte 10.0: legado preservado; categoria nova derivada sem apagar a antiga.
       legacyCategory: ["E1", "E2", "E3", "E4"].includes(category) ? category : "",
       category10: mapLegacyErrorCategory(category, question),
-      nextReview: addDaysISO(date, 7),
+      // Erro recente entra na fila do dia (dia local) para revis?o acion?vel.
+      nextReview: todayLocal,
       redoCount: 0,
       corrected: false
     });
@@ -2021,6 +2052,195 @@ function setMistakeCategory10(index, category10, note = "") {
 }
 
 // Refazer com acerto: +7 dias; após 2 acertos sem consulta, +30 dias e dominado.
+// Escalas de repeti??o espa?ada (dias) ? aditivas, usadas pela fila de revis?o.
+const REVIEW_INTERVALS = [1, 3, 7, 14, 30];
+
+function _reviewLessonTitle(lessonId) {
+  try {
+    if (typeof lessons !== 'undefined' && Array.isArray(lessons)) {
+      const l = lessons.find(x => x && x.id === lessonId);
+      if (l) return { title: l.title || lessonId, track: l.track || '', moduleName: l.moduleName || '' };
+    }
+  } catch (e) {}
+  try {
+    if (typeof CURRICULUM !== 'undefined' && CURRICULUM && typeof lessonId === 'string') {
+      const parts = lessonId.split('-'); // track-mi-li
+      const track = parts[0];
+      const mi = Number(parts[1]); const li = Number(parts[2]);
+      const t = CURRICULUM[track];
+      const mod = t && t.modules && t.modules[mi];
+      const les = mod && mod.lessons && mod.lessons[li];
+      if (les) return { title: les.title || lessonId, track, moduleName: (mod && mod.name) || '' };
+    }
+  } catch (e) {}
+  return { title: String(lessonId || ''), track: '', moduleName: '' };
+}
+
+// Agenda revis?o futura de uma aula conclu?da (idempotente: n?o rebaixa revis?o j? agendada).
+function scheduleLessonReview(lessonId, opts) {
+  const id = String(lessonId || '');
+  if (!id) return null;
+  const study = getStudyState();
+  if (!study.lessonReviews || typeof study.lessonReviews !== 'object' || Array.isArray(study.lessonReviews)) study.lessonReviews = {};
+  const existing = study.lessonReviews[id] && typeof study.lessonReviews[id] === 'object' ? study.lessonReviews[id] : null;
+  const today = isoDay();
+  const days = (opts && Number.isFinite(Number(opts.days))) ? Number(opts.days) : 1;
+  const due = addDaysISO(today, Math.max(1, days));
+  // N?o sobrescreve se j? existe uma revis?o futura (conservador / sem reset indevido).
+  if (existing && String(existing.nextReview || '') >= today) return existing;
+  const meta = _reviewLessonTitle(id);
+  study.lessonReviews[id] = {
+    lessonId: id,
+    title: meta.title,
+    track: meta.track,
+    moduleName: meta.moduleName,
+    level: 0,
+    nextReview: due,
+    lastReviewed: null,
+    reviewedCount: Number(existing && existing.reviewedCount) || 0,
+    queuedAt: (existing && existing.queuedAt) || new Date().toISOString(),
+    source: (opts && opts.source) || 'lesson-complete'
+  };
+  saveState();
+  return study.lessonReviews[id];
+}
+
+// Reagenda uma revis?o de aula (resultado: 'again'|'hard'|'good'|'easy').
+function rateLessonReview(lessonId, rating) {
+  const id = String(lessonId || '');
+  if (!id) return null;
+  const study = getStudyState();
+  if (!study.lessonReviews || typeof study.lessonReviews !== 'object' || Array.isArray(study.lessonReviews)) study.lessonReviews = {};
+  const rec = (study.lessonReviews[id] && typeof study.lessonReviews[id] === 'object') ? { ...study.lessonReviews[id] } : { lessonId: id, level: 0, reviewedCount: 0 };
+  const today = isoDay();
+  let level = Math.max(0, Math.min(REVIEW_INTERVALS.length - 1, Number(rec.level) || 0));
+  if (rating === 'again') {
+    level = 0;
+  } else if (rating === 'hard') {
+    level = Math.max(0, level); // repete no menor intervalo (sem subir)
+  } else if (rating === 'good') {
+    level = Math.min(REVIEW_INTERVALS.length - 1, level + 1);
+  } else if (rating === 'easy') {
+    level = Math.min(REVIEW_INTERVALS.length - 1, level + 2);
+  } else {
+    return rec;
+  }
+  const days = REVIEW_INTERVALS[level] || 1;
+  rec.level = level;
+  rec.lastReviewed = today;
+  rec.nextReview = addDaysISO(today, days);
+  rec.reviewedCount = (Number(rec.reviewedCount) || 0) + 1;
+  if (!rec.title || !rec.track) { const meta = _reviewLessonTitle(id); rec.title = rec.title || meta.title; rec.track = rec.track || meta.track; rec.moduleName = rec.moduleName || meta.moduleName; }
+  study.lessonReviews[id] = rec;
+  saveState();
+  return rec;
+}
+
+// Avalia um erro da fila (again/hard/good/easy) reaproveitando reviewMistake.
+function rateMistakeReview(index, rating) {
+  const idx = Number(index);
+  const m = (state && state.mistakes || [])[idx];
+  if (!m) return null;
+  if (rating === 'again' || rating === 'hard') {
+    return { kind: 'mistake', index: idx, result: reviewMistake(idx, false), item: (state.mistakes||[])[idx] };
+  }
+  // good/easy = acerto (escala SM de erro j? existente: +7d, e 2 acertos => +30d/dominado)
+  return { kind: 'mistake', index: idx, result: reviewMistake(idx, true), item: (state.mistakes||[])[idx] };
+}
+
+// Fila real do dia (dia local): cart?es vencidos/hoje + erros vencidos/hoje + revis?es de aula vencidas/hoje.
+function getReviewQueue(now) {
+  const today = isoDay(now instanceof Date ? now : new Date());
+  const st = getState() || {};
+  const items = [];
+
+  // Cart?es (flashcards) ? fonte existente (spaced).
+  try {
+    const cards = (typeof Exercises !== 'undefined' && Exercises.getSpacedCards) ? Exercises.getSpacedCards() : [];
+    for (const c of cards) {
+      items.push({
+        kind: 'card',
+        key: c.key,
+        due: today,
+        title: c.q || 'Cart?o',
+        subtitle: (typeof CURRICULUM !== 'undefined' && CURRICULUM[c.track] ? CURRICULUM[c.track].name : c.track) || 'Revis?o',
+        track: c.track,
+        level: Number(c.level) || 0,
+        payload: c
+      });
+    }
+  } catch (e) { /* n?o derruba fila */ }
+
+  // Erros vencidos/hoje.
+  const mistakes = Array.isArray(st.mistakes) ? st.mistakes : [];
+  mistakes.forEach((m, idx) => {
+    if (!m || m.corrected) return;
+    const due = String(m.nextReview || '').slice(0,10);
+    if (!due || due > today) return; // s? vencidos/hoje
+    items.push({
+      kind: 'mistake',
+      index: idx,
+      key: 'mistake:' + idx + ':' + (m.lesson || '') + ':' + String(m.question || '').slice(0,40),
+      due,
+      title: m.question || 'Erro para refazer',
+      subtitle: (typeof CURRICULUM !== 'undefined' && CURRICULUM[m.track] ? CURRICULUM[m.track].name : (m.track || 'Erro')),
+      track: m.track,
+      lessonId: m.lesson,
+      answer: m.answer,
+      level: 0,
+      payload: m
+    });
+  });
+
+  // Revis?es de aula conclu?da vencidas/hoje.
+  const lessonReviews = (st.study && st.study.lessonReviews && typeof st.study.lessonReviews === 'object') ? st.study.lessonReviews : {};
+  for (const [lessonId, rec] of Object.entries(lessonReviews)) {
+    if (!rec || typeof rec !== 'object') continue;
+    const due = String(rec.nextReview || '').slice(0,10);
+    if (!due || due > today) continue;
+    const meta = _reviewLessonTitle(lessonId);
+    items.push({
+      kind: 'lesson',
+      key: 'lesson:' + lessonId,
+      lessonId,
+      due,
+      title: rec.title || meta.title || lessonId,
+      subtitle: (meta.moduleName ? (meta.moduleName + ' ? ') : '') + ((typeof CURRICULUM !== 'undefined' && CURRICULUM[meta.track] ? CURRICULUM[meta.track].name : meta.track) || 'Aula conclu?da'),
+      track: meta.track || rec.track || '',
+      level: Number(rec.level) || 0,
+      payload: rec
+    });
+  }
+
+  // Ordena por vencimento (mais antigo primeiro), depois tipo est?vel.
+  const kindOrder = { mistake: 0, card: 1, lesson: 2 };
+  items.sort((a, b) => (String(a.due||'').localeCompare(String(b.due||''))) || ((kindOrder[a.kind]??9) - (kindOrder[b.kind]??9)) || String(a.title||'').localeCompare(String(b.title||'')));
+
+  const cardsDue = items.filter(x => x.kind === 'card').length;
+  const mistakesDue = items.filter(x => x.kind === 'mistake').length;
+  const lessonsDue = items.filter(x => x.kind === 'lesson').length;
+
+  // Pr?xima data futura (quando n?o h? nada hoje) ? honesta.
+  let nextDue = null;
+  for (const m of mistakes) {
+    if (!m || m.corrected) continue;
+    const due = String(m.nextReview || '').slice(0,10);
+    if (due && due > today && (!nextDue || due < nextDue)) nextDue = due;
+  }
+  for (const rec of Object.values(lessonReviews)) {
+    if (!rec || typeof rec !== 'object') continue;
+    const due = String(rec.nextReview || '').slice(0,10);
+    if (due && due > today && (!nextDue || due < nextDue)) nextDue = due;
+  }
+  try {
+    const totalCards = (typeof Exercises !== 'undefined' && Exercises.getCardStats) ? (Exercises.getCardStats().total || 0) : 0;
+    if (!nextDue && totalCards > cardsDue) nextDue = addDaysISO(today, 1);
+  } catch (e) {}
+
+  return { today, total: items.length, cardsDue, mistakesDue, lessonsDue, items, nextDue };
+}
+
+// Refazer com acerto: +7 dias; ap?s 2 acertos sem consulta, +30 dias e dominado.
 function reviewMistake(index, success = true) {
   const m = state.mistakes[index];
   if (!m) return null;
@@ -2555,6 +2775,10 @@ window.Storage = {
   saveStudySession,
   saveStudyArticle,
   addStudyGap,
+  scheduleLessonReview,
+  rateLessonReview,
+  rateMistakeReview,
+  getReviewQueue,
   defaultState
 };
 
