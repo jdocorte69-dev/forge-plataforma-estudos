@@ -29,7 +29,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que aspas duplas permitem e o que elas protegem?", "Por que \"$@\" é preferido a $*?", "O que export muda?"],
           masteryCriteria: ["Explica a ordem das expansões.", "Cita um erro real causado por word splitting.", "Usa default e falha explícita em parâmetros."],
           tags: ["bash", "expansão", "aspas"],
-          estimatedEffort: 30
+          estimatedEffort: 30,
+          derivation: "O Bash lê uma linha e só então executa: primeiro expande (chaves/til/variáveis/$(...)/aritmética), depois faz word-splitting (IFS) e globbing, e por fim remove aspas. Por isso uma variável sem aspas pode virar vários argumentos: a expansão acontece antes do comando ver o valor. Aspas duplas preservam como 1 palavra (mas expandem $/`/\\); aspas simples congelam tudo.",
+          tdahTips: ["Regra de bolso: SEMPRE cite \"$var\" e \"$@\".", "Teste com um nome com espaço para ver a diferença.", "Prefira $(cmd) a crases; mais legível."],
+          mustKnowCommands: ["printf '%s\\n' \"$var\"", "echo \"$@\"", "${var:-padrao}", "${var:?msg}", "export VAR=1"],
+          pitfalls: ["$var sem aspas quebra em espaço/glob.", "Confundir $* com \"$@\" (perde separação).", "Achar que variável local vira ambiente do filho sem export."]
         }),
       L("Parâmetros, códigos de saída e condicionais",
         "Usar $?, exit e estruturas if/case para tomar decisões corretas a partir de resultados de comandos.",
@@ -52,7 +56,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que significa $? igual a zero?", "Por que [[ ]] difere de [ ]?", "O que pipefail muda?"],
           masteryCriteria: ["Interpreta códigos de saída em decisões.", "Escolhe if ou case conforme o caso.", "Conhece as exceções de set -e."],
           tags: ["bash", "controle de fluxo", "exit"],
-          estimatedEffort: 30
+          estimatedEffort: 30,
+          derivation: "Cada comando termina com um código de saída (0=sucesso, !=0 falha) guardado em $?. O if testa o código do comando, não 'verdadeiro/falso' abstrato: `if grep -q x f; then` funciona porque grep retorna 0 ao achar. `[[ ]]` é builtin do Bash (sem word-splitting interno) e suporta regex/== padrão; `[` é comando externo/compatível mas mais frágil com aspas vazias.",
+          tdahTips: ["Decore: 0 = ok; qualquer outra coisa = erro.", "Use [[ ]] no Bash; cite variáveis mesmo assim.", "Cheque $? logo após o comando crítico."],
+          mustKnowCommands: ["echo $?", "exit 1", "if [[ -f \"$f\" ]]; then ...; fi", "case \"$1\" in a) ...;; esac", "set -euo pipefail"],
+          pitfalls: ["Usar -eq (numérico) para comparar string.", "Achar que set -e pega erro dentro de if/pipeline sem pipefail.", "Ignorar código de saída e seguir em estado quebrado."]
         }),
       L("Loops, funções e arrays",
         "Estruturar repetição e reutilização em Bash com for, while read, funções e arrays.",
@@ -75,7 +83,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["Por que IFS= read -r é a forma segura de ler linhas?", "Quando usar array associativo?", "O que local evita?"],
           masteryCriteria: ["Escreve loop que preserva espaços.", "Usa funções com escopo limpo.", "Escolhe estrutura de repetição adequada à entrada."],
           tags: ["bash", "arrays", "funções"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Loop repete enquanto a condição/comando retorna 0. `while read -r` lê uma linha por vez preservando backslashes (-r) e, sem pipe, roda no shell atual (variáveis sobrevivem). Arrays guardam itens com espaços intactos quando expandidos como \"${arr[@]}\" (cada elemento vira uma palavra). `local` limita nome ao escopo da função, evitando vazamento global.",
+          tdahTips: ["Para arquivos, prefira `while IFS= read -r` (não `for` sobre $(cat)).", "Sempre cite \"${arr[@]}\".", "Declare variáveis de função com local."],
+          mustKnowCommands: ["for f in \"${arr[@]}\"; do ...; done", "while IFS= read -r line; do ...; done < f", "local x=1", "declare -A map", "${#arr[@]}"],
+          pitfalls: ["`cat f | while read` roda em subshell (variável se perde).", "`for x in $(cat f)` quebra em espaços.", "Esquecer local e poluir estado global."]
         }),
       L("Validação de entrada e getopts",
         "Validar argumentos e opções antes de agir, falhando cedo com mensagens úteis.",
@@ -98,7 +110,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que OPTARG contém?", "Por que validar antes de agir?", "Como tratar nome que começa com hifem?"],
           masteryCriteria: ["Valida argumentos antes de efeitos colaterais.", "Usa getopts com argumentos obrigatórios.", "Exibe uso e código de falha em entrada inválida."],
           tags: ["bash", "validação", "getopts"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Validar cedo evita efeito colateral sobre dado ruim (fail fast). getopts lê opções curtas (`-n valor`) e coloca o valor em $OPTARG; OPTIND marca posição; após o loop `shift $((OPTIND-1))` deixa só posicionais. Testes como [[ -z $x ]] / [[ $x =~ ^[0-9]+$ ]] garantem formato antes de agir.",
+          tdahTips: ["Valide tudo no topo: argumentos, arquivo existe, permissão.", "Erros para stderr: `echo msg >&2`.", "Mostre usage quando entrada é inválida."],
+          mustKnowCommands: ["getopts \":n:f:\" opt", "shift $((OPTIND-1))", "[[ -z \"$1\" ]]", "[[ $n =~ ^[0-9]+$ ]]", "echo 'uso: ...' >&2; exit 2"],
+          pitfalls: ["Agir antes de validar (cria estado parcial).", "Esquecer de tratar opção inválida (?) e argumento faltando (:).", "Não fazer shift após getopts."]
         }),
       L("Traps, logs e scripts idempotentes",
         "Tornar scripts seguros contra interrupção e repetíveis sem duplicar efeitos.",
@@ -121,7 +137,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que trap EXIT garante?", "Como logger ajuda na auditoria?", "O que define idempotência?"],
           masteryCriteria: ["Limpa recursos temporários em todas as saídas.", "Evita duplicação ao repetir execução.", "Registra eventos sem vazar segredos."],
           tags: ["bash", "trap", "idempotência"],
-          estimatedEffort: 40
+          estimatedEffort: 40,
+          derivation: "Sinais (INT/TERM) podem interromper o script no meio; `trap 'limpeza' EXIT` roda a limpeza em qualquer saída (normal, erro, sinal), garantindo remoção de temporários. Idempotência = rodar 2x dá o mesmo resultado: checar estado antes (`mkdir -p`, `grep -q` antes de acrescentar) em vez de assumir. flock cria trava de arquivo para evitar duas execuções concorrentes.",
+          tdahTips: ["Sempre crie tmp com mktemp e limpe no trap EXIT.", "Faça o script seguro para rodar 2x (idempotente).", "Logue passos-chave com timestamp."],
+          mustKnowCommands: ["tmp=$(mktemp -d); trap 'rm -rf \"$tmp\"' EXIT", "trap 'echo erro' ERR", "mkdir -p", "flock -n /tmp/lock cmd", "logger -t meu-script 'msg'"],
+          pitfalls: ["Temp fixo em /tmp (colisão/ataque symlink) — use mktemp.", "Script que duplica efeito ao rodar de novo.", "Não tratar SIGINT e deixar lixo para trás."]
         })
     ]
   },
@@ -149,7 +169,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["Qual a diferença entre update e upgrade no apt?", "Por que fixar versões?", "O que é rollback?"],
           masteryCriteria: ["Descreve sequência segura de atualização.", "Identifica necessidade de restart ou reboot.", "Prevê rollback antes de aplicar."],
           tags: ["pacotes", "atualização", "produção"],
-          estimatedEffort: 30
+          estimatedEffort: 30,
+          derivation: "Gerenciador de pacotes resolve dependências e mantém índice (apt update baixa metadados; apt upgrade aplica). Atualização controlada = ver antes (changelog), aplicar em janela, ter rollback (snapshot/pinning). Misturar repositórios de releases diferentes quebra dependências porque versões são compiladas contra bibliotecas específicas.",
+          tdahTips: ["Sequência: update → ver o que muda → upgrade.", "Nunca misture repositórios de releases diferentes.", "Anote o que mudou (changelog) antes de aplicar."],
+          mustKnowCommands: ["sudo apt update", "apt list --upgradable", "sudo apt upgrade", "apt-cache policy pkg", "sudo apt-mark hold pkg"],
+          pitfalls: ["Rodar upgrade às cegas em produção.", "Misturar repos de distros/releases diferentes.", "Confundir update (índice) com upgrade (instala)."]
         }),
       L("systemd, journal e rotação de logs",
         "Interpretar unidades de serviço, consultar o journal e manter logs utilizáveis ao longo do tempo.",
@@ -172,7 +196,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que muda entre start e enable?", "O que -f faz em journalctl?", "Por que configurar rotação?"],
           masteryCriteria: ["Distingue estado atual e habilitação no boot.", "Filtra logs por unidade, tempo e prioridade.", "Explica retenção e rotação."],
           tags: ["systemd", "logs", "journalctl"],
-          estimatedEffort: 30
+          estimatedEffort: 30,
+          derivation: "systemd orquestra units com dependências; o journal é binário/indexado por metadados (UNIT, PRIORITY, BOOT). Rotação (journald.conf/logrotate) limita tamanho para não encher disco — sem limite, log cresce até travar o sistema. `systemctl cat` mostra unit efetiva; drop-in sobrescreve sem editar o original do pacote.",
+          tdahTips: ["Debug: status → journalctl -u -b → corrigir → restart.", "Use drop-in (edit) em vez de mexer no unit do pacote.", "Cheque tamanho do journal se o disco encher."],
+          mustKnowCommands: ["systemctl cat <svc>", "systemctl edit <svc>", "journalctl -u <svc> -b -p err", "journalctl --disk-usage", "journalctl --vacuum-time=7d"],
+          pitfalls: ["Editar unit do pacote e perder na atualização.", "Deixar log sem rotação até encher disco.", "Não rodar daemon-reload após mudar unit."]
         }),
       L("Usuários, sudo e SSH com menor privilégio",
         "Criar contas, delegar privilégios e configurar acesso remoto sem expor credenciais.",
@@ -195,7 +223,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["Por que usar visudo?", "O que PermitRootLogin no muda?", "Quando um teste de acesso é legítimo?"],
           masteryCriteria: ["Aplica menor privilégio em contas e sudoers.", "Configura SSH por chave com passphrase.", "Restringe testes a sistemas autorizados."],
           tags: ["usuários", "sudo", "SSH"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Autenticação (quem é) ≠ autorização (o que pode). sudo dá elevação pontual e auditada via /etc/sudoers (visudo valida sintaxe). SSH por chave: chave privada fica com você, pública no servidor; senha some do caminho. Menor privilégio reduz raio de explosão de erro/comprometimento.",
+          tdahTips: ["Use sudo por comando, não shell root permanente.", "Edite sudoers só com visudo.", "Teste nova chave SSH antes de desligar senha."],
+          mustKnowCommands: ["id", "sudo -l", "visudo", "ssh-keygen -t ed25519", "ssh-copy-id user@host", "sshd -t"],
+          pitfalls: ["Editar /etc/sudoers sem visudo (pode travar sudo).", "Desligar senha SSH antes de confirmar chave funcionando.", "Dar ALL=(ALL) NOPASSWD por comodidade."]
         }),
       L("Discos, montagem e backup restaurável",
         "Montar sistemas de arquivos com segurança e manter cópias cuja restauração foi realmente testada.",
@@ -218,7 +250,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["Por que usar UUID no fstab?", "O que faz rsync --delete?", "O que valida um backup?"],
           masteryCriteria: ["Confere dispositivo antes de formatar.", "Aplica regra 3-2-1.", "Executa e documenta restauração de teste."],
           tags: ["disco", "montagem", "backup"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Mount conecta um filesystem a um diretório; /etc/fstab descreve montagens persistentes (erros aqui podem travar boot). UUID identifica partição de forma estável (nomes /dev/sdX mudam). Backup restaurável = tar/rsync + teste de restore + verificação (checksum) — sem restore testado não é backup.",
+          tdahTips: ["Sempre monte/teste manual antes de pôr no fstab.", "Use UUID no fstab, não /dev/sdX.", "Faça restore de teste num diretório temporário."],
+          mustKnowCommands: ["lsblk -f", "blkid", "mount / umount", "findmnt", "tar -czf b.tgz dir/", "rsync -avh --delete src/ dst/"],
+          pitfalls: ["fstab errado trava boot (tenha console/rescue).", "Usar /dev/sdX no fstab (muda).", "Nunca testar restore."]
         }),
       L("Firewall, monitoramento e a ilusão do ping",
         "Controlar tráfego de entrada e interpretar sinais de saúde sem confundir alcance de rede com porta aberta.",
@@ -241,7 +277,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que ping testa afinal?", "Como confirmar uma porta TCP?", "Por que política padrão importa?"],
           masteryCriteria: ["Distingue ICMP de TCP.", "Configura política de negação padrão com exceções explícitas.", "Interpreta métricas com limiares claros."],
           tags: ["firewall", "monitoramento", "ping"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Ping usa ICMP e testa só alcançabilidade de camada 3; serviço HTTP usa TCP/porta — por isso 'ping ok' não prova serviço ok. Firewall stateful permite conexões estabelecidas/relacionadas e abre portas específicas; regra default-drop reduz superfície. ss lê sockets do kernel (substitui netstat).",
+          tdahTips: ["Diagnóstico: ping (rede) → ss/curl (serviço) → logs.", "Libere porta ANTES de ativar firewall remoto.", "Teste de fora, não só localhost."],
+          mustKnowCommands: ["ping -c 3 host", "ss -tlnp", "curl -I http://host:port", "sudo ufw status verbose", "sudo ufw allow 22/tcp"],
+          pitfalls: ["Concluir 'serviço ok' porque ping responde.", "Ativar firewall sem liberar SSH.", "Testar só em localhost e achar que está exposto certo."]
         })
     ]
   },
@@ -269,7 +309,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que fork cria?", "O que threads compartilham?", "O que /proc/PID/status revela?"],
           masteryCriteria: ["Distingue PID, PPID e thread.", "Interpreta estados R, S, D, T e Z.", "Usa /proc para observar processo real."],
           tags: ["processos", "threads", "/proc"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Processo = espaço de endereçamento + recursos; thread compartilha memória do processo. /proc é filesystem virtual exposto pelo kernel: /proc/PID/status,cmdline,fd expõem estado real. Estados (R/S/D/Z) vêm do scheduler; zumbi é entrada de tabela esperando pai colher (wait).",
+          tdahTips: ["Para investigar: ps → /proc/PID/status → /proc/PID/fd.", "Zumbi não se mata com kill; conserte o pai.", "Use ps -ef/axo para ver árvore/estado."],
+          mustKnowCommands: ["ps aux", "ps -o pid,ppid,stat,cmd -p PID", "ls -l /proc/PID/fd", "cat /proc/PID/status", "top"],
+          pitfalls: ["Tentar kill -9 em zumbi (ele já está morto).", "Confundir thread com processo separado.", "Ignorar coluna STAT (D = I/O travado)."]
         }),
       L("Escalonamento e concorrência",
         "Entender como o kernel escolhe o próximo processo e por que concorrência cria erros difíceis de reproduzir.",
@@ -292,7 +336,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["Como CFS escolhe a próxima tarefa?", "O que nice muda?", "O que é race condition?"],
           masteryCriteria: ["Explica escalonamento e preempção.", "Distingue concorrência e paralelismo.", "Reconhece seção crítica."],
           tags: ["escalonamento", "concorrência", "CFS"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Scheduler decide quem roda na CPU (CFS usa vruntime/fatia justa). Concorrência = tarefas progridem no mesmo período (intercaladas); paralelismo = ao mesmo tempo (multi-core). Contenção aparece como load alto/espera; medir com time/uptime/vmstat separa CPU de I/O.",
+          tdahTips: ["Olhe load average vs número de CPUs.", "Use `time` para separar real/user/sys.", "I/O wait alto ≠ CPU lenta."],
+          mustKnowCommands: ["uptime", "nproc", "vmstat 1 5", "time <cmd>", "nice / renice"],
+          pitfalls: ["Confundir concorrência com paralelismo.", "Ler load sem comparar com nproc.", "Culpar CPU quando é I/O wait."]
         }),
       L("Sincronização e deadlocks",
         "Usar primitivas de sincronização e reconhecer as condições que levam ao impasse.",
@@ -315,7 +363,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["Quatro condições do deadlock?", "O que futex otimiza?", "Como ordem de travamento ajuda?"],
           masteryCriteria: ["Escolhe primitiva adequada.", "Identifica as quatro condições de impasse.", "Aplica prevenção por ordem ou timeout."],
           tags: ["sincronização", "deadlock", "futex"],
-          estimatedEffort: 40
+          estimatedEffort: 40,
+          derivation: "Race condition: resultado depende de ordem de execução (leitura-escrita intercalada). Mutex dá exclusão mútua; deadlock exige 4 condições (mutual exclusion, hold-and-wait, no-preemption, espera circular) — quebrar qualquer uma previne. Em shell, flock/lockfile serializa acesso a recurso compartilhado.",
+          tdahTips: ["Identifique o recurso compartilhado primeiro.", "Ordem fixa de locks previne deadlock.", "Reproduza com carga para ver race condition."],
+          mustKnowCommands: ["flock -x /tmp/l.lock -c 'cmd'", "ulimit -a", "ps -eo pid,stat,wchan"],
+          pitfalls: ["Achar que 'funcionou 1 vez' = sem race.", "Dois locks em ordens diferentes (deadlock clássico).", "Segurar lock por tempo demais (contenção)."]
         }),
       L("Memória virtual, paginação e TLB",
         "Relacionar endereços virtuais a físicos e interpretar page faults, swap e pressão de memória.",
@@ -338,7 +390,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que a TLB acelera?", "O que é copy-on-write?", "Como saber se há pressão de memória?"],
           masteryCriteria: ["Explica tradução virtual para físico.", "Distingue page faults e swap.", "Interpreta available em free -h."],
           tags: ["memória virtual", "paginação", "TLB"],
-          estimatedEffort: 40
+          estimatedEffort: 40,
+          derivation: "Memória virtual dá a cada processo um espaço próprio mapeado por páginas; MMU traduz virtual→física via tabela de páginas, TLB cacheia traduções. Page fault: página não está na RAM (minor = só mapear; major = ler do disco/swap). OOM killer mata processo quando RAM+swap acabam; swap é lenta (disco).",
+          tdahTips: ["free -h: olhe 'available', não só 'free'.", "Major page fault = sinal de pressão de memória.", "OOM killer nos logs explica 'sumiu do nada'."],
+          mustKnowCommands: ["free -h", "vmstat 1", "grep -i oom /var/log/*", "cat /proc/meminfo", "swapon --show"],
+          pitfalls: ["Confundir cache de página (recuperável) com vazamento.", "Achar swap = RAM extra sem custo.", "Ignorar major faults como causa de lentidão."]
         }),
       L("Sistemas de arquivos, I/O e isolamento",
         "Conectar arquivos, dispositivos, chamadas de sistema, containers e máquinas virtuais em uma visão coerente.",
@@ -361,7 +417,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que inode guarda?", "O que VFS padroniza?", "Como container difere de VM?"],
           masteryCriteria: ["Explica inode e journaling.", "Descreve papel das chamadas de sistema.", "Distingue namespaces e hipervisor."],
           tags: ["filesystem", "I/O", "containers"],
-          estimatedEffort: 40
+          estimatedEffort: 40,
+          derivation: "Filesystem mapeia nomes→inodes→blocos; journaling registra intenção antes de aplicar (recupera após queda). I/O em buffer/page cache desacopla app do disco; fsync força persistência. Isolamento (permissões, namespaces, chroot/containers) limita o que um processo vê/toca.",
+          tdahTips: ["Após queda, journal do FS reduz corrupção.", "fsync garante dado no disco (importante p/ DB).", "Separe partições para conter enchimento."],
+          mustKnowCommands: ["df -hT", "mount | column -t", "lsblk -f", "dmesg | tail", "sync"],
+          pitfalls: ["Achar que write() = dado no disco (cache).", "Encher /var e derrubar serviços.", "Confundir isolamento por permissão com isolamento por namespace."]
         })
     ]
   },
@@ -389,7 +449,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que setgid faz no diretório?", "Como verificar grupos de um usuário?", "Por que 777 é inadequado?"],
           masteryCriteria: ["Cria conta e grupo com comandos corretos.", "Justifica cada permissão.", "Verifica acesso efetivo como o usuário criado."],
           tags: ["laboratório", "permissões", "usuários"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Prática guiada: criar usuário/grupo, aplicar dono/permissão mínima e validar acesso por outro usuário. O objetivo é provar o modelo u/g/o na prática: só quem precisa ganha acesso. Evidência = saída de id/ls -l/getfacl mostrando o esperado.",
+          tdahTips: ["Faça em VM/pasta de treino, nunca em / real.", "Depois de cada chmod/chown, rode ls -l para confirmar.", "Anote o que mudou antes/depois."],
+          mustKnowCommands: ["sudo useradd -m aluno", "sudo groupadd projeto", "sudo usermod -aG projeto aluno", "chmod 640 arquivo", "ls -l"],
+          pitfalls: ["Testar como root e achar que permissão está ok.", "Esquecer de relogar para grupo novo valer.", "Dar 777 para 'fazer funcionar'."]
         }),
       L("Laboratórios 3 e 4 — backup em script e sinais",
         "Automatizar cópia de segurança de forma repetível e observar processos e sinais em segurança.",
@@ -412,7 +476,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que dry-run valida?", "Por que TERM antes de KILL?", "O que prova que backup funcionou?"],
           masteryCriteria: ["Script é idempotente e registrado.", "Restauração é testada e comparada.", "Sinais restritos a processos próprios."],
           tags: ["laboratório", "backup", "sinais"],
-          estimatedEffort: 40
+          estimatedEffort: 40,
+          derivation: "Prática: script de backup com tar/rsync + trap para limpeza + sinais para parada controlada. Demonstra exit codes e idempotência: rodar 2x não duplica lixo. Sinal SIGTERM permite cleanup; SIGKILL não.",
+          tdahTips: ["Teste o script em --dry-run/echo antes de rodar de verdade.", "Simule falha (Ctrl+C) e veja o trap agir.", "Compare backup e restauração com diff."],
+          mustKnowCommands: ["bash -x backup.sh", "tar -czf b.tgz dir/", "trap cleanup EXIT", "kill -TERM PID", "diff -r src/ restaura/"],
+          pitfalls: ["Script sem trap deixa tmp para trás.", "Não testar restauração.", "Usar kill -9 e pular cleanup."]
         }),
       L("Laboratórios 5 e 6 — pipeline de logs e inspeção do /proc",
         "Extrair informação de logs com pipelines e ler estruturas vivas do kernel em /proc.",
@@ -435,7 +503,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que pipefail detecta?", "O que VmRSS mede?", "Por que /proc muda entre leituras?"],
           masteryCriteria: ["Explica cada etapa do pipeline.", "Interpreta campos de /proc.", "Distingue simulação de execução real."],
           tags: ["laboratório", "logs", "/proc"],
-          estimatedEffort: 35
+          estimatedEffort: 35,
+          derivation: "Prática: filtrar logs com pipeline (grep/awk/sort/uniq) e inspecionar processo real via /proc. Conecta 'texto como fluxo' (pipes) com observabilidade do kernel (/proc). Evidência é o comando + saída anotada.",
+          tdahTips: ["Monte o pipeline em etapas, conferindo cada saída.", "Salve o pipeline num .sh depois que funcionar.", "Use `| head` enquanto explora."],
+          mustKnowCommands: ["journalctl -b | grep err", "awk '{print $1}'", "sort | uniq -c | sort -nr", "cat /proc/PID/status", "ls /proc/PID/fd"],
+          pitfalls: ["Pipeline gigante sem testar etapa a etapa.", "Confundir stdout/stderr no pipe.", "Ler /proc de PID que já morreu."]
         }),
       L("Laboratórios 7 e 8 — imagem de disco e chamadas de sistema em C",
         "Montar imagem de disco de teste e escrever programa C que usa open, read e write com checagem de erro.",
@@ -458,7 +530,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que loop device permite?", "Por que checar errno?", "Qual a diferença entre read==0 e read==-1?"],
           masteryCriteria: ["Usa apenas imagem própria como alvo.", "Trata erros e EINTR nas syscalls.", "Relaciona syscall a camadas do sistema de arquivos."],
           tags: ["laboratório", "disco", "C"],
-          estimatedEffort: 45
+          estimatedEffort: 45,
+          derivation: "Prática: criar imagem de disco (dd), formatar/montar e observar; e compilar pequeno C que faz syscall (write/open). Liga o 'arquivo' visível ao bloco no disco e mostra a fronteira userland→kernel (syscall).",
+          tdahTips: ["Faça em arquivo-imagem/loop, não em disco real.", "Confira o device (losetup/lsblk) antes de mkfs.", "Compile com -Wall e rode com strace para ver syscalls."],
+          mustKnowCommands: ["dd if=/dev/zero of=img bs=1M count=64", "mkfs.ext4 img", "mount -o loop img /mnt", "gcc -Wall -o hello hello.c", "strace ./hello"],
+          pitfalls: ["Rodar dd/mkfs no dispositivo errado.", "Esquecer umount antes de desmontar imagem.", "Ignorar warnings do compilador."]
         }),
       L("Laboratórios 9 e 10 — medir uso e serviço documentado",
         "Medir CPU e memória de forma interpretável e entregar serviço de usuário com documentação e critérios de aceite.",
@@ -481,7 +557,11 @@ CURRICULUM.linux.modules.push(
           recallQuestions: ["O que RSS representa?", "O que enable --now faz?", "Por que documentar rollback?"],
           masteryCriteria: ["Faz medições repetidas e interpretadas.", "Entrega serviço funcional e auditável.", "Restringe testes a escopo autorizado."],
           tags: ["laboratório", "monitoramento", "systemd"],
-          estimatedEffort: 40
+          estimatedEffort: 40,
+          derivation: "Prática: medir uso (cpu/mem/disco) e entregar um serviço com unit + README de operação. Fecha o ciclo admin: observar → configurar → documentar. Medição antes/depois evita 'achismo'.",
+          tdahTips: ["Defina 1 métrica por vez (CPU ou memória ou disco).", "Documente comando de verificação junto do serviço.", "Checklist: status ok + log ok + reinicia ok."],
+          mustKnowCommands: ["top", "free -h", "df -h", "systemctl status <svc>", "journalctl -u <svc> -n 50"],
+          pitfalls: ["Otimizar sem medir antes.", "Subir serviço sem documentar como verificar.", "Esquecer de testar restart/boot."]
         })
     ]
   }

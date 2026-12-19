@@ -39,3 +39,15 @@ Data da consulta: 2026-12-19.
 - Fatos normativos (sintaxe/semântica de opções) foram cruzados com manuais/man pages ou docs oficiais.
 - Fóruns foram usados para identificar armadilhas frequentes e linguagem de dúvida real; a afirmação final foi confirmada em documentação.
 - Nenhuma chave `forge.study.*` ou ID de aula foi alterada; enriquecimento é aditivo.
+
+## Fontes adicionais (aprofundamento 20 aulas avançadas — 8.6 a 8.9)
+- GNU Bash Reference Manual (expansão, quoting, arrays, trap, getopts, set). https://www.gnu.org/software/bash/manual/bash.html
+- man7.org: bash(1), signal(7), proc(5), syscalls(2). https://man7.org/linux/man-pages/
+- LinuxCommand.org / TLCL (Shotts) — scripting, processos, permissões. https://linuxcommand.org/tlcl.php
+- Red Hat / systemd: systemctl/journalctl, drop-ins, hardening. https://docs.redhat.com/ ; https://www.freedesktop.org/software/systemd/man/latest/
+- Debian/Ubuntu admin: apt, fstab, ufw, users/sudo. https://wiki.debian.org/ ; https://documentation.ubuntu.com/
+- Kernel docs: /proc, memory management, filesystems. https://docs.kernel.org/
+- Linux Journey (permissions/users/processes) + DigitalOcean community (cron, ufw, systemd) para armadilhas práticas.
+- Fóruns (padrões de erro reais): Unix & Linux Stack Exchange, Ask Ubuntu — usados para armadilhas, confirmados com man/docs.
+
+Nota: módulos 8.6–8.9 (20 aulas) enriquecidos com os mesmos campos do piloto; IDs/ordem/forge.study* preservados.

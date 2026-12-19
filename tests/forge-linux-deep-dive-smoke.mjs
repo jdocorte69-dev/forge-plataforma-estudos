@@ -6,15 +6,19 @@ const ROOT = process.cwd();
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const html = read('index.html');
 const scriptSrcs = [...html.matchAll(/<script\s+[^>]*src="([^"]+)"[^>]*>/g)].map(m => m[1]).filter(s => s.startsWith('js/'));
+// also load deferred scripts (full runtime, same as app.js DEFERRED_SCRIPTS)
+const appJs = read('js/app.js');
+const deferred = [...appJs.matchAll(/"js\/(data-[^"]+\.js)"/g)].map(m => 'js/' + m[1]);
 
-function loadCtx() {
+function loadCtx(extraScripts = []) {
   const ctx = vm.createContext({ window: {}, globalThis: {}, console, CURRICULUM: {}, LIBRARY: [], PROJECTS: [], addEventListener: () => {}, document: { addEventListener: () => {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] }, navigator: { serviceWorker: null }, location: { pathname: '/' }, localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} }, setTimeout: () => 0, clearTimeout: () => {}, fetch: () => Promise.resolve({ json: async () => ({}) }) });
   ctx.globalThis = ctx.window; ctx.window.window = ctx.window; ctx.self = ctx.window;
-  for (const src of scriptSrcs) { const f = path.join(ROOT, src); if (!fs.existsSync(f)) continue; try { vm.runInContext(read(src), ctx, { filename: src }); } catch (e) {} }
+  const all = [...scriptSrcs, ...extraScripts];
+  for (const src of all) { const f = path.join(ROOT, src); if (!fs.existsSync(f)) continue; try { vm.runInContext(read(src), ctx, { filename: src }); } catch (e) {} }
   return ctx;
 }
 
-const ctx = loadCtx();
+const ctx = loadCtx(deferred); // full runtime
 const cur = ctx.window.CURRICULUM || {};
 let totalLessons = 0, totalExercises = 0;
 for (const k of Object.keys(cur)) for (const m of (cur[k].modules || [])) for (const l of (m.lessons || [])) { totalLessons++; totalExercises += (l.exercises ? l.exercises.length : 0); }
@@ -30,11 +34,17 @@ let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; console.log('PASS:', name); } else { fail++; console.log('FAIL:', name); } }
 
 ok('linux track exists', !!linux);
-ok('linux module count == 4 (base file)', linux.modules.length === 4);
-ok('linux lesson count == 14 (base file)', lessons.length === 14);
-ok('total tracks == 8 (no track added/removed)', tracks === 8);
-ok('total lessons == 244 (no lesson added/removed)', totalLessons === 244);
-ok('total exercises == 2440 (no exercise lost)', totalExercises === 2440);
+const baseLessons = [];
+for (const m of linux.modules.slice(0,4)) for (const l of m.lessons) baseLessons.push(l);
+const advancedLessons = [];
+for (const m of linux.modules.slice(4)) for (const l of m.lessons) advancedLessons.push(l);
+ok('linux module count == 8 (base+advanced)', linux.modules.length === 8);
+ok('linux base lessons == 14', baseLessons.length === 14);
+ok('linux advanced lessons == 20', advancedLessons.length === 20);
+ok('linux total lessons == 34 (34/34 fechado)', lessons.length === 34);
+ok('total tracks == 13 (full runtime, no track added/removed)', tracks === 13);
+ok('total lessons == 563 (full runtime, no lesson added/removed)', totalLessons === 563);
+ok('total exercises == 5630 (full runtime, no exercise lost)', totalExercises === 5630);
 
 for (const {l} of lessons) {
   const title = l.title;
@@ -51,7 +61,7 @@ for (const {l} of lessons) {
   ok(`[${title}] no forge.study* keys in lesson`, forbidden.length === 0);
 }
 
-ok('sw.js bumped to forge-v107', read('sw.js').includes('forge-v107'));
+ok('sw.js bumped to forge-v108', read('sw.js').includes('forge-v108'));
 ok('index.html loads data-linux.js', html.includes('js/data-linux.js'));
 ok('docs/fontes/linux.md exists', fs.existsSync(path.join(ROOT,'docs/fontes/linux.md')));
 ok('docs/fontes/linux.md mentions sources', read('docs/fontes/linux.md').includes('man7.org'));
