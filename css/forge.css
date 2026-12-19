@@ -459,7 +459,7 @@ input::placeholder { color: var(--faint); }
 }
 
 /* ---------- 9. Aula: leitura confortável ---------- */
-#view .card.prose, #view .lesson { max-width: 78ch; }
+#view .card.prose, #view .lesson { max-width: 76ch; }
 #view .card.prose h2, #view .lesson h2 { margin-top: 1.4em; }
 #view .card.prose h2:first-child { margin-top: 0; }
 .callout, .f16-block {
@@ -711,7 +711,7 @@ html body .nav .f8-external {
 .bottom-nav button.active, .bottom-nav button[aria-current="page"] { color: var(--primary) !important; }
 
 /* Leitura */
-.prose, .lesson-content, .spec-prose { font-size: 1.02rem; line-height: 1.78; }
+.prose, .lesson-content, .spec-prose { font-size: 1.0625rem; line-height: 1.75; }
 .prose h2, .prose h3, .lesson-content h2, .lesson-content h3 { font-family: var(--font-serif); letter-spacing: -0.01em; margin-top: 1.5em; }
 
 /* Contraste no dark */
@@ -1863,12 +1863,59 @@ html[data-theme="dark"] .f16-home-card { background: #141d2d !important; border-
 .genesis-step { scroll-margin-top: 90px; padding-top: 4px; }
 #lesson-step-exercises, #lesson-step-feynman, #lesson-complete-card { scroll-margin-top: 90px; }
 
-/* Leitura confort�vel na aula */
-#view[data-page="lesson"] .card.prose { max-width: 74ch; }
+/* Leitura confort?vel na aula (Fase 1 - leitura/tipografia, escopo contido) */
+#view[data-page="lesson"] .card.prose {
+  max-width: 74ch;
+  margin-inline: auto;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
 #view[data-page="lesson"] .card.prose p,
-#view[data-page="lesson"] .card.prose li { line-height: 1.75; font-size: 1rem; }
-#view[data-page="lesson"] .card.prose h2 { margin-top: 0; margin-bottom: 10px; line-height: 1.3; }
-#view[data-page="lesson"] .card.prose .genesis-step + .genesis-step { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+#view[data-page="lesson"] .card.prose li {
+  line-height: 1.75;
+  font-size: inherit;
+  margin: 0 0 1em;
+  max-width: 100%;
+}
+#view[data-page="lesson"] .card.prose ul,
+#view[data-page="lesson"] .card.prose ol { margin: 0 0 1em; padding-left: 1.4em; }
+#view[data-page="lesson"] .card.prose li + li { margin-top: 0.4em; }
+#view[data-page="lesson"] .card.prose h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.7em;
+}
+#view[data-page="lesson"] .card.prose h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  margin: 1.6em 0 0.7em;
+  line-height: 1.25;
+}
+#view[data-page="lesson"] .card.prose h3 {
+  font-size: 1.1rem;
+  margin: 1.3em 0 0.55em;
+  line-height: 1.3;
+}
+#view[data-page="lesson"] .card.prose .genesis-step + .genesis-step {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+#view[data-page="lesson"] .card.prose .callout,
+#view[data-page="lesson"] .card.prose pre,
+#view[data-page="lesson"] .card.prose table { max-width: 100%; }
+#view[data-page="lesson"] .card.prose pre { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#view[data-page="lesson"] .card.prose table { display: block; overflow-x: auto; }
+#view[data-page="lesson"] .card.prose img,
+#view[data-page="lesson"] .card.prose svg,
+#view[data-page="lesson"] .card.prose video { max-width: 100%; height: auto; }
+#view[data-page="lesson"] .card.prose :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 640px) {
+  #view[data-page="lesson"] .card.prose { font-size: 1rem; line-height: 1.72; max-width: 100%; }
+  #view[data-page="lesson"] .card.prose p,
+  #view[data-page="lesson"] .card.prose li { line-height: 1.72; }
+}
 
 /* Feedback de conclus�o */
 .lesson-complete-feedback { min-height: 1.2em; margin: 10px 0 4px; padding: 0; border-radius: 10px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
