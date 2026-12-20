@@ -747,7 +747,7 @@
   }
 
   function reviewQueue(state) {
-    // Fonte ?nica (Storage.getReviewQueue) = dia local + cards + erros + revis?es de aula.
+    // Fonte única (Storage.getReviewQueue) = dia local + cards + erros + revisões de aula.
     try {
       if (global.Storage && typeof global.Storage.getReviewQueue === "function") {
         const q = global.Storage.getReviewQueue();
@@ -811,19 +811,19 @@
       : `<section class="f14-empty"><h2 class="f14-hero-title" id="f14HeroTitle" tabindex="-1">Sem aulas disponíveis</h2><p>O currículo está vazio.</p></section>`;
 
     const queueItems = [];
-    if (queue.cardsDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Cart?es para revisar</strong><p class="f14-muted">${queue.cardsDue} ${queue.cardsDue === 1 ? "cart?o pronto" : "cart?es prontos"} para refor?ar a mem?ria.</p></div><span class="f14-queue-count" aria-label="${queue.cardsDue} cart?es">${queue.cardsDue}</span></li>`);
+    if (queue.cardsDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Cartões para revisar</strong><p class="f14-muted">${queue.cardsDue} ${queue.cardsDue === 1 ? "cartão pronto" : "cartões prontos"} para reforçar a memória.</p></div><span class="f14-queue-count" aria-label="${queue.cardsDue} cartões">${queue.cardsDue}</span></li>`);
     if (queue.mistakesDue > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Erros para refazer</strong><p class="f14-muted">${queue.mistakesDue} ${queue.mistakesDue === 1 ? "erro marcado" : "erros marcados"} para revisar hoje.</p></div><span class="f14-queue-count" aria-label="${queue.mistakesDue} erros">${queue.mistakesDue}</span></li>`);
-    if ((queue.lessonsDue || 0) > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Aulas para rever</strong><p class="f14-muted">${queue.lessonsDue} ${queue.lessonsDue === 1 ? "aula agendada" : "aulas agendadas"} para revis?o hoje.</p></div><span class="f14-queue-count" aria-label="${queue.lessonsDue} aulas">${queue.lessonsDue}</span></li>`);
+    if ((queue.lessonsDue || 0) > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Aulas para rever</strong><p class="f14-muted">${queue.lessonsDue} ${queue.lessonsDue === 1 ? "aula agendada" : "aulas agendadas"} para revisão hoje.</p></div><span class="f14-queue-count" aria-label="${queue.lessonsDue} aulas">${queue.lessonsDue}</span></li>`);
     else if (queue.mistakesOpen > 0) queueItems.push(`<li class="f14-queue-item"><div><strong>Erros em acompanhamento</strong><p class="f14-muted">${queue.mistakesOpen} ${queue.mistakesOpen === 1 ? "erro registrado" : "erros registrados"}; eles aparecem aqui na data de refazer.</p></div><span class="f14-queue-count f14-queue-count-muted" aria-label="${queue.mistakesOpen} em acompanhamento">${queue.mistakesOpen}</span></li>`);
-    const queueSummary = `<ul class="f14-queue-summary" aria-label="Resumo da revis?o">
-          <li><strong>${queue.cardsDue}</strong> ${queue.cardsDue === 1 ? "cart?o" : "cart?es"}</li>
+    const queueSummary = `<ul class="f14-queue-summary" aria-label="Resumo da revisão">
+          <li><strong>${queue.cardsDue}</strong> ${queue.cardsDue === 1 ? "cartão" : "cartões"}</li>
           <li><strong>${queue.mistakesDue}</strong> ${queue.mistakesDue === 1 ? "erro para refazer" : "erros para refazer"}</li>
           <li><strong>${queue.lessonsDue || 0}</strong> ${(queue.lessonsDue || 0) === 1 ? "aula para rever" : "aulas para rever"}</li>
         </ul>`;
     const queueBlock = `<section class="f14-section f14-queue" aria-labelledby="f14QueueTitle">
-        <p class="f14-kicker">Fila de revis?o</p>
+        <p class="f14-kicker">Fila de revisão</p>
         <h2 class="f14-section-title" id="f14QueueTitle">O que revisar agora</h2>
-        <p class="f14-muted">Itens vencidos/hoje (dia local). Voc? decide quando come?ar.</p>
+        <p class="f14-muted">Itens vencidos/hoje (dia local). Você decide quando começar.</p>
         ${queueSummary}
         ${queueItems.length
           ? `<ul class="f14-queue-list">${queueItems.join("")}</ul>
@@ -832,8 +832,8 @@
                <button type="button" class="f14-btn f14-btn-secondary" onclick="AdaptiveCenter.openMistakes()">Ver erros</button>
              </div>`
           : `<div class="f14-queue-empty" role="status" aria-live="polite">
-               <p class="f14-queue-empty-title">Nada para revisar agora. Voc? est? em dia.</p>
-               <p class="f14-muted">${queue.nextDue ? `Pr?xima revis?o: <strong>${esc(String(queue.nextDue))}</strong>.` : "Quando houver cart?es, erros ou aulas para refazer, eles aparecem aqui."}</p>
+               <p class="f14-queue-empty-title">Nada para revisar agora. Você está em dia.</p>
+               <p class="f14-muted">${queue.nextDue ? `Próxima revisão: <strong>${esc(String(queue.nextDue))}</strong>.` : "Quando houver cartões, erros ou aulas para refazer, eles aparecem aqui."}</p>
                <div class="f14-actions f14-queue-actions">
                  <button type="button" class="f14-btn f14-btn-secondary" onclick="AdaptiveCenter.chooseFreely()">Escolher uma aula</button>
                </div>

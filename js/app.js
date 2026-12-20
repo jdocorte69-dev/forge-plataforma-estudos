@@ -31,25 +31,37 @@ function trackProgress(k) {
 }
 
 function getForgeCounts() {
-  // Fonte ?nica: dados servidos/carregados no runtime.
+  // Fonte única: dados servidos/carregados no runtime.
+  // Antes do carregamento diferido (scripts data-* ainda não prontos),
+  // usa totais estáticos medidos para evitar flash de 244/2440 (parcial).
+  // Após __forgeReady, usa contagem real calculada do CURRICULUM carregado.
+  const deferredReady = !!window.__forgeReady;
   const tracks = (typeof CURRICULUM !== 'undefined' && CURRICULUM) ? Object.keys(CURRICULUM).length : 0;
   const lessonList = Array.isArray(lessons) ? lessons : [];
   const lessonCount = lessonList.length;
   let exerciseCount = 0;
   for (const l of lessonList) exerciseCount += Array.isArray(l.exercises) ? l.exercises.length : 0;
   const booksLoaded = Array.isArray(window.BOOKS);
-  const books = booksLoaded ? window.BOOKS.length : null; // null = ainda n?o carregado (evita flash de total menor)
+  const books = booksLoaded ? window.BOOKS.length : null; // null = ainda não carregado
   const summaries = (() => {
     const idx = window.FORGE_SUMMARIES_INDEX;
-    if (!idx) return null; // ainda n?o carregado
+    if (!idx) return null; // ainda não carregado
     if (Number.isFinite(Number(idx.totalSummaries))) return Number(idx.totalSummaries);
     if (Array.isArray(idx.items)) return idx.items.length;
     if (Array.isArray(idx.summaries)) return idx.summaries.length;
     if (Array.isArray(idx.books)) return idx.books.reduce((a,b)=>a + (Array.isArray(b.summaries)?b.summaries.length:0), 0);
     return 0;
   })();
-  const pdfs = books; // PDFs do cat?logo = livros/fontes com PDF
-  return { tracks, lessons: lessonCount, exercises: exerciseCount, books, summaries, pdfs, booksLoaded: !!booksLoaded, summariesLoaded: !!window.FORGE_SUMMARIES_INDEX };
+  const pdfs = books; // PDFs do catálogo = livros/fontes com PDF
+  const FALLBACK = { tracks: 13, lessons: 563, exercises: 5630 };
+  return {
+    tracks: deferredReady ? tracks : Math.max(tracks, FALLBACK.tracks),
+    lessons: deferredReady ? lessonCount : Math.max(lessonCount, FALLBACK.lessons),
+    exercises: deferredReady ? exerciseCount : Math.max(exerciseCount, FALLBACK.exercises),
+    books, summaries, pdfs,
+    booksLoaded: !!booksLoaded, summariesLoaded: !!window.FORGE_SUMMARIES_INDEX,
+    deferredReady
+  };
 }
 
 function totalDone() {
@@ -461,13 +473,13 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 
 <div class="actions" style="margin-bottom:16px;flex-wrap:wrap">
   <button class="secondary" onclick="Features.openPlacementTest()">Teste de nivelamento</button>
-  <button class="secondary" onclick="Features.openPeriodicExam()">Prova peri?dica</button>
+  <button class="secondary" onclick="Features.openPeriodicExam()">Prova periódica</button>
   <button class="secondary" onclick="Features.openTrackExam()">Prova por disciplina</button>
   <button class="secondary" onclick="Features.openMixedTraining()">Treino intercalado</button>
-  ${s.placementDone ? `<span class="pill">Nivelamento conclu?do ? ${s.placementResult?.percentage ?? 0}%</span>` : ""}
+  ${s.placementDone ? `<span class="pill">Nivelamento concluído ? ${s.placementResult?.percentage ?? 0}%</span>` : ""}
   ${(() => { try { const rq = (typeof Storage !== 'undefined' && Storage.getReviewQueue) ? Storage.getReviewQueue() : null; const n = rq ? (Number(rq.total)||0) : 0; const next = rq && rq.nextDue ? rq.nextDue : null; return n > 0
     ? `<button class="secondary" id="reviewQueueBtn" onclick="goToPage('review')">Revisar hoje: ${n}</button>`
-    : `<span class="pill" id="reviewQueuePill" title="${next ? `Pr?xima revis?o: ${next}` : 'Sem revis?es agendadas'}">Revis?o em dia${next ? ` ? pr?xima: ${next}` : ''}</span>`; } catch(e){ return ''; } })()}
+    : `<span class="pill" id="reviewQueuePill" title="${next ? `Próxima revisão: ${next}` : 'Sem revisões agendadas'}">Revisão em dia${next ? ` ? próxima: ${next}` : ''}</span>`; } catch(e){ return ''; } })()}
 </div>
 
 <div class="grid2">
@@ -481,14 +493,14 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 
 <div class="grid">
   <div class="card">
-    <div class="muted small">Aulas conclu?das</div>
+    <div class="muted small">Aulas concluídas</div>
     <div class="stat"><span data-dash="done">${doneLessons}</span> <span class="muted small">/ <span data-dash="total">${totalLessons}</span></span></div>
     <div class="bar"><i data-dash="done-bar" style="width:${overallPct}%"></i></div>
   </div>
   <div class="card">
-    <div class="muted small">Sequ?ncia atual</div>
+    <div class="muted small">Sequência atual</div>
     <div class="stat">${Number(s.streak)||0} <span class="small muted">dias</span></div>
-    <div class="small muted">Registre uma sess?o por dia.</div>
+    <div class="small muted">Registre uma sessão por dia.</div>
   </div>
   <div class="card">
     <div class="muted small">Horas registradas</div>
@@ -504,19 +516,19 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 
 <div class="card section" id="forgeCountsCard">
   <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
-    <h2 style="margin:0">N?meros do conte?do (fonte ?nica)</h2>
-    <span class="pill" id="forgeCountsTracks">${getForgeCounts().tracks} mat?rias</span>
+    <h2 style="margin:0">Números do conteúdo (fonte única)</h2>
+    <span class="pill" id="forgeCountsTracks">${getForgeCounts().tracks} matérias</span>
   </div>
   <div class="grid" style="margin-top:12px">
     <div class="card"><div class="muted small">Aulas</div><div class="stat" id="forgeCountLessons">${getForgeCounts().lessons}</div></div>
-    <div class="card"><div class="muted small">Exerc?cios</div><div class="stat" id="forgeCountExercises">${getForgeCounts().exercises}</div></div>
+    <div class="card"><div class="muted small">Exercícios</div><div class="stat" id="forgeCountExercises">${getForgeCounts().exercises}</div></div>
     <div class="card"><div class="muted small">Resumos</div><div class="stat" id="forgeCountSummaries">${getForgeCounts().summaries == null ? '?' : getForgeCounts().summaries}</div></div>
     <div class="card"><div class="muted small">Livros / PDFs</div><div class="stat" id="forgeCountBooks">${getForgeCounts().books == null ? '?' : getForgeCounts().books}</div></div>
   </div>
 </div>
 
 <div class="section">
-  <h2>Progresso por mat?ria</h2>
+  <h2>Progresso por matéria</h2>
   <div class="grid">
     ${Object.entries(CURRICULUM).map(([k, t]) => `
       <div class="card" data-track="${k}">
@@ -580,12 +592,12 @@ function refreshDashboardCounts() {
     const bar = card.querySelector('[data-dash="bar"]');
     if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
     const countEl = card.querySelector('[data-dash="count"]');
-    if (countEl) countEl.textContent = lessons.filter(x => x.track === k && doneIds.includes(x.id)).length + ' de ' + lessons.filter(x => x.track === k).length + ' aulas conclu?das';
+    if (countEl) countEl.textContent = lessons.filter(x => x.track === k && doneIds.includes(x.id)).length + ' de ' + lessons.filter(x => x.track === k).length + ' aulas concluídas';
   });
-  // Contadores de conte?do (fonte ?nica) ? atualiza ap?s scripts diferidos (books/summaries).
+  // Contadores de conteúdo (fonte única) ? atualiza após scripts diferidos (books/summaries).
   const counts = getForgeCounts();
   const setCount = (id, value) => { const el = v.querySelector('#' + id); if (el && value != null) el.textContent = String(value); };
-  setCount('forgeCountsTracks', counts.tracks + ' mat?rias');
+  setCount('forgeCountsTracks', counts.tracks + ' matérias');
   setCount('forgeCountLessons', counts.lessons);
   setCount('forgeCountExercises', counts.exercises);
   if (counts.summaries != null) setCount('forgeCountSummaries', counts.summaries);
@@ -670,12 +682,12 @@ function tracksPage(v) {
   const s = Storage.get();
   const doneSet = new Set(Array.isArray(s.done) ? s.done : []);
   v.innerHTML = `
-<div class="eyebrow">Curr�culo progressivo</div>
+<div class="eyebrow">Currículo progressivo</div>
 <h1 class="h1">Trilhas e aulas</h1>
-<p class="sub">Escolha uma trilha e d� o pr�ximo passo. A pr�xima aula fica dispon�vel ao concluir a anterior.</p>
+<p class="sub">Escolha uma trilha e dê o próximo passo. A próxima aula fica disponível ao concluir a anterior.</p>
 <div class="actions tracks-actions">
-  <label class="sr-only" for="lessonSearch">Buscar aula, assunto ou mat�ria</label>
-  <input class="field" id="lessonSearch" placeholder="Buscar aula, assunto ou mat�ria..." oninput="filterLessons(this.value)">
+  <label class="sr-only" for="lessonSearch">Buscar aula, assunto ou matéria</label>
+  <input class="field" id="lessonSearch" placeholder="Buscar aula, assunto ou matéria..." oninput="filterLessons(this.value)">
   <button onclick="cumulativeExam()">Prova cumulativa</button>
   <button class="secondary" onclick="Features.openTrackExam()">Prova por disciplina</button>
 </div>
@@ -690,7 +702,7 @@ function tracksPage(v) {
         <span class="track-icon" aria-hidden="true">${t.icon || "??"}</span>
         <span class="track-summary-main">
           <span class="track-summary-title">${t.name}</span>
-          <span class="track-summary-meta"><strong>${pct}%</strong> conclu�do � ${doneCount}/${trackLessons.length} aulas</span>
+          <span class="track-summary-meta"><strong>${pct}%</strong> concluído — ${doneCount}/${trackLessons.length} aulas</span>
         </span>
         <span class="track-summary-chevron" aria-hidden="true">?</span>
       </summary>
@@ -705,10 +717,10 @@ function tracksPage(v) {
             const prevDone = idx === 0 || lessons[idx - 1].track !== k || doneSet.has(lessons[idx - 1].id);
             const done = doneSet.has(id);
             const locked = !prevDone && !done;
-            const status = done ? "Conclu�da" : (locked ? "Bloqueada" : "Dispon�vel");
+            const status = done ? "Concluída" : (locked ? "Bloqueada" : "Disponível");
             return `
             <article class="lesson ${locked ? "locked" : ""} ${done ? "is-done" : ""}" data-search="${(t.name + " " + m.name + " " + l.title).toLowerCase()}">
-              <div class="icon" aria-hidden="true">${done ? "?" : (locked ? "??" : "�")}</div>
+              <div class="icon" aria-hidden="true">${done ? "✓" : (locked ? "🔒" : "→")}</div>
               <div class="grow">
                 <h3 class="lesson-title"><span class="lesson-num">${idx + 1}.</span> ${l.title}</h3>
                 <p class="lesson-objective">${l.objective}</p>
@@ -778,7 +790,7 @@ function flushLessonSave(reason) {
   try {
     if (window.Storage && typeof Storage.flushSave === 'function') Storage.flushSave(reason || 'lesson-exit');
     else if (window.Storage && typeof Storage.save === 'function') Storage.save();
-  } catch (e) { /* n?o bloquear navega??o */ }
+  } catch (e) { /* não bloquear navegação */ }
 }
 
 function openLesson(id) {
@@ -810,28 +822,28 @@ function renderLesson() {
   });
 
   const lessonSteps = l.genesis
-    ? l.genesis.map(g => ({ n: g.step, label: g.label, id: "lesson-step-" + g.step })).concat([{ n: 6, label: "Erros e laborat�rio", id: "lesson-step-6" }])
+    ? l.genesis.map(g => ({ n: g.step, label: g.label, id: "lesson-step-" + g.step })).concat([{ n: 6, label: "Erros e laboratório", id: "lesson-step-6" }])
     : [
-        { n: 1, label: "Intui��o", id: "lesson-step-1" },
-        { n: 2, label: "Explica��o", id: "lesson-step-2" },
+        { n: 1, label: "Intuição", id: "lesson-step-1" },
+        { n: 2, label: "Explicação", id: "lesson-step-2" },
         { n: 3, label: "Exemplos", id: "lesson-step-3" },
         { n: 4, label: "Erros comuns", id: "lesson-step-4" },
-        { n: 5, label: "Laborat�rio", id: "lesson-step-5" },
-        { n: 6, label: "Refer�ncia", id: "lesson-step-6" }
+        { n: 5, label: "Laboratório", id: "lesson-step-5" },
+        { n: 6, label: "Referência", id: "lesson-step-6" }
       ];
-  const lessonTotalSteps = lessonSteps.length + 2; // + exerc�cios + Feynman
+  const lessonTotalSteps = lessonSteps.length + 2; // + exercícios + Feynman
   const lessonTrackName = (typeof CURRICULUM !== "undefined" && CURRICULUM[l.track] && CURRICULUM[l.track].name) ? CURRICULUM[l.track].name : l.track;
   v.innerHTML = `
 <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
-  <button class="ghost" onclick="page='tracks';render()">? Voltar �s trilhas</button>
+  <button class="ghost" onclick="page='tracks';render()">← Voltar às trilhas</button>
   <button onclick="Focus.open('${l.id}','lesson')">Estudar no modo foco</button>
 </div>
-<div class="eyebrow" style="margin-top:20px">${escHtml(lessonTrackName)} � ${escHtml(l.moduleName || "")}</div>
+<div class="eyebrow" style="margin-top:20px">${escHtml(lessonTrackName)} • ${escHtml(l.moduleName || "")}</div>
 <h1 class="h1">${escHtml(l.title)}</h1>
-<p><span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Dominada com evid�ncia" : "Em estudo"}</span></p>
+<p><span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Dominada com evidência" : "Em estudo"}</span></p>
 <div class="grid2">
   <div class="card"><b>Objetivo</b><p>${escHtml(l.objective || "")}</p></div>
-  <div class="card"><b>Pr�-requisitos</b><p>${escHtml(l.prereq || "")}</p></div>
+  <div class="card"><b>Pré-requisitos</b><p>${escHtml(l.prereq || "")}</p></div>
 </div>
 
 <nav class="lesson-steps card section" aria-label="Passos da aula">
@@ -840,18 +852,18 @@ function renderLesson() {
       <p class="eyebrow" style="margin:0">Seu caminho nesta aula</p>
       <p class="lesson-steps-title">${lessonTotalSteps} passos, um de cada vez</p>
     </div>
-    <span class="pill info">${done ? "Conclu�da" : "Em andamento"}</span>
+    <span class="pill info">${done ? "Concluída" : "Em andamento"}</span>
   </div>
   <ol class="lesson-steps-list">
     ${lessonSteps.map(s => `<li><a class="lesson-step-link" href="#${s.id}"><span class="lesson-step-num">${s.n}</span><span class="lesson-step-label">${escHtml(s.label)}</span></a></li>`).join("")}
-    <li><a class="lesson-step-link" href="#lesson-step-exercises"><span class="lesson-step-num">${lessonSteps.length + 1}</span><span class="lesson-step-label">Exerc�cios</span></a></li>
+    <li><a class="lesson-step-link" href="#lesson-step-exercises"><span class="lesson-step-num">${lessonSteps.length + 1}</span><span class="lesson-step-label">Exercícios</span></a></li>
     <li><a class="lesson-step-link" href="#lesson-step-feynman"><span class="lesson-step-num">${lessonSteps.length + 2}</span><span class="lesson-step-label">Explicar com suas palavras</span></a></li>
   </ol>
 </nav>
 
 ${l.genesis ? `
-<div class="section card prose genesis" aria-label="Conte�do da aula">
-  <p class="eyebrow">Conte�do da aula</p>
+<div class="section card prose genesis" aria-label="Conteúdo da aula">
+  <p class="eyebrow">Conteúdo da aula</p>
   ${l.genesis.map(g => `<section class="genesis-step" id="lesson-step-${g.step}" data-step="${g.step}">
     <p class="lesson-step-kicker">Passo ${g.step} de ${lessonTotalSteps}</p>
     <h2>${g.step}. ${g.label}</h2>
@@ -859,8 +871,8 @@ ${l.genesis ? `
   </section>`).join("")}
   <section class="genesis-step" id="lesson-step-6" data-step="6">
     <p class="lesson-step-kicker">Passo 6 de ${lessonTotalSteps}</p>
-    <h2>6. Erros comuns e laborat�rio</h2>
-    <ul>${l.errors.map(e => `<li>${escHtml(e)}</li>`).join("") || "<li>N�o h� erros registrados para esta aula.</li>"}</ul>
+    <h2>6. Erros comuns e laboratório</h2>
+    <ul>${l.errors.map(e => `<li>${escHtml(e)}</li>`).join("") || "<li>Não há erros registrados para esta aula.</li>"}</ul>
     <div class="callout">${escHtml(l.lab)}</div>
     <p class="small muted">${escHtml(l.reference)}</p>
   </section>
@@ -879,14 +891,14 @@ ${l.genesis ? `
   </section>` : ''}
 </div>` : `
 <div class="section card prose">
-  <section class="genesis-step" id="lesson-step-1" data-step="1"><p class="lesson-step-kicker">Passo 1 de ${lessonTotalSteps}</p><h2>1. Intui��o</h2><p>${l.intuition}</p></section>
-  <section class="genesis-step" id="lesson-step-2" data-step="2"><p class="lesson-step-kicker">Passo 2 de ${lessonTotalSteps}</p><h2>2. Explica��o</h2><p>${l.explain}</p></section>
+  <section class="genesis-step" id="lesson-step-1" data-step="1"><p class="lesson-step-kicker">Passo 1 de ${lessonTotalSteps}</p><h2>1. Intuição</h2><p>${l.intuition}</p></section>
+  <section class="genesis-step" id="lesson-step-2" data-step="2"><p class="lesson-step-kicker">Passo 2 de ${lessonTotalSteps}</p><h2>2. Explicação</h2><p>${l.explain}</p></section>
   <section class="genesis-step" id="lesson-step-3" data-step="3"><p class="lesson-step-kicker">Passo 3 de ${lessonTotalSteps}</p><h2>3. Exemplos resolvidos</h2>
   ${l.examples.map((e, i) => `<div class="callout"><b>Exemplo ${i + 1}: ${e[0]}</b><p>${e[1]}</p></div>`).join("")}</section>
   <section class="genesis-step" id="lesson-step-4" data-step="4"><p class="lesson-step-kicker">Passo 4 de ${lessonTotalSteps}</p><h2>4. Erros comuns</h2>
   <ul>${(l.errors||[]).map(e => `<li>${e}</li>`).join("")}</ul></section>
-  <section class="genesis-step" id="lesson-step-5" data-step="5"><p class="lesson-step-kicker">Passo 5 de ${lessonTotalSteps}</p><h2>5. Mini-laborat�rio</h2><div class="callout">${l.lab}</div></section>
-  <section class="genesis-step" id="lesson-step-6" data-step="6"><p class="lesson-step-kicker">Passo 6 de ${lessonTotalSteps}</p><h2>6. Refer�ncia</h2><p>${l.reference}</p></section>
+  <section class="genesis-step" id="lesson-step-5" data-step="5"><p class="lesson-step-kicker">Passo 5 de ${lessonTotalSteps}</p><h2>5. Mini-laboratório</h2><div class="callout">${l.lab}</div></section>
+  <section class="genesis-step" id="lesson-step-6" data-step="6"><p class="lesson-step-kicker">Passo 6 de ${lessonTotalSteps}</p><h2>6. Referência</h2><p>${l.reference}</p></section>
 
   ${(l.derivation || (l.workedExamples&&l.workedExamples.length) || (l.recallQuestions&&l.recallQuestions.length) || (l.masteryCriteria&&l.masteryCriteria.length) || (l.mustKnowCommands&&l.mustKnowCommands.length) || (l.pitfalls&&l.pitfalls.length) || (l.tdahTips&&l.tdahTips.length)) ? `
   <section class="genesis-step" id="lesson-step-deep" data-step="7">
@@ -904,12 +916,12 @@ ${l.genesis ? `
 
 <div class="card section" id="lesson-step-exercises">
   <p class="lesson-step-kicker">Passo ${lessonSteps.length + 1} de ${lessonTotalSteps}</p>
-  <h2>Exerc�cios � 10 quest�es</h2>
-  <p class="muted small">Responda antes de revelar a solu��o. Quest�es erradas entram no caderno de erros.</p>
+  <h2>Exercícios — 10 questões</h2>
+  <p class="muted small">Responda antes de revelar a solução. Questões erradas entram no caderno de erros.</p>
   <div id="exerciseList">
     ${shuffled.map((sq, i) => `
       <div class="q" id="q-${i}">
-        <p><span class="pill">${i < 3 ? "N�vel 1 � Fundamentos" : i < 7 ? "N�vel 2 � Aplica��o" : "N�vel 3 � Desafio"}</span> ${i + 1}. ${sq.question}</p>
+        <p><span class="pill">${i < 3 ? "Nível 1 — Fundamentos" : i < 7 ? "Nível 2 — Aplicação" : "Nível 3 — Desafio"}</span> ${i + 1}. ${sq.question}</p>
         <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
           ${sq.options.map((a, j) => `<label class="check"><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}
         </div>
@@ -918,8 +930,8 @@ ${l.genesis ? `
     `).join("")}
   </div>
   <div class="actions">
-    <button onclick="gradeLesson()">Corrigir exerc�cios</button>
-    <button class="secondary" onclick="revealAnswers()">Revelar solu��es</button>
+    <button onclick="gradeLesson()">Corrigir exercícios</button>
+    <button class="secondary" onclick="revealAnswers()">Revelar soluções</button>
   </div>
   <div id="scoreBox" aria-live="polite"></div>
 </div>
@@ -927,20 +939,20 @@ ${l.genesis ? `
 <div class="card section" id="lesson-step-feynman">
   <p class="lesson-step-kicker">Passo ${lessonSteps.length + 2} de ${lessonTotalSteps}</p>
   <h2>Explique com suas palavras</h2>
-  <p class="muted">Explique o conceito principal como se estivesse ensinando algu�m que est� come�ando.</p>
-  <textarea class="field" id="feynmanText" placeholder="Minha explica��o...">${(s.feynman[l.id] || "").replace(/</g, "&lt;")}</textarea>
-  <div class="actions"><button class="secondary" onclick="saveFeynman('${l.id}')">Salvar explica��o</button></div>
+  <p class="muted">Explique o conceito principal como se estivesse ensinando alguém que está começando.</p>
+  <textarea class="field" id="feynmanText" placeholder="Minha explicação...">${(s.feynman[l.id] || "").replace(/</g, "&lt;")}</textarea>
+  <div class="actions"><button class="secondary" onclick="saveFeynman('${l.id}')">Salvar explicação</button></div>
 </div>
 
 ${typeof Mastery !== "undefined" ? Mastery.lessonBlockHTML(l.id) : ""}
 
 <div class="card section lesson-complete-card" id="lesson-complete-card">
   <h2>Concluir esta aula</h2>
-  <p class="muted">${done ? "Voc� j� concluiu esta aula. Pode revisar quando quiser." : "Quando sentir que entendeu, marque como conclu�da. Isso registra seu progresso."}</p>
-  <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "? Aula conclu�da. Bom trabalho." : ""}</div>
+  <p class="muted">${done ? "Você já concluiu esta aula. Pode revisar quando quiser." : "Quando sentir que entendeu, marque como concluída. Isso registra seu progresso."}</p>
+  <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "✓ Aula concluída. Bom trabalho." : ""}</div>
   <div class="actions">
-    <button id="btnCompleteLesson" onclick="completeLesson('${l.id}')">${done ? "Aula j� conclu�da" : "Marcar aula como conclu�da"}</button>
-    <button class="secondary" onclick="addStudyCards('${l.track}')">Adicionar flashcards da mat�ria</button>
+    <button id="btnCompleteLesson" onclick="completeLesson('${l.id}')">${done ? "Aula já concluída" : "Marcar aula como concluída"}</button>
+    <button class="secondary" onclick="addStudyCards('${l.track}')">Adicionar flashcards da matéria</button>
   </div>
 </div>`;
   renderMath();
@@ -1013,14 +1025,14 @@ function completeLesson(id) {
     const explanation = String(s.feynman[id] || "").trim();
     const missing = [];
     if (best < 8) missing.push(`nota >= 8/10 (melhor atual: ${best}/10)`);
-    if (explanation.length < 30) missing.push(`explica��o com pelo menos 30 caracteres (atual: ${explanation.length})`);
+    if (explanation.length < 30) missing.push(`explicação com pelo menos 30 caracteres (atual: ${explanation.length})`);
 
     if (missing.length) {
-      // XP de esfor�o preservado; selo de dom�nio depende de evid�ncia.
+      // XP de esforço preservado; selo de domínio depende de evidência.
       if (!s.declared.includes(id)) s.declared.push(id);
       Storage.save();
       const msg = "Progresso salvo. Para concluir, falta: " + missing.join(" e ") + ".";
-      toast("Quase l� � veja o que falta para concluir.");
+      toast("Quase lá — veja o que falta para concluir.");
       const fb = document.getElementById("lessonCompleteFeedback");
       if (fb) { fb.className = "lesson-complete-feedback is-warn"; fb.textContent = msg; }
       const btn = document.getElementById("btnCompleteLesson");
@@ -1029,19 +1041,19 @@ function completeLesson(id) {
     }
     s.done.push(id);
     s.declared = s.declared.filter(x => x !== id);
-    // Agenda revis?o futura da aula conclu?da (aditivo, sem resetar revis?o j? agendada).
-    try { if (typeof Storage.scheduleLessonReview === 'function') Storage.scheduleLessonReview(id, { days: 1, source: 'lesson-complete' }); } catch (e) { /* n?o bloqueia conclus?o */ }
+    // Agenda revisão futura da aula concluída (aditivo, sem resetar revisão já agendada).
+    try { if (typeof Storage.scheduleLessonReview === 'function') Storage.scheduleLessonReview(id, { days: 1, source: 'lesson-complete' }); } catch (e) { /* não bloqueia conclusão */ }
     Storage.save();
-    toast("Aula conclu?da! Pr?xima aula liberada. Revis?o agendada.");
+    toast("Aula concluída! Próxima aula liberada. Revisão agendada.");
     const fb = document.getElementById("lessonCompleteFeedback");
-    if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "? Aula conclu�da. Bom trabalho! A pr�xima aula foi liberada."; }
+    if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "? Aula concluída. Bom trabalho! A próxima aula foi liberada."; }
     page = "tracks";
     render();
     return;
   }
   const fb = document.getElementById("lessonCompleteFeedback");
-  if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "? Esta aula j� est� conclu�da. Voc� pode revisar quando quiser."; }
-  toast("Esta aula j� est� conclu�da.");
+  if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "✓ Esta aula já está concluída. Você pode revisar quando quiser."; }
+  toast("Esta aula já está concluída.");
 }
 
 function proofUnlock(id) {
@@ -1613,7 +1625,7 @@ function reviewPage(v) {
   reviewIndex = safe;
   const item = items[safe] || null;
 
-  const kindLabel = (k) => k === 'mistake' ? 'Erro para refazer' : (k === 'lesson' ? 'Revis?o de aula' : 'Cart?o');
+  const kindLabel = (k) => k === 'mistake' ? 'Erro para refazer' : (k === 'lesson' ? 'Revisão de aula' : 'Cartão');
   const dueLabel = (due) => {
     if (!due) return '';
     if (due < queue.today) return `vencido (${due})`;
@@ -1624,8 +1636,8 @@ function reviewPage(v) {
   function renderItem(it) {
     if (!it) return `
       <div class="card section" id="reviewEmpty">
-        <h2 style="margin-top:0">Nada para revisar agora. Voc? est? em dia.</h2>
-        <p class="muted">${queue.nextDue ? `Pr?xima revis?o agendada: <strong>${escHtml(String(queue.nextDue))}</strong> (dia local).` : 'Quando houver cart?es, erros ou aulas vencidos/hoje, eles aparecem aqui.'}</p>
+        <h2 style="margin-top:0">Nada para revisar agora. Você está em dia.</h2>
+        <p class="muted">${queue.nextDue ? `Próxima revisão agendada: <strong>${escHtml(String(queue.nextDue))}</strong> (dia local).` : 'Quando houver cartões, erros ou aulas vencidos/hoje, eles aparecem aqui.'}</p>
         <div class="actions"><button class="secondary" onclick="goToPage('adaptive')">Voltar ao Adaptativo</button><button class="ghost" onclick="goToPage('choose')">Escolher uma aula</button></div>
       </div>`;
 
@@ -1634,32 +1646,32 @@ function reviewPage(v) {
     let actions = '';
     if (it.kind === 'card') {
       body = `
-        <div class="flash" id="flashCard" role="button" tabindex="0" aria-expanded="false" aria-label="Cart?o: ${escHtml(it.title)}. Ative para revelar a resposta." onclick="toggleFlashCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlashCard()}"><strong>${escHtml(it.title)}</strong><span class="muted small">Clique ou pressione Enter para revelar a resposta</span></div>
+        <div class="flash" id="flashCard" role="button" tabindex="0" aria-expanded="false" aria-label="Cartão: ${escHtml(it.title)}. Ative para revelar a resposta." onclick="toggleFlashCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlashCard()}"><strong>${escHtml(it.title)}</strong><span class="muted small">Clique ou pressione Enter para revelar a resposta</span></div>
         <div id="flashAnswer" class="callout hidden">${escHtml((it.payload && it.payload.a) || '')}</div>`;
       actions = `
         <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
-        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Dif?cil</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difácil</button>
         <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
-        <button data-review-action="easy" onclick="rateReviewItem('easy')">F?cil</button>`;
+        <button data-review-action="easy" onclick="rateReviewItem('easy')">Fácil</button>`;
     } else if (it.kind === 'mistake') {
       body = `
         <p class="muted" style="margin-top:8px"><strong>Pergunta:</strong> ${escHtml(it.title)}</p>
-        <div class="callout"><strong>Resposta de refer?ncia:</strong> ${escHtml(it.answer || '(sem resposta registrada)')}</div>
-        <p class="small muted">Dica: tente lembrar/explicar antes de marcar. Honestidade melhora a pr?xima revis?o.</p>`;
+        <div class="callout"><strong>Resposta de referência:</strong> ${escHtml(it.answer || '(sem resposta registrada)')}</div>
+        <p class="small muted">Dica: tente lembrar/explicar antes de marcar. Honestidade melhora a próxima revisão.</p>`;
       actions = `
         <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
-        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Dif?cil</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difácil</button>
         <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
-        <button data-review-action="easy" onclick="rateReviewItem('easy')">F?cil</button>`;
+        <button data-review-action="easy" onclick="rateReviewItem('easy')">Fácil</button>`;
     } else { // lesson
       body = `
-        <p class="muted" style="margin-top:8px">Revis?o agendada da aula conclu?da. Tente lembrar o ponto principal antes de marcar.</p>
+        <p class="muted" style="margin-top:8px">Revisão agendada da aula concluída. Tente lembrar o ponto principal antes de marcar.</p>
         <div class="callout"><strong>Aula:</strong> ${escHtml(it.title)}${it.subtitle ? `<div class="small muted" style="margin-top:4px">${escHtml(it.subtitle)}</div>` : ''}</div>`;
       actions = `
         <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
-        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Dif?cil</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difácil</button>
         <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
-        <button data-review-action="easy" onclick="rateReviewItem('easy')">F?cil</button>
+        <button data-review-action="easy" onclick="rateReviewItem('easy')">Fácil</button>
         <button class="ghost" onclick="openLesson('${escHtml(it.lessonId || '')}')">Abrir aula</button>`;
     }
 
@@ -1680,12 +1692,12 @@ function reviewPage(v) {
   }
 
   v.innerHTML = `
-<div class="eyebrow">Mem?ria de longo prazo</div>
-<h1 class="h1">Revis?o espa?ada</h1>
-<p class="sub">Fila real do dia (dia local). Marque com honestidade: isso define a pr?xima data.</p>
+<div class="eyebrow">Memória de longo prazo</div>
+<h1 class="h1">Revisão espaçada</h1>
+<p class="sub">Fila real do dia (dia local). Marque com honestidade: isso define a próxima data.</p>
 <div class="grid">
   <div class="card"><div class="muted small">Para revisar agora</div><div class="stat" id="reviewDueCount">${queue.total}</div></div>
-  <div class="card"><div class="muted small">Cart?es</div><div class="stat">${queue.cardsDue}</div></div>
+  <div class="card"><div class="muted small">Cartões</div><div class="stat">${queue.cardsDue}</div></div>
   <div class="card"><div class="muted small">Erros</div><div class="stat">${queue.mistakesDue}</div></div>
   <div class="card"><div class="muted small">Aulas para rever</div><div class="stat">${queue.lessonsDue || 0}</div></div>
 </div>
@@ -1713,11 +1725,11 @@ function rateReviewItem(rating) {
     }
   } catch (e) {
     console.error('rateReviewItem error', e);
-    try { toast('N?o foi poss?vel salvar esta revis?o.'); } catch (_) {}
+    try { toast('Não foi possível salvar esta revisão.'); } catch (_) {}
     return;
   }
 
-  // Feedback honesto + pr?xima data.
+  // Feedback honesto + próxima data.
   const fb = document.getElementById('reviewFeedback');
   let next = '';
   if (it.kind === 'card' && result && result.due) {
@@ -1730,18 +1742,18 @@ function rateReviewItem(rating) {
     const q2 = _currentReviewQueue();
     next = q2.nextDue || '';
   }
-  if (fb) fb.innerHTML = `<span class="good">Revis?o salva.</span> ${next ? `Pr?xima revis?o: <strong>${escHtml(next)}</strong>.` : ''}`;
+  if (fb) fb.innerHTML = `<span class="good">Revisão salva.</span> ${next ? `Próxima revisão: <strong>${escHtml(next)}</strong>.` : ''}`;
 
-  // Avan?a para o pr?ximo item da fila (recalcula fila real).
+  // Avança para o próximo item da fila (recalcula fila real).
   const q2 = _currentReviewQueue();
   const total = (q2.items || []).length;
   if (total <= 0) {
     reviewIndex = 0;
   } else {
-    // mant?m ?ndice est?vel; se o item saiu da fila (foi para o futuro), o mesmo ?ndice aponta para o pr?ximo.
+    // mantém índice estável; se o item saiu da fila (foi para o futuro), o mesmo índice aponta para o próximo.
     reviewIndex = ((Number(reviewIndex) || 0) % total);
   }
-  // Re-renderiza a pr?pria tela (fica no Adaptativo/Revis?o).
+  // Re-renderiza a própria tela (fica no Adaptativo/Revisão).
   render();
 }
 
@@ -2228,13 +2240,13 @@ function loadDeferredScripts(list, index = 0) {
       () => { lessons = buildAllLessons(); },
       () => { refreshDashboardCounts(); },
       () => {
-        // Ap?s m?dulos diferidos (books/summaries), sincroniza contadores do painel.
+        // Após módulos diferidos (books/summaries), sincroniza contadores do painel.
         if (page !== "dashboard") return;
         const v = document.getElementById("view");
         if (!v || typeof getForgeCounts !== "function") return;
         const counts = getForgeCounts();
         const setCount = (id, value) => { const el = v.querySelector('#' + id); if (el && value != null) el.textContent = String(value); };
-        setCount('forgeCountsTracks', counts.tracks + ' mat?rias');
+        setCount('forgeCountsTracks', counts.tracks + ' matérias');
         setCount('forgeCountLessons', counts.lessons);
         setCount('forgeCountExercises', counts.exercises);
         if (counts.summaries != null) setCount('forgeCountSummaries', counts.summaries);
@@ -2292,7 +2304,7 @@ if ("requestIdleCallback" in window) {
 
 /* Habilita uso offline quando servido por HTTP(S). Em file:// o navegador
    bloqueia service workers, então a aplicação segue funcionando normalmente. */
-/* Funda??o de dados: indicador honesto de salvamento + flush multi-aba/sa?da */
+/* Fundação de dados: indicador honesto de salvamento + flush multi-aba/saída */
 const ForgeSaveIndicator = {
   _el: null,
   _timer: null,
@@ -2310,8 +2322,8 @@ const ForgeSaveIndicator = {
     if (!el) return;
     this._el = el;
     const state = (st && st.state) || "idle";
-    const labels = { idle: "Salvo", saving: "Salvando?", saved: "Salvo", error: "N?o salvo" };
-    const titles = { idle: "Progresso salvo neste navegador", saving: "Salvando progresso neste navegador?", saved: "Progresso salvo neste navegador", error: "N?o foi poss?vel confirmar o salvamento" };
+    const labels = { idle: "Salvo", saving: "Salvando...", saved: "Salvo", error: "Não salvo" };
+    const titles = { idle: "Progresso salvo neste navegador", saving: "Salvando progresso neste navegador?", saved: "Progresso salvo neste navegador", error: "Não foi possível confirmar o salvamento" };
     el.dataset.state = state;
     el.textContent = labels[state] || "Salvo";
     el.title = titles[state] || titles.idle;

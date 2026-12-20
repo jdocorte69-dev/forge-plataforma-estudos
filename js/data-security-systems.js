@@ -185,7 +185,7 @@ CURRICULUM.security = {
             qs: [["Qual modo protege confidencialidade e integridade juntos?", "AES-GCM", "AES-ECB sem tag", "Base64"]],
             derivation: "Custo de distribuição de chaves cresce com o número de pares em simétrica; a assimétrica troca esse custo por operações matemáticas mais caras e gestão de chave privada.",
             workedExamples: [["Mensagem curta", "Use biblioteca com AEAD e nonce único; MPHF embutido no ciphertext."], ["Arquivo grande", "Cifre o arquivo com chave de dados aleatória e proteja essa chave com uma chave mestra."]],
-            recallQuestions: ["Por que modos autenticados são preferidos?", "O que acontece se o nonce repetir?"],
+            recallQuestions: ["Por que modos autenticados são preferidos?", "O que acontece se o nonce repetirá"],
             masteryCriteria: ["Explica por que sistemas reais misturam os dois tipos de cifra.", "Reconhece nonce e tag em uma descrição de modo autenticado."],
             tags: ["criptografia", "AES", "AEAD", "chaves", "educativo"],
             estimatedEffort: 55

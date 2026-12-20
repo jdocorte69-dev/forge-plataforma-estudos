@@ -23,7 +23,7 @@ CURRICULUM.linux = {
             ["stdout", "Saída padrão, onde o programa escreve resultados normais."],
             ["stderr", "Saída de erro padrão, separada da saída normal."]
 ,
-            ["processo", "Programa em execu??o, com entrada, sa?da e c?digo de retorno."]
+            ["processo", "Programa em execução, com entrada, saída e código de retorno."]
           ],
           {
             ex: ["`echo $SHELL` mostra qual shell está em uso.", "`printf 'oi\\n' > saida.txt` grava stdout em um arquivo."],
@@ -56,7 +56,7 @@ CURRICULUM.linux = {
             [". e ..", "Atalhos para o diretório atual e para o diretório pai."],
             ["diretório raiz /", "Topo da árvore do sistema de arquivos."]
 ,
-            ["working directory", "Diret?rio atual onde os comandos ser?o executados."]
+            ["working directory", "Diretório atual onde os comandos serão executados."]
           ],
           {
             ex: ["`cd /etc && pwd` vai para /etc e confirma a posição.", "`cp arquivo.txt copia.txt` duplica um arquivo no mesmo diretório."],
@@ -89,7 +89,7 @@ CURRICULUM.linux = {
             ["chown", "Comando que altera dono e grupo de um arquivo."],
             ["dono e grupo", "Identidades usadas para decidir qual trio de permissões se aplica."]
 ,
-            ["princ?pio do menor privil?gio", "Conceder s? as permiss?es necess?rias."]
+            ["princípio do menor privilégio", "Conceder só as permissões necessárias."]
           ],
           {
             ex: ["`chmod u+x script.sh` permite que o dono execute o script.", "`ls -l` mostra as permissões no início da linha."],
@@ -122,7 +122,7 @@ CURRICULUM.linux = {
             ["pipe |", "Conecta a saída de um comando à entrada do próximo."],
             ["stdin", "Entrada padrão, de onde o comando lê dados."]
 ,
-            ["filtro", "Comando que l? entrada, transforma e produz sa?da (estilo Unix)."]
+            ["filtro", "Comando que l? entrada, transforma e produz saída (estilo Unix)."]
           ],
           {
             ex: ["`ls -1 | wc -l` conta quantos itens existem no diretório.", "`comando 2> erros.txt` guarda apenas as mensagens de erro."],
@@ -226,7 +226,7 @@ CURRICULUM.linux = {
             ["filtro por unidade", "Seleção de logs de um serviço específico com -u."],
             ["prioridade", "Nível de severidade da mensagem (info, warning, error...)."]
 ,
-            ["boot", "Inicializa??o do sistema, usada como ponto de recorte dos logs."]
+            ["boot", "Inicialização do sistema, usada como ponto de recorte dos logs."]
           ],
           {
             ex: ["`journalctl -u ssh -b` mostra logs do SSH desde o boot atual.", "`journalctl -p err` filtra apenas erros."],
@@ -264,7 +264,7 @@ CURRICULUM.linux = {
             ["campo de tempo", "Posição que define minuto, hora, dia, mês ou dia da semana."],
             ["daemon", "Processo que roda em segundo plano prestando serviço."]
 ,
-            ["idempot?ncia pr?tica", "Agendar tarefa que possa rodar de novo sem causar dano."]
+            ["idempotência prática", "Agendar tarefa que possa rodar de novo sem causar dano."]
           ],
           {
             ex: ["`0 2 * * * /usr/local/bin/backup.sh` roda todo dia às 02:00.", "`*/5 * * * * comando` roda a cada 5 minutos."],
@@ -330,7 +330,7 @@ CURRICULUM.linux = {
             ["firewall", "Conjunto de regras que permite ou bloqueia tráfego de rede."],
             ["porta 22", "Porta padrão do serviço SSH."]
 ,
-            ["superf?cie de ataque", "Conjunto de pontos expostos a tentativa de acesso."]
+            ["superfície de ataque", "Conjunto de pontos expostos a tentativa de acesso."]
           ],
           {
             ex: ["`ssh usuario@192.168.1.10` abre uma sessão remota.", "`sudo ufw allow 22/tcp` libera acesso SSH no firewall."],
@@ -368,7 +368,7 @@ CURRICULUM.linux = {
             ["sudo", "Mecanismo para executar comandos com privilégios elevados."],
             ["menor privilégio", "Dar apenas as permissões estritamente necessárias."]
 ,
-            ["auditoria", "Registro de a??es administrativas para rastreabilidade."]
+            ["auditoria", "Registro de ações administrativas para rastreabilidade."]
           ],
           {
             ex: ["`sudo usermod -aG docker alice` adiciona alice ao grupo docker.", "`id alice` mostra UID e grupos da conta."],
@@ -434,7 +434,7 @@ CURRICULUM.linux = {
             ["condicional", "Estrutura que executa blocos diferentes conforme uma condição."],
             ["exit code", "Código numérico que indica sucesso (0) ou falha (não zero)."]
 ,
-            ["idempot?ncia", "Propriedade de poder repetir a a??o sem efeitos indesejados extras."]
+            ["idempotência", "Propriedade de poder repetir a ação sem efeitos indesejados extras."]
           ],
           {
             ex: ["`#!/usr/bin/env bash` no topo permite executar com ./script.sh.", "`if [ -f \"$1\" ]; then echo ok; fi` testa se um arquivo existe."],
@@ -467,7 +467,7 @@ CURRICULUM.linux = {
             ["rsync", "Ferramenta de sincronização/cópia incremental de arquivos."],
             ["tar", "Utilitário para empacotar arquivos em um arquivo só (tarball)."]
 ,
-            ["redund?ncia", "Manter mais de uma c?pia para resistir a falhas."]
+            ["redundância", "Manter mais de uma cópia para resistir a falhas."]
           ],
           {
             ex: ["`tar -czf backup.tar.gz pasta/` cria um arquivo compactado da pasta.", "`rsync -av origem/ destino/` sincroniza preservando atributos."],

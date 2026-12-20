@@ -606,7 +606,7 @@ window.LAB_CATALOG = (window.LAB_CATALOG || []).concat([
     reflection: [
       'Qual requisito ficou ambíguo e como você resolveria?',
       'Como um critério de aceite reduz discussão posterior?',
-      'Qual stakeholder não foi consultado e o que isso pode causar?'
+      'Qual stakeholder não foi consultado e o que isso pode causará'
     ],
     rubric: 'Cinco dimensões (correção, completude, evidência, clareza, reflexão) avaliadas de 0 a 2 cada, total 10; aprovação a partir de 8/10.',
     extensions: ['Priorizar requisitos por valor e risco', 'Criar diagrama de casos de uso', 'Revisar o documento com outro aluno'],

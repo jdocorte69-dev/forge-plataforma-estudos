@@ -238,7 +238,7 @@ CURRICULUM.arch = {
       ],
       [
         "Modos de Endereçamento",
-        "Como uma instrução diz onde está o dado que deve usar?",
+        "Como uma instrução diz onde está o dado que deve usará",
         "Codificar apenas endereços absolitos tornaria programas enormes e impossíveis de relocar.",
         "Modos de endereçamento descrevem como calcular o endereço efetivo a partir de registradores e constantes.",
         "Imediato: dado no próprio código. Direto: endereço explícito. Indireto via registrador: [R]. Deslocamento: [R+disp]. Indexado: [base + índice·escala + disp].",
@@ -372,7 +372,7 @@ CURRICULUM.arch = {
       ],
       [
         "Políticas LRU e Write-Back",
-        "O que fazer quando a cache está cheia e qual linha substituir?",
+        "O que fazer quando a cache está cheia e qual linha substituirá",
         "Escolher a linha errada derruba o hit rate; escrever sempre na RAM gasta largura de banda.",
         "Substituir a linha menos usada recentemente e adiar escritas para a RAM aproveita localidade temporal.",
         "LRU aproximado usa bits de referência; write-back marca a linha como dirty e só a grava ao ser substituída; write-through grava imediatamente.",

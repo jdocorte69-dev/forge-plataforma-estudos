@@ -36,7 +36,7 @@ const V7_TMP_KEY = "forge.study.v7.tmp";
 const V8_TMP_KEY = "forge.study.v8.tmp";
 const V9_TMP_KEY = "forge.study.v9.tmp";
 const V10_TMP_KEY = "forge.study.v10.tmp";
-// Aditivo (funda??o de dados): metadados de escrita para multi-aba/indicador.
+// Aditivo (fundação de dados): metadados de escrita para multi-aba/indicador.
 const LAST_GOOD_KEY = "forge.study.v10.lastGood";
 const CORRUPT_BACKUP_PREFIX = "forge.study.corrupt.";
 const TAB_ID = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : ('tab_' + Math.random().toString(36).slice(2));
@@ -364,7 +364,7 @@ function defaultState() {
       articles: {},
       gaps: [],
       lastSessionKey: "",
-      // Aditivo (fila de revis?o): revis?es futuras de aulas conclu?das (por lessonId).
+      // Aditivo (fila de revisão): revisões futuras de aulas concluídas (por lessonId).
       lessonReviews: {}
     },
     // Seção 11 — TDAH e gamificação.
@@ -534,7 +534,7 @@ function addDaysISO(iso, days) {
   return _isoDayFromYMD(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
 }
 
-// Chave da semana ISO (segunda-feira como in?cio). Usada para o escudo semanal.
+// Chave da semana ISO (segunda-feira como início). Usada para o escudo semanal.
 function weekKey(date = new Date()) {
   const base = (date instanceof Date) ? isoDay(date) : String(date || isoDay()).slice(0, 10);
   const m = base.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -567,8 +567,8 @@ function levelFloor(level) {
 
 // Normaliza estados antigos e incompletos sem descartar dados já salvos.
 function _migrateDayPointersToLocalTZ(out) {
-  // Migra??o aditiva/segura (sem apagar hist?rico): corrige apenas ponteiros de
-  // "dia corrente" gravados no crit?rio UTC antigo (virada ?s 21h no Brasil).
+  // Migração aditiva/segura (sem apagar histórico): corrige apenas ponteiros de
+  // "dia corrente" gravados no critério UTC antigo (virada ?s 21h no Brasil).
   // dayLog/mistakes/xpLog/timerSessions permanecem intactos.
   try {
     if (!out || typeof out !== 'object') return out;
@@ -577,12 +577,12 @@ function _migrateDayPointersToLocalTZ(out) {
     const now = new Date();
     const todayLocal = isoDay(now);
     const todayUTC = now.toISOString().slice(0, 10);
-    // S? ajusta quando h? diverg?ncia real UTC x local (janela cr?tica).
+    // S? ajusta quando h? divergência real UTC x local (janela crítica).
     if (todayLocal !== todayUTC) {
       if (String(out.lastVisit || '').slice(0,10) === todayUTC) out.lastVisit = todayLocal;
       if (String(out.tmvDate || '').slice(0,10) === todayUTC) out.tmvDate = todayLocal;
     }
-    // Marca??o aditiva documentada (campo novo dentro de settings existente).
+    // Marcação aditiva documentada (campo novo dentro de settings existente).
     out.settings.dayTzMigrationV1 = 'America/Sao_Paulo';
   } catch (e) { /* nunca derruba */ }
   return out;
@@ -616,7 +616,7 @@ function normalizeState(raw) {
     out.progress[key] = bucket && typeof bucket === "object" && !Array.isArray(bucket) ? bucket : {};
   }
 
-  // Migra??o aditiva dia local (America/Sao_Paulo) ? preserva hist?rico.
+  // Migração aditiva dia local (America/Sao_Paulo) ? preserva histórico.
   _migrateDayPointersToLocalTZ(out);
   for (const key of ["oral_exam_history", "bug_hunt_history"]) {
     out[key] = Array.isArray(out[key]) ? out[key].slice(-200) : [];
@@ -732,8 +732,8 @@ function normalizeState(raw) {
   }
   out.study.gaps = Array.isArray(out.study.gaps) ? out.study.gaps.slice(-200) : [];
   out.study.lastSessionKey = typeof out.study.lastSessionKey === "string" ? out.study.lastSessionKey : "";
-  // Aditivo (fila de revis?o): revis?es futuras de aulas conclu?das.
-  // Chave: lessonId. N?o altera chaves/sem?ntica existentes de forge.study.*.
+  // Aditivo (fila de revisão): revisões futuras de aulas concluídas.
+  // Chave: lessonId. Não altera chaves/semântica existentes de forge.study.*.
   const lr = out.study.lessonReviews;
   out.study.lessonReviews = (lr && typeof lr === 'object' && !Array.isArray(lr)) ? lr : {};
   out.assessmentLog = Array.isArray(out.assessmentLog) ? out.assessmentLog.slice(-300) : [];
@@ -785,7 +785,7 @@ function normalizeState(raw) {
 
 function _emitSaveStatus(stateName, message = '') {
   lastSaveStatus = { state: stateName, at: Date.now(), message };
-  try { if (typeof saveStatusListener === 'function') saveStatusListener(lastSaveStatus); } catch (e) { /* indicador n?o deve quebrar app */ }
+  try { if (typeof saveStatusListener === 'function') saveStatusListener(lastSaveStatus); } catch (e) { /* indicador não deve quebrar app */ }
 }
 
 function getSaveStatus() { return { ...lastSaveStatus }; }
@@ -841,7 +841,7 @@ function getStateSummary(s) {
 }
 
 function mergeStates(remote, local) {
-  // Merge conservador para multi-aba: nunca perde conclus?o/progresso j? salvo.
+  // Merge conservador para multi-aba: nunca perde conclusão/progresso já salvo.
   const base = normalizeState(remote || {});
   const inc = normalizeState(local || {});
   const merged = { ...base, ...inc };
@@ -878,7 +878,7 @@ function mergeStates(remote, local) {
   merged.mistakes = byKey([...(Array.isArray(base.mistakes) ? base.mistakes : []), ...(Array.isArray(inc.mistakes) ? inc.mistakes : [])], x => (x && x.lesson || '') + '|' + (x && x.question || '') + '|' + (x && x.date || '')).slice(-500);
   merged.mentalMathHistory = byKey([...(Array.isArray(base.mentalMathHistory) ? base.mentalMathHistory : []), ...(Array.isArray(inc.mentalMathHistory) ? inc.mentalMathHistory : [])], x => JSON.stringify([x && x.date, x && x.correct, x && x.timeMs, x && x.difficulty])).slice(-500);
   merged.simLogs = byKey([...(Array.isArray(base.simLogs) ? base.simLogs : []), ...(Array.isArray(inc.simLogs) ? inc.simLogs : [])], x => JSON.stringify([x && x.at, x && x.simulator, x && x.detail])).slice(-200);
-  // lessonReviews (aditivo): uni?o conservadora por lessonId (nunca perde revis?o futura).
+  // lessonReviews (aditivo): união conservadora por lessonId (nunca perde revisão futura).
   try {
     const blr = (((base.study || {}).lessonReviews) && typeof (base.study || {}).lessonReviews === 'object' && !Array.isArray((base.study || {}).lessonReviews)) ? (base.study || {}).lessonReviews : {};
     const ilr = (((inc.study || {}).lessonReviews) && typeof (inc.study || {}).lessonReviews === 'object' && !Array.isArray((inc.study || {}).lessonReviews)) ? (inc.study || {}).lessonReviews : {};
@@ -910,8 +910,8 @@ function loadState() {
   let storedKey = null;
   let recovered = false;
   try {
-    // v10 ? a fonte can??nica. Se ainda n?o existir, as chaves v9/v8/v7/v5/v4/v3/v2
-    // s?o lidas em ordem e migradas ??" nenhuma delas ? apagada.
+    // v10 é a fonte canônica. Se ainda não existir, as chaves v9/v8/v7/v5/v4/v3/v2
+    // são lidas em ordem e migradas ??" nenhuma delas ? apagada.
     stored = localStorage.getItem(STORE_KEY);
     if (stored) storedKey = STORE_KEY;
     if (!stored) {
@@ -928,30 +928,30 @@ function loadState() {
       const parsed = JSON.parse(stored);
       const version = Number(parsed.version);
       if (version > CURRENT_VERSION) {
-        // Estado de vers?o futura: usar sem rebaixar nem sobrescrever.
+        // Estado de versão futura: usar sem rebaixar nem sobrescrever.
         state = normalizeState(parsed);
         lastSeenRaw = typeof stored === 'string' ? stored : JSON.stringify(state);
       } else if (version !== CURRENT_VERSION) {
-        // Migra??o segura: migrateState/migrateV* j? fazem backup antes de mutar.
+        // Migração segura: migrateState/migrateV* já fazem backup antes de mutar.
         // Aqui s? garantimos fallback sem derrubar o app.
         try {
           state = migrateState(parsed, false, stored, storedKey);
           lastSeenRaw = localStorage.getItem(STORE_KEY) || JSON.stringify(state);
           _writeLastGood(lastSeenRaw, STORE_KEY);
         } catch (migErr) {
-          console.error('Erro na migra??o; preservando original e usando fallback seguro:', migErr);
+          console.error('Erro na migração; preservando original e usando fallback seguro:', migErr);
           _backupCorruptRaw(stored, storedKey);
           recovered = true;
           const lastGood = _readLastGood();
           if (lastGood && Number(lastGood.state && lastGood.state.version) === CURRENT_VERSION) {
             state = normalizeState(lastGood.state);
             lastSeenRaw = lastGood.raw;
-            try { if (typeof toast === 'function') toast('N?o foi poss?vel migrar seus dados com seguran?a. Carregamos o ?ltimo backup seguro.'); } catch (e) {}
+            try { if (typeof toast === 'function') toast('Não foi possível migrar seus dados com segurança. Carregamos o último backup seguro.'); } catch (e) {}
           } else {
-            // Fallback seguro: preserva o que for poss?vel, mas N?O sobrescreve a chave can?nica.
+            // Fallback seguro: preserva o que for possível, mas NÃO sobrescreve a chave canúnica.
             state = normalizeState(parsed);
             lastSeenRaw = localStorage.getItem(STORE_KEY) || null;
-            try { if (typeof toast === 'function') toast('N?o foi poss?vel migrar seus dados com seguran?a. Seu original foi preservado em backup; o app abriu em modo seguro.'); } catch (e) {}
+            try { if (typeof toast === 'function') toast('Não foi possível migrar seus dados com segurança. Seu original foi preservado em backup; o app abriu em modo seguro.'); } catch (e) {}
           }
         }
       } else {
@@ -974,14 +974,14 @@ function loadState() {
     if (lastGood && Number(lastGood.state && lastGood.state.version) === CURRENT_VERSION) {
       state = normalizeState(lastGood.state);
       lastSeenRaw = lastGood.raw;
-      try { if (typeof toast === 'function') toast('Detectamos um problema nos dados salvos. Carregamos o ?ltimo backup seguro.'); } catch (e2) {}
+      try { if (typeof toast === 'function') toast('Detectamos um problema nos dados salvos. Carregamos o último backup seguro.'); } catch (e2) {}
     } else {
       state = defaultState();
       lastSeenRaw = localStorage.getItem(STORE_KEY) || null;
       try { if (typeof toast === 'function') toast('Detectamos um problema nos dados salvos. Um backup foi preservado e o app abriu em modo seguro.'); } catch (e2) {}
     }
   }
-  try { if (!recovered) updateStreak(); } catch (e) { console.warn('Falha ao atualizar streak (n?o bloqueante):', e); }
+  try { if (!recovered) updateStreak(); } catch (e) { console.warn('Falha ao atualizar streak (não bloqueante):', e); }
   _emitSaveStatus('idle', '');
   return state;
 }
@@ -1725,36 +1725,36 @@ function saveState(newState = state, opts = {}) {
     if (newState) state = newState;
     if (!state) { _emitSaveStatus('error', 'sem estado'); return false; }
 
-    // Multi-aba: se outro contexto escreveu no storage desde a ?ltima leitura/grava??o,
+    // Multi-aba: se outro contexto escreveu no storage desde a última leitura/gravação,
     // faz merge conservador (nunca perde progresso) antes de gravar.
     const currentRaw = _safeReadRaw(STORE_KEY);
     if (!force && currentRaw && lastSeenRaw && currentRaw !== lastSeenRaw) {
       const remote = _safeParseState(currentRaw);
       if (remote) state = mergeStates(remote, state);
     } else if (!force && currentRaw && !lastSeenRaw) {
-      // Primeira grava??o desta aba mas j? existe estado can?nico: mesclar para n?o sobrescrever.
+      // Primeira gravação desta aba mas já existe estado canúnico: mesclar para não sobrescrever.
       const remote = _safeParseState(currentRaw);
       if (remote) state = mergeStates(remote, state);
     }
 
     state.updated_at = Date.now();
-    // Preserva estados de vers?o futura (n?o rebaixar); vers?es antigas migram para atual.
+    // Preserva estados de versão futura (não rebaixar); versões antigas migram para atual.
     if (!(Number(state.version) > CURRENT_VERSION)) state.version = CURRENT_VERSION;
     // Valida???o de schema antes de gravar: um estado corrompido em mem??ria nunca
     // substitui um backup ??ntegro no localStorage.
     const errors = (Number(state.version) === CURRENT_VERSION)
       ? validateStateV10(state) : (Number(state.version) < CURRENT_VERSION ? validateStateV7(state) : []);
     if (errors.length && Number(state.version) === CURRENT_VERSION) {
-      console.warn("Estado v10 inv?lido n?o gravado:", errors.slice(0, 5));
-      _emitSaveStatus('error', 'estado inv?lido');
+      console.warn("Estado v10 inválido não gravado:", errors.slice(0, 5));
+      _emitSaveStatus('error', 'estado inválido');
       return false;
     }
     const serialized = JSON.stringify(state);
     localStorage.setItem(STORE_KEY, serialized);
-    // Confirma??o de leitura: s? marca salvo se o que est? no storage bate com o que gravamos.
+    // Confirmação de leitura: s? marca salvo se o que está no storage bate com o que gravamos.
     const verify = localStorage.getItem(STORE_KEY);
     if (verify !== serialized) {
-      _emitSaveStatus('error', 'falha ao confirmar grava??o');
+      _emitSaveStatus('error', 'falha ao confirmar gravação');
       return false;
     }
     lastSeenRaw = serialized;
@@ -1765,7 +1765,7 @@ function saveState(newState = state, opts = {}) {
     console.error("Erro ao salvar:", e);
     _emitSaveStatus('error', e && e.name === 'QuotaExceededError' ? 'armazenamento cheio' : 'erro ao salvar');
     if (!silent && typeof toast === "function") {
-      toast("N?o foi poss??vel salvar. Verifique espa??o do navegador.");
+      toast("Não foi poss??vel salvar. Verifique espação do navegador.");
     }
     return false;
   }
@@ -1797,7 +1797,7 @@ function handleExternalStorageUpdate(newRaw) {
       lastSeenRaw = newRaw;
       return true;
     }
-    // Mescla conservadora: preserva progresso local ainda n?o salvo e o remoto de outra aba.
+    // Mescla conservadora: preserva progresso local ainda não salvo e o remoto de outra aba.
     state = mergeStates(remote, state);
     lastSeenRaw = newRaw;
     _emitSaveStatus('saved', 'sincronizado');
@@ -1854,27 +1854,27 @@ function exportData() {
 }
 
 function _validateImportEnvelope(parsed) {
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Formato inv?lido');
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Formato inválido');
   const importedState = (parsed.state && typeof parsed.state === 'object' && !Array.isArray(parsed.state)) ? parsed.state : parsed;
-  if (!importedState || typeof importedState !== 'object' || Array.isArray(importedState)) throw new Error('Formato inv?lido');
-  if (!Array.isArray(importedState.done)) throw new Error('Formato inv?lido: campo done ausente');
-  // valida??es leves para evitar lixo ?bvio sem quebrar compatibilidade de campos aditivos
+  if (!importedState || typeof importedState !== 'object' || Array.isArray(importedState)) throw new Error('Formato inválido');
+  if (!Array.isArray(importedState.done)) throw new Error('Formato inválido: campo done ausente');
+  // validações leves para evitar lixo ?bvio sem quebrar compatibilidade de campos aditivos
   const arrayFields = ['done','declared','mistakes','xpLog','pomodoroLog','timerSessions','mentalMathHistory','simLogs','labDone','oral_exam_history','bug_hunt_history'];
   for (const f of arrayFields) {
-    if (f in importedState && !Array.isArray(importedState[f])) throw new Error('Formato inv?lido: ' + f);
+    if (f in importedState && !Array.isArray(importedState[f])) throw new Error('Formato inválido: ' + f);
   }
   const objectFields = ['cards','dayLog','feynman','notes','mastery','assessments','progress','settings','plan','focus','study','forge3','forge4','forge7','forge8','forge9','forge10'];
   for (const f of objectFields) {
     if (f in importedState && (typeof importedState[f] !== 'object' || importedState[f] === null || Array.isArray(importedState[f]))) {
-      throw new Error('Formato inv?lido: ' + f);
+      throw new Error('Formato inválido: ' + f);
     }
   }
   const importedVersion = Number(importedState.version || parsed.version || 1);
   if (!Number.isFinite(importedVersion) || importedVersion < 1) {
-    throw new Error('Vers?o ' + importedVersion + ' inv?lida (esperado 1 a ' + CURRENT_VERSION + ')');
+    throw new Error('Versão ' + importedVersion + ' inválida (esperado 1 a ' + CURRENT_VERSION + ')');
   }
   if (importedVersion > CURRENT_VERSION) {
-    const err = new Error('Vers?o ' + importedVersion + ' incompat?vel (esperado 1 a ' + CURRENT_VERSION + ')');
+    const err = new Error('Versão ' + importedVersion + ' incompatével (esperado 1 a ' + CURRENT_VERSION + ')');
     err.code = "FUTURE_VERSION";
     err.version = importedVersion;
     throw err;
@@ -1892,21 +1892,21 @@ function importData(file) {
         const parsed = JSON.parse(reader.result);
         const { importedState, importedVersion } = _validateImportEnvelope(parsed);
 
-        // Pr?-valida??o/migra??o SEM tocar no estado atual.
+        // Pr?-validação/migração SEM tocar no estado atual.
         const migrated = normalizeState(migrateState(importedState, true));
         const errs = validateStateV10(migrated);
-        if (errs.length) throw new Error('Arquivo inv?lido para este esquema: ' + errs.slice(0, 3).join('; '));
+        if (errs.length) throw new Error('Arquivo inválido para este esquema: ' + errs.slice(0, 3).join('; '));
 
-        // Backup do estado atual (raw can?nico) antes de qualquer substitui??o.
+        // Backup do estado atual (raw canúnico) antes de qualquer substituição.
         const currentRaw = _safeReadRaw(STORE_KEY) || JSON.stringify(getState() || {});
         backupKey = _backupCorruptRaw(currentRaw, STORE_KEY);
         try { backupState({ ...(state || {}), version: (state && state.version) || CURRENT_VERSION }); } catch (e) {}
 
-        // Commit at?mico: grava + confirma leitura antes de trocar o estado em mem?ria.
+        // Commit atémico: grava + confirma leitura antes de trocar o estado em memória.
         const serialized = JSON.stringify(migrated);
         localStorage.setItem(STORE_KEY, serialized);
         const verify = localStorage.getItem(STORE_KEY);
-        if (verify !== serialized) throw new Error('Falha ao confirmar grava??o da importa??o');
+        if (verify !== serialized) throw new Error('Falha ao confirmar gravação da importação');
 
         state = migrated;
         lastSeenRaw = serialized;
@@ -1916,13 +1916,13 @@ function importData(file) {
         toast('Progresso importado com sucesso' + (importedVersion < CURRENT_VERSION ? ' (v' + importedVersion + ' \u2192 v' + CURRENT_VERSION + ')' : '') + '!');
         resolve({ ok: true, before, after, versionFrom: importedVersion, versionTo: CURRENT_VERSION, backupKey });
       } catch (err) {
-        // N?o tocar no estado atual em caso de erro.
+        // Não tocar no estado atual em caso de erro.
         if (err && err.code === "FUTURE_VERSION") {
-          console.warn("Importa??o cancelada:", err.message);
-          toast('Importa??o cancelada: arquivo v' + err.version + ' ? mais novo que este aplicativo (v' + CURRENT_VERSION + '). Seus dados atuais foram preservados.');
+          console.warn("Importação cancelada:", err.message);
+          toast('Importação cancelada: arquivo v' + err.version + ' ? mais novo que este aplicativo (v' + CURRENT_VERSION + '). Seus dados atuais foram preservados.');
         } else {
           console.error("Erro ao importar:", err);
-          toast("Arquivo inv?lido ou incompat?vel. Nada foi alterado.");
+          toast("Arquivo inválido ou incompatével. Nada foi alterado.");
         }
         reject(err);
       }
@@ -1973,13 +1973,13 @@ function _xpAwardedForReason(reason) {
   if (!r) return false;
   const log = (state && state.xpLog) || [];
   if (log.some(x => String(x && x.reason || '') === r)) return true;
-  // Regra de neg?cio: exerc?cio d? XP 1x por aula (repetir n?o duplica).
-  if (r.startsWith('Exerc?cios ') ) {
+  // Regra de negócio: exercício dá XP 1x por aula (repetir não duplica).
+  if (r.startsWith('Exercícios ') ) {
     const m = r.match(/ em ([^s]+)s*$/);
     const lessonId = m ? m[1] : null;
     if (lessonId) return log.some(x => {
       const rr = String(x && x.reason || '');
-      return rr.startsWith('Exerc?cios ') && rr.includes(' ' + lessonId);
+      return rr.startsWith('Exercícios ') && rr.includes(' ' + lessonId);
     });
   }
   return false;
@@ -1989,7 +1989,7 @@ function awardXP(amount, reason) {
   const gain = Math.max(0, Math.round(Number(amount) || 0));
   const reasonKey = String(reason || "Atividade");
   if (!gain) return { gained: 0, level: (state && state.level) || 1, leveledUp: false, skipped: true };
-  // Idempot?ncia por motivo: evita dupla contagem ao repetir exerc?cio/a??o.
+  // Idempotência por motivo: evita dupla contagem ao repetir exercício/ação.
   if (_xpAwardedForReason(reasonKey)) {
     return { gained: 0, level: (state && state.level) || 1, leveledUp: false, skipped: true, reason: reasonKey };
   }
@@ -2019,7 +2019,7 @@ function addMistake(lessonId, track, question, answer, category = "") {
       // Ponte 10.0: legado preservado; categoria nova derivada sem apagar a antiga.
       legacyCategory: ["E1", "E2", "E3", "E4"].includes(category) ? category : "",
       category10: mapLegacyErrorCategory(category, question),
-      // Erro recente entra na fila do dia (dia local) para revis?o acion?vel.
+      // Erro recente entra na fila do dia (dia local) para revisão acionível.
       nextReview: todayLocal,
       redoCount: 0,
       corrected: false
@@ -2052,7 +2052,7 @@ function setMistakeCategory10(index, category10, note = "") {
 }
 
 // Refazer com acerto: +7 dias; após 2 acertos sem consulta, +30 dias e dominado.
-// Escalas de repeti??o espa?ada (dias) ? aditivas, usadas pela fila de revis?o.
+// Escalas de repetição espaçada (dias) — aditivas, usadas pela fila de revisão.
 const REVIEW_INTERVALS = [1, 3, 7, 14, 30];
 
 function _reviewLessonTitle(lessonId) {
@@ -2076,7 +2076,7 @@ function _reviewLessonTitle(lessonId) {
   return { title: String(lessonId || ''), track: '', moduleName: '' };
 }
 
-// Agenda revis?o futura de uma aula conclu?da (idempotente: n?o rebaixa revis?o j? agendada).
+// Agenda revisão futura de uma aula concluída (idempotente: não rebaixa revisão já agendada).
 function scheduleLessonReview(lessonId, opts) {
   const id = String(lessonId || '');
   if (!id) return null;
@@ -2086,7 +2086,7 @@ function scheduleLessonReview(lessonId, opts) {
   const today = isoDay();
   const days = (opts && Number.isFinite(Number(opts.days))) ? Number(opts.days) : 1;
   const due = addDaysISO(today, Math.max(1, days));
-  // N?o sobrescreve se j? existe uma revis?o futura (conservador / sem reset indevido).
+  // Não sobrescreve se já existe uma revisão futura (conservador / sem reset indevido).
   if (existing && String(existing.nextReview || '') >= today) return existing;
   const meta = _reviewLessonTitle(id);
   study.lessonReviews[id] = {
@@ -2105,7 +2105,7 @@ function scheduleLessonReview(lessonId, opts) {
   return study.lessonReviews[id];
 }
 
-// Reagenda uma revis?o de aula (resultado: 'again'|'hard'|'good'|'easy').
+// Reagenda uma revisão de aula (resultado: 'again'|'hard'|'good'|'easy').
 function rateLessonReview(lessonId, rating) {
   const id = String(lessonId || '');
   if (!id) return null;
@@ -2144,17 +2144,17 @@ function rateMistakeReview(index, rating) {
   if (rating === 'again' || rating === 'hard') {
     return { kind: 'mistake', index: idx, result: reviewMistake(idx, false), item: (state.mistakes||[])[idx] };
   }
-  // good/easy = acerto (escala SM de erro j? existente: +7d, e 2 acertos => +30d/dominado)
+  // good/easy = acerto (escala SM de erro já existente: +7d, e 2 acertos => +30d/dominado)
   return { kind: 'mistake', index: idx, result: reviewMistake(idx, true), item: (state.mistakes||[])[idx] };
 }
 
-// Fila real do dia (dia local): cart?es vencidos/hoje + erros vencidos/hoje + revis?es de aula vencidas/hoje.
+// Fila real do dia (dia local): cartões vencidos/hoje + erros vencidos/hoje + revisões de aula vencidas/hoje.
 function getReviewQueue(now) {
   const today = isoDay(now instanceof Date ? now : new Date());
   const st = getState() || {};
   const items = [];
 
-  // Cart?es (flashcards) ? fonte existente (spaced).
+  // Cartões (flashcards) ? fonte existente (spaced).
   try {
     const cards = (typeof Exercises !== 'undefined' && Exercises.getSpacedCards) ? Exercises.getSpacedCards() : [];
     for (const c of cards) {
@@ -2162,14 +2162,14 @@ function getReviewQueue(now) {
         kind: 'card',
         key: c.key,
         due: today,
-        title: c.q || 'Cart?o',
-        subtitle: (typeof CURRICULUM !== 'undefined' && CURRICULUM[c.track] ? CURRICULUM[c.track].name : c.track) || 'Revis?o',
+        title: c.q || 'Cartão',
+        subtitle: (typeof CURRICULUM !== 'undefined' && CURRICULUM[c.track] ? CURRICULUM[c.track].name : c.track) || 'Revisão',
         track: c.track,
         level: Number(c.level) || 0,
         payload: c
       });
     }
-  } catch (e) { /* n?o derruba fila */ }
+  } catch (e) { /* não derruba fila */ }
 
   // Erros vencidos/hoje.
   const mistakes = Array.isArray(st.mistakes) ? st.mistakes : [];
@@ -2192,7 +2192,7 @@ function getReviewQueue(now) {
     });
   });
 
-  // Revis?es de aula conclu?da vencidas/hoje.
+  // Revisões de aula concluída vencidas/hoje.
   const lessonReviews = (st.study && st.study.lessonReviews && typeof st.study.lessonReviews === 'object') ? st.study.lessonReviews : {};
   for (const [lessonId, rec] of Object.entries(lessonReviews)) {
     if (!rec || typeof rec !== 'object') continue;
@@ -2205,14 +2205,14 @@ function getReviewQueue(now) {
       lessonId,
       due,
       title: rec.title || meta.title || lessonId,
-      subtitle: (meta.moduleName ? (meta.moduleName + ' ? ') : '') + ((typeof CURRICULUM !== 'undefined' && CURRICULUM[meta.track] ? CURRICULUM[meta.track].name : meta.track) || 'Aula conclu?da'),
+      subtitle: (meta.moduleName ? (meta.moduleName + ' ? ') : '') + ((typeof CURRICULUM !== 'undefined' && CURRICULUM[meta.track] ? CURRICULUM[meta.track].name : meta.track) || 'Aula concluída'),
       track: meta.track || rec.track || '',
       level: Number(rec.level) || 0,
       payload: rec
     });
   }
 
-  // Ordena por vencimento (mais antigo primeiro), depois tipo est?vel.
+  // Ordena por vencimento (mais antigo primeiro), depois tipo estável.
   const kindOrder = { mistake: 0, card: 1, lesson: 2 };
   items.sort((a, b) => (String(a.due||'').localeCompare(String(b.due||''))) || ((kindOrder[a.kind]??9) - (kindOrder[b.kind]??9)) || String(a.title||'').localeCompare(String(b.title||'')));
 
@@ -2220,7 +2220,7 @@ function getReviewQueue(now) {
   const mistakesDue = items.filter(x => x.kind === 'mistake').length;
   const lessonsDue = items.filter(x => x.kind === 'lesson').length;
 
-  // Pr?xima data futura (quando n?o h? nada hoje) ? honesta.
+  // Próxima data futura (quando não h? nada hoje) ? honesta.
   let nextDue = null;
   for (const m of mistakes) {
     if (!m || m.corrected) continue;
@@ -2240,7 +2240,7 @@ function getReviewQueue(now) {
   return { today, total: items.length, cardsDue, mistakesDue, lessonsDue, items, nextDue };
 }
 
-// Refazer com acerto: +7 dias; ap?s 2 acertos sem consulta, +30 dias e dominado.
+// Refazer com acerto: +7 dias; após 2 acertos sem consulta, +30 dias e dominado.
 function reviewMistake(index, success = true) {
   const m = state.mistakes[index];
   if (!m) return null;
@@ -2321,7 +2321,7 @@ function recordTimerSession(minutes, track, type = "study") {
     track,
     type
   });
-  // Timer conta nas estat?sticas (fonte: dayLog/hours) sem dupla contagem manual:
+  // Timer conta nas estatésticas (fonte: dayLog/hours) sem dupla contagem manual:
   // registra horas no mesmo dia local.
   state.hours = (Number(state.hours) || 0) + (mins / 60);
   state.dayLog[day] = (Number(state.dayLog[day]) || 0) + (mins / 60);

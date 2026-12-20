@@ -138,7 +138,7 @@
       meta.innerHTML = '<span><strong>' + doneN + '</strong>/' + total + ' ' + aulaWord + '</span><span>' + pct + '% concluído</span>' + status;
 
       var actions = card.querySelector(".f16-card-actions");
-      // Fase 3: trilha reestruturada (summary/body). N?o mover bot??es de aula.
+      // Fase 3: trilha reestruturada (summary/body). Não mover bot??es de aula.
       if (card.querySelector('.track-summary')) {
         var barOnly = card.querySelector('.bar');
         if (barOnly) { barOnly.setAttribute('role','progressbar'); barOnly.setAttribute('aria-label','Progresso da trilha'); barOnly.setAttribute('aria-valuemin','0'); barOnly.setAttribute('aria-valuemax','100'); barOnly.setAttribute('aria-valuenow', String(pct)); }

@@ -107,7 +107,7 @@ CURRICULUM.linux.modules.push(
           lab: "Simulação: crie um script com -d diretorio e -n nome, valide ambos, exiba usage quando faltar argumento e só então crie um arquivo de texto.",
           ref: "man7.org: bash(1), seção Bourne Shell Builtins (getopts); The Linux Command Line, cap. 12.",
           workedExamples: ["./script.sh -- -arquivo.txt impede que o nome seja lido como opção.", "usage() { printf 'uso: %s -d dir -n nome\\n' \"${0##*/}\" >&2; }"],
-          recallQuestions: ["O que OPTARG contém?", "Por que validar antes de agir?", "Como tratar nome que começa com hifem?"],
+          recallQuestions: ["O que OPTARG contém?", "Por que validar antes de agirá", "Como tratar nome que começa com hifem?"],
           masteryCriteria: ["Valida argumentos antes de efeitos colaterais.", "Usa getopts com argumentos obrigatórios.", "Exibe uso e código de falha em entrada inválida."],
           tags: ["bash", "validação", "getopts"],
           estimatedEffort: 35,

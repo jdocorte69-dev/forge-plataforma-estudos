@@ -1818,7 +1818,7 @@ html[data-theme="dark"] .f16-home-card { background: #141d2d !important; border-
 }
 
 
-/* ===== Fase 3: Trilhas + Aula (leitura confort�vel, passos, feedback) ===== */
+/* ===== Fase 3: Trilhas + Aula (leitura confortável, passos, feedback) ===== */
 .tracks-actions { align-items: stretch; }
 .tracks-actions .field { flex: 1 1 260px; min-width: 0; }
 .tracks-list { display: flex; flex-direction: column; gap: 14px; }
@@ -1863,7 +1863,7 @@ html[data-theme="dark"] .f16-home-card { background: #141d2d !important; border-
 .genesis-step { scroll-margin-top: 90px; padding-top: 4px; }
 #lesson-step-exercises, #lesson-step-feynman, #lesson-complete-card { scroll-margin-top: 90px; }
 
-/* Leitura confort?vel na aula (Fase 1 - leitura/tipografia, escopo contido) */
+/* Leitura confortável na aula (Fase 1 - leitura/tipografia, escopo contido) */
 #view[data-page="lesson"] .card.prose {
   max-width: 74ch;
   margin-inline: auto;
@@ -1917,7 +1917,7 @@ html[data-theme="dark"] .f16-home-card { background: #141d2d !important; border-
   #view[data-page="lesson"] .card.prose li { line-height: 1.72; }
 }
 
-/* Feedback de conclus�o */
+/* Feedback de conclusão */
 .lesson-complete-feedback { min-height: 1.2em; margin: 10px 0 4px; padding: 0; border-radius: 10px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
 .lesson-complete-feedback:empty { display: none; }
 .lesson-complete-feedback.is-done { display: block; padding: 12px 14px; background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
@@ -1945,7 +1945,7 @@ html[data-theme="dark"] .lesson-complete-feedback.is-warn { color: #fcd34d; }
 }
 
 
-/* Indicador de salvamento (funda??o de dados) */
+/* Indicador de salvamento (fundação de dados) */
 .save-indicator{
   display:inline-flex; align-items:center; gap:6px;
   min-height:28px; padding:4px 10px;

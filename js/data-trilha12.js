@@ -29,7 +29,7 @@ CURRICULUM.ai = {
         "Testar todas as direções possíveis é impossível; derivadas parciais fornecem a inclinação local.",
         "O gradiente reúne todas as derivadas parciais e aponta a direção de maior crescimento da perda.",
         "∇f = (∂f/∂x1,...,∂f/∂xn). Regra da cadeia: ∂L/∂x = Σ_j (∂L/∂y_j)(∂y_j/∂x). Redes profundas são composições, então o gradiente é um produto de Jacobianos.",
-        "Por que o gradiente negativo é usado para descer, e não para subir?",
+        "Por que o gradiente negativo é usado para descer, e não para subirá",
         [["Gradiente", "Vetor de derivadas parciais de uma função escalar."], ["Derivada parcial", "Derivada em relação a uma variável, mantendo as demais fixas."], ["Regra da cadeia", "Regra para derivar composições de funções."], ["Jacobiano", "Matriz de todas as derivadas parciais de uma função vetorial."], ["Direção de descida", "Direção oposta ao gradiente, onde a função diminui localmente."]],
         { tags: ["matemática", "cálculo"] }
       ],
@@ -117,7 +117,7 @@ CURRICULUM.ai = {
       ],
       [
         "Taxa de Aprendizado e Schedules",
-        "Por que um passo grande demais impede o treinamento de convergir?",
+        "Por que um passo grande demais impede o treinamento de convergirá",
         "O gradiente é uma aproximação local; passos enormes saltam por cima do mínimo.",
         "Agendar a taxa permite começar rápido e refinar com passos menores perto do ótimo.",
         "Estratégias: step decay, cosine annealing, warmup + decay. η_t controla o tamanho da atualização; muito baixo estagna, muito alto diverge.",

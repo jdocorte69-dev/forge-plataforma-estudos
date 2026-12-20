@@ -1264,7 +1264,7 @@ CURRICULUM.c.modules.push({
           ["Permissão privada", "Para um arquivo de credenciais de laboratório, crie com modo 0600 e mantenha-o fora de diretórios publicamente graváveis."]
         ],
         recallQuestions: [
-          "Qual a diferença entre stat e lstat? Resposta: lstat não segue o link simbólico final.",
+          "Qual a diferença entre stat e lstaté Resposta: lstat não segue o link simbólico final.",
           "O que S_ISREG verifica? Resposta: se o arquivo é regular.",
           "Qual princípio usar ao definir permissões? Resposta: conceder o mínimo necessário."
         ],

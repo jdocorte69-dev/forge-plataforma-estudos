@@ -441,7 +441,7 @@ html.high-contrast .f14-counts li {
 }
 
 
-/* Fase 2: resumo + fila de revis�o acion�vel */
+/* Fase 2: resumo + fila de revisão acionável */
 .f14-queue { border-color: color-mix(in srgb, var(--f14-success) 28%, var(--f14-border)); }
 .f14-queue-summary { display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 4px; padding:0; list-style:none; }
 .f14-queue-summary li { display:flex; align-items:baseline; gap:6px; min-width:0; padding:8px 12px; border:1px solid var(--f14-border); border-radius:10px; background:var(--f14-surface-2); color:var(--f14-muted); font-size:.88rem; }
