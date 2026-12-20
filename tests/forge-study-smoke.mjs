@@ -653,7 +653,7 @@ await checkAsync("importação válida v2 continua migrando para v10 com backup"
 
 /* ---------- FORGE 3.0 ---------- */
 
-check("FORGE 3.0: 12 trilhas, 92 módulos, 515 aulas e questões suficientes", () => {
+check("FORGE 3.0: 13 trilhas, 100 módulos, 563 aulas e questões suficientes", () => {
   const isolated = buildContext();
   const refs = scriptRefs();
   const files = [...refs.matchAll(/(js\/data[^"'\s]*\.js)/g)].map(m => m[1]);
@@ -665,7 +665,7 @@ check("FORGE 3.0: 12 trilhas, 92 módulos, 515 aulas e questões suficientes", (
     { filename: "data-bundle.js" }
   );
   const cur = isolated.window.__cur;
-  assert.equal(Object.keys(cur).length, 12);
+  assert.equal(Object.keys(cur).length, 13);
   let modules = 0, lessons = 0, questions = 0;
   for (const track of Object.values(cur)) {
     modules += track.modules.length;
@@ -674,9 +674,9 @@ check("FORGE 3.0: 12 trilhas, 92 módulos, 515 aulas e questões suficientes", (
       for (const lesson of mod.lessons) questions += lesson.exercises.length;
     }
   }
-  assert.equal(modules, 92);
-  assert.equal(lessons, 515);
-  assert.ok(questions >= 4500, `questões insuficientes: ${questions}`);
+  assert.equal(modules, 100);
+  assert.equal(lessons, 563);
+  assert.ok(questions >= 5630, `questões insuficientes: ${questions}`);
   const legacy = ["linux", "c", "math", "mathfund", "software", "systems", "networks", "databases", "security"];
   assert.equal(legacy.reduce((sum, key) => sum + cur[key].modules.length, 0), 71, "módulos legados perdidos");
   for (const key of ["arch", "assembly", "ai"]) {
