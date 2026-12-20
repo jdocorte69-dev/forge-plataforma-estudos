@@ -52,13 +52,17 @@ function getForgeCounts() {
     if (Array.isArray(idx.books)) return idx.books.reduce((a,b)=>a + (Array.isArray(b.summaries)?b.summaries.length:0), 0);
     return 0;
   })();
-  const pdfs = books; // PDFs do catálogo = livros/fontes com PDF
-  const FALLBACK = { tracks: 13, lessons: 563, exercises: 5630 };
+  const pdfs = booksLoaded ? books : null; // PDFs do catálogo = livros/fontes com PDF
+  const FALLBACK = { tracks: 13, lessons: 563, exercises: 5630, summaries: 233, books: 24 };
+  const summariesCount = (summaries == null) ? FALLBACK.summaries : summaries;
+  const booksCount = (books == null) ? FALLBACK.books : books;
   return {
     tracks: deferredReady ? tracks : Math.max(tracks, FALLBACK.tracks),
     lessons: deferredReady ? lessonCount : Math.max(lessonCount, FALLBACK.lessons),
     exercises: deferredReady ? exerciseCount : Math.max(exerciseCount, FALLBACK.exercises),
-    books, summaries, pdfs,
+    books: booksCount,
+    summaries: summariesCount,
+    pdfs: (pdfs == null ? FALLBACK.books : pdfs),
     booksLoaded: !!booksLoaded, summariesLoaded: !!window.FORGE_SUMMARIES_INDEX,
     deferredReady
   };
@@ -522,13 +526,17 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
   <div class="grid" style="margin-top:12px">
     <div class="card"><div class="muted small">Aulas</div><div class="stat" id="forgeCountLessons">${getForgeCounts().lessons}</div></div>
     <div class="card"><div class="muted small">Exercícios</div><div class="stat" id="forgeCountExercises">${getForgeCounts().exercises}</div></div>
-    <div class="card"><div class="muted small">Resumos</div><div class="stat" id="forgeCountSummaries">${getForgeCounts().summaries == null ? '?' : getForgeCounts().summaries}</div></div>
-    <div class="card"><div class="muted small">Livros / PDFs</div><div class="stat" id="forgeCountBooks">${getForgeCounts().books == null ? '?' : getForgeCounts().books}</div></div>
+    <div class="card"><div class="muted small">Resumos</div><div class="stat" id="forgeCountSummaries">${getForgeCounts().summaries}</div></div>
+    <div class="card"><div class="muted small">Livros / PDFs</div><div class="stat" id="forgeCountBooks">${getForgeCounts().books}</div></div>
   </div>
 </div>
 
 <div class="section">
-  <h2>Progresso por matéria</h2>
+  <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <h2 style="margin:0">  <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <h2 style="margin:0">Progresso por matéria</h2>
+    <span class="pill">${Object.keys(CURRICULUM).length} matérias · ${lessons.filter(x=>s.done.includes(x.id)).length}/${lessons.length} aulas concluídas</span>
+  </div>
   <div class="grid">
     ${Object.entries(CURRICULUM).map(([k, t]) => `
       <div class="card" data-track="${k}">
