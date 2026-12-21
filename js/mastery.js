@@ -685,7 +685,7 @@ ${reviewCalendarHTML(s)}`;
       : '<span class="pill warn">Sem selo</span>';
     const disabledAttrs = check.ok ? "" :
       ` aria-disabled="true" title="${esc(check.reasons.join(" · "))}"`;
-    return `<section class="card section" aria-labelledby="mastery-block-${esc(id)}">
+    return `<section class="card section" data-forge-render="mastery-v129" aria-labelledby="mastery-block-${esc(id)}">
   <div class="row"><h2 id="mastery-block-${esc(id)}">Domínio: ${esc(lesson.title || id)}</h2>${state}</div>
   <p class="muted small">Selo 8/10 por evidência. Esta ação não concede XP.</p>
   <table>
