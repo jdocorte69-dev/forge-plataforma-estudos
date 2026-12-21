@@ -928,18 +928,23 @@ ${l.genesis ? `
     <p class="small muted">${escHtml(l.reference)}</p>
   </section>
   ${(l.derivation || (l.workedExamples&&l.workedExamples.length) || (l.recallQuestions&&l.recallQuestions.length) || (l.masteryCriteria&&l.masteryCriteria.length) || (l.mustKnowCommands&&l.mustKnowCommands.length) || (l.pitfalls&&l.pitfalls.length) || (l.tdahTips&&l.tdahTips.length)) ? `
-  <section class="genesis-step" id="lesson-step-deep" data-step="7">
-    <p class="lesson-step-kicker">Aprofundamento</p>
-    <h2>7. Aprofundamento (derivação, prática e domínio)</h2>
-    ${l.derivation ? `<h3>Derivação / por que funciona</h3><p>${escHtml(l.derivation)}</p>` : ''}
-    ${(l.workedExamples && l.workedExamples.length) ? `<h3>Exemplos resolvidos</h3>${l.workedExamples.map((e,i)=>`<div class="callout"><b>Exemplo resolvido ${i+1}</b><p>${escHtml(String(e)).replace(/\n/g,'<br>')}</p></div>`).join('')}` : ''}
+  <details class="genesis-step" id="lesson-step-deep" data-step="7">
+    <summary style="cursor:pointer;list-style:none">
+      <p class="lesson-step-kicker">Aprofundamento (opcional)</p>
+      <h2 style="margin:0">7. Aprofundamento</h2>
+      <p class="small muted" style="margin-top:6px">Abra só se quiser ir além do caminho principal.</p>
+    </summary>
+    <div style="margin-top:12px">
+    ${l.derivation ? `<h3>Por que funciona</h3><p>${escHtml(l.derivation)}</p>` : ''}
+    ${(l.workedExamples && l.workedExamples.length) ? `<h3>Exemplos resolvidos</h3>${l.workedExamples.map((e,i)=>`<div class="callout"><b>Exemplo ${i+1}</b><p>${escHtml(String(e)).replace(/\n/g,'<br>')}</p></div>`).join('')}` : ''}
     ${(l.recallQuestions && l.recallQuestions.length) ? `<h3>Perguntas de recall</h3><ul>${l.recallQuestions.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.masteryCriteria && l.masteryCriteria.length) ? `<h3>Critério de domínio</h3><ul>${l.masteryCriteria.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.mustKnowCommands && l.mustKnowCommands.length) ? `<h3>Comandos de cabeça</h3><p>${l.mustKnowCommands.map(c=>`<code>${escHtml(String(c))}</code>`).join(' &nbsp; ')}</p>` : ''}
     ${(l.pitfalls && l.pitfalls.length) ? `<h3>Armadilhas comuns</h3><ul>${l.pitfalls.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.tdahTips && l.tdahTips.length) ? `<h3>Dica TDAH (foco e execução)</h3><ul>${l.tdahTips.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.tags && l.tags.length) ? `<p class="small muted">Tags: ${l.tags.map(t=>escHtml(String(t))).join(', ')}${l.estimatedEffort ? ` · esforço estimado: ${l.estimatedEffort} min` : ''}</p>` : (l.estimatedEffort ? `<p class="small muted">Esforço estimado: ${l.estimatedEffort} min</p>` : '')}
-  </section>` : ''}
+    </div>
+  </details>` : ''}
 </div>` : `
 <div class="section card prose">
   <section class="genesis-step" id="lesson-step-1" data-step="1"><p class="lesson-step-kicker">Passo 1 de ${lessonTotalSteps}</p><h2>1. Intuição</h2><p>${l.intuition}</p></section>
@@ -952,18 +957,23 @@ ${l.genesis ? `
   <section class="genesis-step" id="lesson-step-6" data-step="6"><p class="lesson-step-kicker">Passo 6 de ${lessonTotalSteps}</p><h2>6. Referência</h2><p>${l.reference}</p></section>
 
   ${(l.derivation || (l.workedExamples&&l.workedExamples.length) || (l.recallQuestions&&l.recallQuestions.length) || (l.masteryCriteria&&l.masteryCriteria.length) || (l.mustKnowCommands&&l.mustKnowCommands.length) || (l.pitfalls&&l.pitfalls.length) || (l.tdahTips&&l.tdahTips.length)) ? `
-  <section class="genesis-step" id="lesson-step-deep" data-step="7">
-    <p class="lesson-step-kicker">Aprofundamento</p>
-    <h2>7. Aprofundamento (derivação, prática e domínio)</h2>
-    ${l.derivation ? `<h3>Derivação / por que funciona</h3><p>${escHtml(l.derivation)}</p>` : ''}
-    ${(l.workedExamples && l.workedExamples.length) ? `<h3>Exemplos resolvidos</h3>${l.workedExamples.map((e,i)=>`<div class="callout"><b>Exemplo resolvido ${i+1}</b><p>${escHtml(String(e)).replace(/\n/g,'<br>')}</p></div>`).join('')}` : ''}
+  <details class="genesis-step" id="lesson-step-deep" data-step="7">
+    <summary style="cursor:pointer;list-style:none">
+      <p class="lesson-step-kicker">Aprofundamento (opcional)</p>
+      <h2 style="margin:0">7. Aprofundamento</h2>
+      <p class="small muted" style="margin-top:6px">Abra só se quiser ir além do caminho principal.</p>
+    </summary>
+    <div style="margin-top:12px">
+    ${l.derivation ? `<h3>Por que funciona</h3><p>${escHtml(l.derivation)}</p>` : ''}
+    ${(l.workedExamples && l.workedExamples.length) ? `<h3>Exemplos resolvidos</h3>${l.workedExamples.map((e,i)=>`<div class="callout"><b>Exemplo ${i+1}</b><p>${escHtml(String(e)).replace(/\n/g,'<br>')}</p></div>`).join('')}` : ''}
     ${(l.recallQuestions && l.recallQuestions.length) ? `<h3>Perguntas de recall</h3><ul>${l.recallQuestions.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.masteryCriteria && l.masteryCriteria.length) ? `<h3>Critério de domínio</h3><ul>${l.masteryCriteria.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.mustKnowCommands && l.mustKnowCommands.length) ? `<h3>Comandos de cabeça</h3><p>${l.mustKnowCommands.map(c=>`<code>${escHtml(String(c))}</code>`).join(' &nbsp; ')}</p>` : ''}
     ${(l.pitfalls && l.pitfalls.length) ? `<h3>Armadilhas comuns</h3><ul>${l.pitfalls.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.tdahTips && l.tdahTips.length) ? `<h3>Dica TDAH (foco e execução)</h3><ul>${l.tdahTips.map(q=>`<li>${escHtml(String(q))}</li>`).join('')}</ul>` : ''}
     ${(l.tags && l.tags.length) ? `<p class="small muted">Tags: ${l.tags.map(t=>escHtml(String(t))).join(', ')}${l.estimatedEffort ? ` · esforço estimado: ${l.estimatedEffort} min` : ''}</p>` : (l.estimatedEffort ? `<p class="small muted">Esforço estimado: ${l.estimatedEffort} min</p>` : '')}
-  </section>` : ''}</div>`}
+    </div>
+  </details>` : ''}</div>`}
 
 <div class="card section" id="lesson-step-exercises">
   <p class="lesson-step-kicker">Passo ${lessonSteps.length + 1} de ${lessonTotalSteps}</p>
@@ -1098,6 +1108,10 @@ function completeLesson(id) {
       return;
     }
     s.done.push(id);
+    // Missão noturna: onboarding some após primeira aula concluída.
+    if ((s.done || []).length >= 1 && s.isFirstVisit === true && window.Storage && typeof window.Storage.finishOnboarding === 'function') {
+      window.Storage.finishOnboarding();
+    }
     s.declared = s.declared.filter(x => x !== id);
     // Agenda revisão futura da aula concluída (aditivo, sem resetar revisão já agendada).
     try { if (typeof Storage.scheduleLessonReview === 'function') Storage.scheduleLessonReview(id, { days: 1, source: 'lesson-complete' }); } catch (e) { /* não bloqueia conclusão */ }
