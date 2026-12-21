@@ -241,6 +241,10 @@
     }
     session.remaining = session.pausedRemaining;
     loadProgress(id);
+    // Auditoria v124: aula nova abre na etapa 1; retoma etapa salva quando existir; estado inválido cai para etapa 1.
+    const rec = focusState().progress[id];
+    if (!rec || !Array.isArray(rec.done) && !Number.isInteger(rec.step)) session.step = 0;
+    if (!Number.isInteger(session.step) || session.step < 0 || session.step >= STEPS.length) session.step = 0;
     if (typeof page !== "undefined") { page = "focus"; render(); }
   }
 

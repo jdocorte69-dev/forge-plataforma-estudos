@@ -381,53 +381,74 @@ ${LibraryRich.filtersHTML()}
     ["glossario", "Glossário"]
   ];
 
+  function tokenizeQuery(q) {
+    return norm(q || "").split(/\s+/).filter(Boolean);
+  }
+  function matchesTokens(hay, tokens) {
+    if (!tokens.length) return false;
+    return tokens.every(tok => hay.includes(tok) || hay.split(/\s+/).some(w => w.startsWith(tok)));
+  }
+  function snippetFor(hayRaw, tokens) {
+    const raw = String(hayRaw || "");
+    const low = norm(raw);
+    let idx = -1;
+    for (const tok of tokens) { idx = low.indexOf(tok); if (idx >= 0) break; }
+    if (idx < 0) return raw.slice(0, 90);
+    const start = Math.max(0, idx - 28);
+    const end = Math.min(raw.length, idx + 72);
+    return (start > 0 ? "…" : "") + raw.slice(start, end).trim() + (end < raw.length ? "…" : "");
+  }
+
   GlobalSearch.search = function search(q) {
     const out = { aulas: [], modulos: [], laboratorios: [], projetos: [], biblioteca: [], glossario: [] };
-    const query = norm(q || "");
-    if (!query) return out;
+    const tokens = tokenizeQuery(q);
+    if (!tokens.length) return out;
     const push = (group, item) => { if (out[group].length < 8) out[group].push(item); };
 
     (typeof lessons !== "undefined" && Array.isArray(lessons) ? lessons : []).forEach(l => {
-      const hay = norm([l.title, l.objective, l.moduleName, l.track].join(" "));
-      if (hay.includes(query)) push("aulas", {
-        kind: "lesson", type: "Aula", title: l.title || l.id,
-        subtitle: l.moduleName || l.track || "", id: l.id
+      const title = l.title || l.id || "";
+      const hasDeep = !!(l.derivation || (l.workedExamples&&l.workedExamples.length) || (l.recallQuestions&&l.recallQuestions.length) || (l.masteryCriteria&&l.masteryCriteria.length));
+      const hay = norm([title, l.objective, l.moduleName, l.track, (l.tags||[]).join(" "), (l.commands||[]).join(" "), (l.commandsToMaster||[]).join(" "), hasDeep ? 'aprofundamento' : ''].join(" "));
+      if (matchesTokens(hay, tokens)) push("aulas", {
+        kind: "lesson", type: "Aula", title,
+        subtitle: (l.moduleName || l.track || ""), context: snippetFor([title, l.objective].filter(Boolean).join(" — "), tokens), id: l.id
       });
     });
 
     Object.entries(typeof CURRICULUM !== "undefined" ? CURRICULUM : {}).forEach(([id, t]) => {
-      const hay = norm([id, t && t.name].join(" "));
-      if (hay.includes(query)) push("modulos", {
-        kind: "track", type: "Módulo", title: (t && t.name) || id, subtitle: "Trilha", id
+      const title = (t && t.name) || id;
+      const hay = norm([id, title, "trilha", "matéria", "materia"].join(" "));
+      if (matchesTokens(hay, tokens)) push("modulos", {
+        kind: "track", type: "Trilha", title, subtitle: "Trilha", context: "Abrir trilha " + title, id
       });
     });
 
     (Array.isArray(global.LAB_CATALOG) ? global.LAB_CATALOG : []).forEach(l => {
       const hay = norm([l.title, l.area, l.objective, (l.prerequisites || []).join(" ")].join(" "));
-      if (hay.includes(query)) push("laboratorios", {
+      if (matchesTokens(hay, tokens)) push("laboratorios", {
         kind: "lab", type: "Lab", title: l.title || l.id || "Laboratório",
-        subtitle: l.area || l.level || "", id: l.id || ""
+        subtitle: l.area || l.level || "", context: snippetFor(l.objective || "", tokens), id: l.id || ""
       });
     });
 
     (typeof PROJECTS !== "undefined" && Array.isArray(PROJECTS) ? PROJECTS : []).forEach((p, id) => {
       const hay = norm([p[0], p[1], p[3]].join(" "));
-      if (hay.includes(query)) push("projetos", {
-        kind: "project", type: "Projeto", title: p[0], subtitle: p[3] || "Projeto", id
+      if (matchesTokens(hay, tokens)) push("projetos", {
+        kind: "project", type: "Projeto", title: p[0], subtitle: p[3] || "Projeto", context: snippetFor(p[1] || "", tokens), id
       });
     });
 
     LibraryRich.resources().forEach(r => {
       const hay = norm([r.title, r.author, r.area, r.note, r.type].join(" "));
-      if (hay.includes(query)) push("biblioteca", {
-        kind: "resource", type: "Recurso", title: r.title, subtitle: r.area, id: keyFor(r.title)
+      if (matchesTokens(hay, tokens)) push("biblioteca", {
+        kind: "resource", type: "Recurso", title: r.title, subtitle: r.area, context: snippetFor(r.note || r.title, tokens), id: keyFor(r.title)
       });
     });
 
     Glossary.terms().forEach(t => {
       const hay = norm([t.term, t.definition, t.area].join(" "));
-      if (hay.includes(query)) push("glossario", {
-        kind: "term", type: "Glossário", title: t.term, subtitle: t.area, id: t.term
+      if (matchesTokens(hay, tokens)) push("glossario", {
+        kind: "term", type: "Glossário", title: t.term, subtitle: t.area, context: snippetFor(t.definition || "", tokens), id: t.term
       });
     });
 
@@ -510,16 +531,28 @@ ${LibraryRich.filtersHTML()}
         total += items.length;
         if (!items.length) return "";
         return `<div class="gs-group section">
-          <div class="row"><span class="pill">${esc(label)}</span><span class="small">${items.length}</span></div>
+          <div class="row"><span class="pill">${esc(label)}</span><span class="small muted">${items.length}</span></div>
           ${items.map((item, i) => `
-            <button type="button" class="gs-result" data-gs-index="${id}:${i}" style="display:block;width:100%;text-align:left;margin-top:6px" aria-selected="false">
-              <span class="pill info">${esc(item.type)}</span>
-              <strong>${esc(item.title)}</strong>
-              ${item.subtitle ? `<span class="small"> · ${esc(item.subtitle)}</span>` : ""}
+            <button type="button" class="gs-result" data-gs-index="${id}:${i}" aria-selected="false" style="display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.08));background:transparent;color:inherit">
+              <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
+                <span class="pill" style="font-size:11px">${esc(item.type)}</span>
+                <strong>${esc(item.title)}</strong>
+                ${item.subtitle ? `<span class="small muted"> · ${esc(item.subtitle)}</span>` : ""}
+              </div>
+              ${item.context ? `<div class="small muted" style="margin-top:4px">${esc(item.context)}</div>` : ""}
             </button>`).join("")}
         </div>`;
       }).join("");
-      results.innerHTML = total ? html : `<p class="muted">${input.value.trim() ? "Nenhum resultado para este termo." : "Digite para buscar em toda a plataforma."}</p>`;
+      if (total) {
+        results.innerHTML = html;
+      } else if (input.value.trim()) {
+        const q = esc(input.value.trim());
+        const suggestions = ["terminal", "python", "variáveis", "redes", "C", "git"].map(s => `<button type="button" class="secondary" data-gs-suggest="${esc(s)}" style="margin:4px 6px 0 0">${esc(s)}</button>`).join("");
+        results.innerHTML = `<p class="muted">Nenhum resultado para <strong>${q}</strong>.</p><p class="small muted" style="margin-top:8px">Tente: ${suggestions}</p>`;
+        results.querySelectorAll('[data-gs-suggest]').forEach(btn => btn.addEventListener('click', () => { input.value = btn.dataset.gsSuggest || ''; paint(); input.focus(); }));
+      } else {
+        results.innerHTML = `<p class="muted">Digite para buscar em toda a plataforma.</p><p class="small muted">Exemplos: terminal, python, variáveis, redes.</p>`;
+      }
     }
 
     input.addEventListener("input", paint);
@@ -562,6 +595,13 @@ ${LibraryRich.filtersHTML()}
       event.preventDefault();
       GlobalSearch.open();
     });
+    // Botão da topbar (existe no HTML) também abre a busca global.
+    const bindBtn = () => {
+      const btn = document.getElementById('searchBtn');
+      if (btn && !btn.__forgeSearchBound) { btn.__forgeSearchBound = true; btn.addEventListener('click', (e) => { e.preventDefault(); GlobalSearch.open(); }); }
+    };
+    bindBtn();
+    document.addEventListener('DOMContentLoaded', bindBtn);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindShortcut);
   else bindShortcut();

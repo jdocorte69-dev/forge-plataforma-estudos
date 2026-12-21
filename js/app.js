@@ -735,9 +735,10 @@ function tracksPage(v) {
                 <span class="pill lesson-status ${done ? "success" : (locked ? "" : "info")}">${status}</span>
               </div>
               <div class="lesson-actions">
-                <button ${locked ? "disabled" : ""} onclick="openLesson('${id}')">${done ? "Revisar" : "Estudar"}</button>
-                <button class="secondary" ${locked ? "disabled" : ""} onclick="Focus.open('${id}','tracks')">Foco</button>
-                ${locked ? `<button class="ghost" onclick="proofUnlock('${id}')">Pular com prova</button>` : ""}
+                ${locked
+                  ? `<span class="small muted">Conclua a aula anterior para liberar</span>`
+                  : `<button onclick="openLesson('${id}')">${done ? "Revisar aula" : "Abrir aula"}</button>
+                     <button class="ghost" onclick="Focus.open('${id}','tracks')" aria-label="Estudar no modo foco">Foco</button>`}
               </div>
             </article>`;
           }).join("")}
@@ -811,11 +812,22 @@ function openLesson(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function getLessonNav(id) {
+  const idx = lessons.findIndex(x => x.id === id);
+  if (idx < 0) return { prev: null, next: null, idx: -1, total: lessons.length };
+  const cur = lessons[idx];
+  const prev = idx > 0 ? lessons[idx - 1] : null;
+  const next = idx < lessons.length - 1 ? lessons[idx + 1] : null;
+  const sameTrackNext = next && next.track === cur.track ? next : null;
+  return { prev, next, idx, total: lessons.length, sameTrackNext };
+}
+
 function renderLesson() {
   const l = currentLesson;
   const s = Storage.get();
   const done = s.done.includes(l.id);
   const declared = Array.isArray(s.declared) && s.declared.includes(l.id);
+  const nav = getLessonNav(l.id);
   document.getElementById("pageTitle").textContent = "Aula";
   const v = document.getElementById("view");
   if (v) v.dataset.page = "lesson";
@@ -959,9 +971,16 @@ ${typeof Mastery !== "undefined" ? Mastery.lessonBlockHTML(l.id) : ""}
   <p class="muted">${done ? "Você já concluiu esta aula. Pode revisar quando quiser." : "Quando sentir que entendeu, marque como concluída. Isso registra seu progresso."}</p>
   <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "✓ Aula concluída. Bom trabalho." : ""}</div>
   <div class="actions">
-    <button id="btnCompleteLesson" onclick="completeLesson('${l.id}')">${done ? "Aula já concluída" : "Marcar aula como concluída"}</button>
-    <button class="secondary" onclick="addStudyCards('${l.track}')">Adicionar flashcards da matéria</button>
+    <button id="btnCompleteLesson" onclick="completeLesson('${l.id}')">${done ? "Aula já concluída ✓" : "Marcar aula como concluída"}</button>
+    <button class="ghost" onclick="addStudyCards('${l.track}')">Adicionar flashcards da matéria</button>
   </div>
+  <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "✓ Esta aula já está concluída. Você pode revisar quando quiser." : "Concluir exige evidência: nota ≥ 8/10 e explicação com pelo menos 30 caracteres."}</div>
+  <nav class="card section" aria-label="Navegação da aula" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
+      ${nav.prev ? `<button class="secondary" onclick="openLesson('${nav.prev.id}')">← Anterior: ${escHtml(nav.prev.title)}</button>` : `<span class="small muted">Início da trilha</span>`}
+      ${nav.next ? `<button class="secondary" onclick="openLesson('${nav.next.id}')">Próxima: ${escHtml(nav.next.title)} →</button>` : `<button class="secondary" onclick="page='tracks';render()">Voltar às trilhas</button>`}
+    </div>
+  </nav>
 </div>`;
   renderMath();
 }
