@@ -471,20 +471,24 @@ function dashboardPage(v) {
     Forge9UI.mountDashboard(v);
   }
   v.insertAdjacentHTML("beforeend", `
+<details class="section" id="homeGamification"><summary class="card" style="cursor:pointer;font-weight:700;list-style:none">Progresso, recompensas e domínio <span class="small muted">(opcional)</span></summary>
+<div style="margin-top:12px">
 ${typeof Gamification !== "undefined" ? Gamification.dashboardWidgets() : ""}
 
 ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
+</div></details>
 
-<div class="actions" style="margin-bottom:16px;flex-wrap:wrap">
+<details class="card section" id="homeTools"><summary style="cursor:pointer;font-weight:700">Ferramentas e testes <span class="small muted">(opcional)</span></summary>
+<div class="actions" style="margin-top:12px;flex-wrap:wrap">
   <button class="secondary" onclick="Features.openPlacementTest()">Teste de nivelamento</button>
   <button class="secondary" onclick="Features.openPeriodicExam()">Prova periódica</button>
   <button class="secondary" onclick="Features.openTrackExam()">Prova por disciplina</button>
   <button class="secondary" onclick="Features.openMixedTraining()">Treino intercalado</button>
-  ${s.placementDone ? `<span class="pill">Nivelamento concluído ? ${s.placementResult?.percentage ?? 0}%</span>` : ""}
+  ${s.placementDone ? `<span class="pill">Nivelamento concluído · ${s.placementResult?.percentage ?? 0}%</span>` : ""}
   ${(() => { try { const rq = (typeof Storage !== 'undefined' && Storage.getReviewQueue) ? Storage.getReviewQueue() : null; const n = rq ? (Number(rq.total)||0) : 0; const next = rq && rq.nextDue ? rq.nextDue : null; return n > 0
     ? `<button class="secondary" id="reviewQueueBtn" onclick="goToPage('review')">Revisar hoje: ${n}</button>`
-    : `<span class="pill" id="reviewQueuePill" title="${next ? `Próxima revisão: ${next}` : 'Sem revisões agendadas'}">Revisão em dia${next ? ` ? próxima: ${next}` : ''}</span>`; } catch(e){ return ''; } })()}
-</div>
+    : `<span class="pill" id="reviewQueuePill" title="${next ? `Próxima revisão: ${next}` : 'Sem revisões agendadas'}">Revisão em dia${next ? ` · próxima: ${next}` : ''}</span>`; } catch(e){ return ''; } })()}
+</div></details>
 
 <details class="card section" id="homeRhythm"><summary style="cursor:pointer;font-weight:700">Seu ritmo e foco (opcional)</summary>
 <div class="grid2" style="margin-top:12px">
@@ -551,19 +555,20 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
   </div>
 </div>
 
-<div class="grid2">
+<details class="card section" id="homePlanDetails"><summary style="cursor:pointer;font-weight:700">Plano e próxima aula <span class="small muted">(opcional)</span></summary>
+<div class="grid2" style="margin-top:12px">
   <div class="card">
-    <div class="row"><h2>Próxima aula</h2><span class="pill">Recomendado</span></div>
+    <div class="row"><h3 style="margin:0">Próxima aula</h3><span class="pill">Recomendado</span></div>
     ${nextLessonHTML()}
   </div>
   <div class="card">
-    <h2>Plano para hoje</h2>
+    <h3>Plano para hoje</h3>
     <p class="muted">Rotina sugerida: 10 min revisão, 25 min teoria, 20 min prática, 5 min registro.</p>
     <label class="small muted" for="hoursInput">Quanto tempo estudou hoje (horas)</label>
     <input class="field" id="hoursInput" type="number" min="0.1" max="12" step="0.1" value="1" aria-label="Horas estudadas hoje">
-    <button style="margin-top:9px" onclick="logHours()">Registrar sessão</button>
+    <button class="secondary" style="margin-top:9px" onclick="logHours()">Registrar sessão</button>
   </div>
-</div>
+</div></details>
 
 <div class="card section">
   <h2>Progresso por trilha</h2>
@@ -625,7 +630,7 @@ function nextLessonHTML() {
   if (l) {
     return `<p><strong>${CURRICULUM[l.track].name} · ${l.moduleName}</strong></p>
       <p>${l.title}</p>
-      <button onclick="openLesson('${l.id}')">Abrir aula</button>`;
+      <button class="secondary" onclick="openLesson('${l.id}')">Abrir aula</button>`;
   }
   return "<p>Trilhas concluídas! Continue com os projetos integradores.</p>";
 }
