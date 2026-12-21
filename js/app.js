@@ -518,18 +518,17 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
   </div>
 </div>
 
-<div class="card section" id="forgeCountsCard">
-  <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
-    <h2 style="margin:0">Números do conteúdo (fonte única)</h2>
+<details class="card section" id="forgeCountsCard"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+    <h2 style="margin:0">Números do conteúdo</h2>
     <span class="pill" id="forgeCountsTracks">${getForgeCounts().tracks} matérias</span>
-  </div>
+  </summary>
   <div class="grid" style="margin-top:12px">
     <div class="card"><div class="muted small">Aulas</div><div class="stat" id="forgeCountLessons">${getForgeCounts().lessons}</div></div>
     <div class="card"><div class="muted small">Exercícios</div><div class="stat" id="forgeCountExercises">${getForgeCounts().exercises}</div></div>
     <div class="card"><div class="muted small">Resumos</div><div class="stat" id="forgeCountSummaries">${getForgeCounts().summaries}</div></div>
     <div class="card"><div class="muted small">Livros / PDFs</div><div class="stat" id="forgeCountBooks">${getForgeCounts().books}</div></div>
   </div>
-</div>
+</details>
 
 <div class="section">
   <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">

@@ -607,6 +607,8 @@
   function renderPage(v) {
     if (!v) return;
     const l = lesson();
+    // Segurança: se não há progresso real, nunca renderiza etapa arbitrária.
+    if (l) { session.lessonId = l.id; normalizeStep(); }
     if (!l) {
       const opts = lessons.map(x => `<option value="${x.id}">${esc(CURRICULUM[x.track].name)} · ${esc(x.moduleName)} · ${esc(x.title)}</option>`).join("");
       v.innerHTML = `<div class="eyebrow">Estudo sem distrações</div>
