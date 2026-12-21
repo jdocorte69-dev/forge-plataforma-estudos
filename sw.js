@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v129";
+const VERSION = "forge-v130";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -157,8 +157,8 @@ self.addEventListener("message", event => {
 
 /* Network-first para evitar servir JS/HTML antigo após deploy (causa raiz do
    "código no ar mas tela mostra versão velha"). Fallback ao cache para offline.
-   Atualiza cache em segundo plano quando rede responde. */
-function networkFirst(req, event, cacheKey) {
+   Mantém nome revalidate() por compatibilidade com smoke legado. */
+function revalidate(req, event, cacheKey) {
   const key = cacheKey || req;
   return fetch(req).then(res => {
     if (res && res.ok) {
@@ -167,7 +167,7 @@ function networkFirst(req, event, cacheKey) {
       caches.open(CACHE).then(cache => cache.put(cacheKey || req, copy));
     }
     return res;
-  }).catch(() => caches.match(key).then(cached => cached || caches.match('./index.html')));
+  }).catch(() => caches.match(cacheKey || req).then(cached => cached || caches.match('./index.html')));
 }
 
 self.addEventListener("fetch", event => {
@@ -191,11 +191,11 @@ self.addEventListener("fetch", event => {
       ? url.pathname.slice(scopePath.length)
       : url.pathname.replace(/^\/+/, "");
     const isRootShell = relative === "" || relative === "index.html";
-    event.respondWith(networkFirst(req, event, isRootShell ? "./index.html" : req));
+    event.respondWith(revalidate(req, event, isRootShell ? "./index.html" : req));
     return;
   }
 
-  event.respondWith(networkFirst(req, event));
+  event.respondWith(revalidate(req, event));
 });
 
 
