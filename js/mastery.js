@@ -294,9 +294,8 @@
     const explainPoints = chars >= MIN_FEYNMAN ? 2 : 0;
     const applicationPoints = application ? 2 : 0;
     const labPoints = lab ? 2 : 0;
-    const errorPoints = review.ok &&
-      ( Array.isArray(s.mistakes) && s.mistakes.some(m => isObj(m) && m.lesson === id && m.corrected === true)
-        ? 1 : 0 );
+    const hasCorrectedError = Array.isArray(s.mistakes) && s.mistakes.some(m => isObj(m) && m.lesson === id && m.corrected === true);
+    const errorPoints = (review.ok && hasCorrectedError) ? 1 : 0;
 
     const breakdown = {
       exercicios: {
@@ -318,7 +317,7 @@
       },
       erros: {
         label: "Erros", points: errorPoints, max: 1, ok: errorPoints === 1,
-        detail: errorPoints ? "Erro corrigido em revisão." : "Nenhum erro desta aula foi corrigido."
+        detail: hasCorrectedError ? "Erro corrigido em revisão." : (Array.isArray(s.mistakes) && s.mistakes.some(m => isObj(m) && m.lesson === id) ? "Há erro registrado, mas ainda não corrigido." : "Nenhum erro registrado para esta aula.")
       }
     };
 
@@ -659,13 +658,12 @@ ${reviewCalendarHTML(s)}`;
       return `<li><span class="pill ${c.ok ? "success" : "warn"}">${tag}</span>
         <b>${esc(c.label)}</b> <span class="small muted">${esc(c.detail)}</span></li>`;
     }).join("");
-    const reasons = check.ok
-      ? '<li class="small muted">Todos os critérios atendidos. Nenhuma falha crítica.</li>'
-      : check.reasons.map(r => `<li class="small">${esc(r)}</li>`).join("");
+    const summary = check.ok
+      ? '<p class="small muted" style="margin-top:8px">Todos os critérios atendidos. Pronto para registrar.</p>'
+      : `<p class="small muted" style="margin-top:8px"><b>Pendências:</b> ${check.reasons.map(r => esc(r)).join(" · ")}</p>`;
     return `<p><b>Critérios de domínio</b> <span class="pill ${check.ok ? "success" : "warn"}">${check.ok ? "elegível" : "bloqueado"}</span></p>
     <ul id="${esc(listId)}">${items}</ul>
-    <p><b>${check.ok ? "Pronto para registrar" : "Pendências (falhas críticas e nota)"}</b></p>
-    <ul>${reasons}</ul>`;
+    ${summary}`;
   }
 
   function lessonBlockHTML(lessonId) {

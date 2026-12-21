@@ -75,12 +75,22 @@
     Storage.save();
   }
 
+  function hasRealProgress() {
+    return Object.keys(session.done).length > 0;
+  }
+  function normalizeStep() {
+    // Raiz: sem progresso real (nenhuma etapa concluída) => sempre etapa 1 (index 0).
+    if (!hasRealProgress()) session.step = 0;
+    if (!Number.isInteger(session.step) || session.step < 0 || session.step >= STEPS.length) session.step = 0;
+  }
   function loadProgress(id) {
     const rec = focusState().progress[id];
     session.done = {};
     session.micro = {};
     if (rec && Array.isArray(rec.done)) rec.done.forEach(k => { session.done[k] = true; });
-    session.step = rec && Number.isInteger(rec.step) ? Math.max(0, Math.min(STEPS.length - 1, rec.step)) : 0;
+    const savedStep = rec && Number.isInteger(rec.step) ? Math.max(0, Math.min(STEPS.length - 1, rec.step)) : 0;
+    session.step = savedStep;
+    normalizeStep();
   }
 
   /* ---------------------- Timer de bloco ---------------------- */
@@ -240,13 +250,7 @@
       session.pausedRemaining = session.blockMinutes * 60;
     }
     session.remaining = session.pausedRemaining;
-    loadProgress(id);
-    // Auditoria v124: abre na etapa 1 por padrão. Só retoma etapa salva quando há progresso real (etapas concluídas ou step>0 explicitamente salvo).
-    const rec = focusState().progress[id];
-    const hasRealProgress = !!(rec && ((Array.isArray(rec.done) && rec.done.length > 0) || (Number.isInteger(rec.step) && rec.step > 0 && Array.isArray(rec.done))));
-    if (!hasRealProgress) session.step = 0;
-    if (!Number.isInteger(session.step) || session.step < 0 || session.step >= STEPS.length) session.step = 0;
-    if (typeof page !== "undefined") { page = "focus"; render(); }
+    loadProgress(id);if (typeof page !== "undefined") { page = "focus"; render(); }
   }
 
   function openPicker() {
@@ -267,7 +271,7 @@
     session.blockMinutes = 25;
     session.pausedRemaining = 25 * 60;
     session.remaining = 25 * 60;
-    loadProgress(id);
+    loadProgress(id); // loadProgress normaliza step (etapa 1 sem progresso real)
     renderPage(document.getElementById("view"));
   }
 
