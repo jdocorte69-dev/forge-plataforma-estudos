@@ -625,7 +625,7 @@
     const due = reviewCount();
     const opts = lessons.map(x => `<option value="${x.id}" ${x.id === l.id ? "selected" : ""}>${esc(CURRICULUM[x.track].name)} · ${esc(x.moduleName)} · ${esc(x.title)}</option>`).join("");
 
-    v.innerHTML = `<div class="focus-shell" data-forge-render="focus-v130" data-lesson="${esc(l.id)}">
+    v.innerHTML = `<div class="focus-shell" data-forge-render="focus-v131" data-lesson="${esc(l.id)}">
       <div class="focus-head">
         <button class="ghost" onclick="Focus.exit()">← Sair do modo foco</button>
         <label class="grow"><span class="sr-only">Escolher aula</span><select class="field" id="focusLessonSelect" onchange="Focus.selectLesson(this.value)">${opts}</select></label>

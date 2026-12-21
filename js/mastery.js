@@ -658,12 +658,13 @@ ${reviewCalendarHTML(s)}`;
       return `<li><span class="pill ${c.ok ? "success" : "warn"}">${tag}</span>
         <b>${esc(c.label)}</b> <span class="small muted">${esc(c.detail)}</span></li>`;
     }).join("");
-    const summary = check.ok
+    const pending = check.criteria.filter(c => !c.ok).length;
+    const note = check.ok
       ? '<p class="small muted" style="margin-top:8px">Todos os critérios atendidos. Pronto para registrar.</p>'
-      : `<p class="small muted" style="margin-top:8px"><b>Pendências:</b> ${check.reasons.map(r => esc(r)).join(" · ")}</p>`;
+      : `<p class="small muted" style="margin-top:8px">${pending} pendência(s) — veja os itens marcados como pendente acima.</p>`;
     return `<p><b>Critérios de domínio</b> <span class="pill ${check.ok ? "success" : "warn"}">${check.ok ? "elegível" : "bloqueado"}</span></p>
     <ul id="${esc(listId)}">${items}</ul>
-    ${summary}`;
+    ${note}`;
   }
 
   function lessonBlockHTML(lessonId) {
@@ -685,7 +686,7 @@ ${reviewCalendarHTML(s)}`;
       : '<span class="pill warn">Sem selo</span>';
     const disabledAttrs = check.ok ? "" :
       ` aria-disabled="true" title="${esc(check.reasons.join(" · "))}"`;
-    return `<section class="card section" data-forge-render="mastery-v129" aria-labelledby="mastery-block-${esc(id)}">
+    return `<section class="card section" data-forge-render="mastery-v131" aria-labelledby="mastery-block-${esc(id)}">
   <div class="row"><h2 id="mastery-block-${esc(id)}">Domínio: ${esc(lesson.title || id)}</h2>${state}</div>
   <p class="muted small">Selo 8/10 por evidência. Esta ação não concede XP.</p>
   <table>
