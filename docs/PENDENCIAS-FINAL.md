@@ -98,3 +98,18 @@ SW local: `forge-v133` | SW ao vivo (cache-busted, verificado): `forge-v132` (Gi
 - Contadores canônicos 13/563/5630/233/24 e smokes que os validam.
 - Lógica de revisão SM-2/storage migration além do já validado.
 - Worktree sujo pré-existente (não commitado): FORGE_LAB_INVENTORY_*, PLANOS/RELATORIOS/*.md, `docs/FORGE-TUDO-EM-UM-UNICO.md`, `lab/`, `tests/forge13_*`, `tests/forge14_*`, `tests/forge16_*`.
+
+
+## 5) RODADA ATUAL - contadores canônicos home (anti-regressão)
+- **Causa raiz:** home renderizava contadores após carregamento adiado das trilhas/aulas (`__forgeReady`/scripts defer), expondo números parciais (ex.: 8 matérias/244 aulas) nos cards e em "Progresso por matéria".
+- **Correção (aplicada, código):**
+  - `js/app.js`: fallback canônico `13 matérias / 563 aulas / 5630 exercícios / 233 resumos / 24 livros` em todos os cards de contadores enquanto `__forgeReady` não é true (nenhum parcial).
+  - `js/app.js`: "Progresso por matéria" renderiza as 13 matérias canônicas somando 563 antes do ready (lista explícita por matéria) e troca para grade real calculada do currículo somente após `__forgeReady` + `refreshDashboardCounts()`.
+  - `js/app.js`: `refreshDashboardCounts()` e etapa final do carregamento defer respeitam a mesma regra anti-regressão; `__forgeReady` marcado só no final do carregamento defer e seguido de refresh.
+  - `sw.js`: bump `forge-v134`.
+- **Prova (local):**
+  - `node --check js/app.js` OK.
+  - `node tests/forge-study-smoke.mjs` => 50/50.
+  - `node tests/forge-audit-v124-smoke.mjs` => 15/15 (anti-regressão nos 3 lugares: home contadores, progresso por matéria, números do conteúdo).
+- **Pendente visual (bloqueado):** sem browser/emulação real nesta rodada para confirmar visualmente 375px/desktop que não há piscada/flash; validar após deploy.
+- **Estado do worktree:** alterações intencionais desta rodada = `js/app.js`, `sw.js`, `tests/forge-audit-v124-smoke.mjs`, `docs/PENDENCIAS-FINAL.md`. Demais arquivos sujos são pré-existentes e permanecem fora dos commits.

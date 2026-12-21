@@ -81,5 +81,47 @@ test('nav aula: última não tem próxima', () => {
   assert.equal(r.next, null);
 });
 
+const app = fs.readFileSync('js/app.js', 'utf8');
+test('home: usa canônico 13/563 antes do currículo completo (sem parcial)', () => {
+  assert.match(app, /FORGE_CANONICAL_TOTAL_LESSONS\s*=\s*563/);
+  assert.match(app, /const deferredReady\s*=\s*!!window\.__forgeReady/);
+  assert.match(app, /const totalLessons\s*=\s*deferredReady\s*\?\s*lessons\.length\s*:\s*FORGE_CANONICAL_TOTAL_LESSONS/);
+  assert.match(app, /const showTracks\s*=\s*deferredReady\s*\?\s*counts\.tracks\s*:\s*13/);
+});
+test('home: progresso por matéria mostra 13/563 em fallback e nunca parcial', () => {
+  assert.match(app, /id="dashTrackProgress"/);
+  assert.match(app, /data-dash="track-summary"/);
+  assert.match(app, /13 matérias · \$\{doneLessons\}\/\$\{FORGE_CANONICAL_TOTAL_LESSONS\} aulas concluídas/);
+  assert.match(app, /canonicalTrackCardsHTML\(\)/);
+  assert.match(app, /FORGE_CANONICAL_TRACKS/);
+});
+test('home: refreshDashboardCounts aplica anti-regressão de contadores', () => {
+  assert.match(app, /function refreshDashboardCounts\(\) \{[\s\S]*?const ready = !!window\.__forgeReady;[\s\S]*?const total = ready \? lessons\.length : FORGE_CANONICAL_TOTAL_LESSONS;[\s\S]*?setCount\('forgeCountLessons', showLessons\);[\s\S]*?13 matérias · \$\{done\}\/\$\{FORGE_CANONICAL_TOTAL_LESSONS\} aulas concluídas/);
+});
+test('deferred load: marca __forgeReady só no final e atualiza contadores', () => {
+  assert.match(app, /refreshDashboardCounts\(\);[\s\S]*?window\.__forgeReady = true;[\s\S]*?refreshDashboardCounts\(\);[\s\S]*?resolveForgeReady\(\);/);
+});
+test('home contadores: Números do conteúdo usa canônico antes de ready', () => {
+  assert.match(app, /id="forgeCountsTracks">\$\{showTracks\} matérias/);
+  assert.match(app, /id="forgeCountLessons">\$\{totalLessons\}/);
+  assert.match(app, /id="forgeCountExercises">\$\{showExercises\}/);
+  assert.match(app, /id="forgeCountSummaries">\$\{showSummaries\}/);
+  assert.match(app, /id="forgeCountBooks">\$\{showBooks\}/);
+});
+test('progresso por matéria: lista 13 matérias canônicas somando 563 quando não pronto', () => {
+  const m = app.match(/FORGE_CANONICAL_TRACKS\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(m, 'FORGE_CANONICAL_TRACKS não encontrado');
+  const block = m[1];
+  const rows = [...block.matchAll(/\{k:'([^']+)'[^}]*?lessons:(\d+)\}/g)].map(x=>({k:x[1],n:+x[2]}));
+  assert.equal(rows.length, 13, 'deve ter 13 matérias');
+  const sum = rows.reduce((a,b)=>a+b.n,0);
+  assert.equal(sum, 563, 'soma canônica deve ser 563');
+  assert.deepEqual(rows.map(r=>r.k), ['linux','c','math','software','arch','assembly','ai','cs','mathfund','systems','networks','databases','security']);
+});
+test('home: card Aulas concluídas mostra /563 antes de ready', () => {
+  assert.match(app, /Aulas concluídas<\/div>[\s\S]*?data-dash="total">\$\{totalLessons\}/);
+  assert.match(app, /const total = ready \? lessons\.length : FORGE_CANONICAL_TOTAL_LESSONS;/);
+});
+
 console.log(`\n${pass}/${pass+fail} testes passaram.`);
 process.exit(fail?1:0);

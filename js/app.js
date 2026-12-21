@@ -30,6 +30,23 @@ function trackProgress(k) {
   return _safePct(done, ids.length);
 }
 
+const FORGE_CANONICAL_TRACKS = [
+  {k:'linux',name:'Linux',icon:'🐧',lessons:34},
+  {k:'c',name:'C',icon:'Ｃ',lessons:74},
+  {k:'math',name:'Matemática',icon:'∑',lessons:83},
+  {k:'software',name:'Engenharia de Software',icon:'⚙',lessons:29},
+  {k:'arch',name:'Arquitetura de Computadores',icon:'🏗️',lessons:50},
+  {k:'assembly',name:'Assembly e Engenharia Reversa',icon:'⚙️',lessons:35},
+  {k:'ai',name:'Inteligência Artificial e LLMs',icon:'🧠',lessons:45},
+  {k:'cs',name:'Cybersecurity (CS.N1–CS.N8)',icon:'🛡',lessons:48},
+  {k:'mathfund',name:'Matemática — Fundamentos',icon:'🧮',lessons:25},
+  {k:'systems',name:'Sistemas e Arquitetura',icon:'🖥️',lessons:31},
+  {k:'networks',name:'Redes de Computadores',icon:'🌐',lessons:64},
+  {k:'databases',name:'Banco de Dados',icon:'🗄️',lessons:18},
+  {k:'security',name:'Segurança, Criptografia e Confiabilidade',icon:'🔒',lessons:27}
+];
+const FORGE_CANONICAL_TOTAL_LESSONS = 563;
+
 function getForgeCounts() {
   // Fonte única: dados servidos/carregados no runtime.
   // Antes do carregamento diferido (scripts data-* ainda não prontos),
@@ -430,9 +447,30 @@ function dashboardPage(v) {
   const wk = Number.isFinite(Number(wkRaw)) ? Number(wkRaw) : 0;
   const weeklyGoal = (Number(s.weeklyGoal) > 0) ? Number(s.weeklyGoal) : 7;
   const counts = getForgeCounts();
-  const totalLessons = counts.lessons;
-  const doneLessons = totalDone();
+  const deferredReady = !!window.__forgeReady;
+  // Anti-regressão: antes do currículo completo (__forgeReady), nunca exibir número parcial (8/244).
+  const totalLessons = deferredReady ? lessons.length : FORGE_CANONICAL_TOTAL_LESSONS;
+  // Antes do ready, usa contagem bruta do storage para não subcontar aulas de trilhas ainda não carregadas.
+  const doneLessons = deferredReady ? totalDone() : (Array.isArray(s.done) ? s.done.length : 0);
   const overallPct = _safePct(doneLessons, totalLessons);
+  const showTracks = deferredReady ? counts.tracks : 13;
+  const showExercises = deferredReady ? counts.exercises : 5630;
+  const showSummaries = (deferredReady && counts.summaries != null) ? counts.summaries : 233;
+  const showBooks = (deferredReady && counts.books != null) ? counts.books : 24;
+  const canonicalTrackCardsHTML = () => FORGE_CANONICAL_TRACKS.map(t => {
+    const doneCount = (s.done || []).filter(id => id === t.k || String(id).startsWith(t.k + '-')).length;
+    const pct = _safePct(doneCount, t.lessons);
+    return `
+      <div class="card" data-track="${t.k}" data-canonical="1">
+        <div class="row">
+          <strong>${t.icon} ${t.name}</strong><span class="pill" data-dash="pct">${pct}%</span>
+        </div>
+        <div class="bar"><i data-dash="bar" style="width:${pct}%"></i></div>
+        <div class="small muted" data-dash="count">${doneCount} de ${t.lessons} aulas concluídas</div>
+        <button class="secondary" style="margin-top:12px" onclick="openTrack('${t.k}')">Continuar trilha</button>
+      </div>
+    `;
+  }).join('');
 
   /* FORGE 7.0/8.0 — ciclo, herói, mapa e hub vêm antes do painel legado.
      O herói já está no HTML inicial (LCP no primeiro paint). Nas voltas ao
@@ -525,24 +563,23 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
 
 <details class="card section" id="forgeCountsCard"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
     <h2 style="margin:0">Números do conteúdo</h2>
-    <span class="pill" id="forgeCountsTracks">${getForgeCounts().tracks} matérias</span>
+    <span class="pill" id="forgeCountsTracks">${showTracks} matérias</span>
   </summary>
   <div class="grid" style="margin-top:12px">
-    <div class="card"><div class="muted small">Aulas</div><div class="stat" id="forgeCountLessons">${getForgeCounts().lessons}</div></div>
-    <div class="card"><div class="muted small">Exercícios</div><div class="stat" id="forgeCountExercises">${getForgeCounts().exercises}</div></div>
-    <div class="card"><div class="muted small">Resumos</div><div class="stat" id="forgeCountSummaries">${getForgeCounts().summaries}</div></div>
-    <div class="card"><div class="muted small">Livros / PDFs</div><div class="stat" id="forgeCountBooks">${getForgeCounts().books}</div></div>
+    <div class="card"><div class="muted small">Aulas</div><div class="stat" id="forgeCountLessons">${totalLessons}</div></div>
+    <div class="card"><div class="muted small">Exercícios</div><div class="stat" id="forgeCountExercises">${showExercises}</div></div>
+    <div class="card"><div class="muted small">Resumos</div><div class="stat" id="forgeCountSummaries">${showSummaries}</div></div>
+    <div class="card"><div class="muted small">Livros / PDFs</div><div class="stat" id="forgeCountBooks">${showBooks}</div></div>
   </div>
 </details>
 
-<div class="section">
+<div class="section" id="dashTrackProgress">
   <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
-    <h2 style="margin:0">  <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
     <h2 style="margin:0">Progresso por matéria</h2>
-    <span class="pill">${Object.keys(CURRICULUM).length} matérias · ${lessons.filter(x=>s.done.includes(x.id)).length}/${lessons.length} aulas concluídas</span>
+    <span class="pill" data-dash="track-summary">${deferredReady ? `${Object.keys(CURRICULUM).length} matérias · ${doneLessons}/${totalLessons} aulas concluídas` : `13 matérias · ${doneLessons}/${FORGE_CANONICAL_TOTAL_LESSONS} aulas concluídas`}</span>
   </div>
-  <div class="grid">
-    ${Object.entries(CURRICULUM).map(([k, t]) => `
+  <div class="grid" id="dashTrackGrid">
+    ${deferredReady ? Object.entries(CURRICULUM).map(([k, t]) => `
       <div class="card" data-track="${k}">
         <div class="row">
           <strong>${t.icon} ${t.name}</strong><span class="pill" data-dash="pct">${trackProgress(k)}%</span>
@@ -551,7 +588,7 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
         <div class="small muted" data-dash="count">${lessons.filter(x => x.track === k && s.done.includes(x.id)).length} de ${lessons.filter(x => x.track === k).length} aulas concluídas</div>
         <button class="secondary" style="margin-top:12px" onclick="openTrack('${k}')">Continuar trilha</button>
       </div>
-    `).join("")}
+    `).join("") : canonicalTrackCardsHTML()}
   </div>
 </div>
 
@@ -585,7 +622,9 @@ function refreshDashboardCounts() {
   if (page !== "dashboard") return;
   const v = document.getElementById("view");
   if (!v) return;
-  const done = totalDone(), total = lessons.length;
+  const ready = !!window.__forgeReady;
+  const done = totalDone();
+  const total = ready ? lessons.length : FORGE_CANONICAL_TOTAL_LESSONS;
   const overallPct = _safePct(done, total);
   const setText = (sel, value) => {
     const el = v.querySelector(sel);
@@ -607,15 +646,56 @@ function refreshDashboardCounts() {
     const countEl = card.querySelector('[data-dash="count"]');
     if (countEl) countEl.textContent = lessons.filter(x => x.track === k && doneIds.includes(x.id)).length + ' de ' + lessons.filter(x => x.track === k).length + ' aulas concluídas';
   });
-  // Contadores de conteúdo (fonte única) ? atualiza após scripts diferidos (books/summaries).
+  // Contadores de conteúdo (fonte única) — atualiza após scripts diferidos.
+  // Anti-regressão: antes do currículo completo (__forgeReady), nunca exibir número parcial (8/244).
   const counts = getForgeCounts();
+  const showTracks = ready ? counts.tracks : 13;
+  const showLessons = ready ? counts.lessons : 563;
+  const showExercises = ready ? counts.exercises : 5630;
+  const showSummaries = (ready && counts.summaries != null) ? counts.summaries : 233;
+  const showBooks = (ready && counts.books != null) ? counts.books : 24;
   const setCount = (id, value) => { const el = v.querySelector('#' + id); if (el && value != null) el.textContent = String(value); };
-  setCount('forgeCountsTracks', counts.tracks + ' matérias');
-  setCount('forgeCountLessons', counts.lessons);
-  setCount('forgeCountExercises', counts.exercises);
-  if (counts.summaries != null) setCount('forgeCountSummaries', counts.summaries);
-  if (counts.books != null) setCount('forgeCountBooks', counts.books);
-  syncResumeHero();
+  setCount('forgeCountsTracks', showTracks + ' matérias');
+  setCount('forgeCountLessons', showLessons);
+  setCount('forgeCountExercises', showExercises);
+  setCount('forgeCountSummaries', showSummaries);
+  setCount('forgeCountBooks', showBooks);
+  const loading = v.querySelector('[data-track-loading="1"]');
+  const canonical = v.querySelector('[data-canonical="1"]');
+  const section = (loading || canonical) ? (loading || canonical).closest('.section') : v.querySelector('#dashTrackProgress');
+  if (ready && section) {
+    const grid = section.querySelector('.grid');
+    if (grid && (loading || canonical)) {
+      grid.innerHTML = Object.entries(CURRICULUM).map(([k, t]) => `
+      <div class="card" data-track="${k}">
+        <div class="row">
+          <strong>${t.icon} ${t.name}</strong><span class="pill" data-dash="pct">${trackProgress(k)}%</span>
+        </div>
+        <div class="bar"><i data-dash="bar" style="width:${trackProgress(k)}%"></i></div>
+        <div class="small muted" data-dash="count">${lessons.filter(x => x.track === k && doneIds.includes(x.id)).length} de ${lessons.filter(x => x.track === k).length} aulas concluídas</div>
+        <button class="secondary" style="margin-top:12px" onclick="openTrack('${k}')">Continuar trilha</button>
+      </div>
+    `).join("");
+    }
+    const pill = section.querySelector('[data-dash="track-summary"]') || section.querySelector('.pill');
+    if (pill) pill.textContent = `${Object.keys(CURRICULUM).length} matérias · ${done}/${lessons.length} aulas concluídas`;
+  } else if (section) {
+    // mantém canônico estável (13/563) e apenas atualiza contagens de concluídas sem recalcular totais parciais
+    const pill = section.querySelector('[data-dash="track-summary"]') || section.querySelector('.pill');
+    if (pill) pill.textContent = `13 matérias · ${done}/${FORGE_CANONICAL_TOTAL_LESSONS} aulas concluídas`;
+    if (canonical) {
+      const totalByTrack = {linux:34,c:74,math:83,software:29,arch:50,assembly:35,ai:45,cs:48,mathfund:25,systems:31,networks:64,databases:18,security:27};
+      section.querySelectorAll('[data-track][data-canonical="1"]').forEach(card => {
+        const k = card.getAttribute('data-track');
+        const tot = totalByTrack[k] || 0;
+        const doneCount = (doneIds || []).filter(id => id === k || String(id).startsWith(k + '-')).length;
+        const pct = _safePct(doneCount, tot);
+        const pctEl = card.querySelector('[data-dash="pct"]'); if (pctEl) pctEl.textContent = pct + '%';
+        const bar = card.querySelector('[data-dash="bar"]'); if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+        const countEl = card.querySelector('[data-dash="count"]'); if (countEl) countEl.textContent = doneCount + ' de ' + tot + ' aulas concluídas';
+      });
+    }
+  }
 }
 
 function nextLessonId() {
@@ -2312,17 +2392,8 @@ function loadDeferredScripts(list, index = 0) {
       () => { lessons = buildAllLessons(); },
       () => { refreshDashboardCounts(); },
       () => {
-        // Após módulos diferidos (books/summaries), sincroniza contadores do painel.
-        if (page !== "dashboard") return;
-        const v = document.getElementById("view");
-        if (!v || typeof getForgeCounts !== "function") return;
-        const counts = getForgeCounts();
-        const setCount = (id, value) => { const el = v.querySelector('#' + id); if (el && value != null) el.textContent = String(value); };
-        setCount('forgeCountsTracks', counts.tracks + ' matérias');
-        setCount('forgeCountLessons', counts.lessons);
-        setCount('forgeCountExercises', counts.exercises);
-        if (counts.summaries != null) setCount('forgeCountSummaries', counts.summaries);
-        if (counts.books != null) setCount('forgeCountBooks', counts.books);
+        // Sincroniza contadores respeitando regra anti-regressão (sem números parciais).
+        refreshDashboardCounts();
       },
       () => {
         if (page === "dashboard" && typeof ForgeWidgets4 !== "undefined") {
@@ -2341,7 +2412,9 @@ function loadDeferredScripts(list, index = 0) {
         }
       },
       () => {
+        // Marca pronto SOMENTE quando tudo carregou e então atualiza a home uma vez (grade real 13/563).
         window.__forgeReady = true;
+        refreshDashboardCounts();
         resolveForgeReady();
       }
     ];
