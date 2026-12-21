@@ -975,7 +975,7 @@ ${typeof Mastery !== "undefined" ? Mastery.lessonBlockHTML(l.id) : ""}
     <button class="ghost" onclick="addStudyCards('${l.track}')">Adicionar flashcards da matéria</button>
   </div>
   <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "✓ Esta aula já está concluída. Você pode revisar quando quiser." : "Concluir exige evidência: nota ≥ 8/10 e explicação com pelo menos 30 caracteres."}</div>
-  <nav class="card section" aria-label="Navegação da aula" style="margin-top:16px">
+  <nav class="card section" id="lessonPrevNext" aria-label="Navegação da aula" style="margin-top:16px;position:sticky;bottom:8px;z-index:5">
     <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
       ${nav.prev ? `<button class="secondary" onclick="openLesson('${nav.prev.id}')">← Anterior: ${escHtml(nav.prev.title)}</button>` : `<span class="small muted">Início da trilha</span>`}
       ${nav.next ? `<button class="secondary" onclick="openLesson('${nav.next.id}')">Próxima: ${escHtml(nav.next.title)} →</button>` : `<button class="secondary" onclick="page='tracks';render()">Voltar às trilhas</button>`}
