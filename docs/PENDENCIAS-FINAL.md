@@ -112,4 +112,9 @@ SW local: `forge-v133` | SW ao vivo (cache-busted, verificado): `forge-v132` (Gi
   - `node tests/forge-study-smoke.mjs` => 50/50.
   - `node tests/forge-audit-v124-smoke.mjs` => 15/15 (anti-regressão nos 3 lugares: home contadores, progresso por matéria, números do conteúdo).
 - **Pendente visual (bloqueado):** sem browser/emulação real nesta rodada para confirmar visualmente 375px/desktop que não há piscada/flash; validar após deploy.
+- **Commit/push:** `9849feb` (`fix(home): contadores canônicos 13/563 sem parciais + bump sw v134`) enviado a `origin/main` (somente os 4 arquivos da rodada; worktree sujo pré-existente ficou fora).
+- **Prova ao vivo (cache-busted, confirmada):**
+  - `https://jdocorte69-dev.github.io/forge-plataforma-estudos/sw.js?cb=<random>` (Cache-Control/Pragma no-cache) => serviu `const VERSION = "forge-v134"`.
+  - `https://jdocorte69-dev.github.io/forge-plataforma-estudos/js/app.js?cb=<random>` => contém `FORGE_CANONICAL_TOTAL_LESSONS = 563`, `FORGE_CANONICAL_TRACKS` (13 entradas, soma 563: linux=34,c=74,math=83,software=29,arch=50,assembly=35,ai=45,cs=48,mathfund=25,systems=31,networks=64,databases=18,security=27), fallback `13 matérias · {doneLessons}/563` antes de ready, `canonicalTrackCardsHTML()` antes de ready, `id="dashTrackProgress"`, gate `deferredReady = !!window.__forgeReady`, e `__forgeReady = true` marcado só no final seguido de `refreshDashboardCounts()` + `resolveForgeReady()`.
+  - Isso prova no bundle ao vivo: 13 matérias, progresso somando 563, e nenhum número parcial exposto antes do ready (lógica canônica). **Limite honesto:** não há emulação de browser real aqui para filmar/observar o paint frame-a-frame; validação visual 375px/desktop segue pendente.
 - **Estado do worktree:** alterações intencionais desta rodada = `js/app.js`, `sw.js`, `tests/forge-audit-v124-smoke.mjs`, `docs/PENDENCIAS-FINAL.md`. Demais arquivos sujos são pré-existentes e permanecem fora dos commits.
