@@ -755,11 +755,37 @@ function tracksPage(v) {
 </div>`;
 }
 
+function _normSearch(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
 function filterLessons(q) {
-  const qs = q.toLowerCase();
-  document.querySelectorAll(".lesson").forEach(el => {
-    el.classList.toggle("hidden", !el.dataset.search.includes(qs));
+  const tokens = _normSearch(q).split(/\s+/).filter(Boolean);
+  const items = Array.from(document.querySelectorAll(".lesson"));
+  let shown = 0;
+  items.forEach(el => {
+    const hay = _normSearch(el.dataset.search || el.textContent || '');
+    const ok = tokens.length === 0 || tokens.every(tok => hay.includes(tok));
+    el.classList.toggle("hidden", !ok);
+    if (ok) shown++;
   });
+  let empty = document.getElementById('lessonSearchEmpty');
+  if (!empty) {
+    const anchor = document.getElementById('lessonSearch');
+    if (anchor && anchor.parentElement) {
+      empty = document.createElement('p');
+      empty.id = 'lessonSearchEmpty';
+      empty.className = 'small muted';
+      empty.style.marginTop = '8px';
+      empty.setAttribute('aria-live', 'polite');
+      anchor.parentElement.appendChild(empty);
+    }
+  }
+  if (empty) {
+    empty.textContent = (tokens.length > 0 && shown === 0)
+      ? 'Nenhuma aula encontrada. Tente: "linux", "ponteiros c", "derivada", "redes tcp".'
+      : '';
+    empty.hidden = !(tokens.length > 0 && shown === 0);
+  }
 }
 
 function cumulativeExam() {
