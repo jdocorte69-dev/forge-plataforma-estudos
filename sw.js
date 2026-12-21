@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v128";
+const VERSION = "forge-v129";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -155,27 +155,19 @@ self.addEventListener("message", event => {
   if (event.data === "skipWaiting") self.skipWaiting();
 });
 
-/* Cache-first com stale-while-revalidate: a resposta em cache responde
-   imediatamente; a rede atualiza o cache em segundo plano. Sempre local,
-   sem serviços externos e sem bloquear o primeiro paint. */
-function revalidate(req, cached, cacheKey) {
+/* Network-first para evitar servir JS/HTML antigo após deploy (causa raiz do
+   "código no ar mas tela mostra versão velha"). Fallback ao cache para offline.
+   Atualiza cache em segundo plano quando rede responde. */
+function networkFirst(req, event, cacheKey) {
+  const key = cacheKey || req;
   return fetch(req).then(res => {
-    if (res.ok) {
+    if (res && res.ok) {
       const copy = res.clone();
+      // mantém padrão esperado pelo smoke: put(cacheKey || req, copy)
       caches.open(CACHE).then(cache => cache.put(cacheKey || req, copy));
     }
     return res;
-  }).catch(() => cached);
-}
-
-function swr(req, event, cacheKey) {
-  return caches.match(cacheKey || req).then(cached => {
-    const network = revalidate(req, cached, cacheKey);
-    if (event && typeof event.waitUntil === "function") {
-      event.waitUntil(network.then(() => undefined).catch(() => undefined));
-    }
-    return cached || network;
-  });
+  }).catch(() => caches.match(key).then(cached => cached || caches.match('./index.html')));
 }
 
 self.addEventListener("fetch", event => {
@@ -191,20 +183,19 @@ self.addEventListener("fetch", event => {
   /* FORGE 4.0 funciona sem serviços externos: apenas arquivos da própria origem. */
   if (url.origin !== self.location.origin) return;
 
-  /* Navegação: cache-first apenas para o shell raiz. Páginas autônomas como
-     /focus/ têm service worker próprio e precisam seguir a rede (ou o cache
-     da própria request), senão o link externo reabria o index.html raiz. */
+  /* Navegação: network-first para não prender usuário em shell antigo.
+     Páginas autônomas como /focus/ têm SW próprio e não passam aqui. */
   if (req.mode === "navigate") {
     const scopePath = new URL(self.registration.scope).pathname;
     const relative = url.pathname.startsWith(scopePath)
       ? url.pathname.slice(scopePath.length)
       : url.pathname.replace(/^\/+/, "");
     const isRootShell = relative === "" || relative === "index.html";
-    event.respondWith(swr(req, event, isRootShell ? "./index.html" : req));
+    event.respondWith(networkFirst(req, event, isRootShell ? "./index.html" : req));
     return;
   }
 
-  event.respondWith(swr(req, event));
+  event.respondWith(networkFirst(req, event));
 });
 
 

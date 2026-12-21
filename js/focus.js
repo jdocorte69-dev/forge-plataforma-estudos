@@ -624,7 +624,7 @@
     const due = reviewCount();
     const opts = lessons.map(x => `<option value="${x.id}" ${x.id === l.id ? "selected" : ""}>${esc(CURRICULUM[x.track].name)} · ${esc(x.moduleName)} · ${esc(x.title)}</option>`).join("");
 
-    v.innerHTML = `<div class="focus-shell">
+    v.innerHTML = `<div class="focus-shell" data-forge-render="focus-v129" data-lesson="${esc(l.id)}">
       <div class="focus-head">
         <button class="ghost" onclick="Focus.exit()">← Sair do modo foco</button>
         <label class="grow"><span class="sr-only">Escolher aula</span><select class="field" id="focusLessonSelect" onchange="Focus.selectLesson(this.value)">${opts}</select></label>
@@ -707,6 +707,7 @@
   function afterRender() {
     if (typeof page === "undefined") return;
     document.body.classList.toggle("focus-active", page === "focus");
+    if (page === "focus") { normalizeStep(); renderStepContent(); renderRail(); }
     applyPreferences();
   }
 

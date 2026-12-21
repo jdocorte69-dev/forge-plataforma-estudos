@@ -486,14 +486,15 @@ ${typeof Mastery !== "undefined" ? Mastery.panelHTML() : ""}
     : `<span class="pill" id="reviewQueuePill" title="${next ? `Próxima revisão: ${next}` : 'Sem revisões agendadas'}">Revisão em dia${next ? ` ? próxima: ${next}` : ''}</span>`; } catch(e){ return ''; } })()}
 </div>
 
-<div class="grid2">
+<details class="card section" id="homeRhythm"><summary style="cursor:pointer;font-weight:700">Seu ritmo e foco (opcional)</summary>
+<div class="grid2" style="margin-top:12px">
   ${typeof Features !== "undefined" ? Features.timerWidget() : ""}
   <div class="card">
-    <h2>Seu ritmo</h2>
+    <h3>Seu ritmo</h3>
     <p class="muted">Use o cronômetro para registrar sessões de estudo. O tempo aparece nas estatísticas abaixo.</p>
     <canvas id="hoursChart" role="img" aria-label="Gráfico das horas de estudo dos últimos 14 dias" style="width:100%;height:200px"></canvas>
   </div>
-</div>
+</div></details>
 
 <div class="grid">
   <div class="card">
