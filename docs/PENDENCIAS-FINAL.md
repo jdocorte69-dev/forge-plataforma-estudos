@@ -122,6 +122,8 @@ SW local: `forge-v133` | SW ao vivo (cache-busted, verificado): `forge-v132` (Gi
 
 ## 6) RODADA FORGE 100% PRA ESTUDAR (labs/mobile/qualidade) — provas e pendências
 
+- **Prova ao vivo v135 (cache-busted, confirmada):** `sw.js?cb` => `forge-v135`; `css/forge.css?cb` cont?m fix mobile (`#themeBtn, #searchBtn { width: 42px; min-width: 42px; padding: 0; }` e `max-width: 38vw`). Push `fb8abf9..1871be6 main->main`.
+
 ### A) Labs — alvo real = 67 (inventário runtime; prompt mencionava 56, catálogo real tem 67)
 - **Inventário (sandbox runtime):** 67 labs. Por área: Matemática 15, C 14, Redes 9, Linux 10, Engenharia 8, Cybersecurity 11.
 - **Estrutura estática 67/67:** id/title/area/level/objective/steps(4-7)/expectedResult/evidence/rubric/safety presentes. 0 problemas.
@@ -142,10 +144,10 @@ SW local: `forge-v133` | SW ao vivo (cache-busted, verificado): `forge-v132` (Gi
 - **Offline:** reload com `context.set_offline(True)` após carga => `#view` presente (`reloadWithView=true`, sem erros). Prova de resiliência básica; não substitui auditoria Lighthouse PWA completa.
 - **Console/page errors/request failures (sessão medida):** 0 / 0 / 0.
 
-### D) Plano de domínio total (docs/PLANO-FORGE-DOMINIO-TOTAL.md, 1326 linhas) — execução
-- **Estado:** plano autoritativo salvo e provado (1326 linhas, SHA256 `3d93165875574c4a94273621eefc404472b13592507e94ed7d0dfa8db19f2f31`). **NÃO executado** como reescrita de conteúdo matéria-a-matéria nesta sessão.
-- **Motivo (honesto):** 13 matérias × 7 níveis × escada completa com fontes citadas, labs ligados e prova por bloco é trabalho de conteúdo grande; fazer "de qualquer jeito" violaria as regras ("nada inventado / fonte citada / sem regressão"). Requer blocos por matéria com pesquisa citada e commit por bloco.
-- **Próximo bloco concreto:** Matemática Nível 1 (contar e somar 1+1=2) — mapear aulas existentes do módulo, reescrever/adequar à escada com fontes citadas, validar lab ligado, smoke, commit/push, prova.
+### D) Plano de dom?nio total (docs/PLANO-FORGE-DOMINIO-TOTAL.md, 1326 linhas) ? execu??o
+- **Estado:** plano autoritativo salvo e provado (1326 linhas, SHA256 `3d93165875574c4a94273621eefc404472b13592507e94ed7d0dfa8db19f2f31`).
+- **Bloco 1 executado (Matem?tica N?vel 1 / base absoluta, commit por bloco):** `mathfund-0-0 N?meros naturais` (`js/data-math-a.js`) reescrito na escada (o que ? / pra que serve / analogia / como funciona passo a passo / exemplos resolvidos + verifica??o) com **1+1=2** expl?cito, lab ligado (`math-reta-numerica-interativa`), recall + crit?rios de dom?nio + pitfalls + dicas TDAH. Fontes citadas: BNCC MEC EF01MA04/EF01MA05/EF06MA01/EF06MA02 (http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf) e Khan Academy pt Aritm?tica/Valor posicional (https://pt.khanacademy.org/math/arithmetic). Valida??o: `node --check js/data-math-a.js` OK; carga runtime OK (exercises/ref/lab/workedExamples/recall/mastery/1+1=2/BNCC presentes); smokes 50/50 + 15/15 verdes; SW bump v136.
+- **Limite honesto:** 1 aula piloto conclu?da de 563. O plano completo (13 mat?rias ? 7 n?veis ? escada completa, todas as aulas com fontes citadas, labs ligados, auto-valida??o onde der) **n?o foi conclu?do nesta sess?o** ? volume grande e regra ?nada inventado / fonte citada / sem regress?o? exige blocos sequenciais por mat?ria com pesquisa/valida??o. Pr?ximo bloco: continuar `mathfund` N?vel 1 (adi??o/subtra??o/ordem das opera??es) e seguir ordem do plano, commit+push+prova por bloco.
 
 ### Arquivos de prova gerados (não commitados automaticamente)
 - `docs/labs-browser-proof.json` (67 resultados)
