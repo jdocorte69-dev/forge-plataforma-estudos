@@ -1,0 +1,1355 @@
+{
+  "summary": {
+    "total": 67,
+    "ok": 67,
+    "fail": 0,
+    "avgMs": 237,
+    "maxMs": 413,
+    "consoleErrorsTotal": 0,
+    "pageErrorsTotal": 0,
+    "failedIds": []
+  },
+  "results": [
+    {
+      "index": 1,
+      "id": "math-reta-numerica-interativa",
+      "title": "reta numérica interativa",
+      "area": "Matemática",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "reta numérica interativa\n\nID: math-reta-numerica-interativa · Matemática · Base\n\n⚠ Regras de segurança\n\nSem riscos físic",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 133,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 2,
+      "id": "math-fracoes-visuais",
+      "title": "frações visuais",
+      "area": "Matemática",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "frações visuais\n\nID: math-fracoes-visuais · Matemática · Base\n\n⚠ Regras de segurança\n\nSem riscos físicos; ao usar tesour",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 116,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 3,
+      "id": "math-balanca-de-equacoes",
+      "title": "balança de equações",
+      "area": "Matemática",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "balança de equações\n\nID: math-balanca-de-equacoes · Matemática · Base\n\n⚠ Regras de segurança\n\nSem riscos físicos; não us",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 113,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 4,
+      "id": "math-explorador-de-funcoes",
+      "title": "explorador de funções",
+      "area": "Matemática",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "explorador de funções\n\nID: math-explorador-de-funcoes · Matemática · Intermediário\n\n⚠ Regras de segurança\n\nSem riscos fí",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 127,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 5,
+      "id": "math-geometria-dinamica",
+      "title": "geometria dinâmica",
+      "area": "Matemática",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "geometria dinâmica\n\nID: math-geometria-dinamica · Matemática · Intermediário\n\n⚠ Regras de segurança\n\nSem riscos físicos;",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 129,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 6,
+      "id": "math-circulo-trigonometrico",
+      "title": "círculo trigonométrico",
+      "area": "Matemática",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "círculo trigonométrico\n\nID: math-circulo-trigonometrico · Matemática · Intermediário\n\n⚠ Regras de segurança\n\nSem riscos ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 135,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 7,
+      "id": "math-visualizador-de-limites",
+      "title": "visualizador de limites",
+      "area": "Matemática",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "visualizador de limites\n\nID: math-visualizador-de-limites · Matemática · Intermediário\n\n⚠ Regras de segurança\n\nSem risco",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 128,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 8,
+      "id": "math-derivada-como-inclinacao",
+      "title": "derivada como inclinação",
+      "area": "Matemática",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "derivada como inclinação\n\nID: math-derivada-como-inclinacao · Matemática · Intermediário\n\n⚠ Regras de segurança\n\nSem ris",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 138,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 9,
+      "id": "math-soma-de-riemann",
+      "title": "soma de Riemann",
+      "area": "Matemática",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "soma de Riemann\n\nID: math-soma-de-riemann · Matemática · Intermediário\n\n⚠ Regras de segurança\n\nSem riscos físicos; confi",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 144,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 10,
+      "id": "math-superficies-multivariaveis",
+      "title": "superfícies multivariáveis",
+      "area": "Matemática",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "superfícies multivariáveis\n\nID: math-superficies-multivariaveis · Matemática · Avançado\n\n⚠ Regras de segurança\n\nSem risc",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 140,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 11,
+      "id": "math-campos-vetoriais",
+      "title": "campos vetoriais",
+      "area": "Matemática",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "campos vetoriais\n\nID: math-campos-vetoriais · Matemática · Avançado\n\n⚠ Regras de segurança\n\nSem riscos físicos; mantenha",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 144,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 12,
+      "id": "math-simulador-de-edo",
+      "title": "simulador de EDO",
+      "area": "Matemática",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "simulador de EDO\n\nID: math-simulador-de-edo · Matemática · Avançado\n\n⚠ Regras de segurança\n\nSem riscos físicos; valide o",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 184,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 13,
+      "id": "math-visualizador-de-matrizes",
+      "title": "visualizador de matrizes",
+      "area": "Matemática",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "visualizador de matrizes\n\nID: math-visualizador-de-matrizes · Matemática · Intermediário\n\n⚠ Regras de segurança\n\nSem ris",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 142,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 14,
+      "id": "math-monte-carlo",
+      "title": "Monte Carlo",
+      "area": "Matemática",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "Monte Carlo\n\nID: math-monte-carlo · Matemática · Avançado\n\n⚠ Regras de segurança\n\nSem riscos físicos; fixe a semente par",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 154,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 15,
+      "id": "math-laboratorio-de-erro-numerico",
+      "title": "laboratório de erro numérico",
+      "area": "Matemática",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "laboratório de erro numérico\n\nID: math-laboratorio-de-erro-numerico · Matemática · Avançado\n\n⚠ Regras de segurança\n\nSem ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 161,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 16,
+      "id": "c-compilador-e-flags",
+      "title": "compilador e flags",
+      "area": "C",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "compilador e flags\n\nID: c-compilador-e-flags · C · Base\n\n⚠ Regras de segurança\n\nTrabalhe apenas em diretório próprio; nã",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 192,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 17,
+      "id": "c-formatador",
+      "title": "formatador",
+      "area": "C",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "formatador\n\nID: c-formatador · C · Base\n\n⚠ Regras de segurança\n\nFormate apenas cópias do próprio código; confira o diff ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 192,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 18,
+      "id": "c-depurador-visual",
+      "title": "depurador visual",
+      "area": "C",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "depurador visual\n\nID: c-depurador-visual · C · Intermediário\n\n⚠ Regras de segurança\n\nDepure somente o próprio programa; ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 187,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 19,
+      "id": "c-mapa-de-memoria",
+      "title": "mapa de memória",
+      "area": "C",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "mapa de memória\n\nID: c-mapa-de-memoria · C · Intermediário\n\n⚠ Regras de segurança\n\nVisualização apenas: não altere regiõ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 208,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 20,
+      "id": "c-heap-e-stack",
+      "title": "heap e stack",
+      "area": "C",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "heap e stack\n\nID: c-heap-e-stack · C · Intermediário\n\n⚠ Regras de segurança\n\nUse apenas alocação em processo próprio; nã",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 203,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 21,
+      "id": "c-strings-e-terminador-nulo",
+      "title": "strings e terminador nulo",
+      "area": "C",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "strings e terminador nulo\n\nID: c-strings-e-terminador-nulo · C · Base\n\n⚠ Regras de segurança\n\nNão copie entrada externa ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 214,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 22,
+      "id": "c-malloc-free",
+      "title": "`malloc`/`free`",
+      "area": "C",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "`malloc`/`free`\n\nID: c-malloc-free · C · Intermediário\n\n⚠ Regras de segurança\n\nAloque somente no próprio processo; não u",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 217,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 23,
+      "id": "c-vazamento",
+      "title": "vazamento",
+      "area": "C",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "vazamento\n\nID: c-vazamento · C · Intermediário\n\n⚠ Regras de segurança\n\nExecute somente o seu próprio binário em ambiente",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 203,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 24,
+      "id": "c-use-after-free",
+      "title": "use-after-free",
+      "area": "C",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "use-after-free\n\nID: c-use-after-free · C · Avançado\n\n⚠ Regras de segurança\n\nExecute o exemplo apenas em processo isolado",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 223,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 25,
+      "id": "c-buffer-overflow-em-ambiente-isolado",
+      "title": "buffer overflow em ambiente isolado",
+      "area": "C",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "buffer overflow em ambiente isolado\n\nID: c-buffer-overflow-em-ambiente-isolado · C · Avançado\n\n⚠ Regras de segurança\n\nTr",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 224,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 26,
+      "id": "c-estruturas-de-dados",
+      "title": "estruturas de dados",
+      "area": "C",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "estruturas de dados\n\nID: c-estruturas-de-dados · C · Intermediário\n\n⚠ Regras de segurança\n\nUse apenas memória alocada no",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 238,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 27,
+      "id": "c-arquivos",
+      "title": "arquivos",
+      "area": "C",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "arquivos\n\nID: c-arquivos · C · Base\n\n⚠ Regras de segurança\n\nEscreva apenas em diretório próprio; nunca abra arquivos de ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 235,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 28,
+      "id": "c-processos",
+      "title": "processos",
+      "area": "C",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "processos\n\nID: c-processos · C · Intermediário\n\n⚠ Regras de segurança\n\nCrie apenas processos filhos controlados; não env",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 250,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 29,
+      "id": "c-sockets",
+      "title": "sockets",
+      "area": "C",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "sockets\n\nID: c-sockets · C · Avançado\n\n⚠ Regras de segurança\n\nEscute apenas em 127.0.0.1 em porta alta própria; não expo",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 257,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 30,
+      "id": "net-encapsulamento",
+      "title": "Encapsulamento camada a camada",
+      "area": "Redes",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Encapsulamento camada a camada\n\nID: net-encapsulamento · Redes · Base\n\n⚠ Regras de segurança\n\nExercício integralmente si",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 301,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 31,
+      "id": "net-cidr-passo-a-passo",
+      "title": "CIDR passo a passo",
+      "area": "Redes",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "CIDR passo a passo\n\nID: net-cidr-passo-a-passo · Redes · Base\n\n⚠ Regras de segurança\n\nExercício apenas com endereços de ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 281,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 32,
+      "id": "net-roteamento",
+      "title": "Roteamento em topologia simulada",
+      "area": "Redes",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Roteamento em topologia simulada\n\nID: net-roteamento · Redes · Intermediário\n\n⚠ Regras de segurança\n\nNenhuma alteração e",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 274,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 33,
+      "id": "net-dns",
+      "title": "Resolução DNS no laboratório",
+      "area": "Redes",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Resolução DNS no laboratório\n\nID: net-dns · Redes · Base\n\n⚠ Regras de segurança\n\nConsultar somente o resolutor autorizad",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 283,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 34,
+      "id": "net-tcp-handshake",
+      "title": "Handshake TCP em simulador",
+      "area": "Redes",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Handshake TCP em simulador\n\nID: net-tcp-handshake · Redes · Base\n\n⚠ Regras de segurança\n\nSimulação sem conexões reais: n",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 290,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 35,
+      "id": "net-janela-tcp",
+      "title": "Janela TCP e controle de fluxo",
+      "area": "Redes",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Janela TCP e controle de fluxo\n\nID: net-janela-tcp · Redes · Intermediário\n\n⚠ Regras de segurança\n\nAtividade exclusivame",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 301,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 36,
+      "id": "net-analise-pcap-exemplo",
+      "title": "Análise de PCAP de exemplo",
+      "area": "Redes",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Análise de PCAP de exemplo\n\nID: net-analise-pcap-exemplo · Redes · Intermediário\n\n⚠ Regras de segurança\n\nUsar apenas a c",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 303,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 37,
+      "id": "net-filtros-wireshark",
+      "title": "Filtros Wireshark em sete cenários",
+      "area": "Redes",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Filtros Wireshark em sete cenários\n\nID: net-filtros-wireshark · Redes · Intermediário\n\n⚠ Regras de segurança\n\nSomente an",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 317,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 38,
+      "id": "net-cliente-servidor-local",
+      "title": "Cliente e servidor local",
+      "area": "Redes",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Cliente e servidor local\n\nID: net-cliente-servidor-local · Redes · Intermediário\n\n⚠ Regras de segurança\n\nEscopo restrito",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 344,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 39,
+      "id": "linux-terminal-interativo",
+      "title": "Terminal interativo e usuário de laboratório",
+      "area": "Linux",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Terminal interativo e usuário de laboratório\n\nID: linux-terminal-interativo · Linux · Base\n\n⚠ Regras de segurança\n\nOpera",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 372,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 40,
+      "id": "linux-permissoes",
+      "title": "Permissões mínimas em arquivos e diretórios",
+      "area": "Linux",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Permissões mínimas em arquivos e diretórios\n\nID: linux-permissoes · Linux · Base\n\n⚠ Regras de segurança\n\nNunca ampliar p",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 328,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 41,
+      "id": "linux-pipes",
+      "title": "Pipes e composição de comandos",
+      "area": "Linux",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Pipes e composição de comandos\n\nID: linux-pipes · Linux · Base\n\n⚠ Regras de segurança\n\nLer e gravar somente dentro do di",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 348,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 42,
+      "id": "linux-processos",
+      "title": "Observação de processos e consumo de recursos",
+      "area": "Linux",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Observação de processos e consumo de recursos\n\nID: linux-processos · Linux · Intermediário\n\n⚠ Regras de segurança\n\nInspe",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 355,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 43,
+      "id": "linux-sinais",
+      "title": "Sinais e encerramento controlado",
+      "area": "Linux",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Sinais e encerramento controlado\n\nID: linux-sinais · Linux · Intermediário\n\n⚠ Regras de segurança\n\nEnviar sinais somente",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 413,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 44,
+      "id": "linux-filesystem",
+      "title": "Filesystem, /proc e imagem de disco de teste",
+      "area": "Linux",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Filesystem, /proc e imagem de disco de teste\n\nID: linux-filesystem · Linux · Intermediário\n\n⚠ Regras de segurança\n\nMonta",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 409,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 45,
+      "id": "linux-shell-scripting",
+      "title": "Script de backup com validação",
+      "area": "Linux",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Script de backup com validação\n\nID: linux-shell-scripting · Linux · Intermediário\n\n⚠ Regras de segurança\n\nO script deve ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 406,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 46,
+      "id": "linux-logs",
+      "title": "Pipeline de logs no laboratório",
+      "area": "Linux",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Pipeline de logs no laboratório\n\nID: linux-logs · Linux · Intermediário\n\n⚠ Regras de segurança\n\nProcessar apenas logs fi",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 393,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 47,
+      "id": "linux-systemd",
+      "title": "Serviço de usuário local com documentação",
+      "area": "Linux",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "Serviço de usuário local com documentação\n\nID: linux-systemd · Linux · Avançado\n\n⚠ Regras de segurança\n\nCriar e habilita",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 382,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 48,
+      "id": "linux-syscalls",
+      "title": "Chamadas de sistema open, read e write",
+      "area": "Linux",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "Chamadas de sistema open, read e write\n\nID: linux-syscalls · Linux · Avançado\n\n⚠ Regras de segurança\n\nO programa deve op",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 381,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 49,
+      "id": "eng-git-visual",
+      "title": "Git visual: branches e merge",
+      "area": "Engenharia",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Git visual: branches e merge\n\nID: eng-git-visual · Engenharia · Base\n\n⚠ Regras de segurança\n\nTrabalhar somente no reposi",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 198,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 50,
+      "id": "eng-modelagem-requisitos",
+      "title": "Modelagem de requisitos com cenários",
+      "area": "Engenharia",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Modelagem de requisitos com cenários\n\nID: eng-modelagem-requisitos · Engenharia · Intermediário\n\n⚠ Regras de segurança\n\n",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 210,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 51,
+      "id": "eng-desenho-arquitetura",
+      "title": "Desenho de arquitetura com decisões explícitas",
+      "area": "Engenharia",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "Desenho de arquitetura com decisões explícitas\n\nID: eng-desenho-arquitetura · Engenharia · Avançado\n\n⚠ Regras de seguran",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 208,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 52,
+      "id": "eng-testes",
+      "title": "Testes automatizados com caso de falha",
+      "area": "Engenharia",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Testes automatizados com caso de falha\n\nID: eng-testes · Engenharia · Intermediário\n\n⚠ Regras de segurança\n\nExecutar tes",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 203,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 53,
+      "id": "eng-pipeline",
+      "title": "Pipeline de CI com etapas verificáveis",
+      "area": "Engenharia",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Pipeline de CI com etapas verificáveis\n\nID: eng-pipeline · Engenharia · Intermediário\n\n⚠ Regras de segurança\n\nNão public",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 224,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 54,
+      "id": "eng-revisao-codigo",
+      "title": "Revisão de código com achados priorizados",
+      "area": "Engenharia",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Revisão de código com achados priorizados\n\nID: eng-revisao-codigo · Engenharia · Intermediário\n\n⚠ Regras de segurança\n\nR",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 215,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 55,
+      "id": "eng-analise-incidentes",
+      "title": "Análise de incidente com linha do tempo",
+      "area": "Engenharia",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "Análise de incidente com linha do tempo\n\nID: eng-analise-incidentes · Engenharia · Avançado\n\n⚠ Regras de segurança\n\nAnal",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 217,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 56,
+      "id": "eng-adr",
+      "title": "Registro de decisão de arquitetura (ADR)",
+      "area": "Engenharia",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Registro de decisão de arquitetura (ADR)\n\nID: eng-adr · Engenharia · Intermediário\n\n⚠ Regras de segurança\n\nRegistrar ape",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 219,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 57,
+      "id": "cyber-hash-integridade",
+      "title": "Hash e integridade de arquivos",
+      "area": "Cybersecurity",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Hash e integridade de arquivos\n\nID: cyber-hash-integridade · Cybersecurity · Base\n\n⚠ Regras de segurança\n\nSimulação loca",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 221,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 58,
+      "id": "cyber-permissoes",
+      "title": "Permissões Linux e menor privilégio",
+      "area": "Cybersecurity",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Permissões Linux e menor privilégio\n\nID: cyber-permissoes · Cybersecurity · Base\n\n⚠ Regras de segurança\n\nSimulação local",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 223,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 59,
+      "id": "cyber-logs",
+      "title": "Análise de logs e detecção de força bruta",
+      "area": "Cybersecurity",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Análise de logs e detecção de força bruta\n\nID: cyber-logs · Cybersecurity · Intermediário\n\n⚠ Regras de segurança\n\nUse ap",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 228,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 60,
+      "id": "cyber-firewall",
+      "title": "Configuração de firewall e política padrão",
+      "area": "Cybersecurity",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Configuração de firewall e política padrão\n\nID: cyber-firewall · Cybersecurity · Intermediário\n\n⚠ Regras de segurança\n\nS",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 264,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 61,
+      "id": "cyber-phishing",
+      "title": "Análise de phishing com amostras controladas",
+      "area": "Cybersecurity",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Análise de phishing com amostras controladas\n\nID: cyber-phishing · Cybersecurity · Base\n\n⚠ Regras de segurança\n\nAmostras",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 272,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 62,
+      "id": "cyber-tls",
+      "title": "Certificados e validação TLS",
+      "area": "Cybersecurity",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Certificados e validação TLS\n\nID: cyber-tls · Cybersecurity · Intermediário\n\n⚠ Regras de segurança\n\nSimulação. Não inter",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 259,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 63,
+      "id": "cyber-riscos",
+      "title": "Identificação e priorização de riscos",
+      "area": "Cybersecurity",
+      "level": "Base",
+      "detailOpened": true,
+      "detailSnippet": "Identificação e priorização de riscos\n\nID: cyber-riscos · Cybersecurity · Base\n\n⚠ Regras de segurança\n\nSimulação com dad",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 235,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 64,
+      "id": "cyber-threat-modeling",
+      "title": "Threat modeling com STRIDE",
+      "area": "Cybersecurity",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "Threat modeling com STRIDE\n\nID: cyber-threat-modeling · Cybersecurity · Avançado\n\n⚠ Regras de segurança\n\nUse uma aplicaç",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 209,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 65,
+      "id": "cyber-incidentes",
+      "title": "Resposta a incidentes: ordem das ações",
+      "area": "Cybersecurity",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "Resposta a incidentes: ordem das ações\n\nID: cyber-incidentes · Cybersecurity · Avançado\n\n⚠ Regras de segurança\n\nIncident",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 217,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 66,
+      "id": "cyber-hardening",
+      "title": "Hardening de servidor Linux",
+      "area": "Cybersecurity",
+      "level": "Intermediário",
+      "detailOpened": true,
+      "detailSnippet": "Hardening de servidor Linux\n\nID: cyber-hardening · Cybersecurity · Intermediário\n\n⚠ Regras de segurança\n\nSimulação. Não ",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 237,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "index": 67,
+      "id": "cyber-ctf-defensivo",
+      "title": "CTF defensivo: caça ao padrão no log",
+      "area": "Cybersecurity",
+      "level": "Avançado",
+      "detailOpened": true,
+      "detailSnippet": "CTF defensivo: caça ao padrão no log\n\nID: cyber-ctf-defensivo · Cybersecurity · Avançado\n\n⚠ Regras de segurança\n\nDesafio",
+      "evidenceOpened": true,
+      "progressToggle": {
+        "before": false,
+        "after": true,
+        "afterReset": false
+      },
+      "progressRegisters": true,
+      "ms": 241,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "ok": true
+    }
+  ],
+  "ts": 1797903773.1339235
+}

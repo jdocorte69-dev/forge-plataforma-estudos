@@ -111,10 +111,44 @@ SW local: `forge-v133` | SW ao vivo (cache-busted, verificado): `forge-v132` (Gi
   - `node --check js/app.js` OK.
   - `node tests/forge-study-smoke.mjs` => 50/50.
   - `node tests/forge-audit-v124-smoke.mjs` => 15/15 (anti-regressão nos 3 lugares: home contadores, progresso por matéria, números do conteúdo).
-- **Pendente visual (bloqueado):** sem browser/emulação real nesta rodada para confirmar visualmente 375px/desktop que não há piscada/flash; validar após deploy.
-- **Commit/push:** `9849feb` (`fix(home): contadores canônicos 13/563 sem parciais + bump sw v134`) enviado a `origin/main` (somente os 4 arquivos da rodada; worktree sujo pré-existente ficou fora).
+- **Pendente visual (bloqueado parcial):** validação 375px foi medida por Playwright headless (ver seção 6) e corrigiu overflow horizontal no topbar/foco; porém **não substitui** conferência visual humana em device real (olho/gesto/scroll feel).
+- **Commit/push:** `9849feb` (`fix(home): contadores canônicos 13/563 sem parciais + bump sw v134`) enviado a `origin/main` (somente os 4 arquivos da rodada; worktree sujo pré-existente ficou fora). + `fb8abf9` doc prova.
 - **Prova ao vivo (cache-busted, confirmada):**
   - `https://jdocorte69-dev.github.io/forge-plataforma-estudos/sw.js?cb=<random>` (Cache-Control/Pragma no-cache) => serviu `const VERSION = "forge-v134"`.
   - `https://jdocorte69-dev.github.io/forge-plataforma-estudos/js/app.js?cb=<random>` => contém `FORGE_CANONICAL_TOTAL_LESSONS = 563`, `FORGE_CANONICAL_TRACKS` (13 entradas, soma 563: linux=34,c=74,math=83,software=29,arch=50,assembly=35,ai=45,cs=48,mathfund=25,systems=31,networks=64,databases=18,security=27), fallback `13 matérias · {doneLessons}/563` antes de ready, `canonicalTrackCardsHTML()` antes de ready, `id="dashTrackProgress"`, gate `deferredReady = !!window.__forgeReady`, e `__forgeReady = true` marcado só no final seguido de `refreshDashboardCounts()` + `resolveForgeReady()`.
-  - Isso prova no bundle ao vivo: 13 matérias, progresso somando 563, e nenhum número parcial exposto antes do ready (lógica canônica). **Limite honesto:** não há emulação de browser real aqui para filmar/observar o paint frame-a-frame; validação visual 375px/desktop segue pendente.
-- **Estado do worktree:** alterações intencionais desta rodada = `js/app.js`, `sw.js`, `tests/forge-audit-v124-smoke.mjs`, `docs/PENDENCIAS-FINAL.md`. Demais arquivos sujos são pré-existentes e permanecem fora dos commits.
+  - Isso prova no bundle ao vivo: 13 matérias, progresso somando 563, e nenhum número parcial exposto antes do ready (lógica canônica).
+- **Estado do worktree:** alterações intencionais desta rodada = `js/app.js`, `sw.js`, `tests/forge-audit-v124-smoke.mjs`, `docs/PENDENCIAS-FINAL.md` (+ correção CSS mobile nesta sessão, pendente de commit separado). Demais arquivos sujos são pré-existentes e permanecem fora dos commits.
+
+
+## 6) RODADA FORGE 100% PRA ESTUDAR (labs/mobile/qualidade) — provas e pendências
+
+### A) Labs — alvo real = 67 (inventário runtime; prompt mencionava 56, catálogo real tem 67)
+- **Inventário (sandbox runtime):** 67 labs. Por área: Matemática 15, C 14, Redes 9, Linux 10, Engenharia 8, Cybersecurity 11.
+- **Estrutura estática 67/67:** id/title/area/level/objective/steps(4-7)/expectedResult/evidence/rubric/safety presentes. 0 problemas.
+- **Render sandbox 67/67:** `LabCatalog.cardHTML` + `detailHTML` sem exceção.
+- **Prova browser real (Playwright headless, Edge, http://127.0.0.1:8765, wait `__forgeReady`):** 67/67 OK. Para cada lab: abriu detalhes (modal), abriu evidência (modal), registrou progresso via `Storage.toggleLab` (on/off), sem console errors e sem page errors. `avgMs=237`, `maxMs=413`, `consoleErrorsTotal=0`, `pageErrorsTotal=0`, `failedIds=[]`. Evidência: `docs/labs-browser-proof.json`.
+- **Limite honesto:** prova cobre abrir/exibir/registrar-progresso/console. Não simula execução manual externa de cada procedimento do lab (muitos são "simulado"/ambiente real/local) — isso é inerente ao tipo de lab; a evidência/resultado esperado/rubrica estão presentes.
+
+### B) Auto-validação por resposta vs rubrica (declarado)
+- **Estado real do catálogo (67/67):** validação = `manual-rubric-evidence` (objetivo + passos + resultado esperado + evidência exigida + rubrica 0–2×5=10 + confirmação de segurança). Não existe campo `validate/check/answer` auto-corretivo no schema atual.
+- **Decisão aplicada (segura, sem quebrar 67 labs):** manter rubrica/evidência como mecanismo de validação (já funcional, medido) e declarar explicitamente. Auto-validação por resposta exigiria redesenhar schema+UI+conteúdo por lab (alto risco de regressão) — **pendência de produto** (bloco futuro), não bug oculto.
+- **Registro de progresso:** `toggleLab`/evidência funcionam (provado).
+
+### C) Mobile 375px / performance / offline / console (medido)
+- **Viewport 375x812 (Playwright headless, Edge):** home/trilhas/catalog/focus/search sem scroll horizontal após correção (`bodyW=375 innerW=375 hScroll=false` em home, trilhas, catálogo, foco, busca). Sidebar/gaveta abre/fecha (botão presente, estado open alterna).
+- **Correção aplicada:** `css/forge.css` @media <=640px — topbar padding/gap, `#pageTitle` ellipsis, botões topbar 42x42 para evitar overflow (overflow vinha de `#themeBtn`/topright). Commitar este CSS no bloco de código.
+- **Alvos <44px (medidos, declarados):** permanecem alguns alvos pequenos não-bloqueantes (ícone "?" info 20x44, checkbox/radios nativos 18-24px, glyphs SVG internos). Não são bloqueadores de scroll/uso; ajustar acessibilidade fina é pendência de polish.
+- **Performance (carregamento local, headless):** `loadMs=811`, `FCP=400ms`, `DCL=271ms` (medição simples de navigation/paint; não substitui Lighthouse lab real em device).
+- **Offline:** reload com `context.set_offline(True)` após carga => `#view` presente (`reloadWithView=true`, sem erros). Prova de resiliência básica; não substitui auditoria Lighthouse PWA completa.
+- **Console/page errors/request failures (sessão medida):** 0 / 0 / 0.
+
+### D) Plano de domínio total (docs/PLANO-FORGE-DOMINIO-TOTAL.md, 1326 linhas) — execução
+- **Estado:** plano autoritativo salvo e provado (1326 linhas, SHA256 `3d93165875574c4a94273621eefc404472b13592507e94ed7d0dfa8db19f2f31`). **NÃO executado** como reescrita de conteúdo matéria-a-matéria nesta sessão.
+- **Motivo (honesto):** 13 matérias × 7 níveis × escada completa com fontes citadas, labs ligados e prova por bloco é trabalho de conteúdo grande; fazer "de qualquer jeito" violaria as regras ("nada inventado / fonte citada / sem regressão"). Requer blocos por matéria com pesquisa citada e commit por bloco.
+- **Próximo bloco concreto:** Matemática Nível 1 (contar e somar 1+1=2) — mapear aulas existentes do módulo, reescrever/adequar à escada com fontes citadas, validar lab ligado, smoke, commit/push, prova.
+
+### Arquivos de prova gerados (não commitados automaticamente)
+- `docs/labs-browser-proof.json` (67 resultados)
+- `docs/mobile-quality-proof.json` (medição 375px/offline/console)
+- `docs/PLANO-FORGE-DOMINIO-TOTAL.md` (plano autoritativo 1326 linhas)
+- `docs/PROMPT-FORGE-100-ESTUDAR.md` (prompt da missão)

@@ -1,0 +1,126 @@
+{
+  "offline": {
+    "reloadWithView": true,
+    "errors": []
+  },
+  "mobile": {
+    "dcl": 271,
+    "load": 404,
+    "fcp": 400,
+    "bodyW": 375,
+    "innerW": 375,
+    "hScroll": false,
+    "smallTargetsCount": 10,
+    "smallTargets": [
+      {
+        "t": "?",
+        "w": 20,
+        "h": 44
+      },
+      {
+        "t": "INPUT",
+        "w": 18,
+        "h": 18
+      },
+      {
+        "t": "O terminal e o shell, pendente",
+        "w": 22,
+        "h": 19
+      },
+      {
+        "t": "Navegação e manipulação de arq",
+        "w": 20,
+        "h": 19
+      },
+      {
+        "t": "Permissões e propriedade, pend",
+        "w": 21,
+        "h": 19
+      },
+      {
+        "t": "Redirecionamento e pipes, pend",
+        "w": 21,
+        "h": 19
+      },
+      {
+        "t": "Processos e sinais, pendente",
+        "w": 20,
+        "h": 19
+      },
+      {
+        "t": "INPUT",
+        "w": 24,
+        "h": 44
+      },
+      {
+        "t": "INPUT",
+        "w": 24,
+        "h": 44
+      },
+      {
+        "t": "INPUT",
+        "w": 24,
+        "h": 44
+      }
+    ],
+    "counters": {
+      "tracks": "13 matérias",
+      "lessons": "563",
+      "exercises": "5630",
+      "summaries": "233",
+      "books": "24",
+      "doneTotal": "563",
+      "trackSummary": "13 matérias · 0/563 aulas concluídas"
+    },
+    "title": "Forge — Plataforma de Estudos",
+    "h1s": [
+      "O terminal e o shell"
+    ],
+    "loadMs": 811
+  },
+  "pages": {
+    "tracks": {
+      "hScroll": false,
+      "bodyW": 375,
+      "innerW": 375,
+      "h1": "O terminal e o shell"
+    },
+    "lab": {
+      "hScroll": false,
+      "bodyW": 375,
+      "innerW": 375,
+      "h1": "O terminal e o shell"
+    },
+    "focus": {
+      "hScroll": false,
+      "bodyW": 375,
+      "innerW": 375,
+      "h1": "O terminal e o shell"
+    },
+    "review": {
+      "hScroll": false,
+      "bodyW": 375,
+      "innerW": 375,
+      "h1": "O terminal e o shell"
+    },
+    "sidebar": {
+      "hasBtn": true,
+      "hasSidebar": true,
+      "before": "none|false",
+      "after": "none|true"
+    }
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [
+    {
+      "type": "warning",
+      "text": "Service Worker registration blocked by Playwright"
+    },
+    {
+      "type": "warning",
+      "text": "Service Worker registration blocked by Playwright"
+    }
+  ],
+  "pageErrors": [],
+  "requestFailures": []
+}

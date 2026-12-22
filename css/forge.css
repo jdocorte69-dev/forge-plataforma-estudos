@@ -909,8 +909,11 @@ html[data-theme="dark"] .bottom-nav button[aria-current="page"] { color: var(--p
 
 @media (max-width: 640px) {
   .bottom-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
-  .top .topright { gap: 8px; }
+  .top { padding: 8px 10px !important; gap: 8px; }
+  .top .topright { gap: 6px; min-width: 0; flex-wrap: nowrap; }
   .top .topright .pill { display: none !important; }
+  #pageTitle { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+  #themeBtn, #searchBtn { width: 42px; min-width: 42px; padding: 0; }
 }
 
 /* Polish v2.4 - dashboard rhythm + controls */
