@@ -1,0 +1,1050 @@
+﻿PASS: c track exists
+PASS: c total lessons == 74 (denominador medido)
+PASS: total tracks == 13 (full runtime, no track added/removed)
+PASS: total lessons == 563 (full runtime, no lesson added/removed)
+PASS: total exercises == 5630 (full runtime, no exercise lost)
+PASS: [Tipos, vari├íveis e operadores] has title
+PASS: [Tipos, vari├íveis e operadores] has objective
+PASS: [Tipos, vari├íveis e operadores] has definitions
+PASS: [Tipos, vari├íveis e operadores] has exercises
+PASS: [Tipos, vari├íveis e operadores] derivation present
+PASS: [Tipos, vari├íveis e operadores] workedExamples present
+PASS: [Tipos, vari├íveis e operadores] recallQuestions present
+PASS: [Tipos, vari├íveis e operadores] masteryCriteria present
+PASS: [Tipos, vari├íveis e operadores] tags present
+PASS: [Tipos, vari├íveis e operadores] estimatedEffort present
+PASS: [Tipos, vari├íveis e operadores] tdahTips present
+PASS: [Tipos, vari├íveis e operadores] mustKnowCommands present
+PASS: [Tipos, vari├íveis e operadores] pitfalls present
+PASS: [Tipos, vari├íveis e operadores] no forge.study* keys in lesson
+PASS: [Controle de fluxo] has title
+PASS: [Controle de fluxo] has objective
+PASS: [Controle de fluxo] has definitions
+PASS: [Controle de fluxo] has exercises
+PASS: [Controle de fluxo] derivation present
+PASS: [Controle de fluxo] workedExamples present
+PASS: [Controle de fluxo] recallQuestions present
+PASS: [Controle de fluxo] masteryCriteria present
+PASS: [Controle de fluxo] tags present
+PASS: [Controle de fluxo] estimatedEffort present
+PASS: [Controle de fluxo] tdahTips present
+PASS: [Controle de fluxo] mustKnowCommands present
+PASS: [Controle de fluxo] pitfalls present
+PASS: [Controle de fluxo] no forge.study* keys in lesson
+PASS: [Fun├º├Áes e escopo] has title
+PASS: [Fun├º├Áes e escopo] has objective
+PASS: [Fun├º├Áes e escopo] has definitions
+PASS: [Fun├º├Áes e escopo] has exercises
+PASS: [Fun├º├Áes e escopo] derivation present
+PASS: [Fun├º├Áes e escopo] workedExamples present
+PASS: [Fun├º├Áes e escopo] recallQuestions present
+PASS: [Fun├º├Áes e escopo] masteryCriteria present
+PASS: [Fun├º├Áes e escopo] tags present
+PASS: [Fun├º├Áes e escopo] estimatedEffort present
+PASS: [Fun├º├Áes e escopo] tdahTips present
+PASS: [Fun├º├Áes e escopo] mustKnowCommands present
+PASS: [Fun├º├Áes e escopo] pitfalls present
+PASS: [Fun├º├Áes e escopo] no forge.study* keys in lesson
+PASS: [Arrays e strings] has title
+PASS: [Arrays e strings] has objective
+PASS: [Arrays e strings] has definitions
+PASS: [Arrays e strings] has exercises
+PASS: [Arrays e strings] derivation present
+PASS: [Arrays e strings] workedExamples present
+PASS: [Arrays e strings] recallQuestions present
+PASS: [Arrays e strings] masteryCriteria present
+PASS: [Arrays e strings] tags present
+PASS: [Arrays e strings] estimatedEffort present
+PASS: [Arrays e strings] tdahTips present
+PASS: [Arrays e strings] mustKnowCommands present
+PASS: [Arrays e strings] pitfalls present
+PASS: [Arrays e strings] no forge.study* keys in lesson
+PASS: [Ponteiros e indire├º├úo] has title
+PASS: [Ponteiros e indire├º├úo] has objective
+PASS: [Ponteiros e indire├º├úo] has definitions
+PASS: [Ponteiros e indire├º├úo] has exercises
+PASS: [Ponteiros e indire├º├úo] derivation present
+PASS: [Ponteiros e indire├º├úo] workedExamples present
+PASS: [Ponteiros e indire├º├úo] recallQuestions present
+PASS: [Ponteiros e indire├º├úo] masteryCriteria present
+PASS: [Ponteiros e indire├º├úo] tags present
+PASS: [Ponteiros e indire├º├úo] estimatedEffort present
+PASS: [Ponteiros e indire├º├úo] tdahTips present
+PASS: [Ponteiros e indire├º├úo] mustKnowCommands present
+PASS: [Ponteiros e indire├º├úo] pitfalls present
+PASS: [Ponteiros e indire├º├úo] no forge.study* keys in lesson
+PASS: [Aloca├º├úo din├ómica] has title
+PASS: [Aloca├º├úo din├ómica] has objective
+PASS: [Aloca├º├úo din├ómica] has definitions
+PASS: [Aloca├º├úo din├ómica] has exercises
+PASS: [Aloca├º├úo din├ómica] derivation present
+PASS: [Aloca├º├úo din├ómica] workedExamples present
+PASS: [Aloca├º├úo din├ómica] recallQuestions present
+PASS: [Aloca├º├úo din├ómica] masteryCriteria present
+PASS: [Aloca├º├úo din├ómica] tags present
+PASS: [Aloca├º├úo din├ómica] estimatedEffort present
+PASS: [Aloca├º├úo din├ómica] tdahTips present
+PASS: [Aloca├º├úo din├ómica] mustKnowCommands present
+PASS: [Aloca├º├úo din├ómica] pitfalls present
+PASS: [Aloca├º├úo din├ómica] no forge.study* keys in lesson
+PASS: [Structs, typedef e enum] has title
+PASS: [Structs, typedef e enum] has objective
+PASS: [Structs, typedef e enum] has definitions
+PASS: [Structs, typedef e enum] has exercises
+PASS: [Structs, typedef e enum] derivation present
+PASS: [Structs, typedef e enum] workedExamples present
+PASS: [Structs, typedef e enum] recallQuestions present
+PASS: [Structs, typedef e enum] masteryCriteria present
+PASS: [Structs, typedef e enum] tags present
+PASS: [Structs, typedef e enum] estimatedEffort present
+PASS: [Structs, typedef e enum] tdahTips present
+PASS: [Structs, typedef e enum] mustKnowCommands present
+PASS: [Structs, typedef e enum] pitfalls present
+PASS: [Structs, typedef e enum] no forge.study* keys in lesson
+PASS: [Pr├®-processador e compila├º├úo] has title
+PASS: [Pr├®-processador e compila├º├úo] has objective
+PASS: [Pr├®-processador e compila├º├úo] has definitions
+PASS: [Pr├®-processador e compila├º├úo] has exercises
+PASS: [Pr├®-processador e compila├º├úo] derivation present
+PASS: [Pr├®-processador e compila├º├úo] workedExamples present
+PASS: [Pr├®-processador e compila├º├úo] recallQuestions present
+PASS: [Pr├®-processador e compila├º├úo] masteryCriteria present
+PASS: [Pr├®-processador e compila├º├úo] tags present
+PASS: [Pr├®-processador e compila├º├úo] estimatedEffort present
+PASS: [Pr├®-processador e compila├º├úo] tdahTips present
+PASS: [Pr├®-processador e compila├º├úo] mustKnowCommands present
+PASS: [Pr├®-processador e compila├º├úo] pitfalls present
+PASS: [Pr├®-processador e compila├º├úo] no forge.study* keys in lesson
+PASS: [Arquivos e streams] has title
+PASS: [Arquivos e streams] has objective
+PASS: [Arquivos e streams] has definitions
+PASS: [Arquivos e streams] has exercises
+PASS: [Arquivos e streams] derivation present
+PASS: [Arquivos e streams] workedExamples present
+PASS: [Arquivos e streams] recallQuestions present
+PASS: [Arquivos e streams] masteryCriteria present
+PASS: [Arquivos e streams] tags present
+PASS: [Arquivos e streams] estimatedEffort present
+PASS: [Arquivos e streams] tdahTips present
+PASS: [Arquivos e streams] mustKnowCommands present
+PASS: [Arquivos e streams] pitfalls present
+PASS: [Arquivos e streams] no forge.study* keys in lesson
+PASS: [Listas encadeadas] has title
+PASS: [Listas encadeadas] has objective
+PASS: [Listas encadeadas] has definitions
+PASS: [Listas encadeadas] has exercises
+PASS: [Listas encadeadas] derivation present
+PASS: [Listas encadeadas] workedExamples present
+PASS: [Listas encadeadas] recallQuestions present
+PASS: [Listas encadeadas] masteryCriteria present
+PASS: [Listas encadeadas] tags present
+PASS: [Listas encadeadas] estimatedEffort present
+PASS: [Listas encadeadas] tdahTips present
+PASS: [Listas encadeadas] mustKnowCommands present
+PASS: [Listas encadeadas] pitfalls present
+PASS: [Listas encadeadas] no forge.study* keys in lesson
+PASS: [├ürvores e grafos] has title
+PASS: [├ürvores e grafos] has objective
+PASS: [├ürvores e grafos] has definitions
+PASS: [├ürvores e grafos] has exercises
+PASS: [├ürvores e grafos] derivation present
+PASS: [├ürvores e grafos] workedExamples present
+PASS: [├ürvores e grafos] recallQuestions present
+PASS: [├ürvores e grafos] masteryCriteria present
+PASS: [├ürvores e grafos] tags present
+PASS: [├ürvores e grafos] estimatedEffort present
+PASS: [├ürvores e grafos] tdahTips present
+PASS: [├ürvores e grafos] mustKnowCommands present
+PASS: [├ürvores e grafos] pitfalls present
+PASS: [├ürvores e grafos] no forge.study* keys in lesson
+PASS: [Ordena├º├úo, busca e complexidade] has title
+PASS: [Ordena├º├úo, busca e complexidade] has objective
+PASS: [Ordena├º├úo, busca e complexidade] has definitions
+PASS: [Ordena├º├úo, busca e complexidade] has exercises
+PASS: [Ordena├º├úo, busca e complexidade] derivation present
+PASS: [Ordena├º├úo, busca e complexidade] workedExamples present
+PASS: [Ordena├º├úo, busca e complexidade] recallQuestions present
+PASS: [Ordena├º├úo, busca e complexidade] masteryCriteria present
+PASS: [Ordena├º├úo, busca e complexidade] tags present
+PASS: [Ordena├º├úo, busca e complexidade] estimatedEffort present
+PASS: [Ordena├º├úo, busca e complexidade] tdahTips present
+PASS: [Ordena├º├úo, busca e complexidade] mustKnowCommands present
+PASS: [Ordena├º├úo, busca e complexidade] pitfalls present
+PASS: [Ordena├º├úo, busca e complexidade] no forge.study* keys in lesson
+PASS: [O que ├® algoritmo e pseudoc├│digo] has title
+PASS: [O que ├® algoritmo e pseudoc├│digo] has objective
+PASS: [O que ├® algoritmo e pseudoc├│digo] has definitions
+PASS: [O que ├® algoritmo e pseudoc├│digo] has exercises
+PASS: [O que ├® algoritmo e pseudoc├│digo] derivation present
+PASS: [O que ├® algoritmo e pseudoc├│digo] workedExamples present
+PASS: [O que ├® algoritmo e pseudoc├│digo] recallQuestions present
+PASS: [O que ├® algoritmo e pseudoc├│digo] masteryCriteria present
+PASS: [O que ├® algoritmo e pseudoc├│digo] tags present
+PASS: [O que ├® algoritmo e pseudoc├│digo] estimatedEffort present
+PASS: [O que ├® algoritmo e pseudoc├│digo] tdahTips present
+PASS: [O que ├® algoritmo e pseudoc├│digo] mustKnowCommands present
+PASS: [O que ├® algoritmo e pseudoc├│digo] pitfalls present
+PASS: [O que ├® algoritmo e pseudoc├│digo] no forge.study* keys in lesson
+PASS: [An├ílise de complexidade: nota├º├úo O] has title
+PASS: [An├ílise de complexidade: nota├º├úo O] has objective
+PASS: [An├ílise de complexidade: nota├º├úo O] has definitions
+PASS: [An├ílise de complexidade: nota├º├úo O] has exercises
+PASS: [An├ílise de complexidade: nota├º├úo O] derivation present
+PASS: [An├ílise de complexidade: nota├º├úo O] workedExamples present
+PASS: [An├ílise de complexidade: nota├º├úo O] recallQuestions present
+PASS: [An├ílise de complexidade: nota├º├úo O] masteryCriteria present
+PASS: [An├ílise de complexidade: nota├º├úo O] tags present
+PASS: [An├ílise de complexidade: nota├º├úo O] estimatedEffort present
+PASS: [An├ílise de complexidade: nota├º├úo O] tdahTips present
+PASS: [An├ílise de complexidade: nota├º├úo O] mustKnowCommands present
+PASS: [An├ílise de complexidade: nota├º├úo O] pitfalls present
+PASS: [An├ílise de complexidade: nota├º├úo O] no forge.study* keys in lesson
+PASS: [Complexidade amortizada e casos m├®dio e pior] has title
+PASS: [Complexidade amortizada e casos m├®dio e pior] has objective
+PASS: [Complexidade amortizada e casos m├®dio e pior] has definitions
+PASS: [Complexidade amortizada e casos m├®dio e pior] has exercises
+PASS: [Complexidade amortizada e casos m├®dio e pior] derivation present
+PASS: [Complexidade amortizada e casos m├®dio e pior] workedExamples present
+PASS: [Complexidade amortizada e casos m├®dio e pior] recallQuestions present
+PASS: [Complexidade amortizada e casos m├®dio e pior] masteryCriteria present
+PASS: [Complexidade amortizada e casos m├®dio e pior] tags present
+PASS: [Complexidade amortizada e casos m├®dio e pior] estimatedEffort present
+PASS: [Complexidade amortizada e casos m├®dio e pior] tdahTips present
+PASS: [Complexidade amortizada e casos m├®dio e pior] mustKnowCommands present
+PASS: [Complexidade amortizada e casos m├®dio e pior] pitfalls present
+PASS: [Complexidade amortizada e casos m├®dio e pior] no forge.study* keys in lesson
+PASS: [Arrays e listas encadeadas] has title
+PASS: [Arrays e listas encadeadas] has objective
+PASS: [Arrays e listas encadeadas] has definitions
+PASS: [Arrays e listas encadeadas] has exercises
+PASS: [Arrays e listas encadeadas] derivation present
+PASS: [Arrays e listas encadeadas] workedExamples present
+PASS: [Arrays e listas encadeadas] recallQuestions present
+PASS: [Arrays e listas encadeadas] masteryCriteria present
+PASS: [Arrays e listas encadeadas] tags present
+PASS: [Arrays e listas encadeadas] estimatedEffort present
+PASS: [Arrays e listas encadeadas] tdahTips present
+PASS: [Arrays e listas encadeadas] mustKnowCommands present
+PASS: [Arrays e listas encadeadas] pitfalls present
+PASS: [Arrays e listas encadeadas] no forge.study* keys in lesson
+PASS: [Pilhas e filas] has title
+PASS: [Pilhas e filas] has objective
+PASS: [Pilhas e filas] has definitions
+PASS: [Pilhas e filas] has exercises
+PASS: [Pilhas e filas] derivation present
+PASS: [Pilhas e filas] workedExamples present
+PASS: [Pilhas e filas] recallQuestions present
+PASS: [Pilhas e filas] masteryCriteria present
+PASS: [Pilhas e filas] tags present
+PASS: [Pilhas e filas] estimatedEffort present
+PASS: [Pilhas e filas] tdahTips present
+PASS: [Pilhas e filas] mustKnowCommands present
+PASS: [Pilhas e filas] pitfalls present
+PASS: [Pilhas e filas] no forge.study* keys in lesson
+PASS: [Tabelas hash] has title
+PASS: [Tabelas hash] has objective
+PASS: [Tabelas hash] has definitions
+PASS: [Tabelas hash] has exercises
+PASS: [Tabelas hash] derivation present
+PASS: [Tabelas hash] workedExamples present
+PASS: [Tabelas hash] recallQuestions present
+PASS: [Tabelas hash] masteryCriteria present
+PASS: [Tabelas hash] tags present
+PASS: [Tabelas hash] estimatedEffort present
+PASS: [Tabelas hash] tdahTips present
+PASS: [Tabelas hash] mustKnowCommands present
+PASS: [Tabelas hash] pitfalls present
+PASS: [Tabelas hash] no forge.study* keys in lesson
+PASS: [├ürvores bin├írias de busca] has title
+PASS: [├ürvores bin├írias de busca] has objective
+PASS: [├ürvores bin├írias de busca] has definitions
+PASS: [├ürvores bin├írias de busca] has exercises
+PASS: [├ürvores bin├írias de busca] derivation present
+PASS: [├ürvores bin├írias de busca] workedExamples present
+PASS: [├ürvores bin├írias de busca] recallQuestions present
+PASS: [├ürvores bin├írias de busca] masteryCriteria present
+PASS: [├ürvores bin├írias de busca] tags present
+PASS: [├ürvores bin├írias de busca] estimatedEffort present
+PASS: [├ürvores bin├írias de busca] tdahTips present
+PASS: [├ürvores bin├írias de busca] mustKnowCommands present
+PASS: [├ürvores bin├írias de busca] pitfalls present
+PASS: [├ürvores bin├írias de busca] no forge.study* keys in lesson
+PASS: [├ürvores balanceadas: vis├úo geral] has title
+PASS: [├ürvores balanceadas: vis├úo geral] has objective
+PASS: [├ürvores balanceadas: vis├úo geral] has definitions
+PASS: [├ürvores balanceadas: vis├úo geral] has exercises
+PASS: [├ürvores balanceadas: vis├úo geral] derivation present
+PASS: [├ürvores balanceadas: vis├úo geral] workedExamples present
+PASS: [├ürvores balanceadas: vis├úo geral] recallQuestions present
+PASS: [├ürvores balanceadas: vis├úo geral] masteryCriteria present
+PASS: [├ürvores balanceadas: vis├úo geral] tags present
+PASS: [├ürvores balanceadas: vis├úo geral] estimatedEffort present
+PASS: [├ürvores balanceadas: vis├úo geral] tdahTips present
+PASS: [├ürvores balanceadas: vis├úo geral] mustKnowCommands present
+PASS: [├ürvores balanceadas: vis├úo geral] pitfalls present
+PASS: [├ürvores balanceadas: vis├úo geral] no forge.study* keys in lesson
+PASS: [Heap e fila de prioridade] has title
+PASS: [Heap e fila de prioridade] has objective
+PASS: [Heap e fila de prioridade] has definitions
+PASS: [Heap e fila de prioridade] has exercises
+PASS: [Heap e fila de prioridade] derivation present
+PASS: [Heap e fila de prioridade] workedExamples present
+PASS: [Heap e fila de prioridade] recallQuestions present
+PASS: [Heap e fila de prioridade] masteryCriteria present
+PASS: [Heap e fila de prioridade] tags present
+PASS: [Heap e fila de prioridade] estimatedEffort present
+PASS: [Heap e fila de prioridade] tdahTips present
+PASS: [Heap e fila de prioridade] mustKnowCommands present
+PASS: [Heap e fila de prioridade] pitfalls present
+PASS: [Heap e fila de prioridade] no forge.study* keys in lesson
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] has title
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] has objective
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] has definitions
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] has exercises
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] derivation present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] workedExamples present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] recallQuestions present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] masteryCriteria present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] tags present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] estimatedEffort present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] tdahTips present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] mustKnowCommands present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] pitfalls present
+PASS: [Ordena├º├úo: compara├º├úo e estabilidade] no forge.study* keys in lesson
+PASS: [Busca bin├íria e variantes] has title
+PASS: [Busca bin├íria e variantes] has objective
+PASS: [Busca bin├íria e variantes] has definitions
+PASS: [Busca bin├íria e variantes] has exercises
+PASS: [Busca bin├íria e variantes] derivation present
+PASS: [Busca bin├íria e variantes] workedExamples present
+PASS: [Busca bin├íria e variantes] recallQuestions present
+PASS: [Busca bin├íria e variantes] masteryCriteria present
+PASS: [Busca bin├íria e variantes] tags present
+PASS: [Busca bin├íria e variantes] estimatedEffort present
+PASS: [Busca bin├íria e variantes] tdahTips present
+PASS: [Busca bin├íria e variantes] mustKnowCommands present
+PASS: [Busca bin├íria e variantes] pitfalls present
+PASS: [Busca bin├íria e variantes] no forge.study* keys in lesson
+PASS: [Grafos: BFS e DFS] has title
+PASS: [Grafos: BFS e DFS] has objective
+PASS: [Grafos: BFS e DFS] has definitions
+PASS: [Grafos: BFS e DFS] has exercises
+PASS: [Grafos: BFS e DFS] derivation present
+PASS: [Grafos: BFS e DFS] workedExamples present
+PASS: [Grafos: BFS e DFS] recallQuestions present
+PASS: [Grafos: BFS e DFS] masteryCriteria present
+PASS: [Grafos: BFS e DFS] tags present
+PASS: [Grafos: BFS e DFS] estimatedEffort present
+PASS: [Grafos: BFS e DFS] tdahTips present
+PASS: [Grafos: BFS e DFS] mustKnowCommands present
+PASS: [Grafos: BFS e DFS] pitfalls present
+PASS: [Grafos: BFS e DFS] no forge.study* keys in lesson
+PASS: [#include e cabe├ºalhos] has title
+PASS: [#include e cabe├ºalhos] has objective
+PASS: [#include e cabe├ºalhos] has definitions
+PASS: [#include e cabe├ºalhos] has exercises
+PASS: [#include e cabe├ºalhos] derivation present
+PASS: [#include e cabe├ºalhos] workedExamples present
+PASS: [#include e cabe├ºalhos] recallQuestions present
+PASS: [#include e cabe├ºalhos] masteryCriteria present
+PASS: [#include e cabe├ºalhos] tags present
+PASS: [#include e cabe├ºalhos] estimatedEffort present
+PASS: [#include e cabe├ºalhos] tdahTips present
+PASS: [#include e cabe├ºalhos] mustKnowCommands present
+PASS: [#include e cabe├ºalhos] pitfalls present
+PASS: [#include e cabe├ºalhos] no forge.study* keys in lesson
+PASS: [Macros com seguran├ºa] has title
+PASS: [Macros com seguran├ºa] has objective
+PASS: [Macros com seguran├ºa] has definitions
+PASS: [Macros com seguran├ºa] has exercises
+PASS: [Macros com seguran├ºa] derivation present
+PASS: [Macros com seguran├ºa] workedExamples present
+PASS: [Macros com seguran├ºa] recallQuestions present
+PASS: [Macros com seguran├ºa] masteryCriteria present
+PASS: [Macros com seguran├ºa] tags present
+PASS: [Macros com seguran├ºa] estimatedEffort present
+PASS: [Macros com seguran├ºa] tdahTips present
+PASS: [Macros com seguran├ºa] mustKnowCommands present
+PASS: [Macros com seguran├ºa] pitfalls present
+PASS: [Macros com seguran├ºa] no forge.study* keys in lesson
+PASS: [Include guards e compila├º├úo condicional] has title
+PASS: [Include guards e compila├º├úo condicional] has objective
+PASS: [Include guards e compila├º├úo condicional] has definitions
+PASS: [Include guards e compila├º├úo condicional] has exercises
+PASS: [Include guards e compila├º├úo condicional] derivation present
+PASS: [Include guards e compila├º├úo condicional] workedExamples present
+PASS: [Include guards e compila├º├úo condicional] recallQuestions present
+PASS: [Include guards e compila├º├úo condicional] masteryCriteria present
+PASS: [Include guards e compila├º├úo condicional] tags present
+PASS: [Include guards e compila├º├úo condicional] estimatedEffort present
+PASS: [Include guards e compila├º├úo condicional] tdahTips present
+PASS: [Include guards e compila├º├úo condicional] mustKnowCommands present
+PASS: [Include guards e compila├º├úo condicional] pitfalls present
+PASS: [Include guards e compila├º├úo condicional] no forge.study* keys in lesson
+PASS: [Compila├º├úo separada e arquivos objeto] has title
+PASS: [Compila├º├úo separada e arquivos objeto] has objective
+PASS: [Compila├º├úo separada e arquivos objeto] has definitions
+PASS: [Compila├º├úo separada e arquivos objeto] has exercises
+PASS: [Compila├º├úo separada e arquivos objeto] derivation present
+PASS: [Compila├º├úo separada e arquivos objeto] workedExamples present
+PASS: [Compila├º├úo separada e arquivos objeto] recallQuestions present
+PASS: [Compila├º├úo separada e arquivos objeto] masteryCriteria present
+PASS: [Compila├º├úo separada e arquivos objeto] tags present
+PASS: [Compila├º├úo separada e arquivos objeto] estimatedEffort present
+PASS: [Compila├º├úo separada e arquivos objeto] tdahTips present
+PASS: [Compila├º├úo separada e arquivos objeto] mustKnowCommands present
+PASS: [Compila├º├úo separada e arquivos objeto] pitfalls present
+PASS: [Compila├º├úo separada e arquivos objeto] no forge.study* keys in lesson
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] has title
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] has objective
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] has definitions
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] has exercises
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] derivation present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] workedExamples present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] recallQuestions present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] masteryCriteria present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] tags present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] estimatedEffort present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] tdahTips present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] mustKnowCommands present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] pitfalls present
+PASS: [Ligador, bibliotecas est├íticas e compartilhadas] no forge.study* keys in lesson
+PASS: [Makefile e organiza├º├úo de projeto] has title
+PASS: [Makefile e organiza├º├úo de projeto] has objective
+PASS: [Makefile e organiza├º├úo de projeto] has definitions
+PASS: [Makefile e organiza├º├úo de projeto] has exercises
+PASS: [Makefile e organiza├º├úo de projeto] derivation present
+PASS: [Makefile e organiza├º├úo de projeto] workedExamples present
+PASS: [Makefile e organiza├º├úo de projeto] recallQuestions present
+PASS: [Makefile e organiza├º├úo de projeto] masteryCriteria present
+PASS: [Makefile e organiza├º├úo de projeto] tags present
+PASS: [Makefile e organiza├º├úo de projeto] estimatedEffort present
+PASS: [Makefile e organiza├º├úo de projeto] tdahTips present
+PASS: [Makefile e organiza├º├úo de projeto] mustKnowCommands present
+PASS: [Makefile e organiza├º├úo de projeto] pitfalls present
+PASS: [Makefile e organiza├º├úo de projeto] no forge.study* keys in lesson
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] has title
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] has objective
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] has definitions
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] has exercises
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] derivation present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] workedExamples present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] recallQuestions present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] masteryCriteria present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] tags present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] estimatedEffort present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] tdahTips present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] mustKnowCommands present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] pitfalls present
+PASS: [Bin├írio, hexadecimal e opera├º├Áes bit a bit] no forge.study* keys in lesson
+PASS: [Complemento de dois] has title
+PASS: [Complemento de dois] has objective
+PASS: [Complemento de dois] has definitions
+PASS: [Complemento de dois] has exercises
+PASS: [Complemento de dois] derivation present
+PASS: [Complemento de dois] workedExamples present
+PASS: [Complemento de dois] recallQuestions present
+PASS: [Complemento de dois] masteryCriteria present
+PASS: [Complemento de dois] tags present
+PASS: [Complemento de dois] estimatedEffort present
+PASS: [Complemento de dois] tdahTips present
+PASS: [Complemento de dois] mustKnowCommands present
+PASS: [Complemento de dois] pitfalls present
+PASS: [Complemento de dois] no forge.study* keys in lesson
+PASS: [Endianness e serializa├º├úo] has title
+PASS: [Endianness e serializa├º├úo] has objective
+PASS: [Endianness e serializa├º├úo] has definitions
+PASS: [Endianness e serializa├º├úo] has exercises
+PASS: [Endianness e serializa├º├úo] derivation present
+PASS: [Endianness e serializa├º├úo] workedExamples present
+PASS: [Endianness e serializa├º├úo] recallQuestions present
+PASS: [Endianness e serializa├º├úo] masteryCriteria present
+PASS: [Endianness e serializa├º├úo] tags present
+PASS: [Endianness e serializa├º├úo] estimatedEffort present
+PASS: [Endianness e serializa├º├úo] tdahTips present
+PASS: [Endianness e serializa├º├úo] mustKnowCommands present
+PASS: [Endianness e serializa├º├úo] pitfalls present
+PASS: [Endianness e serializa├º├úo] no forge.study* keys in lesson
+PASS: [Ponto flutuante IEEE 754] has title
+PASS: [Ponto flutuante IEEE 754] has objective
+PASS: [Ponto flutuante IEEE 754] has definitions
+PASS: [Ponto flutuante IEEE 754] has exercises
+PASS: [Ponto flutuante IEEE 754] derivation present
+PASS: [Ponto flutuante IEEE 754] workedExamples present
+PASS: [Ponto flutuante IEEE 754] recallQuestions present
+PASS: [Ponto flutuante IEEE 754] masteryCriteria present
+PASS: [Ponto flutuante IEEE 754] tags present
+PASS: [Ponto flutuante IEEE 754] estimatedEffort present
+PASS: [Ponto flutuante IEEE 754] tdahTips present
+PASS: [Ponto flutuante IEEE 754] mustKnowCommands present
+PASS: [Ponto flutuante IEEE 754] pitfalls present
+PASS: [Ponto flutuante IEEE 754] no forge.study* keys in lesson
+PASS: [Overflow e convers├Áes] has title
+PASS: [Overflow e convers├Áes] has objective
+PASS: [Overflow e convers├Áes] has definitions
+PASS: [Overflow e convers├Áes] has exercises
+PASS: [Overflow e convers├Áes] derivation present
+PASS: [Overflow e convers├Áes] workedExamples present
+PASS: [Overflow e convers├Áes] recallQuestions present
+PASS: [Overflow e convers├Áes] masteryCriteria present
+PASS: [Overflow e convers├Áes] tags present
+PASS: [Overflow e convers├Áes] estimatedEffort present
+PASS: [Overflow e convers├Áes] tdahTips present
+PASS: [Overflow e convers├Áes] mustKnowCommands present
+PASS: [Overflow e convers├Áes] pitfalls present
+PASS: [Overflow e convers├Áes] no forge.study* keys in lesson
+PASS: [ABI, registradores e stack frame] has title
+PASS: [ABI, registradores e stack frame] has objective
+PASS: [ABI, registradores e stack frame] has definitions
+PASS: [ABI, registradores e stack frame] has exercises
+PASS: [ABI, registradores e stack frame] derivation present
+PASS: [ABI, registradores e stack frame] workedExamples present
+PASS: [ABI, registradores e stack frame] recallQuestions present
+PASS: [ABI, registradores e stack frame] masteryCriteria present
+PASS: [ABI, registradores e stack frame] tags present
+PASS: [ABI, registradores e stack frame] estimatedEffort present
+PASS: [ABI, registradores e stack frame] tdahTips present
+PASS: [ABI, registradores e stack frame] mustKnowCommands present
+PASS: [ABI, registradores e stack frame] pitfalls present
+PASS: [ABI, registradores e stack frame] no forge.study* keys in lesson
+PASS: [Avisos do compilador como primeira defesa] has title
+PASS: [Avisos do compilador como primeira defesa] has objective
+PASS: [Avisos do compilador como primeira defesa] has definitions
+PASS: [Avisos do compilador como primeira defesa] has exercises
+PASS: [Avisos do compilador como primeira defesa] derivation present
+PASS: [Avisos do compilador como primeira defesa] workedExamples present
+PASS: [Avisos do compilador como primeira defesa] recallQuestions present
+PASS: [Avisos do compilador como primeira defesa] masteryCriteria present
+PASS: [Avisos do compilador como primeira defesa] tags present
+PASS: [Avisos do compilador como primeira defesa] estimatedEffort present
+PASS: [Avisos do compilador como primeira defesa] tdahTips present
+PASS: [Avisos do compilador como primeira defesa] mustKnowCommands present
+PASS: [Avisos do compilador como primeira defesa] pitfalls present
+PASS: [Avisos do compilador como primeira defesa] no forge.study* keys in lesson
+PASS: [Sanitizers ASan e UBSan] has title
+PASS: [Sanitizers ASan e UBSan] has objective
+PASS: [Sanitizers ASan e UBSan] has definitions
+PASS: [Sanitizers ASan e UBSan] has exercises
+PASS: [Sanitizers ASan e UBSan] derivation present
+PASS: [Sanitizers ASan e UBSan] workedExamples present
+PASS: [Sanitizers ASan e UBSan] recallQuestions present
+PASS: [Sanitizers ASan e UBSan] masteryCriteria present
+PASS: [Sanitizers ASan e UBSan] tags present
+PASS: [Sanitizers ASan e UBSan] estimatedEffort present
+PASS: [Sanitizers ASan e UBSan] tdahTips present
+PASS: [Sanitizers ASan e UBSan] mustKnowCommands present
+PASS: [Sanitizers ASan e UBSan] pitfalls present
+PASS: [Sanitizers ASan e UBSan] no forge.study* keys in lesson
+PASS: [GDB: comandos essenciais] has title
+PASS: [GDB: comandos essenciais] has objective
+PASS: [GDB: comandos essenciais] has definitions
+PASS: [GDB: comandos essenciais] has exercises
+PASS: [GDB: comandos essenciais] derivation present
+PASS: [GDB: comandos essenciais] workedExamples present
+PASS: [GDB: comandos essenciais] recallQuestions present
+PASS: [GDB: comandos essenciais] masteryCriteria present
+PASS: [GDB: comandos essenciais] tags present
+PASS: [GDB: comandos essenciais] estimatedEffort present
+PASS: [GDB: comandos essenciais] tdahTips present
+PASS: [GDB: comandos essenciais] mustKnowCommands present
+PASS: [GDB: comandos essenciais] pitfalls present
+PASS: [GDB: comandos essenciais] no forge.study* keys in lesson
+PASS: [Valgrind e Memcheck] has title
+PASS: [Valgrind e Memcheck] has objective
+PASS: [Valgrind e Memcheck] has definitions
+PASS: [Valgrind e Memcheck] has exercises
+PASS: [Valgrind e Memcheck] derivation present
+PASS: [Valgrind e Memcheck] workedExamples present
+PASS: [Valgrind e Memcheck] recallQuestions present
+PASS: [Valgrind e Memcheck] masteryCriteria present
+PASS: [Valgrind e Memcheck] tags present
+PASS: [Valgrind e Memcheck] estimatedEffort present
+PASS: [Valgrind e Memcheck] tdahTips present
+PASS: [Valgrind e Memcheck] mustKnowCommands present
+PASS: [Valgrind e Memcheck] pitfalls present
+PASS: [Valgrind e Memcheck] no forge.study* keys in lesson
+PASS: [Metodologia de depura├º├úo] has title
+PASS: [Metodologia de depura├º├úo] has objective
+PASS: [Metodologia de depura├º├úo] has definitions
+PASS: [Metodologia de depura├º├úo] has exercises
+PASS: [Metodologia de depura├º├úo] derivation present
+PASS: [Metodologia de depura├º├úo] workedExamples present
+PASS: [Metodologia de depura├º├úo] recallQuestions present
+PASS: [Metodologia de depura├º├úo] masteryCriteria present
+PASS: [Metodologia de depura├º├úo] tags present
+PASS: [Metodologia de depura├º├úo] estimatedEffort present
+PASS: [Metodologia de depura├º├úo] tdahTips present
+PASS: [Metodologia de depura├º├úo] mustKnowCommands present
+PASS: [Metodologia de depura├º├úo] pitfalls present
+PASS: [Metodologia de depura├º├úo] no forge.study* keys in lesson
+PASS: [Contratos, assert e testes de regress├úo] has title
+PASS: [Contratos, assert e testes de regress├úo] has objective
+PASS: [Contratos, assert e testes de regress├úo] has definitions
+PASS: [Contratos, assert e testes de regress├úo] has exercises
+PASS: [Contratos, assert e testes de regress├úo] derivation present
+PASS: [Contratos, assert e testes de regress├úo] workedExamples present
+PASS: [Contratos, assert e testes de regress├úo] recallQuestions present
+PASS: [Contratos, assert e testes de regress├úo] masteryCriteria present
+PASS: [Contratos, assert e testes de regress├úo] tags present
+PASS: [Contratos, assert e testes de regress├úo] estimatedEffort present
+PASS: [Contratos, assert e testes de regress├úo] tdahTips present
+PASS: [Contratos, assert e testes de regress├úo] mustKnowCommands present
+PASS: [Contratos, assert e testes de regress├úo] pitfalls present
+PASS: [Contratos, assert e testes de regress├úo] no forge.study* keys in lesson
+PASS: [Vetor din├ómico e lista simplesmente ligada] has title
+PASS: [Vetor din├ómico e lista simplesmente ligada] has objective
+PASS: [Vetor din├ómico e lista simplesmente ligada] has definitions
+PASS: [Vetor din├ómico e lista simplesmente ligada] has exercises
+PASS: [Vetor din├ómico e lista simplesmente ligada] derivation present
+PASS: [Vetor din├ómico e lista simplesmente ligada] workedExamples present
+PASS: [Vetor din├ómico e lista simplesmente ligada] recallQuestions present
+PASS: [Vetor din├ómico e lista simplesmente ligada] masteryCriteria present
+PASS: [Vetor din├ómico e lista simplesmente ligada] tags present
+PASS: [Vetor din├ómico e lista simplesmente ligada] estimatedEffort present
+PASS: [Vetor din├ómico e lista simplesmente ligada] tdahTips present
+PASS: [Vetor din├ómico e lista simplesmente ligada] mustKnowCommands present
+PASS: [Vetor din├ómico e lista simplesmente ligada] pitfalls present
+PASS: [Vetor din├ómico e lista simplesmente ligada] no forge.study* keys in lesson
+PASS: [Lista duplamente ligada e pilha] has title
+PASS: [Lista duplamente ligada e pilha] has objective
+PASS: [Lista duplamente ligada e pilha] has definitions
+PASS: [Lista duplamente ligada e pilha] has exercises
+PASS: [Lista duplamente ligada e pilha] derivation present
+PASS: [Lista duplamente ligada e pilha] workedExamples present
+PASS: [Lista duplamente ligada e pilha] recallQuestions present
+PASS: [Lista duplamente ligada e pilha] masteryCriteria present
+PASS: [Lista duplamente ligada e pilha] tags present
+PASS: [Lista duplamente ligada e pilha] estimatedEffort present
+PASS: [Lista duplamente ligada e pilha] tdahTips present
+PASS: [Lista duplamente ligada e pilha] mustKnowCommands present
+PASS: [Lista duplamente ligada e pilha] pitfalls present
+PASS: [Lista duplamente ligada e pilha] no forge.study* keys in lesson
+PASS: [Fila e deque] has title
+PASS: [Fila e deque] has objective
+PASS: [Fila e deque] has definitions
+PASS: [Fila e deque] has exercises
+PASS: [Fila e deque] derivation present
+PASS: [Fila e deque] workedExamples present
+PASS: [Fila e deque] recallQuestions present
+PASS: [Fila e deque] masteryCriteria present
+PASS: [Fila e deque] tags present
+PASS: [Fila e deque] estimatedEffort present
+PASS: [Fila e deque] tdahTips present
+PASS: [Fila e deque] mustKnowCommands present
+PASS: [Fila e deque] pitfalls present
+PASS: [Fila e deque] no forge.study* keys in lesson
+PASS: [Tabela hash e ├írvore bin├íria de busca] has title
+PASS: [Tabela hash e ├írvore bin├íria de busca] has objective
+PASS: [Tabela hash e ├írvore bin├íria de busca] has definitions
+PASS: [Tabela hash e ├írvore bin├íria de busca] has exercises
+PASS: [Tabela hash e ├írvore bin├íria de busca] derivation present
+PASS: [Tabela hash e ├írvore bin├íria de busca] workedExamples present
+PASS: [Tabela hash e ├írvore bin├íria de busca] recallQuestions present
+PASS: [Tabela hash e ├írvore bin├íria de busca] masteryCriteria present
+PASS: [Tabela hash e ├írvore bin├íria de busca] tags present
+PASS: [Tabela hash e ├írvore bin├íria de busca] estimatedEffort present
+PASS: [Tabela hash e ├írvore bin├íria de busca] tdahTips present
+PASS: [Tabela hash e ├írvore bin├íria de busca] mustKnowCommands present
+PASS: [Tabela hash e ├írvore bin├íria de busca] pitfalls present
+PASS: [Tabela hash e ├írvore bin├íria de busca] no forge.study* keys in lesson
+PASS: [Heap e trie] has title
+PASS: [Heap e trie] has objective
+PASS: [Heap e trie] has definitions
+PASS: [Heap e trie] has exercises
+PASS: [Heap e trie] derivation present
+PASS: [Heap e trie] workedExamples present
+PASS: [Heap e trie] recallQuestions present
+PASS: [Heap e trie] masteryCriteria present
+PASS: [Heap e trie] tags present
+PASS: [Heap e trie] estimatedEffort present
+PASS: [Heap e trie] tdahTips present
+PASS: [Heap e trie] mustKnowCommands present
+PASS: [Heap e trie] pitfalls present
+PASS: [Heap e trie] no forge.study* keys in lesson
+PASS: [Grafo e union-find] has title
+PASS: [Grafo e union-find] has objective
+PASS: [Grafo e union-find] has definitions
+PASS: [Grafo e union-find] has exercises
+PASS: [Grafo e union-find] derivation present
+PASS: [Grafo e union-find] workedExamples present
+PASS: [Grafo e union-find] recallQuestions present
+PASS: [Grafo e union-find] masteryCriteria present
+PASS: [Grafo e union-find] tags present
+PASS: [Grafo e union-find] estimatedEffort present
+PASS: [Grafo e union-find] tdahTips present
+PASS: [Grafo e union-find] mustKnowCommands present
+PASS: [Grafo e union-find] pitfalls present
+PASS: [Grafo e union-find] no forge.study* keys in lesson
+PASS: [Processos: fork, exec e waitpid] has title
+PASS: [Processos: fork, exec e waitpid] has objective
+PASS: [Processos: fork, exec e waitpid] has definitions
+PASS: [Processos: fork, exec e waitpid] has exercises
+PASS: [Processos: fork, exec e waitpid] derivation present
+PASS: [Processos: fork, exec e waitpid] workedExamples present
+PASS: [Processos: fork, exec e waitpid] recallQuestions present
+PASS: [Processos: fork, exec e waitpid] masteryCriteria present
+PASS: [Processos: fork, exec e waitpid] tags present
+PASS: [Processos: fork, exec e waitpid] estimatedEffort present
+PASS: [Processos: fork, exec e waitpid] tdahTips present
+PASS: [Processos: fork, exec e waitpid] mustKnowCommands present
+PASS: [Processos: fork, exec e waitpid] pitfalls present
+PASS: [Processos: fork, exec e waitpid] no forge.study* keys in lesson
+PASS: [Threads e pthread] has title
+PASS: [Threads e pthread] has objective
+PASS: [Threads e pthread] has definitions
+PASS: [Threads e pthread] has exercises
+PASS: [Threads e pthread] derivation present
+PASS: [Threads e pthread] workedExamples present
+PASS: [Threads e pthread] recallQuestions present
+PASS: [Threads e pthread] masteryCriteria present
+PASS: [Threads e pthread] tags present
+PASS: [Threads e pthread] estimatedEffort present
+PASS: [Threads e pthread] tdahTips present
+PASS: [Threads e pthread] mustKnowCommands present
+PASS: [Threads e pthread] pitfalls present
+PASS: [Threads e pthread] no forge.study* keys in lesson
+PASS: [Mutex e regi├Áes cr├¡ticas] has title
+PASS: [Mutex e regi├Áes cr├¡ticas] has objective
+PASS: [Mutex e regi├Áes cr├¡ticas] has definitions
+PASS: [Mutex e regi├Áes cr├¡ticas] has exercises
+PASS: [Mutex e regi├Áes cr├¡ticas] derivation present
+PASS: [Mutex e regi├Áes cr├¡ticas] workedExamples present
+PASS: [Mutex e regi├Áes cr├¡ticas] recallQuestions present
+PASS: [Mutex e regi├Áes cr├¡ticas] masteryCriteria present
+PASS: [Mutex e regi├Áes cr├¡ticas] tags present
+PASS: [Mutex e regi├Áes cr├¡ticas] estimatedEffort present
+PASS: [Mutex e regi├Áes cr├¡ticas] tdahTips present
+PASS: [Mutex e regi├Áes cr├¡ticas] mustKnowCommands present
+PASS: [Mutex e regi├Áes cr├¡ticas] pitfalls present
+PASS: [Mutex e regi├Áes cr├¡ticas] no forge.study* keys in lesson
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] has title
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] has objective
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] has definitions
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] has exercises
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] derivation present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] workedExamples present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] recallQuestions present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] masteryCriteria present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] tags present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] estimatedEffort present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] tdahTips present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] mustKnowCommands present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] pitfalls present
+PASS: [Corrida, deadlock, starvation e sincroniza├º├úo avan├ºada] no forge.study* keys in lesson
+PASS: [Sinais e termina├º├úo controlada] has title
+PASS: [Sinais e termina├º├úo controlada] has objective
+PASS: [Sinais e termina├º├úo controlada] has definitions
+PASS: [Sinais e termina├º├úo controlada] has exercises
+PASS: [Sinais e termina├º├úo controlada] derivation present
+PASS: [Sinais e termina├º├úo controlada] workedExamples present
+PASS: [Sinais e termina├º├úo controlada] recallQuestions present
+PASS: [Sinais e termina├º├úo controlada] masteryCriteria present
+PASS: [Sinais e termina├º├úo controlada] tags present
+PASS: [Sinais e termina├º├úo controlada] estimatedEffort present
+PASS: [Sinais e termina├º├úo controlada] tdahTips present
+PASS: [Sinais e termina├º├úo controlada] mustKnowCommands present
+PASS: [Sinais e termina├º├úo controlada] pitfalls present
+PASS: [Sinais e termina├º├úo controlada] no forge.study* keys in lesson
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] has title
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] has objective
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] has definitions
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] has exercises
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] derivation present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] workedExamples present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] recallQuestions present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] masteryCriteria present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] tags present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] estimatedEffort present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] tdahTips present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] mustKnowCommands present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] pitfalls present
+PASS: [Pipes, redirecionamento, mmap e multiplexa├º├úo] no forge.study* keys in lesson
+PASS: [Descritores de arquivo e E/S POSIX] has title
+PASS: [Descritores de arquivo e E/S POSIX] has objective
+PASS: [Descritores de arquivo e E/S POSIX] has definitions
+PASS: [Descritores de arquivo e E/S POSIX] has exercises
+PASS: [Descritores de arquivo e E/S POSIX] derivation present
+PASS: [Descritores de arquivo e E/S POSIX] workedExamples present
+PASS: [Descritores de arquivo e E/S POSIX] recallQuestions present
+PASS: [Descritores de arquivo e E/S POSIX] masteryCriteria present
+PASS: [Descritores de arquivo e E/S POSIX] tags present
+PASS: [Descritores de arquivo e E/S POSIX] estimatedEffort present
+PASS: [Descritores de arquivo e E/S POSIX] tdahTips present
+PASS: [Descritores de arquivo e E/S POSIX] mustKnowCommands present
+PASS: [Descritores de arquivo e E/S POSIX] pitfalls present
+PASS: [Descritores de arquivo e E/S POSIX] no forge.study* keys in lesson
+PASS: [stat, diret├│rios e permiss├Áes] has title
+PASS: [stat, diret├│rios e permiss├Áes] has objective
+PASS: [stat, diret├│rios e permiss├Áes] has definitions
+PASS: [stat, diret├│rios e permiss├Áes] has exercises
+PASS: [stat, diret├│rios e permiss├Áes] derivation present
+PASS: [stat, diret├│rios e permiss├Áes] workedExamples present
+PASS: [stat, diret├│rios e permiss├Áes] recallQuestions present
+PASS: [stat, diret├│rios e permiss├Áes] masteryCriteria present
+PASS: [stat, diret├│rios e permiss├Áes] tags present
+PASS: [stat, diret├│rios e permiss├Áes] estimatedEffort present
+PASS: [stat, diret├│rios e permiss├Áes] tdahTips present
+PASS: [stat, diret├│rios e permiss├Áes] mustKnowCommands present
+PASS: [stat, diret├│rios e permiss├Áes] pitfalls present
+PASS: [stat, diret├│rios e permiss├Áes] no forge.study* keys in lesson
+PASS: [Sockets e getaddrinfo] has title
+PASS: [Sockets e getaddrinfo] has objective
+PASS: [Sockets e getaddrinfo] has definitions
+PASS: [Sockets e getaddrinfo] has exercises
+PASS: [Sockets e getaddrinfo] derivation present
+PASS: [Sockets e getaddrinfo] workedExamples present
+PASS: [Sockets e getaddrinfo] recallQuestions present
+PASS: [Sockets e getaddrinfo] masteryCriteria present
+PASS: [Sockets e getaddrinfo] tags present
+PASS: [Sockets e getaddrinfo] estimatedEffort present
+PASS: [Sockets e getaddrinfo] tdahTips present
+PASS: [Sockets e getaddrinfo] mustKnowCommands present
+PASS: [Sockets e getaddrinfo] pitfalls present
+PASS: [Sockets e getaddrinfo] no forge.study* keys in lesson
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] has title
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] has objective
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] has definitions
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] has exercises
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] derivation present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] workedExamples present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] recallQuestions present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] masteryCriteria present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] tags present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] estimatedEffort present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] tdahTips present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] mustKnowCommands present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] pitfalls present
+PASS: [TCP e UDP: diferen├ºas que afetam o c├│digo] no forge.study* keys in lesson
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] has title
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] has objective
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] has definitions
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] has exercises
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] derivation present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] workedExamples present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] recallQuestions present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] masteryCriteria present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] tags present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] estimatedEffort present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] tdahTips present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] mustKnowCommands present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] pitfalls present
+PASS: [Servidor concorrente e protocolo de aplica├º├úo] no forge.study* keys in lesson
+PASS: [Timeouts, desconex├Áes e logs] has title
+PASS: [Timeouts, desconex├Áes e logs] has objective
+PASS: [Timeouts, desconex├Áes e logs] has definitions
+PASS: [Timeouts, desconex├Áes e logs] has exercises
+PASS: [Timeouts, desconex├Áes e logs] derivation present
+PASS: [Timeouts, desconex├Áes e logs] workedExamples present
+PASS: [Timeouts, desconex├Áes e logs] recallQuestions present
+PASS: [Timeouts, desconex├Áes e logs] masteryCriteria present
+PASS: [Timeouts, desconex├Áes e logs] tags present
+PASS: [Timeouts, desconex├Áes e logs] estimatedEffort present
+PASS: [Timeouts, desconex├Áes e logs] tdahTips present
+PASS: [Timeouts, desconex├Áes e logs] mustKnowCommands present
+PASS: [Timeouts, desconex├Áes e logs] pitfalls present
+PASS: [Timeouts, desconex├Áes e logs] no forge.study* keys in lesson
+PASS: [C17, panorama de C23 e extens├Áes] has title
+PASS: [C17, panorama de C23 e extens├Áes] has objective
+PASS: [C17, panorama de C23 e extens├Áes] has definitions
+PASS: [C17, panorama de C23 e extens├Áes] has exercises
+PASS: [C17, panorama de C23 e extens├Áes] derivation present
+PASS: [C17, panorama de C23 e extens├Áes] workedExamples present
+PASS: [C17, panorama de C23 e extens├Áes] recallQuestions present
+PASS: [C17, panorama de C23 e extens├Áes] masteryCriteria present
+PASS: [C17, panorama de C23 e extens├Áes] tags present
+PASS: [C17, panorama de C23 e extens├Áes] estimatedEffort present
+PASS: [C17, panorama de C23 e extens├Áes] tdahTips present
+PASS: [C17, panorama de C23 e extens├Áes] mustKnowCommands present
+PASS: [C17, panorama de C23 e extens├Áes] pitfalls present
+PASS: [C17, panorama de C23 e extens├Áes] no forge.study* keys in lesson
+PASS: [Comportamento definido, n├úo especificado e indefinido] has title
+PASS: [Comportamento definido, n├úo especificado e indefinido] has objective
+PASS: [Comportamento definido, n├úo especificado e indefinido] has definitions
+PASS: [Comportamento definido, n├úo especificado e indefinido] has exercises
+PASS: [Comportamento definido, n├úo especificado e indefinido] derivation present
+PASS: [Comportamento definido, n├úo especificado e indefinido] workedExamples present
+PASS: [Comportamento definido, n├úo especificado e indefinido] recallQuestions present
+PASS: [Comportamento definido, n├úo especificado e indefinido] masteryCriteria present
+PASS: [Comportamento definido, n├úo especificado e indefinido] tags present
+PASS: [Comportamento definido, n├úo especificado e indefinido] estimatedEffort present
+PASS: [Comportamento definido, n├úo especificado e indefinido] tdahTips present
+PASS: [Comportamento definido, n├úo especificado e indefinido] mustKnowCommands present
+PASS: [Comportamento definido, n├úo especificado e indefinido] pitfalls present
+PASS: [Comportamento definido, n├úo especificado e indefinido] no forge.study* keys in lesson
+PASS: [Aliasing e alinhamento] has title
+PASS: [Aliasing e alinhamento] has objective
+PASS: [Aliasing e alinhamento] has definitions
+PASS: [Aliasing e alinhamento] has exercises
+PASS: [Aliasing e alinhamento] derivation present
+PASS: [Aliasing e alinhamento] workedExamples present
+PASS: [Aliasing e alinhamento] recallQuestions present
+PASS: [Aliasing e alinhamento] masteryCriteria present
+PASS: [Aliasing e alinhamento] tags present
+PASS: [Aliasing e alinhamento] estimatedEffort present
+PASS: [Aliasing e alinhamento] tdahTips present
+PASS: [Aliasing e alinhamento] mustKnowCommands present
+PASS: [Aliasing e alinhamento] pitfalls present
+PASS: [Aliasing e alinhamento] no forge.study* keys in lesson
+PASS: [Overflow e valida├º├úo de entrada] has title
+PASS: [Overflow e valida├º├úo de entrada] has objective
+PASS: [Overflow e valida├º├úo de entrada] has definitions
+PASS: [Overflow e valida├º├úo de entrada] has exercises
+PASS: [Overflow e valida├º├úo de entrada] derivation present
+PASS: [Overflow e valida├º├úo de entrada] workedExamples present
+PASS: [Overflow e valida├º├úo de entrada] recallQuestions present
+PASS: [Overflow e valida├º├úo de entrada] masteryCriteria present
+PASS: [Overflow e valida├º├úo de entrada] tags present
+PASS: [Overflow e valida├º├úo de entrada] estimatedEffort present
+PASS: [Overflow e valida├º├úo de entrada] tdahTips present
+PASS: [Overflow e valida├º├úo de entrada] mustKnowCommands present
+PASS: [Overflow e valida├º├úo de entrada] pitfalls present
+PASS: [Overflow e valida├º├úo de entrada] no forge.study* keys in lesson
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] has title
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] has objective
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] has definitions
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] has exercises
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] derivation present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] workedExamples present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] recallQuestions present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] masteryCriteria present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] tags present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] estimatedEffort present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] tdahTips present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] mustKnowCommands present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] pitfalls present
+PASS: [APIs seguras por contrato e documenta├º├úo de interface] no forge.study* keys in lesson
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] has title
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] has objective
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] has definitions
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] has exercises
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] derivation present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] workedExamples present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] recallQuestions present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] masteryCriteria present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] tags present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] estimatedEffort present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] tdahTips present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] mustKnowCommands present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] pitfalls present
+PASS: [An├ílise est├ítica, fuzzing e revis├úo de c├│digo] no forge.study* keys in lesson
+PASS: [Especifica├º├úo, invariantes e corretude] has title
+PASS: [Especifica├º├úo, invariantes e corretude] has objective
+PASS: [Especifica├º├úo, invariantes e corretude] has definitions
+PASS: [Especifica├º├úo, invariantes e corretude] has exercises
+PASS: [Especifica├º├úo, invariantes e corretude] derivation present
+PASS: [Especifica├º├úo, invariantes e corretude] workedExamples present
+PASS: [Especifica├º├úo, invariantes e corretude] recallQuestions present
+PASS: [Especifica├º├úo, invariantes e corretude] masteryCriteria present
+PASS: [Especifica├º├úo, invariantes e corretude] tags present
+PASS: [Especifica├º├úo, invariantes e corretude] estimatedEffort present
+PASS: [Especifica├º├úo, invariantes e corretude] tdahTips present
+PASS: [Especifica├º├úo, invariantes e corretude] mustKnowCommands present
+PASS: [Especifica├º├úo, invariantes e corretude] pitfalls present
+PASS: [Especifica├º├úo, invariantes e corretude] no forge.study* keys in lesson
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] has title
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] has objective
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] has definitions
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] has exercises
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] derivation present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] workedExamples present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] recallQuestions present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] masteryCriteria present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] tags present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] estimatedEffort present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] tdahTips present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] mustKnowCommands present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] pitfalls present
+PASS: [An├ílise de custo e nota├º├Áes assint├│ticas] no forge.study* keys in lesson
+PASS: [Busca e ordena├º├úo cl├íssicas] has title
+PASS: [Busca e ordena├º├úo cl├íssicas] has objective
+PASS: [Busca e ordena├º├úo cl├íssicas] has definitions
+PASS: [Busca e ordena├º├úo cl├íssicas] has exercises
+PASS: [Busca e ordena├º├úo cl├íssicas] derivation present
+PASS: [Busca e ordena├º├úo cl├íssicas] workedExamples present
+PASS: [Busca e ordena├º├úo cl├íssicas] recallQuestions present
+PASS: [Busca e ordena├º├úo cl├íssicas] masteryCriteria present
+PASS: [Busca e ordena├º├úo cl├íssicas] tags present
+PASS: [Busca e ordena├º├úo cl├íssicas] estimatedEffort present
+PASS: [Busca e ordena├º├úo cl├íssicas] tdahTips present
+PASS: [Busca e ordena├º├úo cl├íssicas] mustKnowCommands present
+PASS: [Busca e ordena├º├úo cl├íssicas] pitfalls present
+PASS: [Busca e ordena├º├úo cl├íssicas] no forge.study* keys in lesson
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] has title
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] has objective
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] has definitions
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] has exercises
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] derivation present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] workedExamples present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] recallQuestions present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] masteryCriteria present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] tags present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] estimatedEffort present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] tdahTips present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] mustKnowCommands present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] pitfalls present
+PASS: [Ordena├º├úo eficiente e n├úo comparativa] no forge.study* keys in lesson
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] has title
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] has objective
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] has definitions
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] has exercises
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] derivation present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] workedExamples present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] recallQuestions present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] masteryCriteria present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] tags present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] estimatedEffort present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] tdahTips present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] mustKnowCommands present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] pitfalls present
+PASS: [Estrat├®gias de projeto: recurs├úo, backtracking, din├ómica e gulosos] no forge.study* keys in lesson
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] has title
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] has objective
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] has definitions
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] has exercises
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] derivation present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] workedExamples present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] recallQuestions present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] masteryCriteria present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] tags present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] estimatedEffort present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] tdahTips present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] mustKnowCommands present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] pitfalls present
+PASS: [Grafos: representa├º├úo, BFS, DFS e ordena├º├úo topol├│gica] no forge.study* keys in lesson
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] has title
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] has objective
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] has definitions
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] has exercises
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] derivation present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] workedExamples present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] recallQuestions present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] masteryCriteria present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] tags present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] estimatedEffort present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] tdahTips present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] mustKnowCommands present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] pitfalls present
+PASS: [Grafos ponderados: caminhos m├¡nimos, ├írvores geradoras e fluxo] no forge.study* keys in lesson
+PASS: [Laborat├│rio de algoritmos] has title
+PASS: [Laborat├│rio de algoritmos] has objective
+PASS: [Laborat├│rio de algoritmos] has definitions
+PASS: [Laborat├│rio de algoritmos] has exercises
+PASS: [Laborat├│rio de algoritmos] derivation present
+PASS: [Laborat├│rio de algoritmos] workedExamples present
+PASS: [Laborat├│rio de algoritmos] recallQuestions present
+PASS: [Laborat├│rio de algoritmos] masteryCriteria present
+PASS: [Laborat├│rio de algoritmos] tags present
+PASS: [Laborat├│rio de algoritmos] estimatedEffort present
+PASS: [Laborat├│rio de algoritmos] tdahTips present
+PASS: [Laborat├│rio de algoritmos] mustKnowCommands present
+PASS: [Laborat├│rio de algoritmos] pitfalls present
+PASS: [Laborat├│rio de algoritmos] no forge.study* keys in lesson
+PASS: sw.js version is forge-v138
+PASS: index.html loads data-c.js
+PASS: runtime loads data-c-advanced.js (index or deferred)
+PASS: docs/fontes/c.md exists
+PASS: docs/fontes/c.md mentions cppreference
+PASS: docs/fontes/c.md mentions CERT C
+
+RESULT: 1047 passed, 0 failed
+

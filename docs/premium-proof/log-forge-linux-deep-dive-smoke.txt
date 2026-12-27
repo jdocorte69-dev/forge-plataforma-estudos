@@ -1,0 +1,491 @@
+﻿PASS: linux track exists
+PASS: linux module count == 8 (base+advanced)
+PASS: linux base lessons == 14
+PASS: linux advanced lessons == 20
+PASS: linux total lessons == 34 (34/34 fechado)
+PASS: total tracks == 13 (full runtime, no track added/removed)
+PASS: total lessons == 563 (full runtime, no lesson added/removed)
+PASS: total exercises == 5630 (full runtime, no exercise lost)
+PASS: [O terminal e o shell] has title
+PASS: [O terminal e o shell] has objective
+PASS: [O terminal e o shell] has 5 definitions
+PASS: [O terminal e o shell] has 10 exercises
+PASS: [O terminal e o shell] derivation present
+PASS: [O terminal e o shell] workedExamples present
+PASS: [O terminal e o shell] recallQuestions present
+PASS: [O terminal e o shell] masteryCriteria present
+PASS: [O terminal e o shell] tags present
+PASS: [O terminal e o shell] estimatedEffort present
+PASS: [O terminal e o shell] tdahTips present
+PASS: [O terminal e o shell] mustKnowCommands present
+PASS: [O terminal e o shell] pitfalls present
+PASS: [O terminal e o shell] no forge.study* keys in lesson
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] has title
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] has objective
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] has 5 definitions
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] has 10 exercises
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] derivation present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] workedExamples present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] recallQuestions present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] masteryCriteria present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] tags present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] estimatedEffort present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] tdahTips present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] mustKnowCommands present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] pitfalls present
+PASS: [Navega├º├úo e manipula├º├úo de arquivos] no forge.study* keys in lesson
+PASS: [Permiss├Áes e propriedade] has title
+PASS: [Permiss├Áes e propriedade] has objective
+PASS: [Permiss├Áes e propriedade] has 5 definitions
+PASS: [Permiss├Áes e propriedade] has 10 exercises
+PASS: [Permiss├Áes e propriedade] derivation present
+PASS: [Permiss├Áes e propriedade] workedExamples present
+PASS: [Permiss├Áes e propriedade] recallQuestions present
+PASS: [Permiss├Áes e propriedade] masteryCriteria present
+PASS: [Permiss├Áes e propriedade] tags present
+PASS: [Permiss├Áes e propriedade] estimatedEffort present
+PASS: [Permiss├Áes e propriedade] tdahTips present
+PASS: [Permiss├Áes e propriedade] mustKnowCommands present
+PASS: [Permiss├Áes e propriedade] pitfalls present
+PASS: [Permiss├Áes e propriedade] no forge.study* keys in lesson
+PASS: [Redirecionamento e pipes] has title
+PASS: [Redirecionamento e pipes] has objective
+PASS: [Redirecionamento e pipes] has 5 definitions
+PASS: [Redirecionamento e pipes] has 10 exercises
+PASS: [Redirecionamento e pipes] derivation present
+PASS: [Redirecionamento e pipes] workedExamples present
+PASS: [Redirecionamento e pipes] recallQuestions present
+PASS: [Redirecionamento e pipes] masteryCriteria present
+PASS: [Redirecionamento e pipes] tags present
+PASS: [Redirecionamento e pipes] estimatedEffort present
+PASS: [Redirecionamento e pipes] tdahTips present
+PASS: [Redirecionamento e pipes] mustKnowCommands present
+PASS: [Redirecionamento e pipes] pitfalls present
+PASS: [Redirecionamento e pipes] no forge.study* keys in lesson
+PASS: [Processos e sinais] has title
+PASS: [Processos e sinais] has objective
+PASS: [Processos e sinais] has 5 definitions
+PASS: [Processos e sinais] has 10 exercises
+PASS: [Processos e sinais] derivation present
+PASS: [Processos e sinais] workedExamples present
+PASS: [Processos e sinais] recallQuestions present
+PASS: [Processos e sinais] masteryCriteria present
+PASS: [Processos e sinais] tags present
+PASS: [Processos e sinais] estimatedEffort present
+PASS: [Processos e sinais] tdahTips present
+PASS: [Processos e sinais] mustKnowCommands present
+PASS: [Processos e sinais] pitfalls present
+PASS: [Processos e sinais] no forge.study* keys in lesson
+PASS: [systemd e gerenciamento de servi├ºos] has title
+PASS: [systemd e gerenciamento de servi├ºos] has objective
+PASS: [systemd e gerenciamento de servi├ºos] has 5 definitions
+PASS: [systemd e gerenciamento de servi├ºos] has 10 exercises
+PASS: [systemd e gerenciamento de servi├ºos] derivation present
+PASS: [systemd e gerenciamento de servi├ºos] workedExamples present
+PASS: [systemd e gerenciamento de servi├ºos] recallQuestions present
+PASS: [systemd e gerenciamento de servi├ºos] masteryCriteria present
+PASS: [systemd e gerenciamento de servi├ºos] tags present
+PASS: [systemd e gerenciamento de servi├ºos] estimatedEffort present
+PASS: [systemd e gerenciamento de servi├ºos] tdahTips present
+PASS: [systemd e gerenciamento de servi├ºos] mustKnowCommands present
+PASS: [systemd e gerenciamento de servi├ºos] pitfalls present
+PASS: [systemd e gerenciamento de servi├ºos] no forge.study* keys in lesson
+PASS: [Logs e journalctl] has title
+PASS: [Logs e journalctl] has objective
+PASS: [Logs e journalctl] has 5 definitions
+PASS: [Logs e journalctl] has 10 exercises
+PASS: [Logs e journalctl] derivation present
+PASS: [Logs e journalctl] workedExamples present
+PASS: [Logs e journalctl] recallQuestions present
+PASS: [Logs e journalctl] masteryCriteria present
+PASS: [Logs e journalctl] tags present
+PASS: [Logs e journalctl] estimatedEffort present
+PASS: [Logs e journalctl] tdahTips present
+PASS: [Logs e journalctl] mustKnowCommands present
+PASS: [Logs e journalctl] pitfalls present
+PASS: [Logs e journalctl] no forge.study* keys in lesson
+PASS: [Agendamento com cron] has title
+PASS: [Agendamento com cron] has objective
+PASS: [Agendamento com cron] has 5 definitions
+PASS: [Agendamento com cron] has 10 exercises
+PASS: [Agendamento com cron] derivation present
+PASS: [Agendamento com cron] workedExamples present
+PASS: [Agendamento com cron] recallQuestions present
+PASS: [Agendamento com cron] masteryCriteria present
+PASS: [Agendamento com cron] tags present
+PASS: [Agendamento com cron] estimatedEffort present
+PASS: [Agendamento com cron] tdahTips present
+PASS: [Agendamento com cron] mustKnowCommands present
+PASS: [Agendamento com cron] pitfalls present
+PASS: [Agendamento com cron] no forge.study* keys in lesson
+PASS: [Fundamentos de redes TCP/IP] has title
+PASS: [Fundamentos de redes TCP/IP] has objective
+PASS: [Fundamentos de redes TCP/IP] has 5 definitions
+PASS: [Fundamentos de redes TCP/IP] has 10 exercises
+PASS: [Fundamentos de redes TCP/IP] derivation present
+PASS: [Fundamentos de redes TCP/IP] workedExamples present
+PASS: [Fundamentos de redes TCP/IP] recallQuestions present
+PASS: [Fundamentos de redes TCP/IP] masteryCriteria present
+PASS: [Fundamentos de redes TCP/IP] tags present
+PASS: [Fundamentos de redes TCP/IP] estimatedEffort present
+PASS: [Fundamentos de redes TCP/IP] tdahTips present
+PASS: [Fundamentos de redes TCP/IP] mustKnowCommands present
+PASS: [Fundamentos de redes TCP/IP] pitfalls present
+PASS: [Fundamentos de redes TCP/IP] no forge.study* keys in lesson
+PASS: [SSH, firewall e acesso remoto] has title
+PASS: [SSH, firewall e acesso remoto] has objective
+PASS: [SSH, firewall e acesso remoto] has 5 definitions
+PASS: [SSH, firewall e acesso remoto] has 10 exercises
+PASS: [SSH, firewall e acesso remoto] derivation present
+PASS: [SSH, firewall e acesso remoto] workedExamples present
+PASS: [SSH, firewall e acesso remoto] recallQuestions present
+PASS: [SSH, firewall e acesso remoto] masteryCriteria present
+PASS: [SSH, firewall e acesso remoto] tags present
+PASS: [SSH, firewall e acesso remoto] estimatedEffort present
+PASS: [SSH, firewall e acesso remoto] tdahTips present
+PASS: [SSH, firewall e acesso remoto] mustKnowCommands present
+PASS: [SSH, firewall e acesso remoto] pitfalls present
+PASS: [SSH, firewall e acesso remoto] no forge.study* keys in lesson
+PASS: [Usu├írios, grupos e sudo] has title
+PASS: [Usu├írios, grupos e sudo] has objective
+PASS: [Usu├írios, grupos e sudo] has 5 definitions
+PASS: [Usu├írios, grupos e sudo] has 10 exercises
+PASS: [Usu├írios, grupos e sudo] derivation present
+PASS: [Usu├írios, grupos e sudo] workedExamples present
+PASS: [Usu├írios, grupos e sudo] recallQuestions present
+PASS: [Usu├írios, grupos e sudo] masteryCriteria present
+PASS: [Usu├írios, grupos e sudo] tags present
+PASS: [Usu├írios, grupos e sudo] estimatedEffort present
+PASS: [Usu├írios, grupos e sudo] tdahTips present
+PASS: [Usu├írios, grupos e sudo] mustKnowCommands present
+PASS: [Usu├írios, grupos e sudo] pitfalls present
+PASS: [Usu├írios, grupos e sudo] no forge.study* keys in lesson
+PASS: [Armazenamento, parti├º├Áes e LVM] has title
+PASS: [Armazenamento, parti├º├Áes e LVM] has objective
+PASS: [Armazenamento, parti├º├Áes e LVM] has 5 definitions
+PASS: [Armazenamento, parti├º├Áes e LVM] has 10 exercises
+PASS: [Armazenamento, parti├º├Áes e LVM] derivation present
+PASS: [Armazenamento, parti├º├Áes e LVM] workedExamples present
+PASS: [Armazenamento, parti├º├Áes e LVM] recallQuestions present
+PASS: [Armazenamento, parti├º├Áes e LVM] masteryCriteria present
+PASS: [Armazenamento, parti├º├Áes e LVM] tags present
+PASS: [Armazenamento, parti├º├Áes e LVM] estimatedEffort present
+PASS: [Armazenamento, parti├º├Áes e LVM] tdahTips present
+PASS: [Armazenamento, parti├º├Áes e LVM] mustKnowCommands present
+PASS: [Armazenamento, parti├º├Áes e LVM] pitfalls present
+PASS: [Armazenamento, parti├º├Áes e LVM] no forge.study* keys in lesson
+PASS: [Shell scripting] has title
+PASS: [Shell scripting] has objective
+PASS: [Shell scripting] has 5 definitions
+PASS: [Shell scripting] has 10 exercises
+PASS: [Shell scripting] derivation present
+PASS: [Shell scripting] workedExamples present
+PASS: [Shell scripting] recallQuestions present
+PASS: [Shell scripting] masteryCriteria present
+PASS: [Shell scripting] tags present
+PASS: [Shell scripting] estimatedEffort present
+PASS: [Shell scripting] tdahTips present
+PASS: [Shell scripting] mustKnowCommands present
+PASS: [Shell scripting] pitfalls present
+PASS: [Shell scripting] no forge.study* keys in lesson
+PASS: [Backup e recupera├º├úo] has title
+PASS: [Backup e recupera├º├úo] has objective
+PASS: [Backup e recupera├º├úo] has 5 definitions
+PASS: [Backup e recupera├º├úo] has 10 exercises
+PASS: [Backup e recupera├º├úo] derivation present
+PASS: [Backup e recupera├º├úo] workedExamples present
+PASS: [Backup e recupera├º├úo] recallQuestions present
+PASS: [Backup e recupera├º├úo] masteryCriteria present
+PASS: [Backup e recupera├º├úo] tags present
+PASS: [Backup e recupera├º├úo] estimatedEffort present
+PASS: [Backup e recupera├º├úo] tdahTips present
+PASS: [Backup e recupera├º├úo] mustKnowCommands present
+PASS: [Backup e recupera├º├úo] pitfalls present
+PASS: [Backup e recupera├º├úo] no forge.study* keys in lesson
+PASS: [Aspas, expans├úo e vari├íveis no Bash] has title
+PASS: [Aspas, expans├úo e vari├íveis no Bash] has objective
+PASS: [Aspas, expans├úo e vari├íveis no Bash] has 5 definitions
+PASS: [Aspas, expans├úo e vari├íveis no Bash] has 10 exercises
+PASS: [Aspas, expans├úo e vari├íveis no Bash] derivation present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] workedExamples present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] recallQuestions present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] masteryCriteria present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] tags present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] estimatedEffort present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] tdahTips present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] mustKnowCommands present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] pitfalls present
+PASS: [Aspas, expans├úo e vari├íveis no Bash] no forge.study* keys in lesson
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] has title
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] has objective
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] has 5 definitions
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] has 10 exercises
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] derivation present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] workedExamples present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] recallQuestions present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] masteryCriteria present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] tags present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] estimatedEffort present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] tdahTips present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] mustKnowCommands present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] pitfalls present
+PASS: [Par├ómetros, c├│digos de sa├¡da e condicionais] no forge.study* keys in lesson
+PASS: [Loops, fun├º├Áes e arrays] has title
+PASS: [Loops, fun├º├Áes e arrays] has objective
+PASS: [Loops, fun├º├Áes e arrays] has 5 definitions
+PASS: [Loops, fun├º├Áes e arrays] has 10 exercises
+PASS: [Loops, fun├º├Áes e arrays] derivation present
+PASS: [Loops, fun├º├Áes e arrays] workedExamples present
+PASS: [Loops, fun├º├Áes e arrays] recallQuestions present
+PASS: [Loops, fun├º├Áes e arrays] masteryCriteria present
+PASS: [Loops, fun├º├Áes e arrays] tags present
+PASS: [Loops, fun├º├Áes e arrays] estimatedEffort present
+PASS: [Loops, fun├º├Áes e arrays] tdahTips present
+PASS: [Loops, fun├º├Áes e arrays] mustKnowCommands present
+PASS: [Loops, fun├º├Áes e arrays] pitfalls present
+PASS: [Loops, fun├º├Áes e arrays] no forge.study* keys in lesson
+PASS: [Valida├º├úo de entrada e getopts] has title
+PASS: [Valida├º├úo de entrada e getopts] has objective
+PASS: [Valida├º├úo de entrada e getopts] has 5 definitions
+PASS: [Valida├º├úo de entrada e getopts] has 10 exercises
+PASS: [Valida├º├úo de entrada e getopts] derivation present
+PASS: [Valida├º├úo de entrada e getopts] workedExamples present
+PASS: [Valida├º├úo de entrada e getopts] recallQuestions present
+PASS: [Valida├º├úo de entrada e getopts] masteryCriteria present
+PASS: [Valida├º├úo de entrada e getopts] tags present
+PASS: [Valida├º├úo de entrada e getopts] estimatedEffort present
+PASS: [Valida├º├úo de entrada e getopts] tdahTips present
+PASS: [Valida├º├úo de entrada e getopts] mustKnowCommands present
+PASS: [Valida├º├úo de entrada e getopts] pitfalls present
+PASS: [Valida├º├úo de entrada e getopts] no forge.study* keys in lesson
+PASS: [Traps, logs e scripts idempotentes] has title
+PASS: [Traps, logs e scripts idempotentes] has objective
+PASS: [Traps, logs e scripts idempotentes] has 5 definitions
+PASS: [Traps, logs e scripts idempotentes] has 10 exercises
+PASS: [Traps, logs e scripts idempotentes] derivation present
+PASS: [Traps, logs e scripts idempotentes] workedExamples present
+PASS: [Traps, logs e scripts idempotentes] recallQuestions present
+PASS: [Traps, logs e scripts idempotentes] masteryCriteria present
+PASS: [Traps, logs e scripts idempotentes] tags present
+PASS: [Traps, logs e scripts idempotentes] estimatedEffort present
+PASS: [Traps, logs e scripts idempotentes] tdahTips present
+PASS: [Traps, logs e scripts idempotentes] mustKnowCommands present
+PASS: [Traps, logs e scripts idempotentes] pitfalls present
+PASS: [Traps, logs e scripts idempotentes] no forge.study* keys in lesson
+PASS: [Pacotes e atualiza├º├Áes controladas] has title
+PASS: [Pacotes e atualiza├º├Áes controladas] has objective
+PASS: [Pacotes e atualiza├º├Áes controladas] has 5 definitions
+PASS: [Pacotes e atualiza├º├Áes controladas] has 10 exercises
+PASS: [Pacotes e atualiza├º├Áes controladas] derivation present
+PASS: [Pacotes e atualiza├º├Áes controladas] workedExamples present
+PASS: [Pacotes e atualiza├º├Áes controladas] recallQuestions present
+PASS: [Pacotes e atualiza├º├Áes controladas] masteryCriteria present
+PASS: [Pacotes e atualiza├º├Áes controladas] tags present
+PASS: [Pacotes e atualiza├º├Áes controladas] estimatedEffort present
+PASS: [Pacotes e atualiza├º├Áes controladas] tdahTips present
+PASS: [Pacotes e atualiza├º├Áes controladas] mustKnowCommands present
+PASS: [Pacotes e atualiza├º├Áes controladas] pitfalls present
+PASS: [Pacotes e atualiza├º├Áes controladas] no forge.study* keys in lesson
+PASS: [systemd, journal e rota├º├úo de logs] has title
+PASS: [systemd, journal e rota├º├úo de logs] has objective
+PASS: [systemd, journal e rota├º├úo de logs] has 5 definitions
+PASS: [systemd, journal e rota├º├úo de logs] has 10 exercises
+PASS: [systemd, journal e rota├º├úo de logs] derivation present
+PASS: [systemd, journal e rota├º├úo de logs] workedExamples present
+PASS: [systemd, journal e rota├º├úo de logs] recallQuestions present
+PASS: [systemd, journal e rota├º├úo de logs] masteryCriteria present
+PASS: [systemd, journal e rota├º├úo de logs] tags present
+PASS: [systemd, journal e rota├º├úo de logs] estimatedEffort present
+PASS: [systemd, journal e rota├º├úo de logs] tdahTips present
+PASS: [systemd, journal e rota├º├úo de logs] mustKnowCommands present
+PASS: [systemd, journal e rota├º├úo de logs] pitfalls present
+PASS: [systemd, journal e rota├º├úo de logs] no forge.study* keys in lesson
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] has title
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] has objective
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] has 5 definitions
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] has 10 exercises
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] derivation present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] workedExamples present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] recallQuestions present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] masteryCriteria present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] tags present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] estimatedEffort present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] tdahTips present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] mustKnowCommands present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] pitfalls present
+PASS: [Usu├írios, sudo e SSH com menor privil├®gio] no forge.study* keys in lesson
+PASS: [Discos, montagem e backup restaur├ível] has title
+PASS: [Discos, montagem e backup restaur├ível] has objective
+PASS: [Discos, montagem e backup restaur├ível] has 5 definitions
+PASS: [Discos, montagem e backup restaur├ível] has 10 exercises
+PASS: [Discos, montagem e backup restaur├ível] derivation present
+PASS: [Discos, montagem e backup restaur├ível] workedExamples present
+PASS: [Discos, montagem e backup restaur├ível] recallQuestions present
+PASS: [Discos, montagem e backup restaur├ível] masteryCriteria present
+PASS: [Discos, montagem e backup restaur├ível] tags present
+PASS: [Discos, montagem e backup restaur├ível] estimatedEffort present
+PASS: [Discos, montagem e backup restaur├ível] tdahTips present
+PASS: [Discos, montagem e backup restaur├ível] mustKnowCommands present
+PASS: [Discos, montagem e backup restaur├ível] pitfalls present
+PASS: [Discos, montagem e backup restaur├ível] no forge.study* keys in lesson
+PASS: [Firewall, monitoramento e a ilus├úo do ping] has title
+PASS: [Firewall, monitoramento e a ilus├úo do ping] has objective
+PASS: [Firewall, monitoramento e a ilus├úo do ping] has 5 definitions
+PASS: [Firewall, monitoramento e a ilus├úo do ping] has 10 exercises
+PASS: [Firewall, monitoramento e a ilus├úo do ping] derivation present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] workedExamples present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] recallQuestions present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] masteryCriteria present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] tags present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] estimatedEffort present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] tdahTips present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] mustKnowCommands present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] pitfalls present
+PASS: [Firewall, monitoramento e a ilus├úo do ping] no forge.study* keys in lesson
+PASS: [Processos, threads e o /proc] has title
+PASS: [Processos, threads e o /proc] has objective
+PASS: [Processos, threads e o /proc] has 5 definitions
+PASS: [Processos, threads e o /proc] has 10 exercises
+PASS: [Processos, threads e o /proc] derivation present
+PASS: [Processos, threads e o /proc] workedExamples present
+PASS: [Processos, threads e o /proc] recallQuestions present
+PASS: [Processos, threads e o /proc] masteryCriteria present
+PASS: [Processos, threads e o /proc] tags present
+PASS: [Processos, threads e o /proc] estimatedEffort present
+PASS: [Processos, threads e o /proc] tdahTips present
+PASS: [Processos, threads e o /proc] mustKnowCommands present
+PASS: [Processos, threads e o /proc] pitfalls present
+PASS: [Processos, threads e o /proc] no forge.study* keys in lesson
+PASS: [Escalonamento e concorr├¬ncia] has title
+PASS: [Escalonamento e concorr├¬ncia] has objective
+PASS: [Escalonamento e concorr├¬ncia] has 5 definitions
+PASS: [Escalonamento e concorr├¬ncia] has 10 exercises
+PASS: [Escalonamento e concorr├¬ncia] derivation present
+PASS: [Escalonamento e concorr├¬ncia] workedExamples present
+PASS: [Escalonamento e concorr├¬ncia] recallQuestions present
+PASS: [Escalonamento e concorr├¬ncia] masteryCriteria present
+PASS: [Escalonamento e concorr├¬ncia] tags present
+PASS: [Escalonamento e concorr├¬ncia] estimatedEffort present
+PASS: [Escalonamento e concorr├¬ncia] tdahTips present
+PASS: [Escalonamento e concorr├¬ncia] mustKnowCommands present
+PASS: [Escalonamento e concorr├¬ncia] pitfalls present
+PASS: [Escalonamento e concorr├¬ncia] no forge.study* keys in lesson
+PASS: [Sincroniza├º├úo e deadlocks] has title
+PASS: [Sincroniza├º├úo e deadlocks] has objective
+PASS: [Sincroniza├º├úo e deadlocks] has 5 definitions
+PASS: [Sincroniza├º├úo e deadlocks] has 10 exercises
+PASS: [Sincroniza├º├úo e deadlocks] derivation present
+PASS: [Sincroniza├º├úo e deadlocks] workedExamples present
+PASS: [Sincroniza├º├úo e deadlocks] recallQuestions present
+PASS: [Sincroniza├º├úo e deadlocks] masteryCriteria present
+PASS: [Sincroniza├º├úo e deadlocks] tags present
+PASS: [Sincroniza├º├úo e deadlocks] estimatedEffort present
+PASS: [Sincroniza├º├úo e deadlocks] tdahTips present
+PASS: [Sincroniza├º├úo e deadlocks] mustKnowCommands present
+PASS: [Sincroniza├º├úo e deadlocks] pitfalls present
+PASS: [Sincroniza├º├úo e deadlocks] no forge.study* keys in lesson
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] has title
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] has objective
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] has 5 definitions
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] has 10 exercises
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] derivation present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] workedExamples present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] recallQuestions present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] masteryCriteria present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] tags present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] estimatedEffort present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] tdahTips present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] mustKnowCommands present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] pitfalls present
+PASS: [Mem├│ria virtual, pagina├º├úo e TLB] no forge.study* keys in lesson
+PASS: [Sistemas de arquivos, I/O e isolamento] has title
+PASS: [Sistemas de arquivos, I/O e isolamento] has objective
+PASS: [Sistemas de arquivos, I/O e isolamento] has 5 definitions
+PASS: [Sistemas de arquivos, I/O e isolamento] has 10 exercises
+PASS: [Sistemas de arquivos, I/O e isolamento] derivation present
+PASS: [Sistemas de arquivos, I/O e isolamento] workedExamples present
+PASS: [Sistemas de arquivos, I/O e isolamento] recallQuestions present
+PASS: [Sistemas de arquivos, I/O e isolamento] masteryCriteria present
+PASS: [Sistemas de arquivos, I/O e isolamento] tags present
+PASS: [Sistemas de arquivos, I/O e isolamento] estimatedEffort present
+PASS: [Sistemas de arquivos, I/O e isolamento] tdahTips present
+PASS: [Sistemas de arquivos, I/O e isolamento] mustKnowCommands present
+PASS: [Sistemas de arquivos, I/O e isolamento] pitfalls present
+PASS: [Sistemas de arquivos, I/O e isolamento] no forge.study* keys in lesson
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] has title
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] has objective
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] has 5 definitions
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] has 10 exercises
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] derivation present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] workedExamples present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] recallQuestions present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] masteryCriteria present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] tags present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] estimatedEffort present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] tdahTips present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] mustKnowCommands present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] pitfalls present
+PASS: [Laborat├│rios 1 e 2 ÔÇö usu├írio, grupo e permiss├Áes m├¡nimas] no forge.study* keys in lesson
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] has title
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] has objective
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] has 5 definitions
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] has 10 exercises
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] derivation present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] workedExamples present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] recallQuestions present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] masteryCriteria present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] tags present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] estimatedEffort present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] tdahTips present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] mustKnowCommands present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] pitfalls present
+PASS: [Laborat├│rios 3 e 4 ÔÇö backup em script e sinais] no forge.study* keys in lesson
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] has title
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] has objective
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] has 5 definitions
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] has 10 exercises
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] derivation present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] workedExamples present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] recallQuestions present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] masteryCriteria present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] tags present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] estimatedEffort present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] tdahTips present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] mustKnowCommands present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] pitfalls present
+PASS: [Laborat├│rios 5 e 6 ÔÇö pipeline de logs e inspe├º├úo do /proc] no forge.study* keys in lesson
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] has title
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] has objective
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] has 5 definitions
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] has 10 exercises
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] derivation present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] workedExamples present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] recallQuestions present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] masteryCriteria present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] tags present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] estimatedEffort present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] tdahTips present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] mustKnowCommands present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] pitfalls present
+PASS: [Laborat├│rios 7 e 8 ÔÇö imagem de disco e chamadas de sistema em C] no forge.study* keys in lesson
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] has title
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] has objective
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] has 5 definitions
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] has 10 exercises
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] derivation present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] workedExamples present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] recallQuestions present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] masteryCriteria present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] tags present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] estimatedEffort present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] tdahTips present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] mustKnowCommands present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] pitfalls present
+PASS: [Laborat├│rios 9 e 10 ÔÇö medir uso e servi├ºo documentado] no forge.study* keys in lesson
+PASS: sw.js version is forge-v138
+PASS: index.html loads data-linux.js
+PASS: docs/fontes/linux.md exists
+PASS: docs/fontes/linux.md mentions sources
+
+RESULT: 488 passed, 0 failed
+

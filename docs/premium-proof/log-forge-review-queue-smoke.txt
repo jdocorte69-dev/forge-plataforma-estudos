@@ -1,0 +1,9 @@
+﻿PASS ? fila do dia inclui erro vencido + revis?o de aula de hoje (dia local) e ordena por vencimento
+PASS ? reagendar erro: errei => +1 dia; bom => +7 dias (e persiste ap?s reload simulado)
+PASS ? revis?o de aula: concluir agenda +1d; avaliar bom/f?cil reagenda e persiste
+PASS ? fila vazia ? honesta e mostra pr?xima data futura
+PASS ? erro recente entra na fila do dia (addMistake => due hoje, dia local)
+PASS ? concluir aula agenda revis?o sem duplicar / sem resetar revis?o futura (idempotente)
+
+6/6 verifica??es passaram.
+

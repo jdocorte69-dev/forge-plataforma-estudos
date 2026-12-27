@@ -1,0 +1,84 @@
+﻿node : Erro ao carregar estado: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+No linha:1 caractere:527
++ ... .mjs'); foreach ($s in $smokes) { $out = node "tests/$s" 2>&1 | Out-S ...
++                                              ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Erro ao carrega...ine 1 column 2):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at JSON.parse (<anonymous>)
+    at loadState (js/storage.js:928:27)
+    at js/storage.js:2785:1
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at loadStorage (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:76:6)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:83:3
+    at check (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:12:9)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:80:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+Erro na migra├º├úo; preservando original e usando fallback seguro: Error: Checksum divergente (00000000 Ôëá 361a2979): 
+migra├º├úo abortada
+    at migrateV4ToV5 (js/storage.js:1056:17)
+    at migrateState (js/storage.js:1548:16)
+    at loadState (js/storage.js:938:19)
+    at js/storage.js:2785:1
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at loadStorage (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:76:6)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:101:3
+    at check (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:12:9)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:97:1 {
+  code: 'CHECKSUM_MISMATCH',
+  declared: '00000000',
+  checksum: '361a2979'
+}
+Erro ao importar: SyntaxError: Unexpected token 'o', "not json" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at reader.onload (js/storage.js:1892:29)
+    at FileReader.readAsText (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:66:77)
+    at js/storage.js:1931:12
+    at new Promise (<anonymous>)
+    at Object.importData [as import] (js/storage.js:1886:10)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:132:25
+    at checkAsync (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:16:15)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:113:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+Erro ao importar: Error: Formato inv├ílido: campo done ausente
+    at _validateImportEnvelope (js/storage.js:1860:49)
+    at reader.onload (js/storage.js:1893:52)
+    at FileReader.readAsText (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:66:77)
+    at js/storage.js:1931:12
+    at new Promise (<anonymous>)
+    at Object.importData [as import] (js/storage.js:1886:10)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:132:25
+    at async checkAsync (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:16:9)
+    at async file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:113:1
+Erro ao importar: Error: Formato inv├ílido: campo done ausente
+    at _validateImportEnvelope (js/storage.js:1860:49)
+    at reader.onload (js/storage.js:1893:52)
+    at FileReader.readAsText (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:66:77)
+    at js/storage.js:1931:12
+    at new Promise (<anonymous>)
+    at Object.importData [as import] (js/storage.js:1886:10)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:132:25
+    at async checkAsync (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:16:9)
+    at async file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:113:1
+Erro ao importar: Error: Formato inv├ílido: xpLog
+    at _validateImportEnvelope (js/storage.js:1864:71)
+    at reader.onload (js/storage.js:1893:52)
+    at FileReader.readAsText (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:66:77)
+    at js/storage.js:1931:12
+    at new Promise (<anonymous>)
+    at Object.importData [as import] (js/storage.js:1886:10)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:132:25
+    at async checkAsync (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:16:9)
+    at async file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-save-foundation-smoke.mjs:113:1
+PASS ? migra??o segura: JSON corrompido n?o derruba o app e preserva backup
+PASS ? migra??o segura: falha de migra??o preserva original e n?o derruba
+PASS ? import inv?lido n?o altera estado bom existente
+PASS ? import v?lido restaura e retorna contadores antes/depois
+PASS ? multi-aba: save mescla estado remoto e preserva progresso de ambas abas
+PASS ? multi-aba: handleExternalStorageUpdate mescla remoto sem perder local
+PASS ? indicador de salvamento: status muda para saved ap?s save confirmado
+
+7/7 verifica??es passaram.
+

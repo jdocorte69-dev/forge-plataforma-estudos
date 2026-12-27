@@ -1,0 +1,76 @@
+﻿node : Erro na migra├º├úo; preservando original e usando fallback seguro: Error: Checksum divergente (00000000 Ôëá 
+305ea333): migra├º├úo abortada
+No linha:1 caractere:527
++ ... .mjs'); foreach ($s in $smokes) { $out = node "tests/$s" 2>&1 | Out-S ...
++                                              ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Erro na migra├º...a├º├úo abortada:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at migrateV4ToV5 (js/storage.js:1056:17)
+    at migrateState (js/storage.js:1548:16)
+    at loadState (js/storage.js:938:19)
+    at js/storage.js:2785:1
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-study-smoke.mjs:362:6
+    at check (file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-study-smoke.mjs:29:9)
+    at file:///D:/Jo%C3%A3o/Desktop/ESTUDOS/tests/forge-study-smoke.mjs:354:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25) {
+  code: 'CHECKSUM_MISMATCH',
+  declared: '00000000',
+  checksum: '305ea333'
+}
+Importa├º├úo cancelada: Vers├úo 11 incompat├®vel (esperado 1 a 10)
+PASS ┬À a p├ígina de estudo renderiza o tutorial interativo
+PASS ┬À o tutor exp├Áe 12 modos com comportamento
+PASS ┬À iniciar estudo a partir de um livro cria sess├úo persistida
+PASS ┬À modo Explique cita o trecho e n├úo inventa termos ausentes
+PASS ┬À modo Me teste gera perguntas com resposta oculta
+PASS ┬À ficha de artigo salva metadados e distingue infer├¬ncia
+PASS ┬À lacuna manual vira evid├¬ncia no caderno de erros
+PASS ┬À sess├úo guarda texto, explica├º├úo e revis├úo sem apagar sess├Áes anteriores
+PASS ┬À schema v10 preserva dados antigos e cria espa├ºo de estudo
+PASS ┬À v4 ÔåÆ v5 ÔåÆ v7 ÔåÆ v8 ÔåÆ v9 ÔåÆ v10: backups versionados, checksum FNV-1a e userId preservados
+PASS ┬À v4 ÔåÆ v5: checksum divergente aborta a migra├º├úo sem tocar nos dados
+PASS ┬À v5 ÔåÆ v7 ÔåÆ v8 ÔåÆ v9 ÔåÆ v10: backup timestampado, userId preservado e dom├¡nio inalterado
+PASS ┬À FORGE 7.0: LCG determin├¡stico (a=1664525, c=1013904223, m=2^32)
+PASS ┬À FORGE 7.0: schema rejeita estado inv├ílido e aceita o padr├úo
+PASS ┬À estado de vers├úo futura n├úo ├® rebaixado
+PASS ┬À o cat├ílogo abre a biblioteca interna e mant├®m filtros, busca e tutor
+PASS ┬À o roteador real abre a p├ígina de estudo sem quebrar as demais
+PASS ┬À nav, script e service worker incluem os m├│dulos de livros
+PASS ┬À as rotas internas de livro, leitor e quest├Áes s├úo aceitas pelo roteador
+PASS ┬À metadados aditivos preservam o cat├ílogo original
+PASS ┬À valida├º├úo de PDF rejeita HTML e aceita cabe├ºalho/rodap├® reais
+PASS ┬À quest├Áes locais citam p├ígina, cap├¡tulo e trecho real
+PASS ┬À cat├ílogo de livros e roteador integram a sess├úo guiada
+PASS ┬À refer├¬ncia de Rohrer (2012) aponta para o DOI v├ílido
+PASS ┬À importa├º├úo de vers├úo futura ├® recusada sem mutar dados nem backup
+PASS ┬À importa├º├úo v├ílida v2 continua migrando para v10 com backup
+PASS ┬À FORGE 3.0: 13 trilhas, 100 m├│dulos, 563 aulas e quest├Áes suficientes
+PASS ┬À FORGE 3.0: userId est├ível e logs de simuladores no schema v9
+PASS ┬À FORGE 3.0: embaralhamento FNV-1a + LCG ├® determin├¡stico por aula e usu├írio
+PASS ┬À FORGE 4.0: utils-math exp├Áe FNV-1a, LCG e entropia de Shannon
+PASS ┬À FORGE 3.0: simuladores, bottom nav e PWA v6 est├úo integrados
+PASS ┬À FORGE 7.0: acervo de 233 resumos preservado e 13 resumos mestres aditivos
+PASS ┬À FORGE 4.0: m├│dulos do acervo registrados e rota ligada
+PASS ┬À FORGE 4.0: leitor escapa HTML e preserva nota├º├úo Unicode
+PASS ┬À FORGE 9.0: service worker versionado com cache-first, SWR e manifesto completo
+PASS ┬À FORGE 7.0: 7 passos, 10 aut├│psias, mapa M1ÔÇôM6 e c├ílculo por ├║ltimo
+PASS ┬À FORGE 7.0: UI aditiva, rotas e tr├¬s camadas no painel
+PASS ┬À FORGE 7.0: cronograma de 24 semanas com mini-projeto a cada 2 semanas
+PASS ┬À FORGE 7.0: zero CDN nos novos ativos e estilos sem conten├º├úo LEGACY
+PASS ┬À FORGE 10.0: migra├º├úo v9ÔåÆv10 at├┤mica com backup, ponte de erros e SM-2+ preservado
+PASS ┬À FORGE 10.0: Mastery Engine ÔÇö SM-2+ multidimensional, N0ÔÇôN8, 10 erros, Feynman 10+8
+PASS ┬À FORGE 10.0: DAG de pr├®-requisitos com ordem topol├│gica, ciclos e 5 estados
+PASS ┬À FORGE 10.0: tutor adaptativo com 10 modos e explica├º├úo alternativa
+PASS ┬À FORGE 10.0: quadro branco serializa vetores JSON e limita snapshot
+PASS ┬À FORGE 10.0: simulado Master com 50 quest├Áes, 5 blocos e gabarito v├ílido
+PASS ┬À FORGE 10.0: oito ├íreas, sete rotas novas, cache v11 e nenhum CDN
+PASS ┬À FORGE 10.0: Mini-DB C17 com B+ Tree, WAL e su├¡te de aceite
+PASS ┬À FORGE 12.0: dados, interface, rota, nav e SW da especifica├º├úo est├úo integrados
+PASS ┬À FORGE 12.0: a especifica├º├úo renderiza n├¡veis, comandos, gates e templates
+PASS ┬À FORGE 12.0: checkpoints corrompidos s├úo descartados sem quebrar o progresso
+
+50/50 verifica├º├Áes passaram.
+

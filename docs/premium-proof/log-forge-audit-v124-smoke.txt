@@ -1,0 +1,18 @@
+﻿PASS ┬À busca: python encontra trilha/aulas
+PASS ┬À busca: vari├íveis python (AND sem acento/ordem livre)
+PASS ┬À busca: variaveis sem acento
+PASS ┬À busca: terminal encontra aula linux
+PASS ┬À busca: termo inexistente retorna vazio
+PASS ┬À nav aula: primeira n├úo tem anterior
+PASS ┬À nav aula: meio tem anterior e pr├│xima
+PASS ┬À nav aula: ├║ltima n├úo tem pr├│xima
+PASS ┬À home: usa can├┤nico 13/563 antes do curr├¡culo completo (sem parcial)
+PASS ┬À home: progresso por mat├®ria mostra 13/563 em fallback e nunca parcial
+PASS ┬À home: refreshDashboardCounts aplica anti-regress├úo de contadores
+PASS ┬À deferred load: marca __forgeReady s├│ no final e atualiza contadores
+PASS ┬À home contadores: N├║meros do conte├║do usa can├┤nico antes de ready
+PASS ┬À progresso por mat├®ria: lista 13 mat├®rias can├┤nicas somando 563 quando n├úo pronto
+PASS ┬À home: card Aulas conclu├¡das mostra /563 antes de ready
+
+15/15 testes passaram.
+
