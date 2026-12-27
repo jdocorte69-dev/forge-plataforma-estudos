@@ -1,0 +1,2300 @@
+{
+ "label": "live",
+ "base": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/index.html",
+ "capturedAt": "2026-12-27T20:22:50",
+ "counts": {
+  "contadores": {
+   "materias": 13,
+   "aulas": 563,
+   "labs": 67,
+   "exercicios": 5630,
+   "projetos": 12,
+   "resumoLivros": 13,
+   "capitulosResumo": 233,
+   "analises": 14,
+   "fontes": 140
+  },
+  "labsTotal": 67,
+  "labsUnique": 67,
+  "projectsTotal": 12,
+  "lessonsTotal": 563
+ },
+ "home": {
+  "cards": 13,
+  "pairs": 6,
+  "navTop": [
+   "Início",
+   "Revisão",
+   "Eu"
+  ],
+  "active": [
+   "inicio"
+  ]
+ },
+ "isolation": {
+  "tabs": 65,
+  "lessons": 563,
+  "labs": 67,
+  "books": 13,
+  "problems": [],
+  "perTrack": {
+   "mathfund": {
+    "aulas": 25,
+    "labs": 3,
+    "exercicios": 250,
+    "resumos": 2,
+    "analises": 2,
+    "projetos": 1,
+    "modulos": 3,
+    "posicao": 1
+   },
+   "math": {
+    "aulas": 83,
+    "labs": 12,
+    "exercicios": 830,
+    "resumos": 11,
+    "analises": 5,
+    "projetos": 2,
+    "modulos": 14,
+    "posicao": 2
+   },
+   "c": {
+    "aulas": 74,
+    "labs": 14,
+    "exercicios": 740,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 5,
+    "modulos": 13,
+    "posicao": 3
+   },
+   "linux": {
+    "aulas": 34,
+    "labs": 10,
+    "exercicios": 340,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 3,
+    "modulos": 8,
+    "posicao": 4
+   },
+   "systems": {
+    "aulas": 31,
+    "labs": 0,
+    "exercicios": 310,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 3,
+    "modulos": 6,
+    "posicao": 5
+   },
+   "arch": {
+    "aulas": 50,
+    "labs": 0,
+    "exercicios": 500,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 0,
+    "modulos": 6,
+    "posicao": 6
+   },
+   "assembly": {
+    "aulas": 35,
+    "labs": 0,
+    "exercicios": 350,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 0,
+    "modulos": 7,
+    "posicao": 7
+   },
+   "networks": {
+    "aulas": 64,
+    "labs": 9,
+    "exercicios": 640,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 2,
+    "modulos": 11,
+    "posicao": 8
+   },
+   "databases": {
+    "aulas": 18,
+    "labs": 0,
+    "exercicios": 180,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 2,
+    "modulos": 2,
+    "posicao": 9
+   },
+   "software": {
+    "aulas": 29,
+    "labs": 8,
+    "exercicios": 290,
+    "resumos": 0,
+    "analises": 6,
+    "projetos": 4,
+    "modulos": 6,
+    "posicao": 10
+   },
+   "cs": {
+    "aulas": 48,
+    "labs": 9,
+    "exercicios": 480,
+    "resumos": 0,
+    "analises": 4,
+    "projetos": 0,
+    "modulos": 8,
+    "posicao": 11
+   },
+   "security": {
+    "aulas": 27,
+    "labs": 2,
+    "exercicios": 270,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 0,
+    "modulos": 8,
+    "posicao": 12
+   },
+   "ai": {
+    "aulas": 45,
+    "labs": 0,
+    "exercicios": 450,
+    "resumos": 0,
+    "analises": 0,
+    "projetos": 0,
+    "modulos": 8,
+    "posicao": 13
+   }
+  }
+ },
+ "clicks": {
+  "um_clique": {
+   "hash": "#/materia/mathfund/aula/mathfund-0-0",
+   "passo": "Passo 1 de 15",
+   "titulo": "Números naturais"
+  },
+  "dois_cliques": {
+   "btn": {
+    "text": "Começar",
+    "href": "#/materia/mathfund/aula/mathfund-0-0"
+   },
+   "destino": {
+    "hash": "#/materia/mathfund/aula/mathfund-0-0",
+    "passo": "Passo 1 de 15"
+   }
+  },
+  "aula_pela_lista": {
+   "hash": "#/materia/mathfund/aula/mathfund-0-1",
+   "titulo": "Números inteiros",
+   "modoFoco": true,
+   "topo": "none",
+   "nav": "none"
+  },
+  "busca_home": {
+   "abriu": {
+    "hidden": false,
+    "foco": "buscaInput"
+   },
+   "fechou": {
+    "hidden": true,
+    "foco": "homeBusca"
+   }
+  }
+ },
+ "lesson": {
+  "inicio": {
+   "passo": "Passo 1 de 14",
+   "now": "1",
+   "max": "14",
+   "role": "progressbar",
+   "sairHref": "#/materia/mathfund/aulas",
+   "sairTexto": "Sair",
+   "materia": "Matemática — Fundamentos",
+   "sobrescrito": "Ideia central",
+   "titulo": "Números inteiros",
+   "ideia": 1,
+   "leitura": 1,
+   "katex": 27,
+   "katexErr": 0,
+   "topoVisivel": false,
+   "navVisivel": false
+  },
+  "mathfund01": {
+   "steps": 14,
+   "erros": 0,
+   "conclusao": {
+    "h2": "Você concluiu a aula",
+    "conta": "9 de 10"
+   },
+   "pratica": {
+    "passos": 11,
+    "conta": "10 de 10"
+   }
+  },
+  "codigo": {
+   "achou": true,
+   "copiar": {
+    "texto": "Copiado",
+    "marca": "1"
+   }
+  }
+ },
+ "lab": {
+  "id": "linux-terminal-interativo",
+  "steps": 5,
+  "concluido": true
+ },
+ "review": {
+  "vazia": "Sua revisão está vazia",
+  "filtroOpcoes": 14,
+  "erro1": "2027-01-03",
+  "erro2": "2027-01-26",
+  "aulaNivel": 2,
+  "cartaoNivel": 1,
+  "emDia": "Revisão em dia"
+ },
+ "eu": {
+  "materias": 13,
+  "conquistas": 8,
+  "ferramentas": [
+   "Sessão de foco",
+   "Meta semanal",
+   "Treino mental"
+  ],
+  "temaClaro": "light",
+  "fonte": "20px",
+  "backup": "forge-backup-2026-12-27.json",
+  "meta": 10,
+  "mental": "4 de 5 acertos",
+  "focoDeltaMin": 25.0
+ },
+ "search": {
+  "groups": [
+   "Matérias",
+   "Aulas",
+   "Labs",
+   "Resumos",
+   "Projetos",
+   "Ferramentas"
+  ],
+  "totalA": 43,
+  "ocultos": 5,
+  "scopeGroups": [
+   "Aulas",
+   "Labs",
+   "Projetos",
+   "Resumos"
+  ]
+ },
+ "content": {
+  "indexLines": 165,
+  "cssLines": 1961,
+  "jsLines": {
+   "forja-dados": 1020,
+   "forja-base": 352,
+   "forja-vistas": 759,
+   "forja-paginas": 491,
+   "forja": 1406
+  },
+  "swVersion": "forge-v142",
+  "sha": {
+   "index": "effefee23f5d98a2",
+   "css": "2054cc3919d3ddfc",
+   "js": "81e033026c12eab8",
+   "sw": "02a9481df226ee12"
+  }
+ },
+ "responsive": {
+  "overflow": {
+   "dark-desktop-home": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_aulas": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_labs": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_exercicios": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_resumos": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_projetos": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-resumo": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-aula_ideia": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-lab": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-revisao_vazia": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-eu": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-foco_form": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-meta": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-mental": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-nao_encontrado": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_math": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_c": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_linux": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_systems": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_arch": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_assembly": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_networks": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_databases": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_software": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_cs": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_security": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-materia_ai": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-busca": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-exercicio_dica2": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-exercicio_feedback": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-conclusao": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-revisao_revelada": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-lab_conclusao": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-foco_ativo": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-desktop-mental_feedback": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "dark-mobile-home": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-materia_aulas": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-materia_labs": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-materia_exercicios": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-materia_resumos": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-materia_projetos": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-resumo": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-aula_ideia": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-lab": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-revisao_vazia": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-eu": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-foco_form": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-meta": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-mental": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-nao_encontrado": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-busca": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-exercicio_dica2": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-exercicio_feedback": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-conclusao": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-revisao_revelada": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-lab_conclusao": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-foco_ativo": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "dark-mobile-mental_feedback": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-desktop-home": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_aulas": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_labs": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_exercicios": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_resumos": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_projetos": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-resumo": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-aula_ideia": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-lab": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-revisao_vazia": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-eu": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-foco_form": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-meta": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-mental": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-nao_encontrado": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_math": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_c": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_linux": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_systems": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_arch": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_assembly": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_networks": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_databases": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_software": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_cs": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_security": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-materia_ai": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-busca": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-exercicio_dica2": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-exercicio_feedback": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-conclusao": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-revisao_revelada": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-lab_conclusao": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-foco_ativo": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-desktop-mental_feedback": {
+    "sw": 1360,
+    "cw": 1360,
+    "over": []
+   },
+   "light-mobile-home": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-materia_aulas": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-materia_labs": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-materia_exercicios": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-materia_resumos": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-materia_projetos": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-resumo": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-aula_ideia": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-lab": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-revisao_vazia": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-eu": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-foco_form": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-meta": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-mental": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-nao_encontrado": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-busca": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-exercicio_dica2": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-exercicio_feedback": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-conclusao": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-revisao_revelada": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-lab_conclusao": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-foco_ativo": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "light-mobile-mental_feedback": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   }
+  },
+  "overflowBad": {},
+  "targets": {},
+  "axe": {
+   "runs": 116,
+   "totalViolations": 0,
+   "violations": [],
+   "states": {
+    "dark-desktop-home": 0,
+    "dark-desktop-materia_aulas": 0,
+    "dark-desktop-materia_labs": 0,
+    "dark-desktop-materia_exercicios": 0,
+    "dark-desktop-materia_resumos": 0,
+    "dark-desktop-materia_projetos": 0,
+    "dark-desktop-resumo": 0,
+    "dark-desktop-aula_ideia": 0,
+    "dark-desktop-lab": 0,
+    "dark-desktop-revisao_vazia": 0,
+    "dark-desktop-eu": 0,
+    "dark-desktop-foco_form": 0,
+    "dark-desktop-meta": 0,
+    "dark-desktop-mental": 0,
+    "dark-desktop-nao_encontrado": 0,
+    "dark-desktop-materia_math": 0,
+    "dark-desktop-materia_c": 0,
+    "dark-desktop-materia_linux": 0,
+    "dark-desktop-materia_systems": 0,
+    "dark-desktop-materia_arch": 0,
+    "dark-desktop-materia_assembly": 0,
+    "dark-desktop-materia_networks": 0,
+    "dark-desktop-materia_databases": 0,
+    "dark-desktop-materia_software": 0,
+    "dark-desktop-materia_cs": 0,
+    "dark-desktop-materia_security": 0,
+    "dark-desktop-materia_ai": 0,
+    "dark-desktop-busca": 0,
+    "dark-desktop-exercicio_dica2": 0,
+    "dark-desktop-exercicio_feedback": 0,
+    "dark-desktop-conclusao": 0,
+    "dark-desktop-revisao_revelada": 0,
+    "dark-desktop-lab_conclusao": 0,
+    "dark-desktop-foco_ativo": 0,
+    "dark-desktop-mental_feedback": 0,
+    "dark-mobile-home": 0,
+    "dark-mobile-materia_aulas": 0,
+    "dark-mobile-materia_labs": 0,
+    "dark-mobile-materia_exercicios": 0,
+    "dark-mobile-materia_resumos": 0,
+    "dark-mobile-materia_projetos": 0,
+    "dark-mobile-resumo": 0,
+    "dark-mobile-aula_ideia": 0,
+    "dark-mobile-lab": 0,
+    "dark-mobile-revisao_vazia": 0,
+    "dark-mobile-eu": 0,
+    "dark-mobile-foco_form": 0,
+    "dark-mobile-meta": 0,
+    "dark-mobile-mental": 0,
+    "dark-mobile-nao_encontrado": 0,
+    "dark-mobile-busca": 0,
+    "dark-mobile-exercicio_dica2": 0,
+    "dark-mobile-exercicio_feedback": 0,
+    "dark-mobile-conclusao": 0,
+    "dark-mobile-revisao_revelada": 0,
+    "dark-mobile-lab_conclusao": 0,
+    "dark-mobile-foco_ativo": 0,
+    "dark-mobile-mental_feedback": 0,
+    "light-desktop-home": 0,
+    "light-desktop-materia_aulas": 0,
+    "light-desktop-materia_labs": 0,
+    "light-desktop-materia_exercicios": 0,
+    "light-desktop-materia_resumos": 0,
+    "light-desktop-materia_projetos": 0,
+    "light-desktop-resumo": 0,
+    "light-desktop-aula_ideia": 0,
+    "light-desktop-lab": 0,
+    "light-desktop-revisao_vazia": 0,
+    "light-desktop-eu": 0,
+    "light-desktop-foco_form": 0,
+    "light-desktop-meta": 0,
+    "light-desktop-mental": 0,
+    "light-desktop-nao_encontrado": 0,
+    "light-desktop-materia_math": 0,
+    "light-desktop-materia_c": 0,
+    "light-desktop-materia_linux": 0,
+    "light-desktop-materia_systems": 0,
+    "light-desktop-materia_arch": 0,
+    "light-desktop-materia_assembly": 0,
+    "light-desktop-materia_networks": 0,
+    "light-desktop-materia_databases": 0,
+    "light-desktop-materia_software": 0,
+    "light-desktop-materia_cs": 0,
+    "light-desktop-materia_security": 0,
+    "light-desktop-materia_ai": 0,
+    "light-desktop-busca": 0,
+    "light-desktop-exercicio_dica2": 0,
+    "light-desktop-exercicio_feedback": 0,
+    "light-desktop-conclusao": 0,
+    "light-desktop-revisao_revelada": 0,
+    "light-desktop-lab_conclusao": 0,
+    "light-desktop-foco_ativo": 0,
+    "light-desktop-mental_feedback": 0,
+    "light-mobile-home": 0,
+    "light-mobile-materia_aulas": 0,
+    "light-mobile-materia_labs": 0,
+    "light-mobile-materia_exercicios": 0,
+    "light-mobile-materia_resumos": 0,
+    "light-mobile-materia_projetos": 0,
+    "light-mobile-resumo": 0,
+    "light-mobile-aula_ideia": 0,
+    "light-mobile-lab": 0,
+    "light-mobile-revisao_vazia": 0,
+    "light-mobile-eu": 0,
+    "light-mobile-foco_form": 0,
+    "light-mobile-meta": 0,
+    "light-mobile-mental": 0,
+    "light-mobile-nao_encontrado": 0,
+    "light-mobile-busca": 0,
+    "light-mobile-exercicio_dica2": 0,
+    "light-mobile-exercicio_feedback": 0,
+    "light-mobile-conclusao": 0,
+    "light-mobile-revisao_revelada": 0,
+    "light-mobile-lab_conclusao": 0,
+    "light-mobile-foco_ativo": 0,
+    "light-mobile-mental_feedback": 0
+   }
+  },
+  "overflowTabs375": {
+   "pages": 65,
+   "bad": []
+  }
+ },
+ "style": {
+  "badGrad": [],
+  "badGlass": [],
+  "emoji": [],
+  "legacyBlue": []
+ },
+ "sw": {
+  "expected": "forge-v142",
+  "served": "forge-v142",
+  "registration": {
+   "active": "activated",
+   "controller": true
+  },
+  "cache": {
+   "forge-v142-cache": {
+    "count": 307,
+    "hasIndex": true,
+    "hasCss": true,
+    "hasJs": true,
+    "hasDados": true,
+    "hasKatex": true,
+    "md": 233,
+    "hasOld": false
+   }
+  },
+  "oldCacheRemoved": true,
+  "offline": {
+   "home": {
+    "hash": "#/",
+    "cards": 13,
+    "cont": "Continuar",
+    "done": true,
+    "xp": 77,
+    "lastGood": true,
+    "overflow": 0,
+    "bg": "rgb(22, 19, 15)"
+   },
+   "aula": {
+    "passo": "Passo 1 de 14",
+    "katex": 27,
+    "katexErr": 0,
+    "titulo": "Números inteiros"
+   },
+   "resumo": {
+    "id": "O_Algebrista/cap05",
+    "len": 2170,
+    "h2": "Capítulo 5 — Fatoração",
+    "metaAntiga": false
+   },
+   "missing": {
+    "status": 504,
+    "len": 0,
+    "comecaHtml": false
+   }
+  },
+  "consoleErrors": []
+ },
+ "consoleErrors": [],
+ "checks": [
+  {
+   "name": "estático: front novo completo existe (index + css/forja.css + 5 js/forja-*.js)",
+   "ok": true
+  },
+  {
+   "name": "estático: só duas folhas de estilo — KaTeX local + css/forja.css",
+   "ok": true,
+   "detail": "[\"vendor/katex/katex.min.css\", \"css/forja.css\"]"
+  },
+  {
+   "name": "estático: zero CSS/JS de interface antiga carregado",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "estático: ordem dos scripts do front novo (dados → katex → base → vistas → páginas → controlador), todos defer",
+   "ok": true,
+   "detail": "{\"tail\": [\"js/forja-dados.js\", \"vendor/katex/katex.min.js\", \"js/forja-base.js\", \"js/forja-vistas.js\", \"js/forja-paginas.js\", \"js/forja.js\"], \"scripts\": 38, \"defer\": 38}"
+  },
+  {
+   "name": "estático: 30 arquivos de dados reais continuam carregados antes do storage",
+   "ok": true,
+   "detail": 30
+  },
+  {
+   "name": "estático: index lang=pt-BR, title/description próprios, skip link, main#conteudo, noscript",
+   "ok": true
+  },
+  {
+   "name": "estático: 3 destinos reais (Início, Revisão, Eu) no topo e no rodapé — sem menu de 7 telas",
+   "ok": true
+  },
+  {
+   "name": "estático: busca única (#abrirBusca sem disabled) + overlay #buscaOverlay com input/fechar",
+   "ok": true
+  },
+  {
+   "name": "estático: forja-dados.js usa America/Sao_Paulo nas datas (>=2)",
+   "ok": true,
+   "detail": 3
+  },
+  {
+   "name": "estático: nenhum fetch/XHR/backend/pagamento/contas no front novo",
+   "ok": true
+  },
+  {
+   "name": "estático: nenhuma referência a scripts/CSS antigos dentro dos js/forja-*.js",
+   "ok": true
+  },
+  {
+   "name": "estático: CSS sem gradiente funcional (linear/radial/conic)",
+   "ok": true
+  },
+  {
+   "name": "estático: CSS sem glass/glow/neon (backdrop-filter só none, sem text-shadow)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "estático: CSS cobre foco visível, reduced-motion, escala de texto (--fs) e modo foco sem topo/rodapé",
+   "ok": true
+  },
+  {
+   "name": "estático: CSS usa uma cor de ação e neutros quentes (--acao e data-theme claro/escuro)",
+   "ok": true
+  },
+  {
+   "name": "estático: sw.js na versão nova forge-v142",
+   "ok": true,
+   "detail": "forge-v142"
+  },
+  {
+   "name": "estático: sw.js inclui os assets novos (css/forja.css, js/forja.js, js/forja-dados.js, index, katex) e NÃO inclui reorg/app",
+   "ok": true
+  },
+  {
+   "name": "estático: sw.js network-first (fetch antes do cache) em revalidate",
+   "ok": true
+  },
+  {
+   "name": "estático: sw.js apaga caches antigos forge-*-cache no activate e não devolve HTML para JS/CSS/resumo (504)",
+   "ok": true
+  },
+  {
+   "name": "estático: manifests pt-BR idênticos com nome novo, id/start_url ./index.html e cores #16130f",
+   "ok": true,
+   "detail": "{\"name\": \"Forja — Plataforma de Estudos\", \"lang\": \"pt-BR\", \"id\": \"./index.html\", \"start_url\": \"./index.html\", \"theme_color\": \"#16130f\"}"
+  },
+  {
+   "name": "dados: contadores exatos 13 matérias / 563 aulas / 67 labs / 5630 exercícios / 12 projetos / 13 livros / 233 capítulos / 14 análises / 140 fontes",
+   "ok": true,
+   "detail": "{\"materias\": 13, \"aulas\": 563, \"labs\": 67, \"exercicios\": 5630, \"projetos\": 12, \"resumoLivros\": 13, \"capitulosResumo\": 233, \"analises\": 14, \"fontes\": 140}"
+  },
+  {
+   "name": "dados: 13 matérias na ordem canônica",
+   "ok": true,
+   "detail": "[\"mathfund\", \"math\", \"c\", \"linux\", \"systems\", \"arch\", \"assembly\", \"networks\", \"databases\", \"software\", \"cs\", \"security\", \"ai\"]"
+  },
+  {
+   "name": "dados: 13 nomes finais pt-BR exatos",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "dados: 563 ids de aula únicos; 10 exercícios por aula em todas",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "dados: 67 labs únicos, todos com matéria válida; contagem por matéria confere",
+   "ok": true,
+   "detail": "{\"mathfund\": 3, \"math\": 12, \"c\": 14, \"linux\": 10, \"systems\": 0, \"arch\": 0, \"assembly\": 0, \"networks\": 9, \"databases\": 0, \"software\": 8, \"cs\": 9, \"security\": 2, \"ai\": 0}"
+  },
+  {
+   "name": "dados: módulos por matéria conferem com o currículo",
+   "ok": true,
+   "detail": "{\"mathfund\": 3, \"math\": 14, \"c\": 13, \"linux\": 8, \"systems\": 6, \"arch\": 6, \"assembly\": 7, \"networks\": 11, \"databases\": 2, \"software\": 6, \"cs\": 8, \"security\": 8, \"ai\": 8}"
+  },
+  {
+   "name": "dados: 12 projetos únicos e sem repetição interna",
+   "ok": true
+  },
+  {
+   "name": "dados: abas e rótulos exatos",
+   "ok": true,
+   "detail": "{\"aulas\": \"Aulas\", \"labs\": \"Labs\", \"exercicios\": \"Exercícios\", \"resumos\": \"Resumos\", \"projetos\": \"Projetos\"}"
+  },
+  {
+   "name": "dados: escala única de domínio com 5 níveis e legenda",
+   "ok": true,
+   "detail": "[\"não começado\", \"tentado\", \"familiar\", \"proficiente\", \"dominado\"]"
+  },
+  {
+   "name": "dados: 3 ferramentas reais (foco, meta, mental) com descrição de 1 frase",
+   "ok": true,
+   "detail": "[{\"chave\": \"foco\", \"nome\": \"Sessão de foco\", \"grupo\": \"Estudar\", \"href\": \"#/eu/ferramenta/foco\", \"descricao\": \"Estude em blocos de 25 minutos com pausa e registre o tempo na matéria escolhida.\"}, {\"chave\": \"meta\", \"nome\": \"Meta semanal\", \"grupo\": \"Estudar\", \"href\": \"#/eu/ferramenta/meta\", \"descricao\": \"Defina quantas horas quer estudar por semana e acompanhe o total registrado.\"}, {\"chave\": \"mental\", \"nome\": \"Treino mental\", \"grupo\": \"Praticar\", \"href\": \"#/eu/ferramenta/mental\", \"descricao\": \"Resolva cinco contas simples e acompanhe seus acertos ao longo do tempo.\"}]"
+  },
+  {
+   "name": "dados: pares parecidos explicados só nas 6 matérias que têm par (mathfund/math, systems/arch, cs/security)",
+   "ok": true,
+   "detail": "{\"mathfund\": \"Matemática — Fundamentos firma a base es\", \"math\": \"Matemática aprofunda álgebra, cálculo e \", \"systems\": \"Sistemas e Arquitetura cuida do software\", \"arch\": \"Arquitetura de Computadores estuda o har\", \"cs\": \"Cybersecurity é a trilha defensiva (amea\", \"security\": \"Segurança e Criptografia foca em criptog\"}"
+  },
+  {
+   "name": "dados: estado inicial sem atividade (0 concluídas, 0 erros, 0 labs)",
+   "ok": true,
+   "detail": "{\"done\": [], \"mistakes\": [], \"labDone\": []}"
+  },
+  {
+   "name": "dados: 13 livros de resumo (2 em mathfund + 11 em math) somando 233 capítulos",
+   "ok": true,
+   "detail": "{\"mathfund\": 2, \"math\": 11}"
+  },
+  {
+   "name": "home: URL #/, um único h1 com saudação curta de São Paulo",
+   "ok": true,
+   "detail": "[\"#/\", [\"Boa noite.\"], \"Boa noite\"]"
+  },
+  {
+   "name": "home: card Continuar/Começar com 1 botão primário e aula-alvo inicial (#/materia/mathfund/aula/mathfund-0-0)",
+   "ok": true,
+   "detail": "{\"id\": \"#continuarBtn\", \"href\": \"#/materia/mathfund/aula/mathfund-0-0\", \"text\": \"Começar\", \"sobrescrito\": \"COMEÇAR\", \"meta\": [\"Matemática — Fundamentos\", \"Aula de 25 min\"]}"
+  },
+  {
+   "name": "home: 13 cards de matéria na ordem canônica, cada um com href próprio",
+   "ok": true,
+   "detail": "[\"#/materia/mathfund\", \"#/materia/math\", \"#/materia/c\", \"#/materia/linux\", \"#/materia/systems\", \"#/materia/arch\", \"#/materia/assembly\", \"#/materia/networks\", \"#/materia/databases\", \"#/materia/software\", \"#/materia/cs\", \"#/materia/security\", \"#/materia/ai\"]"
+  },
+  {
+   "name": "home: cards com nome pt-BR, 1 frase, número de aulas, tempo total, barra de progresso e selo de domínio",
+   "ok": true,
+   "detail": "{\"href\": \"#/materia/mathfund\", \"name\": \"Matemática — Fundamentos\", \"frase\": \"A base escolar da matemática — números, operações, frações, porcentagem, potências e divisibilidade — para quem precisa firmar o terreno antes da álgebra e do cálculo.\", \"par\": \"Matérias parecidas: Matemática — Fundamentos firma a base escolar (números, frações, porcentagem). Matemática é o curso seguinte, com álgebra, cálculo e tópicos avançados.\", \"etapa\": \"ETAPA 1 DE 13\", \"meta\": \"25 aulas\\n·\\n14 h 25 min no total\", \"prog\": \"0 de 25 aulas\\nnão começado\", \"hasSelo\": true, \"bar\": true}"
+  },
+  {
+   "name": "home: cada card mostra a etapa na trilha (Etapa N de 13) e a trilha é explicada em 1 frase",
+   "ok": true,
+   "detail": "[\"ETAPA 1 DE 13\", \"Trilha de aprendizado\"]"
+  },
+  {
+   "name": "home: 6 pares parecidos explicados nos cards (texto começa com 'Matérias parecidas:')",
+   "ok": true,
+   "detail": 6
+  },
+  {
+   "name": "home: legenda de domínio visível com a escala única de 5 níveis",
+   "ok": true,
+   "detail": "[[\"não começado\", \"tentado\", \"familiar\", \"proficiente\", \"dominado\"]]"
+  },
+  {
+   "name": "home: busca única disponível (#homeBusca habilitada), nunca desabilitada",
+   "ok": true,
+   "detail": "{\"disabled\": false, \"text\": \"Buscar matéria, aula, lab ou ferramenta /\"}"
+  },
+  {
+   "name": "home: navegação real de 3 destinos (Início/Revisão/Eu) com ativo em Início",
+   "ok": true,
+   "detail": "[[\"Início\", \"Revisão\", \"Eu\"], [\"inicio\", \"inicio\"]]"
+  },
+  {
+   "name": "home: nada de contadores soltos de labs/projetos/resumos nem tela extra",
+   "ok": true,
+   "detail": "Boa noite.\n\nEscolha uma matéria ou continue de onde parou.\n\nCOMEÇAR\n\nNúmeros naturais\n\nMatemática — Fundamentos\n·\nAula de 25 min\n\nComeçar\nBuscar matéria, aula, "
+  },
+  {
+   "name": "busca: #abrirBusca abre overlay, foca o campo e mostra orientação inicial",
+   "ok": true,
+   "detail": "{\"hidden\": false, \"focus\": \"buscaInput\", \"inicial\": \"Digite para buscar matérias, aulas, labs, resumos, projetos e ferramentas.\", \"hasSearchBtn\": true}"
+  },
+  {
+   "name": "busca: resultados agrupados por tipo na ordem Matérias, Aulas, Labs, Resumos, Projetos, Ferramentas",
+   "ok": true,
+   "detail": "[\"Matérias\", \"Aulas\", \"Labs\", \"Resumos\", \"Projetos\", \"Ferramentas\"]"
+  },
+  {
+   "name": "busca: status com total, itens navegáveis e aviso de resultados ocultos",
+   "ok": true,
+   "detail": "[43, \"951 resultados para “a”\", 5]"
+  },
+  {
+   "name": "busca: ferramenta 'foco' achável na busca (foco)",
+   "ok": true,
+   "detail": "{\"groups\": [\"Ferramentas\"], \"found\": true, \"title\": \"Sessão de foco\"}"
+  },
+  {
+   "name": "busca: ferramenta 'meta semanal' achável na busca (meta)",
+   "ok": true,
+   "detail": "{\"groups\": [\"Ferramentas\"], \"found\": true, \"title\": \"Meta semanal\"}"
+  },
+  {
+   "name": "busca: ferramenta 'treino mental' achável na busca (mental)",
+   "ok": true,
+   "detail": "{\"groups\": [\"Ferramentas\"], \"found\": true, \"title\": \"Treino mental\"}"
+  },
+  {
+   "name": "busca: setas percorrem resultados (↓ entra no 1º, ↓ avança, ↑ volta e sai para o campo)",
+   "ok": true,
+   "detail": "[{\"cls\": \"busca-item\", \"href\": \"#/materia/mathfund/aula/mathfund-0-0\"}, {\"cls\": \"busca-item\", \"href\": \"#/materia/mathfund/aula/mathfund-0-0\"}, \"buscaInput\"]"
+  },
+  {
+   "name": "busca: Esc fecha e devolve o foco ao botão que abriu",
+   "ok": true,
+   "detail": "{\"hidden\": true, \"focus\": \"abrirBusca\"}"
+  },
+  {
+   "name": "busca: tecla / abre a busca",
+   "ok": true
+  },
+  {
+   "name": "busca: digitar / dentro do campo não fecha nem reabre o overlay",
+   "ok": true
+  },
+  {
+   "name": "busca: clique fora fecha o overlay",
+   "ok": true
+  },
+  {
+   "name": "busca: Ctrl+K abre; Enter no campo abre o 1º resultado e fecha o overlay",
+   "ok": true,
+   "detail": "[true, \"#/materia/mathfund/aula/mathfund-0-0\", {\"hash\": \"#/materia/mathfund/aula/mathfund-0-0\", \"hidden\": true}]"
+  },
+  {
+   "name": "busca: botão Fechar fecha e devolve o foco",
+   "ok": true
+  },
+  {
+   "name": "busca: / não rouba o foco de quem está digitando em outro campo",
+   "ok": true,
+   "detail": "{\"hidden\": true, \"value\": \"/\"}"
+  },
+  {
+   "name": "busca com escopo: botão da matéria abre overlay restrito com aviso e opção de limpar",
+   "ok": true,
+   "detail": "{\"hidden\": false, \"escopoHidden\": false, \"escopo\": \"Buscando só em\\nLinux e Terminal\\nBuscar em todas as matérias\", \"hasLimpar\": true, \"placeholder\": \"Buscar em Linux e Terminal…\", \"inicial\": \"Digite para buscar aulas, labs, resumos e projetos de Linux e Terminal.\"}"
+  },
+  {
+   "name": "busca com escopo: nenhum resultado de outra matéria e nenhuma ferramenta global (inclusive com termo 'rede')",
+   "ok": true,
+   "detail": "{\"bad\": [], \"groups\": [\"Aulas\", \"Labs\", \"Projetos\", \"Resumos\"]}"
+  },
+  {
+   "name": "busca com escopo: limpar escopo volta à busca global e reencontra ferramentas",
+   "ok": true,
+   "detail": "{\"escopoHidden\": true, \"hrefs\": [\"#/eu/ferramenta/foco\"], \"groups\": [\"Ferramentas\"]}"
+  },
+  {
+   "name": "isolamento: 13 matérias × 5 abas = 65 páginas renderizam com cabeçalho editorial completo e abas próprias",
+   "ok": true
+  },
+  {
+   "name": "isolamento: 563 aulas listadas nas 13 matérias, na ordem do currículo, com estado discreto e sem frase repetida de bloqueio",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "isolamento: 67 labs listados cada um só na sua matéria (0 em matérias sem labs, vazio honesto)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "isolamento: abas Exercícios listam as aulas da própria matéria com link ?exercicios=1 e total correto",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "isolamento: abas Resumos mostram só livros/análises/fontes da matéria, com capítulos e links próprios",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "isolamento: abas Projetos mostram só os projetos da matéria (ou vazio honesto)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "isolamento: filtro de aulas funciona em todas as matérias (termo → contagem 'X de Y' → zero com vazio → limpar restaura)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "isolamento: zero link de outra matéria ou de tela global dentro do conteúdo das 65 páginas (exceto escopo/busca)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "cliques: Home → 1 clique em Continuar abre direto a aula imersiva (#/materia/mathfund/aula/mathfund-0-0, Passo 1)",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/mathfund/aula/mathfund-0-0\", \"passo\": \"Passo 1 de 15\", \"titulo\": \"Números naturais\"}"
+  },
+  {
+   "name": "cliques: Home → card da matéria → botão Continuar abre a aula em 2 cliques (botão diz Começar e aponta para mathfund-0-0)",
+   "ok": true,
+   "detail": "{\"btn\": {\"text\": \"Começar\", \"href\": \"#/materia/mathfund/aula/mathfund-0-0\"}, \"destino\": {\"hash\": \"#/materia/mathfund/aula/mathfund-0-0\", \"passo\": \"Passo 1 de 15\"}}"
+  },
+  {
+   "name": "cliques: aula aberta pela lista da matéria entra em modo foco (sem topo nem rodapé)",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/mathfund/aula/mathfund-0-1\", \"titulo\": \"Números inteiros\", \"modoFoco\": true, \"topo\": \"none\", \"nav\": \"none\"}"
+  },
+  {
+   "name": "cliques: busca da home abre o overlay focado e Esc fecha devolvendo o foco",
+   "ok": true,
+   "detail": "{\"abriu\": {\"hidden\": false, \"foco\": \"buscaInput\"}, \"fechou\": {\"hidden\": true, \"foco\": \"homeBusca\"}}"
+  },
+  {
+   "name": "aula: modo foco sem menu/rodapé; topo discreto com Sair, matéria, passo X de Y e barra de progresso",
+   "ok": true,
+   "detail": "{\"passo\": \"Passo 1 de 14\", \"now\": \"1\", \"max\": \"14\", \"role\": \"progressbar\", \"sairHref\": \"#/materia/mathfund/aulas\", \"sairTexto\": \"Sair\", \"materia\": \"Matemática — Fundamentos\", \"sobrescrito\": \"Ideia central\", \"titulo\": \"Números inteiros\", \"ideia\": 1, \"leitura\": 1, \"katex\": 27, \"katexErr\": 0, \"topoVisivel\": false, \"navVisivel\": false}"
+  },
+  {
+   "name": "aula: passo 1 é a ideia central (título da aula, ideia em linguagem simples, leitura e fórmulas KaTeX sem erro)",
+   "ok": true,
+   "detail": "{\"katex\": 27, \"steps\": 14}"
+  },
+  {
+   "name": "aula: depois da ideia vêm os exemplos resolvidos em sequência (1 de 2, 2 de 2)",
+   "ok": true,
+   "detail": "[\"EXEMPLO RESOLVIDO 1 DE 2\", \"EXEMPLO RESOLVIDO 2 DE 2\"]"
+  },
+  {
+   "name": "aula: exercício 1 de 10 com 3 alternativas, Conferir desabilitado sem escolha e dica disponível antes da resposta",
+   "ok": true,
+   "detail": "{\"contagem\": \"Exercício 1 de 10\", \"role\": \"radiogroup\", \"nOpcoes\": 3, \"confirmDisabled\": true, \"dica\": \"Pedir dica 1 de 2\", \"passo\": \"Passo 4 de 14\"}"
+  },
+  {
+   "name": "aula: escolher alternativa habilita Conferir e leva o foco; dica 1 aparece antes da resposta, focada e sem eliminar alternativas",
+   "ok": true,
+   "detail": "{\"sel\": {\"disabled\": false, \"foco\": \"confirmarResposta\", \"checked\": 1}, \"dica\": {\"d1\": true, \"d1Foco\": \"dica-1\", \"rotulo\": \"Dica 1 de 2\", \"d2\": false, \"elim\": 0, \"btn\": \"Pedir dica 2 de 2\"}}"
+  },
+  {
+   "name": "aula: resposta errada mostra feedback explicando o porquê (não só 'errado')",
+   "ok": true,
+   "detail": "{\"titulo\": \"Resposta incorreta\", \"texto\": \"conjunto dos inteiros não significa “Distância de um número ao zero na reta numérica, sempre não negativa.”: essa é a definição de outro conceito da aula. O correto é: Conjunto formado pelos naturais e pelos opostos dos naturais não nulos.. Releia a ideia da aula e compare os conceitos com calma: o erro já foi registrado na revisão espaçada.\", \"cls\": \"feedback feedback-errado\"}"
+  },
+  {
+   "name": "aula: erro entra na revisão espaçada hoje, com resposta correta, explicação, não corrigido e contador de tentativas",
+   "ok": true,
+   "detail": "{\"ms\": [{\"lesson\": \"mathfund-0-1\", \"track\": \"mathfund\", \"question\": \"O que significa \\\"conjunto dos inteiros\\\"?\", \"answer\": \"Conjunto formado pelos naturais e pelos opostos dos naturais não nulos.\", \"date\": \"2026-12-27T23:23:27.894Z\", \"category\": \"\", \"legacyCategory\": \"\", \"category10\": 0, \"nextReview\": \"2026-12-27\", \"redoCount\": 0, \"corrected\": false, \"correta\": \"Conjunto formado pelos naturais e pelos opostos dos naturais não nulos.\", \"explicacao\": \"\\\"conjunto dos inteiros\\\" não significa \\\"Distância de um número ao zero na reta numérica, sempre não negativa.\\\": essa é a definição de outro conceito da aula. O correto é: Conjunto formado pelos naturais e pelos opostos dos naturais não nulos.. Releia a ideia da aula e compare os conceitos com calma: o erro já foi registrado na revisão espaçada.\", \"tentativasErro\": 1, \"ultimoErroEm\": \"2026-12-27T23:23:27.895Z\"}], \"passo\": \"Passo 4 de 14\"}"
+  },
+  {
+   "name": "aula: parar e recarregar no meio retoma exatamente o mesmo passo (Passo 4 de 14) com o feedback ainda visível",
+   "ok": true,
+   "detail": "{\"passo\": \"Passo 4 de 14\", \"feedback\": \"Resposta incorreta\", \"sessaoPasso\": 3, \"resposta0\": \"Distância de um número ao zero na reta numérica, sempre não negativa.\"}"
+  },
+  {
+   "name": "aula: dica 2 elimina duas alternativas erradas, aparece focada, ocorre antes de responder, deixa só a certa e o botão de dica some",
+   "ok": true,
+   "detail": "{\"d1\": true, \"d2\": true, \"d2Foco\": \"dica-2\", \"elim\": 2, \"restantes\": 1, \"btn\": 0, \"confirmDisabled\": true}"
+  },
+  {
+   "name": "aula: exercícios 2 a 10 acertados mostram feedback explicando o acerto (9 acertos no total); o 10º encerra com Ver resultado",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "aula: concluir com ≥8/10 (9 de 10) marca a aula, explica a regra única (8 de 10) e agenda a revisão para amanhã",
+   "ok": true,
+   "detail": "{\"h2\": \"Você concluiu a aula\", \"conta\": \"9 de 10\", \"lr\": {\"lessonId\": \"mathfund-0-1\", \"title\": \"Números inteiros\", \"track\": \"mathfund\", \"moduleName\": \"Números e operações\", \"level\": 0, \"nextReview\": \"2026-12-28\", \"lastReviewed\": null, \"reviewedCount\": 0, \"queuedAt\": \"2026-12-27T23:23:33.744Z\", \"source\": \"forja-aula\"}, \"next\": \"#/materia/mathfund/aula/mathfund-0-2\", \"amanha\": \"28/12/2026\"}"
+  },
+  {
+   "name": "aula: ações da conclusão ficam na mesma matéria (Próxima aula mathfund-0-2, Aula anterior mathfund-0-0, Voltar para a matéria)",
+   "ok": true,
+   "detail": "{\"links\": [\"#/materia/mathfund/aulas\", \"#/materia/mathfund/aula/mathfund-0-2\", \"#/materia/mathfund/aulas\", \"#/materia/mathfund/aula/mathfund-0-0\"], \"next\": \"#/materia/mathfund/aula/mathfund-0-2\"}"
+  },
+  {
+   "name": "aula: recarregar depois de concluída reabre a aula do passo 1 para revisar, mantendo a conclusão salva",
+   "ok": true,
+   "detail": "{\"passo\": \"Passo 1 de 14\", \"titulo\": \"Números inteiros\", \"done\": true, \"concluida\": true, \"sessaoPasso\": 13}"
+  },
+  {
+   "name": "aula: reabrir aula já concluída diz Aula concluída; Refazer exercícios limpa respostas e volta ao primeiro exercício (Passo 4 de 14)",
+   "ok": true,
+   "detail": "{\"rev\": {\"h2\": \"Aula concluída\", \"conta\": \"10 de 10\"}, \"ref\": {\"contagem\": \"Exercício 1 de 10\", \"confirmDisabled\": true, \"feedback\": 0, \"passo\": 3, \"respostasVazias\": true, \"focoPasso\": \"Passo 4 de 14\"}}"
+  },
+  {
+   "name": "aula: com 7 de 10 (abaixo de 8) a conclusão diz Faltou pouco, mostra 7 de 10, a regra única e o bloco Como funciona, sem marcar a aula",
+   "ok": true,
+   "detail": "{\"fail\": {\"h2\": \"Faltou pouco para concluir\", \"conta\": \"7 de 10\", \"regras\": 3, \"indices\": [\"0\", \"1\", \"2\"], \"done\": false, \"comoFunciona\": true}, \"errs\": []}"
+  },
+  {
+   "name": "aula: na falha, Rever exercício N leva direto ao exercício errado com o feedback já visível",
+   "ok": true,
+   "detail": "{\"vol\": {\"contagem\": \"Exercício 1 de 10\", \"feedback\": \"Resposta incorreta\", \"passo\": \"Passo 4 de 14\", \"temConclusao\": false}, \"esperado\": \"Passo 4 de 14\"}"
+  },
+  {
+   "name": "aula: modo prática (?exercicios=1) é só exercícios: Passo 1 de 11, aviso visível, sair leva aos Exercícios da matéria",
+   "ok": true,
+   "detail": "{\"aviso\": true, \"avisoVisivel\": true, \"sair\": \"#/materia/mathfund/exercicios\", \"tituloFoco\": \"Modo prática · Números racionais\", \"contagem\": \"Exercício 1 de 10 · modo prática\", \"passo\": \"Passo 1 de 11\", \"materia\": \"Matemática — Fundamentos\", \"confirmDisabled\": true}"
+  },
+  {
+   "name": "aula: concluir a prática com 10 de 10 leva à conclusão com Voltar para os exercícios e Refazer, sem criar sessão normal da aula",
+   "ok": true,
+   "detail": "{\"prc\": {\"h2\": \"Você concluiu a aula\", \"conta\": \"10 de 10\", \"links\": [[\"Voltar para os exercícios\", \"#/materia/mathfund/exercicios\"]], \"refazer\": true, \"done\": true, \"sessaoNormal\": false}, \"errs\": []}"
+  },
+  {
+   "name": "aula: prática não altera a sessão normal da aula (abre em Passo 1 de 14, na ideia central)",
+   "ok": true,
+   "detail": "{\"passo\": \"Passo 1 de 14\", \"titulo\": \"Números racionais\"}"
+  },
+  {
+   "name": "aula: bloco de código legível com <pre> focável, botão Copiar que confirma 'Copiado' e restaura após 2 s",
+   "ok": true,
+   "detail": "{\"codigo\": {\"achou\": true, \"preTab\": \"0\", \"preAria\": \"Bloco de código\", \"codeLen\": 41, \"btn\": \"Copiar\"}, \"cop\": {\"texto\": \"Copiado\", \"marca\": \"1\"}, \"clipOk\": true, \"restaurou\": \"Copiar\"}"
+  },
+  {
+   "name": "varredura: sessões de conclusão semeadas via Storage.save para as 563 aulas",
+   "ok": true,
+   "detail": 563
+  },
+  {
+   "name": "aulas (563): toda conclusão mostra 10 de 10, Próxima aula e Aula anterior na ordem exata da própria matéria (ausentes nas pontas), Voltar/Sair para a matéria e zero link de outra matéria",
+   "ok": true,
+   "detail": "{\"total\": 563, \"ok\": 563, \"withNext\": 550, \"withPrev\": 550, \"errors\": [], \"perTrack\": {\"mathfund\": {\"total\": 25, \"ok\": 25}, \"math\": {\"total\": 83, \"ok\": 83}, \"c\": {\"total\": 74, \"ok\": 74}, \"linux\": {\"total\": 34, \"ok\": 34}, \"systems\": {\"total\": 31, \"ok\": 31}, \"arch\": {\"total\": 50, \"ok\": 50}, \"assembly\": {\"total\": 35, \"ok\": 35}, \"networks\": {\"total\": 64, \"ok\": 64}, \"databases\": {\"total\": 18, \"ok\": 18}, \"software\": {\"total\": 29, \"ok\": 29}, \"cs\": {\"total\": 48, \"ok\": 48}, \"security\": {\"total\": 27, \"ok\": 27}, \"ai\": {\"total\": 45, \"ok\": 45}}}"
+  },
+  {
+   "name": "labs (67): cada lab abre em tela imersiva própria (Passo 1 de N, objetivo, o que praticar, ambiente, selos, Sair para os labs da matéria) sem link de outra matéria",
+   "ok": true,
+   "detail": "{\"total\": 67, \"ok\": 67, \"errors\": []}"
+  },
+  {
+   "name": "lab: abre em tela imersiva própria — Passo 1 de N, um passo por vez, Sair leva aos labs da matéria, zero link de outra matéria",
+   "ok": true,
+   "detail": "{\"passo\": \"Passo 1 de 5\", \"texto\": \"Abrir o terminal e registrar whoami, hostname e diretório atual.\", \"btn\": \"Próximo passo\", \"sair\": \"#/materia/linux/labs\", \"linksFora\": [], \"modoFoco\": true}"
+  },
+  {
+   "name": "lab: avançar salva o passo e recarregar retoma exatamente o mesmo passo (Passo 2 de N)",
+   "ok": true,
+   "detail": "{\"nsteps\": 5, \"p2\": {\"passo\": \"Passo 2 de 5\", \"salvo\": 1}, \"reload\": \"Passo 2 de 5\"}"
+  },
+  {
+   "name": "lab: conclusão clara (Passo = Conclusão, 'O que você deve ter produzido') e Concluir bloqueado sem evidência",
+   "ok": true,
+   "detail": "{\"passo\": \"Conclusão\", \"titulo\": \"O que você deve ter produzido\", \"btnDisabled\": true, \"evid\": true}"
+  },
+  {
+   "name": "lab: evidência com 9 caracteres não libera; ao descrever a evidência, salva ('Evidência salva.') e habilita Concluir",
+   "ok": true,
+   "detail": "{\"nine\": {\"disabled\": true, \"salvo\": \"Evidência salva.\"}, \"typed\": {\"disabled\": false, \"salvo\": \"Evidência salva.\"}}"
+  },
+  {
+   "name": "lab: recarregar mantém a evidência digitada e o botão Concluir liberado",
+   "ok": true,
+   "detail": "{\"valor\": \"Rodei ls -la, conferi as permissoes com stat e registrei a saida do comando no arquivo de evidencia.\", \"disabled\": false}"
+  },
+  {
+   "name": "lab: concluir marca o laboratório, mostra 'Laboratório concluído' e Voltar para a matéria (#/materia/linux/labs)",
+   "ok": true,
+   "detail": "{\"h2\": \"Laboratório concluído\", \"labDone\": true, \"isDone\": true, \"voltar\": [\"#/materia/linux/labs\", \"#/materia/linux/labs\"]}"
+  },
+  {
+   "name": "lab: recarregar mantém o laboratório concluído",
+   "ok": true,
+   "detail": "{\"h2\": \"Laboratório concluído\", \"labDone\": true}"
+  },
+  {
+   "name": "lab: URL de lab de outra matéria na trilha errada cai em 'Não encontramos este conteúdo'",
+   "ok": true,
+   "detail": "{\"h1\": \"Não encontramos este conteúdo\", \"inicio\": true}"
+  },
+  {
+   "name": "revisão: com 0% de progresso a fila é vazia e honesta — explica e dá o próximo passo ('Começar a estudar')",
+   "ok": true,
+   "detail": "{\"h2\": \"Sua revisão está vazia\", \"metrica\": \"0 itens para revisar\", \"ps\": [\"Isso é normal no começo: a revisão espaçada se alimenta do que você pratica. Quando você errar um exercício ou concluir uma aula, o item aparece aqui na data certa.\", \"Próximo passo: comece pela primeira aula da trilha e volte aqui depois de praticar.\"], \"ctas\": [[\"Começar a estudar\", \"#/materia/mathfund/aula/mathfund-0-0\"]], \"opts\": [\"\", \"mathfund\", \"math\", \"c\", \"linux\", \"systems\", \"arch\", \"assembly\", \"networks\", \"databases\", \"software\", \"cs\", \"security\", \"ai\"], \"h1\": \"Revisão espaçada\", \"active\": [\"revisao\", \"revisao\"]}"
+  },
+  {
+   "name": "revisão: erro recente entra na fila (1 item), tipo erro, posição 1 de 1, avaliação bloqueada até revelar",
+   "ok": true,
+   "detail": "{\"metrica\": \"1 item para revisar\", \"tipo\": \"mistake\", \"pos\": \"Item 1 de 1\", \"disabled\": 4, \"revelar\": true, \"resposta\": false, \"focoInicial\": \"passoTitulo\"}"
+  },
+  {
+   "name": "revisão: revelar mostra a resposta correta, libera as 4 notas e cada uma exibe o intervalo seguinte (Errei 1 dia, Difícil 1 dia, Bom 7 dias, Fácil 7 dias)",
+   "ok": true,
+   "detail": "{\"resposta\": \"Conjunto formado pelos naturais e pelos opostos dos naturais não nulos.\", \"disabled\": 0, \"notas\": {\"again\": \"1 dia\", \"hard\": \"1 dia\", \"good\": \"7 dias\", \"easy\": \"7 dias\"}, \"foco\": \"revResposta\"}"
+  },
+  {
+   "name": "revisão: Bom no 1º acerto agenda +7 dias, dá feedback com o intervalo e deixa a fila em dia com a próxima data visível",
+   "ok": true,
+   "detail": "{\"redoCount\": 1, \"corrected\": false, \"nextReview\": \"2027-01-03\", \"esperado\": \"2027-01-03\", \"toast\": \"Bom — próximo intervalo: 7 dias.\", \"vazioH2\": \"Revisão em dia\", \"vazioTexto\": \"Revisão em dia Você não tem itens vencidos hoje. Seus erros, aulas concluídas e cartões voltam a aparecer aqui nas datas certas. Próxima revisão: 03/01/2027. Continuar estudando\", \"esperadoFmt\": \"03/01/2027\"}"
+  },
+  {
+   "name": "revisão: 2º Bom no mesmo erro marca corrigido, agenda +30 dias ('sai da fila') e o filtro por matéria mostra vazio próprio",
+   "ok": true,
+   "detail": "{\"span\": {\"again\": \"1 dia\", \"hard\": \"1 dia\", \"good\": \"30 dias · sai da fila\", \"easy\": \"30 dias · sai da fila\"}, \"g2\": {\"redoCount\": 2, \"corrected\": true, \"nextReview\": \"2027-01-26\", \"esperado\": \"2027-01-26\", \"toast\": \"Bom — próximo intervalo: 30 dias · sai da fila.\", \"vazioH2\": \"Nada para revisar em Matemática — Fundamentos\", \"filtro\": \"mathfund\"}}"
+  },
+  {
+   "name": "revisão: Errei devolve o erro para +1 dia, mantém na fila e confirma o intervalo no feedback",
+   "ok": true,
+   "detail": "{\"corrected\": false, \"nextReview\": \"2026-12-28\", \"esperado\": \"2026-12-28\", \"toast\": \"Errei — próximo intervalo: 1 dia.\"}"
+  },
+  {
+   "name": "revisão: aula concluída vencida entra na fila antes dos cartões; Fácil sobe 2 níveis (0→2, +7 dias) com feedback",
+   "ok": true,
+   "detail": "{\"first\": {\"tipo\": \"lesson\", \"pos\": \"Item 1 de 11\", \"pergunta\": \"O que você aprendeu em \\\"Números inteiros\\\"?\"}, \"spans\": {\"again\": \"1 dia\", \"hard\": \"1 dia\", \"good\": \"3 dias\", \"easy\": \"7 dias\"}, \"lr\": {\"level\": 2, \"nextReview\": \"2027-01-03\", \"esperado\": \"2027-01-03\", \"reviewedCount\": 1, \"toast\": \"Fácil — próximo intervalo: 7 dias.\", \"nextTipo\": \"card\"}}"
+  },
+  {
+   "name": "revisão: depois da aula, o próximo item da fila filtrada é o cartão da matéria",
+   "ok": true,
+   "detail": "card"
+  },
+  {
+   "name": "revisão: cartão revelado e avaliado como Bom sobe para nível 1 e vence em ~3 dias (intervalo visível antes de avaliar)",
+   "ok": true,
+   "detail": "{\"spans\": {\"again\": \"1 dia\", \"hard\": \"1 dia\", \"good\": \"3 dias\", \"easy\": \"7 dias\"}, \"cardKey\": \"flash:mathfund:6\", \"rec\": {\"level\": 1, \"due\": 1798673047020, \"lastReviewed\": 1798413847020}, \"dias\": 3.0, \"toast\": \"Bom — próximo intervalo: 3 dias.\"}"
+  },
+  {
+   "name": "revisão: sem itens vencidos mostra 'Revisão em dia', a próxima data e um próximo passo (sem punição)",
+   "ok": true,
+   "detail": "{\"h2\": \"Revisão em dia\", \"texto\": \"Revisão em dia Você não tem itens vencidos hoje. Seus erros, aulas concluídas e cartões voltam a aparecer aqui nas datas certas. Próxima revisão: 30/12/2026. Continuar estudando\", \"esperado\": \"30/12/2026\", \"ctas\": [[\"Continuar estudando\", \"#/materia/mathfund/aula/mathfund-0-1\"]]}"
+  },
+  {
+   "name": "revisão: filtro por matéria navega para #/revisao/<matéria> e mostra vazio honesto daquela matéria (14 opções no filtro)",
+   "ok": true,
+   "detail": "{\"hash\": \"#/revisao/ai\", \"h2\": \"Nada para revisar em Inteligência Artificial e LLMs\", \"filtro\": \"ai\", \"opts\": 14, \"ctas\": [\"Ver todas as matérias\"]}"
+  },
+  {
+   "name": "Eu: título, 13 matérias, legenda da escala única (5 níveis), 8 conquistas e 5 seções",
+   "ok": true,
+   "detail": "{\"h1\": \"Eu\", \"materias\": 13, \"legenda\": 1, \"conquistas\": 8, \"secoes\": [\"Progresso por matéria\", \"Conquistas\", \"Aparência e leitura\", \"Backup do progresso\", \"Ferramentas\"], \"ativo\": [\"eu\", \"eu\"]}"
+  },
+  {
+   "name": "Eu: 3 ferramentas reais agrupadas (Estudar/Praticar), com descrição de 1 frase e link próprio",
+   "ok": true,
+   "detail": "[[\"#/eu/ferramenta/foco\", \"Sessão de foco\", \"Estude em blocos de 25 minutos com pausa e registre o tempo na matéria escolhida.\"], [\"#/eu/ferramenta/meta\", \"Meta semanal\", \"Defina quantas horas quer estudar por semana e acompanhe o total registrado.\"], [\"#/eu/ferramenta/mental\", \"Treino mental\", \"Resolva cinco contas simples e acompanhe seus acertos ao longo do tempo.\"]]"
+  },
+  {
+   "name": "Eu: tema escuro é o padrão (#16130f) e o meta theme-color acompanha",
+   "ok": true,
+   "detail": "{\"theme\": \"dark\", \"stored\": \"dark\", \"meta\": \"#16130f\", \"bg\": \"rgb(22, 19, 15)\"}"
+  },
+  {
+   "name": "Eu: tema claro aplica data-theme, salva, atualiza meta/fundo e persiste após recarregar com o rádio marcado",
+   "ok": true,
+   "detail": "{\"claro\": {\"theme\": \"light\", \"stored\": \"light\", \"meta\": \"#f6f1e8\", \"bg\": \"rgb(246, 241, 232)\"}, \"reload\": {\"theme\": \"light\", \"lightChecked\": true, \"meta\": \"#f6f1e8\"}}"
+  },
+  {
+   "name": "Eu: voltar ao escuro restaura #16130f",
+   "ok": true,
+   "detail": "{\"theme\": \"dark\", \"stored\": \"dark\", \"meta\": \"#16130f\"}"
+  },
+  {
+   "name": "Eu: tamanho de texto 20 px aplica --fs, atualiza o valor, salva e persiste após recarregar",
+   "ok": true,
+   "detail": "{\"f20\": {\"fs\": \"20px\", \"out\": \"20 px\", \"stored\": 20, \"body\": 20}, \"reload\": {\"fs\": \"20px\", \"slider\": \"20\", \"out\": \"20 px\"}}"
+  },
+  {
+   "name": "Eu: exportar baixa forge-backup-<data>.json com version/state e o progresso atual, com confirmação",
+   "ok": true,
+   "detail": "{\"file\": \"forge-backup-2026-12-27.json\", \"version\": 10, \"toast\": \"Backup exportado com sucesso!\"}"
+  },
+  {
+   "name": "Eu: importar arquivo inválido mostra erro dizendo que nada foi alterado e preserva o progresso",
+   "ok": true,
+   "detail": "{\"erro\": \"Não foi possível importar: Expected property name or '}' in JSON at position 1 (line 1 column 2) Nada foi alterado.\", \"done\": [\"mathfund-0-1\", \"mathfund-0-2\"], \"theme\": \"dark\"}"
+  },
+  {
+   "name": "Eu: importar um backup válido restaura progresso, tema e tamanho de texto e limpa o erro",
+   "ok": true,
+   "detail": "{\"done\": [\"mathfund-0-1\"], \"theme\": \"light\", \"storedTheme\": \"light\", \"fs\": \"19px\", \"erro\": \"\", \"slider\": \"19\", \"h1\": \"Eu\", \"checked\": \"light\"}"
+  },
+  {
+   "name": "Eu › Sessão de foco: título, 13 matérias, durações 15/25/45 min com padrão 25",
+   "ok": true,
+   "detail": "{\"h1\": \"Sessão de foco\", \"opts\": 13, \"durs\": [\"15\", \"25\", \"45\"], \"checked\": \"25\", \"hash\": \"#/eu/ferramenta/foco\"}"
+  },
+  {
+   "name": "Eu › Sessão de foco: iniciar mostra relógio MM:SS regressivo e guarda matéria/duração no navegador",
+   "ok": true,
+   "detail": "{\"r1\": \"15:00\", \"r2\": \"14:59\", \"local\": {\"track\": \"linux\", \"duracaoMin\": 15, \"inicioEm\": 1798413856781, \"fimEm\": 1798414756781}, \"toast\": \"Sessão de foco iniciada: 15 min.\"}"
+  },
+  {
+   "name": "Eu › Sessão de foco: cancelar não registra tempo, remove a sessão ativa e o formulário lembra a matéria e a duração",
+   "ok": true,
+   "detail": "{\"removido\": true, \"materia\": \"linux\", \"dur\": \"15\", \"hours\": 0, \"toast\": \"Sessão cancelada. O tempo não foi registrado.\"}"
+  },
+  {
+   "name": "Eu › Sessão de foco: ao vencer (mesmo em outra tela) registra 25 min no tempo estudado, na meta semanal e na sessão",
+   "ok": true,
+   "detail": "{\"hours\": 0.4166666666666667, \"weekly\": 0.4166666666666667, \"last\": {\"date\": \"2026-12-27T23:24:22.286Z\", \"duration\": 25, \"track\": \"linux\", \"type\": \"focus\"}, \"local\": null, \"toast\": \"Sessão de foco concluída: 25 min registrados.\", \"studyMins\": 25}"
+  },
+  {
+   "name": "Eu › Sessão de foco: ao voltar, mostra 'Sessão concluída' e o formulário lembra linux + 25 min",
+   "ok": true,
+   "detail": "{\"banner\": \"Sessão concluída\", \"bannerTxt\": \"Sessão concluída 25 min registrados em Linux e Terminal.\", \"materia\": \"linux\", \"dur\": \"25\"}"
+  },
+  {
+   "name": "Eu › Meta semanal: mostra horas da semana, meta atual e campo numérico",
+   "ok": true,
+   "detail": "{\"h1\": \"Meta semanal\", \"valor\": \"7\", \"numeros\": \"0,4 h de 7 h de meta\"}"
+  },
+  {
+   "name": "Eu › Meta semanal: salvar 10 h persiste, confirma no feedback e atualiza os números",
+   "ok": true,
+   "detail": "{\"goal\": 10, \"toast\": \"Meta semanal salva: 10 h.\", \"numeros\": \"0,4 h de 10 h de meta\", \"valor\": \"10\"}"
+  },
+  {
+   "name": "Eu › Meta semanal: valor fora de 1–60 mostra erro claro, foca o campo e mantém a meta anterior",
+   "ok": true,
+   "detail": "{\"goal\": 10, \"erro\": \"Informe uma meta inteira entre 1 e 60 horas semanais.\", \"foco\": \"metaHoras\"}"
+  },
+  {
+   "name": "Eu › Treino mental: abre na Conta 1 de 5 com conta visível e foco no campo de resposta",
+   "ok": true,
+   "detail": "{\"h1\": \"Treino mental\", \"prog\": \"Conta 1 de 5\", \"conta\": \"33 − 21 = ?\", \"foco\": \"mentalResposta\"}"
+  },
+  {
+   "name": "Eu › Treino mental: resposta certa mostra feedback, confirma a conta e leva o foco para Próxima conta",
+   "ok": true,
+   "detail": "{\"fb\": \"Certo: 33 − 21 = 12.\", \"cls\": \"mental-feedback certo\", \"foco\": \"mentalProxima\", \"conta\": \"33 − 21 = 12\"}"
+  },
+  {
+   "name": "Eu › Treino mental: recarregar no meio mantém a Conta 2 de 5 e o rascunho digitado",
+   "ok": true,
+   "detail": "{\"prog\": \"Conta 2 de 5\", \"valor\": \"1\", \"conta\": \"3 × 4 = ?\"}"
+  },
+  {
+   "name": "Eu › Treino mental: resposta errada mostra feedback com a conta resolvida",
+   "ok": true,
+   "detail": "{\"cls\": \"mental-feedback errado\", \"fb\": \"Não foi dessa vez: 3 × 4 = 12.\", \"conta\": \"3 × 4 = 12\"}"
+  },
+  {
+   "name": "Eu › Treino mental: ao terminar as 5 contas mostra o placar (4 de 5), histórico e botão Novo treino",
+   "ok": true,
+   "detail": "{\"h2\": \"4 de 5 acertos\", \"foco\": \"mentalNovo\", \"hist\": \"Histórico: 4 acertos em 5 contas (80,0% de acerto).\", \"stats\": {\"total\": 5, \"correct\": 4, \"accuracy\": \"80.0\", \"avgTime\": 2168}}"
+  },
+  {
+   "name": "Eu › Treino mental: Novo treino recomeça na Conta 1 de 5 sem apagar o histórico",
+   "ok": true,
+   "detail": "{\"prog\": \"Conta 1 de 5\", \"form\": true, \"stats\": {\"total\": 5, \"correct\": 4, \"accuracy\": \"80.0\", \"avgTime\": 2168}}"
+  },
+  {
+   "name": "Eu › Treino mental: entrada não inteira mostra erro, foca o campo e não conta como tentativa",
+   "ok": true,
+   "detail": "{\"erro\": \"Digite um número inteiro para conferir.\", \"foco\": \"mentalResposta\", \"total\": 5}"
+  },
+  {
+   "name": "persistência: semear progresso pela Storage.save (2 aulas, 1 lab, erro, cartão, revisão de aula, forja, xp, horas) grava sem erro",
+   "ok": true,
+   "detail": "{\"ok\": true, \"done\": [\"mathfund-0-1\", \"linux-3-2\"], \"labDone\": true, \"mistakes\": 1, \"cards\": [\"flash:mathfund:0\"], \"lessonReviews\": [\"linux-3-2\"], \"forja\": {\"resultados\": [{\"i\": 0, \"acerto\": true}, {\"i\": 1, \"acerto\": true}], \"bestScore\": 9, \"mastered\": true}, \"xp\": 77, \"hours\": 1.5}"
+  },
+  {
+   "name": "persistência: recarregar mantém done, labDone, mistakes, cards, lessonReviews, forja, xp, horas e o backup lastGood intactos",
+   "ok": true,
+   "detail": "{\"keys\": 111, \"raw\": true, \"lastGood\": true, \"done\": [\"mathfund-0-1\", \"linux-3-2\"], \"labDone\": true, \"mistakes\": 1, \"cards\": [\"flash:mathfund:0\"], \"lessonReviews\": [\"linux-3-2\"], \"forja\": {\"resultados\": [{\"i\": 0, \"acerto\": true}, {\"i\": 1, \"acerto\": true}], \"bestScore\": 9, \"mastered\": true}, \"xp\": 77, \"hours\": 1.5, \"homeProgress\": 13, \"fonte\": \"18px\"}"
+  },
+  {
+   "name": "persistência: exportar e importar de volta restaura todo o estado (inclusive forja, cartões, revisões, lab e erros)",
+   "ok": true,
+   "detail": "{\"before\": {\"done\": [], \"xp\": 1, \"theme\": \"light\", \"labDone\": 0}, \"done\": [\"mathfund-0-1\", \"linux-3-2\"], \"xp\": 77, \"hours\": 1.5, \"theme\": \"dark\", \"labDone\": true, \"mistakes\": 1, \"cards\": [\"flash:mathfund:0\"], \"lessonReviews\": [\"linux-3-2\"], \"forja\": {\"resultados\": [{\"i\": 0, \"acerto\": true}, {\"i\": 1, \"acerto\": true}], \"bestScore\": 9, \"mastered\": true}}"
+  },
+  {
+   "name": "URL direta: materia (#/materia/networks) renderiza a tela certa com título 'Redes de Computadores'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/materia/networks\", \"titulo\": \"Redes de Computadores\", \"leitorId\": null, \"leitorLen\": 0, \"modoFoco\": false}, \"esperado\": \"Redes de Computadores\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "URL direta: materia_aba (#/materia/networks/aulas) renderiza a tela certa com título 'Redes de Computadores'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/materia/networks/aulas\", \"titulo\": \"Redes de Computadores\", \"leitorId\": null, \"leitorLen\": 0, \"modoFoco\": false}, \"esperado\": \"Redes de Computadores\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "URL direta: aula (#/materia/linux/aula/linux-3-2) renderiza a tela certa com título 'Shell scripting'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/materia/linux/aula/linux-3-2\", \"titulo\": \"Shell scripting\", \"leitorId\": null, \"leitorLen\": 0, \"modoFoco\": true}, \"esperado\": \"Shell scripting\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "URL direta: lab (#/materia/linux/lab/linux-terminal-interativo) renderiza a tela certa com título 'Terminal interativo e usuário de laboratório'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/materia/linux/lab/linux-terminal-interativo\", \"titulo\": \"Terminal interativo e usuário de laboratório\", \"leitorId\": null, \"leitorLen\": 0, \"modoFoco\": true}, \"esperado\": \"Terminal interativo e usuário de laboratório\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "URL direta: resumo (#/materia/mathfund/resumo/O_Algebrista) renderiza a tela certa com título 'Capítulo 1 — Números inteiros'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/materia/mathfund/resumo/O_Algebrista\", \"titulo\": \"Capítulo 1 — Números inteiros\", \"leitorId\": \"O_Algebrista/cap01\", \"leitorLen\": 2643, \"modoFoco\": false}, \"esperado\": \"Capítulo 1 — Números inteiros\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "URL direta: revisao (#/revisao) renderiza a tela certa com título 'Revisão espaçada'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/revisao\", \"titulo\": \"Revisão espaçada\", \"leitorId\": null, \"leitorLen\": 0, \"modoFoco\": false}, \"esperado\": \"Revisão espaçada\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "URL direta: eu (#/eu) renderiza a tela certa com título 'Eu'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/eu\", \"titulo\": \"Eu\", \"leitorId\": null, \"leitorLen\": 0, \"modoFoco\": false}, \"esperado\": \"Eu\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "URL direta: ferramenta (#/eu/ferramenta/meta) renderiza a tela certa com título 'Meta semanal'",
+   "ok": true,
+   "detail": "{\"got\": {\"hash\": \"#/eu/ferramenta/meta\", \"titulo\": \"Meta semanal\", \"leitorId\": null, \"leitorLen\": 0, \"modoFoco\": false}, \"esperado\": \"Meta semanal\", \"cap\": {\"id\": \"O_Algebrista/cap01\", \"label\": \"Capítulo 1 — Números inteiros\"}}"
+  },
+  {
+   "name": "reload direto: materia mantém URL, título 'Redes de Computadores' e renderiza sem erro",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/networks\", \"titulo\": \"Redes de Computadores\", \"leitorId\": null}"
+  },
+  {
+   "name": "reload direto: aula mantém URL, título 'Shell scripting' e renderiza sem erro",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/linux/aula/linux-3-2\", \"titulo\": \"Shell scripting\", \"leitorId\": null}"
+  },
+  {
+   "name": "reload direto: lab mantém URL, título 'Terminal interativo e usuário de laboratório' e renderiza sem erro",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/linux/lab/linux-terminal-interativo\", \"titulo\": \"Terminal interativo e usuário de laboratório\", \"leitorId\": null}"
+  },
+  {
+   "name": "reload direto: resumo mantém URL, título 'Capítulo 1 — Números inteiros' e renderiza sem erro",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/mathfund/resumo/O_Algebrista\", \"titulo\": \"Capítulo 1 — Números inteiros\", \"leitorId\": \"O_Algebrista/cap01\"}"
+  },
+  {
+   "name": "reload direto: eu mantém URL, título 'Eu' e renderiza sem erro",
+   "ok": true,
+   "detail": "{\"hash\": \"#/eu\", \"titulo\": \"Eu\", \"leitorId\": null}"
+  },
+  {
+   "name": "URL direta em nova aba (favorito): #/materia/networks/aulas abre a mesma matéria com os 11 capítulos",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/networks/aulas\", \"h1\": \"Redes de Computadores\", \"caps\": 11}"
+  },
+  {
+   "name": "voltar do navegador: de #/revisao retorna para #/eu e renderiza a tela Eu",
+   "ok": true,
+   "detail": "{\"hash\": \"#/eu\", \"eu\": 13, \"h1\": \"Eu\"}"
+  },
+  {
+   "name": "404: #/materia/nao-existe mostra 'Não encontramos este conteúdo', explica e oferece 'Ir para o início'",
+   "ok": true,
+   "detail": "{\"h1\": \"Não encontramos este conteúdo\", \"msg\": \"Esta matéria não existe.\", \"inicio\": true, \"nav\": [\"inicio\"]}"
+  },
+  {
+   "name": "404: #/materia/mathfund/aula/inexistente mostra 'Não encontramos este conteúdo', explica e oferece 'Ir para o início'",
+   "ok": true,
+   "detail": "{\"h1\": \"Não encontramos este conteúdo\", \"msg\": \"Esta aula não existe nesta matéria.\", \"inicio\": true, \"nav\": [\"inicio\"]}"
+  },
+  {
+   "name": "404: #/materia/linux/aula/mathfund-0-1 mostra 'Não encontramos este conteúdo', explica e oferece 'Ir para o início'",
+   "ok": true,
+   "detail": "{\"h1\": \"Não encontramos este conteúdo\", \"msg\": \"Esta aula não existe nesta matéria.\", \"inicio\": true, \"nav\": [\"inicio\"]}"
+  },
+  {
+   "name": "404: #/lab mostra 'Não encontramos este conteúdo', explica e oferece 'Ir para o início'",
+   "ok": true,
+   "detail": "{\"h1\": \"Não encontramos este conteúdo\", \"msg\": \"O endereço pode estar incompleto ou o conteúdo não existe mais.\", \"inicio\": true, \"nav\": [\"inicio\"]}"
+  },
+  {
+   "name": "jargão/código interno/inglês desnecessário: 0 ocorrências em 30 estados (lista completa de padrões)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "pt-BR com acento: 0 palavras sem acento obrigatório nos títulos, botões, abas e textos de interface (30 estados)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "axe-core WCAG 2.2 AA: 0 violações em 116 estados (6 telas + abas + estados de erro/conclusão/revisão/busca/ferramentas; claro/escuro × 1360/375)",
+   "ok": true,
+   "detail": "{\"runs\": 116, \"violations\": []}"
+  },
+  {
+   "name": "overflow horizontal: 0 casos em 1360px e 375px nos 116 estados auditados",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "alvos de toque ≥44px a 375px: 0 alvos pequenos em conteúdo, abas, botões, topo, rodapé e overlay de busca",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "visual: 0 gradientes, 0 glass/glow, 0 emoji-ícone e 0 azul legado nos 116 estados (claro/escuro × 1360/375)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "375px: zero overflow horizontal nas 65 páginas de matéria (13 matérias × 5 abas)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "SW: sw.js servido é a versão nova forge-v142 (sem CSS/JS antigos no shell)",
+   "ok": true,
+   "detail": "forge-v142"
+  },
+  {
+   "name": "SW: shell servido inclui css/forja.css, js/forja.js, js/forja-dados.js, index.html, katex e não inclui reorg/app antigos",
+   "ok": true,
+   "detail": "{\"status\": 200, \"len\": 5755}"
+  },
+  {
+   "name": "SW: registrado e cache forge-v142-cache contém index, css/forja.css, js/forja.js, js/forja-dados.js, katex e os 233 resumos .md (sem arquivos antigos)",
+   "ok": true,
+   "detail": "{\"count\": 307, \"hasIndex\": true, \"hasCss\": true, \"hasJs\": true, \"hasDados\": true, \"hasKatex\": true, \"md\": 233, \"hasOld\": false}"
+  },
+  {
+   "name": "SW: ao ativar nova versão, cache antigo forge-v140-cache é removido, forge-v142-cache permanece e controla a página",
+   "ok": true,
+   "detail": "{\"keys\": [\"forge-v142-cache\"], \"ctrl\": true}"
+  },
+  {
+   "name": "offline: recarregar a home pelo SW mantém 13 matérias, progresso (aula concluída + 77 xp), lastGood, sem overflow e com Continuar visível",
+   "ok": true,
+   "detail": "{\"hash\": \"#/\", \"cards\": 13, \"cont\": \"Continuar\", \"done\": true, \"xp\": 77, \"lastGood\": true, \"overflow\": 0, \"bg\": \"rgb(22, 19, 15)\"}"
+  },
+  {
+   "name": "offline: aula imersiva (mathfund-0-1) abre com KaTeX renderizado e sem erro de fórmula",
+   "ok": true,
+   "detail": "{\"passo\": \"Passo 1 de 14\", \"katex\": 27, \"katexErr\": 0, \"titulo\": \"Números inteiros\"}"
+  },
+  {
+   "name": "offline: resumo cap05 carrega do cache do SW (>200 caracteres, id correto, sem metadados antigos)",
+   "ok": true,
+   "detail": "{\"id\": \"O_Algebrista/cap05\", \"len\": 2170, \"h2\": \"Capítulo 5 — Fatoração\", \"metaAntiga\": false}"
+  },
+  {
+   "name": "offline: recurso JS inexistente responde 504 (ou erro de rede), nunca HTML da aplicação",
+   "ok": true,
+   "detail": "{\"status\": 504, \"len\": 0, \"comecaHtml\": false}"
+  },
+  {
+   "name": "console limpo: zero erros JS/rede em todas as telas e provas",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+ "lessonsAll": {
+  "total": 563,
+  "ok": 563,
+  "withNext": 550,
+  "withPrev": 550,
+  "errors": [],
+  "perTrack": {
+   "mathfund": {
+    "total": 25,
+    "ok": 25
+   },
+   "math": {
+    "total": 83,
+    "ok": 83
+   },
+   "c": {
+    "total": 74,
+    "ok": 74
+   },
+   "linux": {
+    "total": 34,
+    "ok": 34
+   },
+   "systems": {
+    "total": 31,
+    "ok": 31
+   },
+   "arch": {
+    "total": 50,
+    "ok": 50
+   },
+   "assembly": {
+    "total": 35,
+    "ok": 35
+   },
+   "networks": {
+    "total": 64,
+    "ok": 64
+   },
+   "databases": {
+    "total": 18,
+    "ok": 18
+   },
+   "software": {
+    "total": 29,
+    "ok": 29
+   },
+   "cs": {
+    "total": 48,
+    "ok": 48
+   },
+   "security": {
+    "total": 27,
+    "ok": 27
+   },
+   "ai": {
+    "total": 45,
+    "ok": 45
+   }
+  }
+ },
+ "labsAll": {
+  "total": 67,
+  "ok": 67,
+  "errors": [],
+  "perTrack": {
+   "mathfund": {
+    "total": 3,
+    "ok": 3
+   },
+   "math": {
+    "total": 12,
+    "ok": 12
+   },
+   "c": {
+    "total": 14,
+    "ok": 14
+   },
+   "linux": {
+    "total": 10,
+    "ok": 10
+   },
+   "systems": {
+    "total": 0,
+    "ok": 0
+   },
+   "arch": {
+    "total": 0,
+    "ok": 0
+   },
+   "assembly": {
+    "total": 0,
+    "ok": 0
+   },
+   "networks": {
+    "total": 9,
+    "ok": 9
+   },
+   "databases": {
+    "total": 0,
+    "ok": 0
+   },
+   "software": {
+    "total": 8,
+    "ok": 8
+   },
+   "cs": {
+    "total": 9,
+    "ok": 9
+   },
+   "security": {
+    "total": 2,
+    "ok": 2
+   },
+   "ai": {
+    "total": 0,
+    "ok": 0
+   }
+  }
+ },
+ "persistence": {
+  "seed": {
+   "ok": true,
+   "done": [
+    "mathfund-0-1",
+    "linux-3-2"
+   ],
+   "labDone": true,
+   "mistakes": 1,
+   "cards": [
+    "flash:mathfund:0"
+   ],
+   "lessonReviews": [
+    "linux-3-2"
+   ],
+   "forja": {
+    "resultados": [
+     {
+      "i": 0,
+      "acerto": true
+     },
+     {
+      "i": 1,
+      "acerto": true
+     }
+    ],
+    "bestScore": 9,
+    "mastered": true
+   },
+   "xp": 77,
+   "hours": 1.5
+  },
+  "reload": {
+   "keys": 111,
+   "raw": true,
+   "lastGood": true,
+   "done": [
+    "mathfund-0-1",
+    "linux-3-2"
+   ],
+   "labDone": true,
+   "mistakes": 1,
+   "cards": [
+    "flash:mathfund:0"
+   ],
+   "lessonReviews": [
+    "linux-3-2"
+   ],
+   "forja": {
+    "resultados": [
+     {
+      "i": 0,
+      "acerto": true
+     },
+     {
+      "i": 1,
+      "acerto": true
+     }
+    ],
+    "bestScore": 9,
+    "mastered": true
+   },
+   "xp": 77,
+   "hours": 1.5,
+   "homeProgress": 13,
+   "fonte": "18px"
+  },
+  "roundtrip": {
+   "antes": {
+    "done": [],
+    "xp": 1,
+    "theme": "light",
+    "labDone": 0
+   },
+   "depois": {
+    "xp": 77,
+    "horas": 1.5,
+    "lab": true,
+    "erros": 1
+   }
+  }
+ },
+ "urls": {
+  "diretas": {
+   "materia": {
+    "hash": "#/materia/networks",
+    "titulo": "Redes de Computadores",
+    "leitorId": null,
+    "leitorLen": 0,
+    "modoFoco": false
+   },
+   "materia_aba": {
+    "hash": "#/materia/networks/aulas",
+    "titulo": "Redes de Computadores",
+    "leitorId": null,
+    "leitorLen": 0,
+    "modoFoco": false
+   },
+   "aula": {
+    "hash": "#/materia/linux/aula/linux-3-2",
+    "titulo": "Shell scripting",
+    "leitorId": null,
+    "leitorLen": 0,
+    "modoFoco": true
+   },
+   "lab": {
+    "hash": "#/materia/linux/lab/linux-terminal-interativo",
+    "titulo": "Terminal interativo e usuário de laboratório",
+    "leitorId": null,
+    "leitorLen": 0,
+    "modoFoco": true
+   },
+   "resumo": {
+    "hash": "#/materia/mathfund/resumo/O_Algebrista",
+    "titulo": "Capítulo 1 — Números inteiros",
+    "leitorId": "O_Algebrista/cap01",
+    "leitorLen": 2643,
+    "modoFoco": false
+   },
+   "revisao": {
+    "hash": "#/revisao",
+    "titulo": "Revisão espaçada",
+    "leitorId": null,
+    "leitorLen": 0,
+    "modoFoco": false
+   },
+   "eu": {
+    "hash": "#/eu",
+    "titulo": "Eu",
+    "leitorId": null,
+    "leitorLen": 0,
+    "modoFoco": false
+   },
+   "ferramenta": {
+    "hash": "#/eu/ferramenta/meta",
+    "titulo": "Meta semanal",
+    "leitorId": null,
+    "leitorLen": 0,
+    "modoFoco": false
+   }
+  },
+  "reload": {
+   "materia": {
+    "hash": "#/materia/networks",
+    "titulo": "Redes de Computadores",
+    "leitorId": null
+   },
+   "aula": {
+    "hash": "#/materia/linux/aula/linux-3-2",
+    "titulo": "Shell scripting",
+    "leitorId": null
+   },
+   "lab": {
+    "hash": "#/materia/linux/lab/linux-terminal-interativo",
+    "titulo": "Terminal interativo e usuário de laboratório",
+    "leitorId": null
+   },
+   "resumo": {
+    "hash": "#/materia/mathfund/resumo/O_Algebrista",
+    "titulo": "Capítulo 1 — Números inteiros",
+    "leitorId": "O_Algebrista/cap01"
+   },
+   "eu": {
+    "hash": "#/eu",
+    "titulo": "Eu",
+    "leitorId": null
+   }
+  },
+  "favorito": {
+   "hash": "#/materia/networks/aulas",
+   "h1": "Redes de Computadores",
+   "caps": 11
+  },
+  "voltar": {
+   "hash": "#/eu",
+   "eu": 13,
+   "h1": "Eu"
+  },
+  "naoEncontrado": {
+   "#/materia/nao-existe": {
+    "h1": "Não encontramos este conteúdo",
+    "msg": "Esta matéria não existe.",
+    "inicio": true,
+    "nav": [
+     "inicio"
+    ]
+   },
+   "#/materia/mathfund/aula/inexistente": {
+    "h1": "Não encontramos este conteúdo",
+    "msg": "Esta aula não existe nesta matéria.",
+    "inicio": true,
+    "nav": [
+     "inicio"
+    ]
+   },
+   "#/materia/linux/aula/mathfund-0-1": {
+    "h1": "Não encontramos este conteúdo",
+    "msg": "Esta aula não existe nesta matéria.",
+    "inicio": true,
+    "nav": [
+     "inicio"
+    ]
+   },
+   "#/lab": {
+    "h1": "Não encontramos este conteúdo",
+    "msg": "O endereço pode estar incompleto ou o conteúdo não existe mais.",
+    "inicio": true,
+    "nav": [
+     "inicio"
+    ]
+   }
+  }
+ },
+ "jargon": {
+  "routes": 30,
+  "hits": [],
+  "accentHits": []
+ },
+ "consoleIgnored": [
+  {
+   "where": "eu-import-bad",
+   "text": "Erro ao importar: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at reader.onload (https://jdocorte69-dev.github.io/forge-plataforma-estudos/js/storage.js:1892:29)"
+  },
+  {
+   "where": "sw",
+   "text": "Failed to load resource: the server responded with a status of 504 (Offline)"
+  }
+ ],
+ "summary": {
+  "passed": 176,
+  "failed": 0,
+  "total": 176
+ },
+ "failed": []
+}
