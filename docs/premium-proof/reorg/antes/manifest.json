@@ -1,0 +1,170 @@
+[
+ {
+  "screen": "home",
+  "viewport": "desktop",
+  "theme": "light",
+  "file": "home_desktop_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "redes",
+  "viewport": "desktop",
+  "theme": "light",
+  "file": "redes_desktop_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "aula",
+  "viewport": "desktop",
+  "theme": "light",
+  "file": "aula_desktop_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "lab",
+  "viewport": "desktop",
+  "theme": "light",
+  "file": "lab_desktop_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "revisao",
+  "viewport": "desktop",
+  "theme": "light",
+  "file": "revisao_desktop_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "eu",
+  "viewport": "desktop",
+  "theme": "light",
+  "file": "eu_desktop_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "home",
+  "viewport": "mobile",
+  "theme": "light",
+  "file": "home_mobile_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "redes",
+  "viewport": "mobile",
+  "theme": "light",
+  "file": "redes_mobile_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "aula",
+  "viewport": "mobile",
+  "theme": "light",
+  "file": "aula_mobile_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "lab",
+  "viewport": "mobile",
+  "theme": "light",
+  "file": "lab_mobile_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "revisao",
+  "viewport": "mobile",
+  "theme": "light",
+  "file": "revisao_mobile_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "eu",
+  "viewport": "mobile",
+  "theme": "light",
+  "file": "eu_mobile_light.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "home",
+  "viewport": "desktop",
+  "theme": "dark",
+  "file": "home_desktop_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "redes",
+  "viewport": "desktop",
+  "theme": "dark",
+  "file": "redes_desktop_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "aula",
+  "viewport": "desktop",
+  "theme": "dark",
+  "file": "aula_desktop_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "lab",
+  "viewport": "desktop",
+  "theme": "dark",
+  "file": "lab_desktop_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "revisao",
+  "viewport": "desktop",
+  "theme": "dark",
+  "file": "revisao_desktop_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "eu",
+  "viewport": "desktop",
+  "theme": "dark",
+  "file": "eu_desktop_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "home",
+  "viewport": "mobile",
+  "theme": "dark",
+  "file": "home_mobile_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "redes",
+  "viewport": "mobile",
+  "theme": "dark",
+  "file": "redes_mobile_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "aula",
+  "viewport": "mobile",
+  "theme": "dark",
+  "file": "aula_mobile_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "lab",
+  "viewport": "mobile",
+  "theme": "dark",
+  "file": "lab_mobile_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "revisao",
+  "viewport": "mobile",
+  "theme": "dark",
+  "file": "revisao_mobile_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ },
+ {
+  "screen": "eu",
+  "viewport": "mobile",
+  "theme": "dark",
+  "file": "eu_mobile_dark.png",
+  "url": "http://127.0.0.1:8765/index.html"
+ }
+]

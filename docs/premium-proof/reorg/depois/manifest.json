@@ -1,0 +1,247 @@
+{
+ "capturedAt": "2026-12-27T15:54:58",
+ "base": "http://127.0.0.1:8765/index.html",
+ "screens": [
+  {
+   "screen": "home",
+   "viewport": "desktop",
+   "theme": "light",
+   "file": "home_desktop_light.png",
+   "hash": "#/",
+   "url": "http://127.0.0.1:8765/index.html#/",
+   "h1": "Estude uma matéria por vez, do começo ao fim.",
+   "overflow": 0
+  },
+  {
+   "screen": "redes",
+   "viewport": "desktop",
+   "theme": "light",
+   "file": "redes_desktop_light.png",
+   "hash": "#/materia/networks",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks",
+   "h1": "Redes de Computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "aula",
+   "viewport": "desktop",
+   "theme": "light",
+   "file": "aula_desktop_light.png",
+   "hash": "#/materia/networks/aula/networks-0-0",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/aula/networks-0-0",
+   "h1": "O que é uma rede de computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "lab",
+   "viewport": "desktop",
+   "theme": "light",
+   "file": "lab_desktop_light.png",
+   "hash": "#/materia/networks/lab/net-encapsulamento",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/lab/net-encapsulamento",
+   "h1": "Encapsulamento camada a camada",
+   "overflow": 0
+  },
+  {
+   "screen": "revisao",
+   "viewport": "desktop",
+   "theme": "light",
+   "file": "revisao_desktop_light.png",
+   "hash": "#/revisao",
+   "url": "http://127.0.0.1:8765/index.html#/revisao",
+   "h1": "Revisão espaçada",
+   "overflow": 0
+  },
+  {
+   "screen": "eu",
+   "viewport": "desktop",
+   "theme": "light",
+   "file": "eu_desktop_light.png",
+   "hash": "#/eu",
+   "url": "http://127.0.0.1:8765/index.html#/eu",
+   "h1": "Seu progresso, seus dados",
+   "overflow": 0
+  },
+  {
+   "screen": "home",
+   "viewport": "mobile",
+   "theme": "light",
+   "file": "home_mobile_light.png",
+   "hash": "#/",
+   "url": "http://127.0.0.1:8765/index.html#/",
+   "h1": "Estude uma matéria por vez, do começo ao fim.",
+   "overflow": 0
+  },
+  {
+   "screen": "redes",
+   "viewport": "mobile",
+   "theme": "light",
+   "file": "redes_mobile_light.png",
+   "hash": "#/materia/networks",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks",
+   "h1": "Redes de Computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "aula",
+   "viewport": "mobile",
+   "theme": "light",
+   "file": "aula_mobile_light.png",
+   "hash": "#/materia/networks/aula/networks-0-0",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/aula/networks-0-0",
+   "h1": "O que é uma rede de computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "lab",
+   "viewport": "mobile",
+   "theme": "light",
+   "file": "lab_mobile_light.png",
+   "hash": "#/materia/networks/lab/net-encapsulamento",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/lab/net-encapsulamento",
+   "h1": "Encapsulamento camada a camada",
+   "overflow": 0
+  },
+  {
+   "screen": "revisao",
+   "viewport": "mobile",
+   "theme": "light",
+   "file": "revisao_mobile_light.png",
+   "hash": "#/revisao",
+   "url": "http://127.0.0.1:8765/index.html#/revisao",
+   "h1": "Revisão espaçada",
+   "overflow": 0
+  },
+  {
+   "screen": "eu",
+   "viewport": "mobile",
+   "theme": "light",
+   "file": "eu_mobile_light.png",
+   "hash": "#/eu",
+   "url": "http://127.0.0.1:8765/index.html#/eu",
+   "h1": "Seu progresso, seus dados",
+   "overflow": 0
+  },
+  {
+   "screen": "home",
+   "viewport": "desktop",
+   "theme": "dark",
+   "file": "home_desktop_dark.png",
+   "hash": "#/",
+   "url": "http://127.0.0.1:8765/index.html#/",
+   "h1": "Estude uma matéria por vez, do começo ao fim.",
+   "overflow": 0
+  },
+  {
+   "screen": "redes",
+   "viewport": "desktop",
+   "theme": "dark",
+   "file": "redes_desktop_dark.png",
+   "hash": "#/materia/networks",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks",
+   "h1": "Redes de Computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "aula",
+   "viewport": "desktop",
+   "theme": "dark",
+   "file": "aula_desktop_dark.png",
+   "hash": "#/materia/networks/aula/networks-0-0",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/aula/networks-0-0",
+   "h1": "O que é uma rede de computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "lab",
+   "viewport": "desktop",
+   "theme": "dark",
+   "file": "lab_desktop_dark.png",
+   "hash": "#/materia/networks/lab/net-encapsulamento",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/lab/net-encapsulamento",
+   "h1": "Encapsulamento camada a camada",
+   "overflow": 0
+  },
+  {
+   "screen": "revisao",
+   "viewport": "desktop",
+   "theme": "dark",
+   "file": "revisao_desktop_dark.png",
+   "hash": "#/revisao",
+   "url": "http://127.0.0.1:8765/index.html#/revisao",
+   "h1": "Revisão espaçada",
+   "overflow": 0
+  },
+  {
+   "screen": "eu",
+   "viewport": "desktop",
+   "theme": "dark",
+   "file": "eu_desktop_dark.png",
+   "hash": "#/eu",
+   "url": "http://127.0.0.1:8765/index.html#/eu",
+   "h1": "Seu progresso, seus dados",
+   "overflow": 0
+  },
+  {
+   "screen": "home",
+   "viewport": "mobile",
+   "theme": "dark",
+   "file": "home_mobile_dark.png",
+   "hash": "#/",
+   "url": "http://127.0.0.1:8765/index.html#/",
+   "h1": "Estude uma matéria por vez, do começo ao fim.",
+   "overflow": 0
+  },
+  {
+   "screen": "redes",
+   "viewport": "mobile",
+   "theme": "dark",
+   "file": "redes_mobile_dark.png",
+   "hash": "#/materia/networks",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks",
+   "h1": "Redes de Computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "aula",
+   "viewport": "mobile",
+   "theme": "dark",
+   "file": "aula_mobile_dark.png",
+   "hash": "#/materia/networks/aula/networks-0-0",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/aula/networks-0-0",
+   "h1": "O que é uma rede de computadores",
+   "overflow": 0
+  },
+  {
+   "screen": "lab",
+   "viewport": "mobile",
+   "theme": "dark",
+   "file": "lab_mobile_dark.png",
+   "hash": "#/materia/networks/lab/net-encapsulamento",
+   "url": "http://127.0.0.1:8765/index.html#/materia/networks/lab/net-encapsulamento",
+   "h1": "Encapsulamento camada a camada",
+   "overflow": 0
+  },
+  {
+   "screen": "revisao",
+   "viewport": "mobile",
+   "theme": "dark",
+   "file": "revisao_mobile_dark.png",
+   "hash": "#/revisao",
+   "url": "http://127.0.0.1:8765/index.html#/revisao",
+   "h1": "Revisão espaçada",
+   "overflow": 0
+  },
+  {
+   "screen": "eu",
+   "viewport": "mobile",
+   "theme": "dark",
+   "file": "eu_mobile_dark.png",
+   "hash": "#/eu",
+   "url": "http://127.0.0.1:8765/index.html#/eu",
+   "h1": "Seu progresso, seus dados",
+   "overflow": 0
+  }
+ ],
+ "consoleErrors": []
+}

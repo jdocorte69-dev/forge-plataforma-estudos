@@ -38,6 +38,8 @@
 <link rel="stylesheet" href="css/forge-premium.css">
 <!-- FORGE UX Total — estrutura de 4 destinos, imersão de aula e foco unificado. -->
 <link rel="stylesheet" href="css/forge-ux.css">
+<!-- FORGE Reorganização Total — 4 destinos, matéria isolada, aula/lab imersivos, busca única. -->
+<link rel="stylesheet" href="css/forge-reorg.css">
 <script>
 /* FORGE 8.0 — decisão de primeira visita antes do primeiro paint.
    Qualquer namespace forge.study preservado significa retorno: a tela de
@@ -124,21 +126,21 @@
     <strong id="pageTitle" class="sr-only">Início</strong>
   </div>
   <nav class="primary-nav" id="primaryNav" aria-label="Navegação principal">
-    <button type="button" class="ux-nav-btn" data-page="dashboard" data-nav="dashboard" onclick="ForgeNav.go('dashboard')">Início</button>
-    <button type="button" class="ux-nav-btn" data-nav="continue" onclick="ForgeNav.go('continue')">Continuar</button>
+    <button type="button" class="ux-nav-btn" data-page="dashboard" data-nav="materias" onclick="ForgeNav.go('dashboard')">Matérias</button>
+    <button type="button" class="ux-nav-btn" data-page="continue" data-nav="continue" onclick="ForgeNav.go('continue')">Continuar</button>
     <button type="button" class="ux-nav-btn" data-page="review" data-nav="review" onclick="ForgeNav.go('review')">Revisão</button>
-    <button type="button" class="ux-nav-btn" data-page="settings" data-nav="settings" onclick="ForgeNav.go('settings')">Eu</button>
+    <button type="button" class="ux-nav-btn" data-page="settings" data-nav="eu" onclick="ForgeNav.go('settings')">Eu</button>
   </nav>
   <div class="topright">
     <span class="pill hide-sm" id="today"></span>
     <span id="saveIndicator" class="save-indicator" role="status" aria-live="polite" aria-atomic="true" data-state="idle" title="Progresso salvo neste navegador">Salvo</span>
-    <button class="secondary" id="searchBtn" aria-label="Buscar em todo o conteúdo (Ctrl+K)" title="Carregando busca..." disabled onclick="if(window.GlobalSearch)GlobalSearch.open()"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm"> Buscar</span></button>
+    <button type="button" class="secondary" id="searchBtn" aria-label="Buscar em todo o conteúdo (Ctrl+K)" title="Buscar (Ctrl+K)"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm"> Buscar</span></button>
     <button class="secondary" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
   </div>
 </header>
 <!-- FORGE 8.0: ciclo + herói estáticos no primeiro paint (LCP sem CLS).
      Mapa estelar e hub do FORGE 7.0 continuam preenchidos pelo módulo aditivo. -->
-<div class="content" id="view" role="region" aria-label="Conteúdo da página" aria-live="polite">
+<div class="content" id="view" role="region" aria-label="Conteúdo da página">
 <!-- FORGE UX: raízes legadas preservadas (ocultas) para módulos aditivos e smokes estáticos. -->
 <div id="f7HeroRoot" hidden></div>
 <div id="f7MapRoot" hidden></div>
@@ -150,10 +152,10 @@
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal">
-  <button type="button" data-page="dashboard" data-nav="dashboard" aria-label="Início" onclick="ForgeNav.go('dashboard')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Início</button>
+  <button type="button" data-page="dashboard" data-nav="materias" aria-label="Matérias" onclick="ForgeNav.go('dashboard')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Matérias</button>
   <button type="button" data-nav="continue" aria-label="Continuar estudando" onclick="ForgeNav.go('continue')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Continuar</button>
   <button type="button" data-page="review" data-nav="review" aria-label="Revisão" onclick="ForgeNav.go('review')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg></span>Revisão</button>
-  <button type="button" data-page="settings" data-nav="settings" aria-label="Eu — progresso, ajustes e backup" onclick="ForgeNav.go('settings')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Eu</button>
+  <button type="button" data-page="settings" data-nav="eu" aria-label="Eu — progresso, ajustes e backup" onclick="ForgeNav.go('settings')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Eu</button>
 </nav>
 
 <!-- FORGE 3.0: apenas o necessário para o primeiro paint é carregado
@@ -197,5 +199,7 @@
 <script defer src="js/forge16-ui.js"></script>
 <script defer src="js/catalog.js"></script>
 <script defer src="js/app.js"></script>
+<!-- FORGE Reorganização Total — camada final de rotas, telas e busca única. -->
+<script defer src="js/reorg.js"></script>
 </body>
 </html>

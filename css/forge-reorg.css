@@ -1,0 +1,3585 @@
+/* ============================================================
+   FORGE — css/forge-reorg.css
+   Reorganização total: 4 destinos (Matérias, Continuar, Revisão, Eu),
+   matéria isolada, aula e laboratório imersivos, leitor de resumos,
+   busca global única e ferramentas agrupadas em Eu.
+   Camada final: carregar depois de css/forge-ux.css.
+   Sem gradiente, sem glow, sem glass, sem emoji-ícone.
+   ============================================================ */
+
+/* ---------- 0. Base e tipografia das telas novas ---------- */
+
+html body .reorg-app {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+html body .reorg-app *,
+html body .reorg-app *::before,
+html body .reorg-app *::after,
+html body .rg-gs-overlay *,
+html body .rg-gs-overlay *::before,
+html body .rg-gs-overlay *::after {
+  box-sizing: border-box;
+}
+
+html body .reorg-app p {
+  margin: 0;
+}
+
+html body .reorg-app h1,
+html body .reorg-app h2,
+html body .reorg-app h3,
+html body .reorg-app h4 {
+  margin: 0;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 1.25rem + 2.2vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+html body .reorg-app .rg-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.28rem, 1.1rem + 0.7vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+html body .reorg-app .rg-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+html body .reorg-app .rg-lead {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-muted {
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-small {
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+html body .reorg-app .rg-link {
+  color: var(--primary);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body .reorg-app .rg-link:hover {
+  color: var(--primary-hover);
+}
+
+html body .reorg-app .rg-section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+html body .reorg-app .rg-sub-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+}
+
+html body .reorg-app .rg-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 780px;
+}
+
+html body .reorg-app .rg-section-head .rg-muted {
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+html body .reorg-app .rg-error {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-error-text {
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- 1. Botões, links de ação, pills, badges e progresso ---------- */
+
+html body .reorg-app .rg-btn,
+html body .rg-gs-overlay .rg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 18px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  transform: none !important;
+  box-shadow: none !important;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+html body .reorg-app .rg-btn:hover,
+html body .rg-gs-overlay .rg-btn:hover {
+  transform: none !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-btn-primary,
+html body .rg-gs-overlay .rg-btn-primary {
+  background: var(--primary) !important;
+  background-image: none !important;
+  color: var(--on-primary, #fff) !important;
+  border-color: var(--primary) !important;
+}
+
+html body .reorg-app .rg-btn-primary:hover,
+html body .rg-gs-overlay .rg-btn-primary:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  color: var(--on-primary, #fff) !important;
+}
+
+html body .reorg-app .rg-btn-ghost,
+html body .rg-gs-overlay .rg-btn-ghost {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border-color: var(--border-strong, var(--border)) !important;
+}
+
+html body .reorg-app .rg-btn-ghost:hover,
+html body .rg-gs-overlay .rg-btn-ghost:hover {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: var(--border-strong, var(--border)) !important;
+}
+
+html body .reorg-app .rg-btn-small {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+
+html body .reorg-app .rg-btn-lg {
+  min-height: 52px;
+  padding: 14px 24px;
+  font-size: 1rem;
+}
+
+html body .reorg-app .rg-btn:disabled,
+html body .reorg-app .rg-btn[disabled] {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+html body .reorg-app .rg-btn:focus-visible,
+html body .reorg-app a:focus-visible,
+html body .reorg-app button:focus-visible,
+html body .reorg-app input:focus-visible,
+html body .reorg-app select:focus-visible,
+html body .reorg-app textarea:focus-visible,
+html body .reorg-app summary:focus-visible,
+html body .rg-gs-overlay a:focus-visible,
+html body .rg-gs-overlay button:focus-visible,
+html body .rg-gs-overlay input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+html body .reorg-app .rg-progress {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+html body .reorg-app .rg-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+html body .reorg-app .rg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html body .reorg-app .rg-badge-done {
+  background: transparent;
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+}
+
+html body .reorg-app .rg-badge-next {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 32%, var(--border));
+}
+
+html body .reorg-app .rg-badge-soft {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html body .reorg-app .rg-level-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 26px;
+  padding: 3px 11px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html body .reorg-app .rg-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+html body .reorg-app .rg-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+html body .reorg-app .rg-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text) !important;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+html body .reorg-app .rg-chip-link:hover {
+  background: var(--surface-2);
+  color: var(--text) !important;
+}
+
+html body .reorg-app .rg-chip-link.is-active {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  color: var(--primary) !important;
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+html body .reorg-app .rg-linklike {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ---------- 2. Estados vazios, carregando e nota ---------- */
+
+html body .reorg-app .rg-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  padding: 36px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+html body .reorg-app .rg-empty-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border: 1px dashed var(--border-strong, var(--border));
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+html body .reorg-app .rg-loading {
+  min-height: 42vh;
+  justify-content: center;
+  margin-top: 6vh;
+}
+
+html body .reorg-app .rg-notfound {
+  margin: 8vh auto 0;
+  max-width: 640px;
+}
+
+html body .reorg-app .rg-note {
+  margin: 0;
+  max-width: 80ch;
+  padding: 10px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* ---------- 3. Início / Matérias ---------- */
+
+html body .reorg-app .rg-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 38px 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+html body .reorg-app .rg-stats-line {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-levels .rg-section-title {
+  font-size: 1.2rem;
+}
+
+html body .reorg-app .rg-levels-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-levels-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-levels-list b {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+html body .reorg-app .rg-subjects {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+html body .reorg-app .rg-track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html body .reorg-app .rg-track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text) !important;
+  text-decoration: none;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+html body .reorg-app .rg-track-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: var(--surface);
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+html body .reorg-app .rg-step {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-pair-note,
+html body .reorg-app .rg-pair-box {
+  margin: 0;
+  padding: 8px 11px;
+  border-left: 2px solid var(--border-strong, var(--border));
+  border-radius: 0 6px 6px 0;
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-pair-box {
+  max-width: 68ch;
+  margin-top: 4px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+}
+
+html body .reorg-app .rg-pair-label {
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-card-meta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-card-progress {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+/* ---------- 4. Continuar ---------- */
+
+html body .reorg-app .rg-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+  padding: 26px 28px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-next-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+html body .reorg-app .rg-next-meta {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+html body .reorg-app .rg-continue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+html body .reorg-app .rg-continue-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-continue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-continue-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-continue-main .rg-small.rg-muted {
+  margin: 0;
+}
+
+html body .reorg-app .rg-continue-name {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+html body .reorg-app .rg-continue-action {
+  flex: none;
+}
+
+html body .reorg-app .rg-continue-empty {
+  max-width: 760px;
+}
+
+/* ---------- 5. Matéria: cabeçalho editorial + abas ---------- */
+
+html body .reorg-app .rg-subject {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+html body .reorg-app .rg-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-breadcrumb a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-breadcrumb a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body .reorg-app .rg-breadcrumb span[aria-hidden="true"] {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+html body .reorg-app .rg-subject-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 14px;
+}
+
+html body .reorg-app .rg-subject-head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-subject-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-subject-side .rg-small {
+  margin: 0;
+}
+
+html body .reorg-app .rg-subject-side .rg-btn {
+  width: 100%;
+  margin-top: 2px;
+}
+
+html body .reorg-app .rg-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+html body .reorg-app .rg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 46px;
+  padding: 8px 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  color: var(--muted) !important;
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--ease), border-color var(--ease), background-color var(--ease);
+}
+
+html body .reorg-app .rg-tab:hover {
+  background: var(--surface-2);
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-tab.is-active {
+  border-bottom-color: var(--primary);
+  color: var(--primary) !important;
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-tab.is-active .rg-tab-count {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+html body .reorg-app .rg-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+
+html body .reorg-app .rg-panel-head .rg-muted {
+  max-width: 78ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+html body .reorg-app .rg-search-field {
+  display: block;
+  max-width: 420px;
+  margin-top: 4px;
+}
+
+html body .reorg-app .rg-search-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.94rem;
+}
+
+/* Módulos como capítulos colapsáveis */
+
+html body .reorg-app .rg-module {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+html body .reorg-app .rg-module-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 56px;
+  padding: 13px 18px;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  transition: background-color var(--ease);
+}
+
+html body .reorg-app .rg-module-summary::-webkit-details-marker {
+  display: none;
+}
+
+html body .reorg-app .rg-module-summary:hover {
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-module-summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: 2px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg) translateY(-1px);
+  transition: transform var(--ease);
+}
+
+html body .reorg-app .rg-module[open] > .rg-module-summary::after {
+  transform: rotate(45deg) translateY(-1px);
+}
+
+html body .reorg-app .rg-module-index {
+  flex: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+html body .reorg-app .rg-module-name {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-module-meta {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+html body .reorg-app .rg-stage {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+html body .reorg-app .rg-stage-deep {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+html body .reorg-app .rg-module-body {
+  padding: 8px 10px 12px;
+  border-top: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-lessons li {
+  margin: 0;
+  padding: 0;
+}
+
+html body .reorg-app .rg-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px 12px;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+html body .reorg-app .rg-lesson:hover {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  transform: none !important;
+}
+
+html body .reorg-app .rg-lesson.is-next {
+  background: var(--surface-2) !important;
+}
+
+html body .reorg-app .rg-lesson.is-done .rg-lesson-title {
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-lesson.is-locked {
+  color: var(--muted) !important;
+}
+
+html body .reorg-app .rg-lesson.is-locked .rg-lesson-title {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+html body .reorg-app .rg-lesson-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-lesson-title {
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: inherit;
+}
+
+html body .reorg-app .rg-lesson-sub {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+html body .reorg-app .rg-lesson-side {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-lesson-open {
+  display: none;
+}
+
+html body .reorg-app .rg-lock {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+}
+
+/* Labs da matéria */
+
+html body .reorg-app .rg-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 4px;
+}
+
+html body .reorg-app .rg-lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text) !important;
+  text-decoration: none;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+html body .reorg-app .rg-lab-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: var(--surface);
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-lab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+html body .reorg-app .rg-lab-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+html body .reorg-app .rg-lab-card-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Aba Exercícios */
+
+html body .reorg-app .rg-ex-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-ex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 12px;
+  margin: 0;
+  border-radius: 8px;
+}
+
+html body .reorg-app .rg-ex-row:hover {
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-ex-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-ex-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-ex-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Aba Resumos */
+
+html body .reorg-app .rg-res-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+html body .reorg-app .rg-res-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-res-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-res-row:last-child {
+  border-bottom: 0;
+}
+
+html body .reorg-app .rg-res-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-res-main .rg-small {
+  margin: 0;
+}
+
+html body .reorg-app .rg-res-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-res-row > .rg-btn {
+  flex: none;
+}
+
+html body .reorg-app .rg-sources {
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-sources > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-sources[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-sources .rg-res-list {
+  padding: 6px 0 12px;
+}
+
+html body .reorg-app .rg-analysis {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+html body .reorg-app .rg-analysis-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 56px;
+  padding: 14px 44px 14px 18px;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+
+html body .reorg-app .rg-analysis-summary::-webkit-details-marker {
+  display: none;
+}
+
+html body .reorg-app .rg-analysis-summary:hover {
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-analysis-summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(-45deg);
+  transition: transform var(--ease);
+}
+
+html body .reorg-app .rg-analysis[open] > .rg-analysis-summary::after {
+  transform: translateY(-30%) rotate(45deg);
+}
+
+html body .reorg-app .rg-analysis-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-analysis-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+html body .reorg-app .rg-analysis-body p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+html body .reorg-app .rg-analysis-body h4 {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-analysis-body > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  max-width: 72ch;
+}
+
+html body .reorg-app .rg-analysis-exs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+html body .reorg-app .rg-analysis-ex {
+  margin: 0;
+  padding-left: 2px;
+}
+
+html body .reorg-app .rg-analysis-ex .rg-ex-q {
+  margin: 0 0 6px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-analysis-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-analysis-opts li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+html body .reorg-app .rg-opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Aba Projetos */
+
+html body .reorg-app .rg-evidence-criteria {
+  padding: 2px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  margin-top: 6px;
+}
+
+html body .reorg-app .rg-evidence-criteria > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-evidence-criteria ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 14px 20px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-top: 6px;
+}
+
+html body .reorg-app .rg-project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-project-title {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+html body .reorg-app .rg-project > .rg-muted {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+html body .reorg-app .rg-project .rg-sub-title {
+  margin-top: 4px;
+}
+
+html body .reorg-app .rg-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-check input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* ---------- 6. Leitor de resumos ---------- */
+
+html body .reorg-app .rg-reader-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+html body .reorg-app .rg-reader-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html body .reorg-app .rg-chapters {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+html body .reorg-app .rg-chapters li + li {
+  border-top: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-chapter-link {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 18px;
+  color: var(--text) !important;
+  text-decoration: none;
+  transition: background-color var(--ease);
+}
+
+html body .reorg-app .rg-chapter-link:hover {
+  background: var(--surface-2);
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-chapter-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-chapter-title {
+  font-size: 0.96rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+html body .reorg-app .rg-chapter-go {
+  color: var(--primary);
+  font-weight: 700;
+  text-align: right;
+}
+
+html body .reorg-app .rg-chapter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+html body .reorg-app .rg-chapter-prev,
+html body .reorg-app .rg-chapter-next {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-chapter-prev:hover,
+html body .reorg-app .rg-chapter-next:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body .reorg-app .rg-chapter-next {
+  text-align: right;
+  margin-left: auto;
+}
+
+html body .reorg-app .rg-reader-body {
+  padding: 30px 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+html body .reorg-app .rg-reader-body > :first-child {
+  margin-top: 0;
+}
+
+html body .reorg-app .rg-reader-body > :last-child {
+  margin-bottom: 0;
+}
+
+html body .reorg-app .rg-reader-body h1,
+html body .reorg-app .rg-reader-body h2,
+html body .reorg-app .rg-reader-body h3,
+html body .reorg-app .rg-reader-body h4 {
+  margin: 1.5em 0 0.55em;
+  font-family: var(--font-serif);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+html body .reorg-app .rg-reader-body h2 { font-size: 1.42rem; }
+html body .reorg-app .rg-reader-body h3 { font-size: 1.18rem; }
+html body .reorg-app .rg-reader-body h4 { font-size: 1.02rem; }
+
+html body .reorg-app .rg-reader-body p {
+  margin: 0 0 1em;
+  max-width: 72ch;
+}
+
+html body .reorg-app .rg-reader-body ul,
+html body .reorg-app .rg-reader-body ol {
+  margin: 0 0 1em;
+  padding-left: 24px;
+  max-width: 72ch;
+}
+
+html body .reorg-app .rg-reader-body li {
+  margin-bottom: 6px;
+  line-height: 1.7;
+}
+
+html body .reorg-app .rg-reader-body a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+
+html body .reorg-app .rg-reader-body code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+html body .reorg-app .rg-reader-body pre {
+  margin: 0 0 1em;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+html body .reorg-app .rg-reader-body pre code {
+  padding: 0;
+  background: transparent;
+}
+
+html body .reorg-app .rg-reader-body blockquote {
+  margin: 0 0 1em;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--border-strong, var(--border));
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+html body .reorg-app .rg-reader-body table {
+  width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+html body .reorg-app .rg-reader-body th,
+html body .reorg-app .rg-reader-body td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+html body .reorg-app .rg-reader-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+html body .reorg-app .rg-reader-back {
+  margin: 0;
+}
+
+/* ---------- 7. Aula imersiva ---------- */
+
+html body .reorg-app .rg-lesson-page,
+html body .reorg-app .rg-lab-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-lesson-page {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+html body .reorg-app .rg-lesson-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 8px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px 6px 0;
+  border-radius: 8px;
+  color: var(--text) !important;
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-exit:hover {
+  color: var(--primary) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body .reorg-app .rg-lesson-context {
+  min-width: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: right;
+}
+
+html body .reorg-app .rg-lesson-layout {
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+html body .reorg-app .rg-lesson-rail {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - 96px);
+  padding: 16px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-rail-title {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-rail-list li {
+  margin: 0;
+}
+
+html body .reorg-app .rg-rail-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+html body .reorg-app .rg-rail-link:hover {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  transform: none !important;
+}
+
+html body .reorg-app .rg-rail-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-rail-progress {
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-lesson-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  max-width: 760px;
+}
+
+html body .reorg-app .rg-lesson-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-lesson-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-lesson-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  scroll-margin-top: 76px;
+}
+
+html body .reorg-app .rg-step-kicker {
+  margin: 0 !important;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-lesson-step p {
+  max-width: 68ch;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+html body .reorg-app .rg-lesson-step ul,
+html body .reorg-app .rg-lesson-step ol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 24px;
+  max-width: 68ch;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+html body .reorg-app .rg-lesson-step h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-lesson-step code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+html body .reorg-app .rg-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-callout p {
+  font-size: 0.96rem !important;
+  line-height: 1.65 !important;
+}
+
+html body .reorg-app .rg-callout .rg-callout-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-callout ul,
+html body .reorg-app .rg-callout ol {
+  gap: 6px;
+  padding-left: 20px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+html body .reorg-app .rg-deep {
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-deep > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-deep[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-deep-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0 18px;
+}
+
+html body .reorg-app .rg-deep-body h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-deep-body p {
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+html body .reorg-app .rg-deep-body ul,
+html body .reorg-app .rg-deep-body ol {
+  gap: 6px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* Exercícios da aula */
+
+html body .reorg-app .rg-exercises {
+  scroll-margin-top: 76px;
+}
+
+html body .reorg-app .rg-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+html body .reorg-app .rg-q {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-q legend {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 0.99rem;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-q-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+html body .reorg-app .rg-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--text);
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+html body .reorg-app .rg-option:hover {
+  border-color: var(--border-strong, var(--border));
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-option input[type="radio"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+html body .reorg-app .rg-option:has(input:checked) {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: var(--primary-soft);
+}
+
+html body .reorg-app .rg-q .feedback {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+html body .reorg-app .rg-q .feedback:empty {
+  display: none;
+}
+
+html body .reorg-app .rg-q .feedback.good {
+  color: var(--success);
+}
+
+html body .reorg-app .rg-q .feedback.bad {
+  color: var(--danger);
+}
+
+html body .reorg-app .rg-q .feedback.muted {
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-exercises .rg-ex-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+html body .reorg-app #scoreBox:empty {
+  display: none;
+}
+
+html body .reorg-app .rg-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-result p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+html body .reorg-app .rg-result .rg-result-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Feynman e conclusão */
+
+html body .reorg-app .rg-field-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+html body .reorg-app textarea.field,
+html body .reorg-app .rg-feynman-text {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+html body .reorg-app textarea.field:focus,
+html body .reorg-app textarea.field:focus-visible {
+  border-color: var(--primary) !important;
+  box-shadow: none !important;
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+html body .reorg-app .rg-complete {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin-top: 76px;
+}
+
+html body .reorg-app .rg-rule-intro {
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+}
+
+html body .reorg-app .rg-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-rule-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-rule-list li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+html body .reorg-app .rg-rule-list li.is-ok {
+  color: var(--success);
+  font-weight: 650;
+}
+
+html body .reorg-app .rg-rule-list li.is-ok::before {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+html body .reorg-app .rg-done-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+html body .reorg-app .lesson-complete-feedback {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+html body .reorg-app .lesson-complete-feedback:empty {
+  display: none;
+}
+
+html body .reorg-app .lesson-complete-feedback.is-done {
+  color: var(--success);
+  font-weight: 650;
+}
+
+html body .reorg-app .lesson-complete-feedback.is-warn {
+  padding: 9px 12px;
+  border-left: 2px solid var(--primary);
+  border-radius: 0 6px 6px 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+html body .reorg-app .rg-lesson-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 76px;
+}
+
+html body .reorg-app .rg-lesson-nav .rg-prev {
+  justify-self: start;
+  max-width: 100%;
+  text-align: left;
+}
+
+html body .reorg-app .rg-lesson-nav .rg-next {
+  justify-self: end;
+  max-width: 100%;
+  text-align: right;
+}
+
+/* ---------- 8. Laboratório imersivo ---------- */
+
+html body .reorg-app .rg-lab-page {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+html body .reorg-app .rg-lab-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-lab-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+}
+
+html body .reorg-app .rg-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  gap: 30px;
+  align-items: start;
+}
+
+html body .reorg-app .rg-lab-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-lab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin-top: 76px;
+}
+
+html body .reorg-app .rg-lab-section > p {
+  max-width: 70ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+html body .reorg-app .rg-lab-section > ol,
+html body .reorg-app .rg-lab-section > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+  max-width: 70ch;
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+html body .reorg-app .rg-lab-steps li::marker {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+html body .reorg-app .rg-safety {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-safety p {
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+}
+
+html body .reorg-app .rg-safety .rg-callout-title {
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-evidence-saved {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-evidence-text {
+  font-size: 0.93rem !important;
+  line-height: 1.6 !important;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html body .reorg-app .rg-evidence .rg-btn {
+  align-self: flex-start;
+}
+
+html body .reorg-app .rg-feedback {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+html body .reorg-app .rg-feedback:empty {
+  display: none;
+}
+
+html body .reorg-app .rg-feedback.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+html body .reorg-app .rg-feedback.is-ok {
+  color: var(--success);
+  font-weight: 650;
+}
+
+html body .reorg-app .rg-lab-side {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+html body .reorg-app .rg-side-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-side-card .rg-btn {
+  width: 100%;
+}
+
+html body .reorg-app .rg-side-status {
+  margin: 0;
+}
+
+html body .reorg-app .rg-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* ---------- 9. Revisão ---------- */
+
+html body .reorg-app .rg-review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 820px;
+}
+
+html body .reorg-app .rg-review-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html body .reorg-app .rg-review-metric {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .reorg-app .rg-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 280px;
+  padding: 26px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-review-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+html body .reorg-app .rg-review-pos {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+html body .reorg-app .rg-review-q {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-review-card > .rg-muted {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+html body .reorg-app .rg-review-reveal {
+  display: flex;
+  padding: 4px 0;
+}
+
+html body .reorg-app .rg-review-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-review-answer-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html body .reorg-app .rg-rate-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html body .reorg-app .rg-review-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- 10. Eu: progresso, backup, configurações, ferramentas ---------- */
+
+html body .reorg-app .rg-eu {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+  max-width: 1040px;
+}
+
+html body .reorg-app .rg-eu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+html body .reorg-app .rg-eu-section > .rg-muted {
+  max-width: 72ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+html body .reorg-app .rg-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+html body .reorg-app .rg-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-stat-num {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-stat-label {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-eu-details {
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-eu-details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-eu-details[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-eu-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 0 12px;
+  list-style: none;
+}
+
+html body .reorg-app .rg-eu-track-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-eu-track-row:hover {
+  color: var(--primary) !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-eu-track-name {
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+html body .reorg-app .rg-eu-track-num {
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+html body .reorg-app .rg-eu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+html body .reorg-app .rg-file-label {
+  position: relative;
+  cursor: pointer;
+}
+
+html body .reorg-app .rg-file-label:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+html body .reorg-app .rg-file-input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  opacity: 0 !important;
+}
+
+html body .reorg-app .rg-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-setting-row:last-child {
+  border-bottom: 0;
+}
+
+html body .reorg-app .rg-setting-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 60ch;
+}
+
+html body .reorg-app .rg-setting-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-seg {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+html body .reorg-app .rg-seg-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 14px;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--muted) !important;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+html body .reorg-app .rg-seg-btn:hover {
+  color: var(--text) !important;
+}
+
+html body .reorg-app .rg-seg-btn.is-active {
+  background: var(--surface) !important;
+  color: var(--primary) !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--border) !important;
+}
+
+html body .reorg-app .rg-select,
+html body .reorg-app .rg-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+html body .reorg-app .rg-select:focus,
+html body .reorg-app .rg-input:focus {
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+html body .reorg-app .rg-input-sm {
+  width: 88px;
+}
+
+html body .reorg-app .rg-inline-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .reorg-app .rg-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-switch input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+html body .reorg-app .rg-tools-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+html body .reorg-app .rg-tool-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .reorg-app .rg-tool-list li {
+  margin: 0;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-tool-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text) !important;
+  text-decoration: none;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+html body .reorg-app .rg-tool-link:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: var(--surface);
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .reorg-app .rg-tool-link-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+html body .reorg-app .rg-tool-link-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-tool-link-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-tool-link-go {
+  flex: none;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+html body .reorg-app .rg-more-tools {
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html body .reorg-app .rg-more-tools > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-more-tools[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+html body .reorg-app .rg-more-tools .rg-tool-list {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px 0 14px;
+}
+
+/* ---------- 11. Ferramentas em Eu e estudo complementar ---------- */
+
+html body .reorg-app .rg-tool-page,
+html body .reorg-app .rg-trilha-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+html body .reorg-app .rg-tool-mount,
+html body .reorg-app .rg-trilha-mount {
+  min-width: 0;
+}
+
+html body .reorg-app .rg-tool-h1 {
+  margin: 2px 0 0;
+}
+
+html body .reorg-app .rg-tool-lead {
+  max-width: 68ch;
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+html body .reorg-app .rg-general-refs {
+  margin-top: 18px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+/* Normaliza títulos e caixas das ferramentas legadas dentro do novo casco */
+html body .reorg-app .rg-tool-mount h1,
+html body .reorg-app .rg-trilha-mount h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+html body .reorg-app .rg-tool-mount h2,
+html body .reorg-app .rg-trilha-mount h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+html body .reorg-app .rg-tool-mount h3,
+html body .reorg-app .rg-trilha-mount h3 {
+  color: var(--text);
+}
+
+html body .reorg-app .rg-tool-mount p,
+html body .reorg-app .rg-trilha-mount p {
+  line-height: 1.6;
+}
+
+html body .reorg-app .rg-tool-mount .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Botões legados: sem sobra de transform/glow e com alvo de 44px */
+html body .reorg-app .rg-tool-mount button,
+html body .reorg-app .rg-trilha-mount button {
+  min-height: 44px;
+  transform: none !important;
+}
+
+html body .reorg-app .rg-tool-mount input,
+html body .reorg-app .rg-tool-mount select,
+html body .reorg-app .rg-tool-mount textarea,
+html body .reorg-app .rg-trilha-mount input,
+html body .reorg-app .rg-trilha-mount select,
+html body .reorg-app .rg-trilha-mount textarea {
+  min-height: 44px;
+  transform: none !important;
+}
+
+html body .reorg-app .rg-tool-mount textarea:focus,
+html body .reorg-app .rg-tool-mount input:focus,
+html body .reorg-app .rg-tool-mount select:focus {
+  box-shadow: none !important;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+html body .reorg-app .rg-tool-mount .card,
+html body .reorg-app .rg-tool-mount .f13-card,
+html body .reorg-app .rg-tool-mount .f14-card,
+html body .reorg-app .rg-trilha-mount .f9-card {
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html body .reorg-app .rg-trilha-mount .f9-shell {
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+html body .reorg-app .rg-trilha-mount .f9-hero {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body .reorg-app .rg-trilha-mount .f9-hero::before,
+html body .reorg-app .rg-trilha-mount .f9-hero::after {
+  display: none !important;
+}
+
+/* ---------- 12. Busca global (overlay único, Ctrl+K) ---------- */
+
+html body.rg-search-open {
+  overflow: hidden;
+}
+
+html body .rg-gs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 9vh 16px 24px;
+  overflow-y: auto;
+  background: rgba(12, 10, 8, 0.58);
+  font-family: var(--font-sans);
+}
+
+html body .rg-gs-overlay[hidden] {
+  display: none !important;
+}
+
+html body .rg-gs-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: 80vh;
+  overflow: hidden;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+
+html body .rg-gs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+html body .rg-gs-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+html body .rg-gs-input:focus {
+  border-color: var(--primary);
+  box-shadow: none;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+html body .rg-gs-close {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  margin: 0;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+html body .rg-gs-close:hover {
+  background: var(--surface-2) !important;
+  transform: none !important;
+}
+
+html body .rg-gs-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 10px 14px 18px;
+  overflow-y: auto;
+}
+
+html body .rg-gs-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 4px;
+}
+
+html body .rg-gs-hint-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html body .rg-gs-hint p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+html body .rg-gs-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html body .rg-gs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body .rg-gs-item {
+  margin: 0;
+}
+
+html body .rg-gs-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .rg-gs-link:hover {
+  background: var(--surface-2);
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+html body .rg-gs-link.is-active {
+  background: var(--surface-2);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+html body .rg-gs-item-title {
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+html body .rg-gs-item-meta {
+  flex: none;
+  max-width: 46%;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: right;
+}
+
+html body .rg-gs-more {
+  margin: 4px 0 0;
+  padding-left: 10px;
+}
+
+/* ---------- 13. Modo imersivo (aula e laboratório): sem topbar e sem bottom nav ---------- */
+
+body.reorg-focus .top,
+body.reorg-focus #bottomNav,
+body.reorg-focus .bottom-nav {
+  display: none !important;
+}
+
+body.reorg-focus .main {
+  padding-bottom: 0 !important;
+}
+
+body.reorg-focus .content {
+  max-width: 1120px;
+  padding-top: 0 !important;
+  padding-bottom: 64px !important;
+}
+
+body.reorg-focus .top {
+  display: none !important;
+}
+
+/* ---------- 14. Responsivo ---------- */
+
+@media (max-width: 1024px) {
+  html body .reorg-app .rg-track-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .reorg-app .rg-lesson-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 800px;
+  }
+
+  html body .reorg-app .rg-lesson-rail {
+    display: none;
+  }
+
+  html body .reorg-app .rg-lesson-sheet {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  html body .reorg-app .rg-lab-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  html body .reorg-app .rg-lab-side {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+  }
+
+  html body .reorg-app .rg-subject-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  html body .reorg-app .rg-subject-side {
+    max-width: 460px;
+  }
+
+  html body .reorg-app .rg-levels-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  body.reorg-focus .content {
+    padding: 0 16px 44px !important;
+  }
+
+  html body .reorg-app {
+    gap: 28px;
+  }
+
+  html body .reorg-app .rg-hero {
+    padding: 24px 20px;
+  }
+
+  html body .reorg-app .rg-levels {
+    padding: 18px 16px;
+  }
+
+  html body .reorg-app .rg-empty {
+    padding: 24px 20px;
+  }
+
+  html body .reorg-app .rg-track-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  html body .reorg-app .rg-track-card {
+    padding: 18px;
+  }
+
+  html body .reorg-app .rg-tool-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .reorg-app .rg-subject-head {
+    gap: 14px;
+  }
+
+  html body .reorg-app .rg-subject-side {
+    max-width: none;
+  }
+
+  html body .reorg-app .rg-tabs {
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  html body .reorg-app .rg-continue-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  html body .reorg-app .rg-continue-action .rg-btn {
+    width: 100%;
+  }
+
+  html body .reorg-app .rg-next-card {
+    padding: 20px 18px;
+  }
+
+  html body .reorg-app .rg-module-summary {
+    padding: 12px 14px;
+  }
+
+  html body .reorg-app .rg-module-body {
+    padding: 6px 6px 8px;
+  }
+
+  html body .reorg-app .rg-lesson {
+    padding: 9px 10px;
+  }
+
+  html body .reorg-app .rg-res-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  html body .reorg-app .rg-analysis-body {
+    padding: 14px 16px 18px;
+  }
+
+  html body .reorg-app .rg-project-grid,
+  html body .reorg-app .rg-lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .reorg-app .rg-project {
+    padding: 18px;
+  }
+
+  html body .reorg-app .rg-chapter-link {
+    grid-template-columns: 82px minmax(0, 1fr) 18px;
+    gap: 8px;
+    padding: 12px 12px;
+  }
+
+  html body .reorg-app .rg-reader-body {
+    padding: 20px 16px;
+    font-size: 1rem;
+  }
+
+  html body .reorg-app .rg-lesson-sheet {
+    gap: 24px;
+  }
+
+  html body .reorg-app .rg-q {
+    padding: 14px 14px 12px;
+  }
+
+  html body .reorg-app .rg-complete {
+    padding: 18px 16px;
+  }
+
+  html body .reorg-app .rg-lesson-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .reorg-app .rg-lesson-nav .rg-prev,
+  html body .reorg-app .rg-lesson-nav .rg-next {
+    justify-self: stretch;
+    width: 100%;
+    text-align: center;
+  }
+
+  html body .reorg-app .rg-lab-section {
+    padding: 18px 16px;
+  }
+
+  html body .reorg-app .rg-review-card {
+    padding: 20px 18px;
+    min-height: 240px;
+  }
+
+  html body .reorg-app .rg-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .reorg-app .rg-stat-num {
+    font-size: 1.5rem;
+  }
+
+  html body .reorg-app .rg-setting-row {
+    padding: 14px 0;
+  }
+
+  html body .reorg-app .rg-eu-track-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  html body .reorg-app .rg-eu-track-bar {
+    display: none;
+  }
+
+  html body .rg-gs-overlay {
+    padding: 14px 10px 14px;
+  }
+
+  html body .rg-gs-dialog {
+    max-height: calc(100vh - 28px);
+  }
+
+  html body .rg-gs-link {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  html body .rg-gs-item-meta {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  html body .reorg-app .rg-hero-actions .rg-btn,
+  html body .reorg-app .rg-empty-actions .rg-btn,
+  html body .reorg-app .rg-next-actions .rg-btn {
+    width: 100%;
+  }
+
+  html body .reorg-app .rg-levels-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  html body .reorg-app .rg-rate-group .rg-btn {
+    flex: 1 1 40%;
+  }
+
+  html body .reorg-app .rg-lab-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .reorg-app .rg-seg {
+    width: 100%;
+  }
+
+  html body .reorg-app .rg-seg-btn {
+    flex: 1 1 0;
+  }
+
+  html body .reorg-app .rg-lesson-context {
+    flex-basis: 100%;
+    text-align: left;
+  }
+}
+
+/* ---------- 15. Acessibilidade: alto contraste, movimento reduzido e impressão ---------- */
+
+html.high-contrast body .reorg-app .rg-track-card,
+html.high-contrast body .reorg-app .rg-lab-card,
+html.high-contrast body .reorg-app .rg-module,
+html.high-contrast body .reorg-app .rg-lesson,
+html.high-contrast body .reorg-app .rg-lesson-step,
+html.high-contrast body .reorg-app .rg-lesson-step:hover,
+html.high-contrast body .reorg-app .rg-project,
+html.high-contrast body .reorg-app .rg-review-card,
+html.high-contrast body .reorg-app .rg-hero,
+html.high-contrast body .reorg-app .rg-next-card,
+html.high-contrast body .reorg-app .rg-continue-row,
+html.high-contrast body .reorg-app .rg-stat,
+html.high-contrast body .reorg-app .rg-q,
+html.high-contrast body .reorg-app .rg-option,
+html.high-contrast body .reorg-app .rg-complete,
+html.high-contrast body .reorg-app .rg-lab-section,
+html.high-contrast body .reorg-app .rg-side-card,
+html.high-contrast body .reorg-app .rg-tool-link,
+html.high-contrast body .reorg-app .rg-reader-body,
+html.high-contrast body .reorg-app .rg-analysis,
+html.high-contrast body .reorg-app .rg-sources,
+html.high-contrast body .reorg-app .rg-module-summary,
+html.high-contrast body .reorg-app .rg-title,
+html.high-contrast body .reorg-app .rg-eu-details,
+html.high-contrast body .reorg-app .rg-more-tools,
+html.high-contrast body .reorg-app .rg-chapters {
+  border-color: var(--text) !important;
+}
+
+html.high-contrast body .reorg-app .rg-btn-ghost {
+  border-color: var(--text) !important;
+}
+
+html.high-contrast body .reorg-app .rg-muted,
+html.high-contrast body .reorg-app .rg-lead,
+html.high-contrast body .reorg-app .rg-card-desc,
+html.high-contrast body .reorg-app .rg-small {
+  color: var(--text) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  html body .reorg-app *,
+  html body .reorg-app *::before,
+  html body .reorg-app *::after,
+  html body .rg-gs-overlay *,
+  html body .rg-gs-overlay *::before,
+  html body .rg-gs-overlay *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html body .top,
+  html body #bottomNav,
+  html body .rg-lesson-rail,
+  html body .rg-lesson-top,
+  html body .rg-lesson-nav,
+  html body .rg-gs-overlay,
+  html body #toast {
+    display: none !important;
+  }
+
+  html body .content {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

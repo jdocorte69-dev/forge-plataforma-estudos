@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v140";
+const VERSION = "forge-v141";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -46,6 +46,8 @@ const APP_SHELL = [
   "./css/forge-premium.css",
   /* FORGE UX Total — 4 destinos, aula imersiva e foco unificado */
   "./css/forge-ux.css",
+  /* FORGE Reorganização Total — 4 destinos, matéria isolada, aula/lab imersivos e busca única */
+  "./css/forge-reorg.css",
   "./fonts/fraunces-latin.woff2",
   "./fonts/fraunces-italic-latin.woff2",
   "./fonts/manrope-latin.woff2",
@@ -115,6 +117,7 @@ const APP_SHELL = [
   "./js/exercises.js",
   "./js/catalog.js",
   "./js/app.js",
+  "./js/reorg.js",
   "./js/gamification.js",
   "./js/mastery.js",
   "./js/labs-catalog.js",
