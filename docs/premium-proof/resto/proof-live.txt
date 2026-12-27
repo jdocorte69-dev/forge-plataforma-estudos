@@ -1,0 +1,28 @@
+FORGE Premium no resto do app - prova ao vivo no GitHub Pages (2026-12-27 08:33 UTC)
+URL: https://jdocorte69-dev.github.io/forge-plataforma-estudos/index.html
+
+HTTP (cache-busted):
+- sw.js 200 (7331 bytes) -> VERSION forge-v139
+- index.html 200 (29182 bytes)
+- css/forge-premium.css 200 (220618 bytes)
+- js/app.js 200 (139662 bytes)
+- js/book-reader.js 200 (34106 bytes)
+- js/library-rich.js 200 (28629 bytes)
+- sw-summaries.js 200 (12287 bytes)
+- fonts/fraunces-latin.woff2 200 (67380 bytes)
+
+Screenshots ao vivo (8):
+- dashboard__desktop__dark.png | desktop dark | h1='Bom dia.' | overflowX=0 | SW controlado=True
+- tracks__desktop__dark.png | desktop dark | h1='Trilhas e aulas' | overflowX=0 | SW controlado=True
+- lab__desktop__dark.png | desktop dark | h1='Laboratórios' | overflowX=0 | SW controlado=True
+- library__desktop__light.png | desktop light | h1='Biblioteca universitária' | overflowX=0 | SW controlado=True
+- study__desktop__light.png | desktop light | h1='Aprenda a estudar' | overflowX=0 | SW controlado=True
+- catalog__desktop__dark.png | desktop dark | h1='Catálogo de laboratórios' | overflowX=0 | SW controlado=True
+- review__mobile__dark.png | mobile dark | h1='Revisão espaçada' | overflowX=0 | SW controlado=True
+- focus__mobile__light.png | mobile light | h1='Modo foco' | overflowX=0 | SW controlado=True
+
+Console errors/warnings: 0
+Pageerrors/HTTP>=400: 0
+Requestfailed: 0
+Requisicoes externas: 0
+JSON: docs/premium-proof/resto/live/live-shots.json

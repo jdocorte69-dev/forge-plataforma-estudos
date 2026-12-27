@@ -1,0 +1,90 @@
+{
+ "when": "2026-12-27 05:34:04",
+ "base": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/index.html",
+ "shots": [
+  {
+   "route": "dashboard",
+   "vp": "desktop",
+   "theme": "dark",
+   "theme_now": "dark",
+   "h1": "Bom dia.",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "dashboard__desktop__dark.png"
+  },
+  {
+   "route": "tracks",
+   "vp": "desktop",
+   "theme": "dark",
+   "theme_now": "dark",
+   "h1": "Trilhas e aulas",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "tracks__desktop__dark.png"
+  },
+  {
+   "route": "lab",
+   "vp": "desktop",
+   "theme": "dark",
+   "theme_now": "dark",
+   "h1": "Laboratórios",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "lab__desktop__dark.png"
+  },
+  {
+   "route": "library",
+   "vp": "desktop",
+   "theme": "light",
+   "theme_now": "light",
+   "h1": "Biblioteca universitária",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "library__desktop__light.png"
+  },
+  {
+   "route": "study",
+   "vp": "desktop",
+   "theme": "light",
+   "theme_now": "light",
+   "h1": "Aprenda a estudar",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "study__desktop__light.png"
+  },
+  {
+   "route": "catalog",
+   "vp": "desktop",
+   "theme": "dark",
+   "theme_now": "dark",
+   "h1": "Catálogo de laboratórios",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "catalog__desktop__dark.png"
+  },
+  {
+   "route": "review",
+   "vp": "mobile",
+   "theme": "dark",
+   "theme_now": "dark",
+   "h1": "Revisão espaçada",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "review__mobile__dark.png"
+  },
+  {
+   "route": "focus",
+   "vp": "mobile",
+   "theme": "light",
+   "theme_now": "light",
+   "h1": "Modo foco",
+   "overflow": 0,
+   "sw_controlled": true,
+   "shot": "focus__mobile__light.png"
+  }
+ ],
+ "console": [],
+ "errors": [],
+ "failures": [],
+ "external": []
+}
