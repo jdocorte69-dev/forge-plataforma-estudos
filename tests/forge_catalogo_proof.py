@@ -845,25 +845,41 @@ def main():
 
             proof.check("axe AA tema claro: home + Matemática", c_axe_light)
 
+        import re as _re
+
+        with open(os.path.join(ROOT, "sw.js"), encoding="utf-8") as sw_fh:
+            sw_version = _re.search(r'const VERSION = "([^"]+)"', sw_fh.read()).group(1)
+        assert _re.fullmatch(r"forge-v\d+", sw_version), sw_version
+        required_sw_assets = [
+            "/css/forge-catalogo.css",
+            "/js/catalog.js",
+            "/css/forge-premium.css",
+            "/fonts/fraunces-latin.woff2",
+            "/fonts/fraunces-italic-latin.woff2",
+            "/fonts/manrope-latin.woff2",
+            "/fonts/jetbrains-mono-latin.woff2",
+        ]
+
         def c_sw_offline():
             info = page.evaluate(
-                """async () => {
+                """async ({ version, required }) => {
               const reg = await navigator.serviceWorker.ready;
               const keys = await caches.keys();
-              const key = keys.find(k => k.includes('forge-v137'));
-              let hasCss = false, hasJs = false, count = 0;
+              const key = keys.find(k => k === version + '-cache');
+              let missing = required.slice();
+              let count = 0;
               if (key) {
                 const cache = await caches.open(key);
                 const reqs = await cache.keys();
                 count = reqs.length;
-                hasCss = reqs.some(r => r.url.endsWith('/css/forge-catalogo.css'));
-                hasJs = reqs.some(r => r.url.endsWith('/js/catalog.js'));
+                missing = required.filter(suffix => !reqs.some(r => r.url.endsWith(suffix)));
               }
-              return { active: !!(reg.active && reg.active.state === 'activated'), key: key || '', hasCss, hasJs, count, controlled: !!navigator.serviceWorker.controller };
-            }"""
+              return { active: !!(reg.active && reg.active.state === 'activated'), key: key || '', missing, count, controlled: !!navigator.serviceWorker.controller };
+            }""",
+                {"version": sw_version, "required": required_sw_assets},
             )
-            assert info["active"] and info["key"] == "forge-v137-cache", info
-            assert info["hasCss"] and info["hasJs"] and info["count"] > 100, info
+            assert info["active"] and info["key"] == sw_version + "-cache", info
+            assert info["missing"] == [] and info["count"] > 100, info
             assert info["controlled"] is True, info
             try:
                 context.set_offline(True)
@@ -873,9 +889,9 @@ def main():
                 assert off["fcHome"] == "1"
             finally:
                 context.set_offline(False)
-            return f"SW {info['key']} ativo ({info['count']} assets, css/js novos em cache) + reload offline com 13 cards"
+            return f"SW {info['key']} ativo ({info['count']} assets, css/js novos + fontes em cache) + reload offline com 13 cards"
 
-        proof.check("PWA: service worker forge-v137 registra os novos assets e abre offline", c_sw_offline)
+        proof.check(f"PWA: service worker {sw_version} registra os novos assets e abre offline", c_sw_offline)
 
         def c_console():
             assert errors == [], errors[:8]

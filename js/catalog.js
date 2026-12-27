@@ -81,6 +81,151 @@
     }
   };
 
+  /* Cor-assinatura discreta de cada matéria (usada apenas na arte dos cards
+     e no cabeçalho da matéria; a única cor de ação do app segue sendo --primary). */
+  var SIG = {
+    math: "#A23B3B", mathfund: "#A9772B", c: "#2E7D7B", linux: "#4D7A3F",
+    networks: "#356D96", databases: "#6E5A9E", software: "#B05E2A",
+    systems: "#5F7051", arch: "#8B6B45", assembly: "#5C6779",
+    ai: "#965078", cs: "#A44A5E", security: "#8A573C"
+  };
+
+  /* Motivos geométricos próprios por matéria (viewBox 240×120, traço herdado). */
+  var ART = {
+    math:
+      '<path d="M16 102h208M44 14v92" opacity=".32" stroke-dasharray="2 6"/>' +
+      '<path d="M40 102h196M44 102V18" stroke-width="1.4" opacity=".75"/>' +
+      '<path d="M58 92c14-2 22-44 44-44s28 30 46 30 26-40 48-40 24 22 38 22" stroke-width="2"/>' +
+      '<path d="M58 102c18 0 24-22 44-22s26 10 44 10 28-16 48-16 24 4 36 4" opacity=".5"/>' +
+      '<circle cx="102" cy="48" r="4.2" fill="currentColor" stroke="none"/>' +
+      '<circle cx="178" cy="42" r="4.2" fill="currentColor" stroke="none"/>' +
+      '<circle cx="140" cy="78" r="3.2" fill="currentColor" stroke="none"/>' +
+      '<path d="M102 48 140 78 178 42" opacity=".45"/>' +
+      '<circle cx="63" cy="42" r="3" opacity=".55"/><circle cx="186" cy="84" r="3" opacity=".55"/>',
+    mathfund:
+      '<g fill="currentColor" stroke="none">' +
+        '<circle cx="34" cy="36" r="3.6"/><circle cx="56" cy="36" r="3.6"/><circle cx="78" cy="36" r="3.6"/><circle cx="100" cy="36" r="3.6"/>' +
+        '<circle cx="34" cy="56" r="3.6"/><circle cx="56" cy="56" r="3.6"/><circle cx="78" cy="56" r="3.6"/><circle cx="100" cy="56" r="3.6"/>' +
+        '<circle cx="34" cy="76" r="3.6"/><circle cx="56" cy="76" r="3.6"/><circle cx="78" cy="76" r="3.6"/><circle cx="100" cy="76" r="3.6"/>' +
+        '<circle cx="34" cy="96" r="3.6"/><circle cx="56" cy="96" r="3.6"/><circle cx="78" cy="96" r="3.6"/><circle cx="100" cy="96" r="3.6"/>' +
+      '</g>' +
+      '<path d="M30 40h76" opacity=".3" stroke-dasharray="1 7"/>' +
+      '<path d="M140 96c4-38 28-64 64-64" stroke-width="2"/>' +
+      '<path d="M140 96h76" stroke-width="1.4" opacity=".6"/>' +
+      '<path d="M172 44 204 32" opacity=".5"/>' +
+      '<circle cx="172" cy="64" r="13" fill="currentColor" fill-opacity=".12"/>' +
+      '<circle cx="190" cy="86" r="4" fill="currentColor" stroke="none"/>' +
+      '<path d="M154 32h20M154 40h12" opacity=".5"/>',
+    c:
+      '<rect x="20" y="24" width="40" height="25" rx="6"/>' +
+      '<rect x="20" y="62" width="40" height="25" rx="6"/>' +
+      '<rect x="76" y="43" width="42" height="25" rx="6" fill="currentColor" fill-opacity=".13"/>' +
+      '<path d="M60 36c8 0 8 4 8 10v2c0 5 3 7 8 7M60 74c8 0 8-4 8-10v-2c0-5 3-7 8-7" opacity=".7"/>' +
+      '<path d="M118 55h24" stroke-width="2"/><path d="m134 47 8 8-8 8" stroke-width="2"/>' +
+      '<path d="M176 22c-12 0-15 6-15 15v12c0 6-3 9-9 9 6 0 9 3 9 9v12c0 9 3 15 15 15" stroke-width="1.8"/>' +
+      '<path d="M190 42h22M190 58h16M190 74h22" opacity=".5"/>' +
+      '<circle cx="34" cy="36" r="3" fill="currentColor" stroke="none"/><circle cx="34" cy="74" r="3" fill="currentColor" stroke="none"/>',
+    linux:
+      '<rect x="24" y="14" width="192" height="92" rx="11"/>' +
+      '<path d="M24 34h192"/>' +
+      '<circle cx="40" cy="24" r="2.8" fill="currentColor" stroke="none"/>' +
+      '<circle cx="51" cy="24" r="2.8" fill="currentColor" stroke="none"/>' +
+      '<circle cx="62" cy="24" r="2.8" fill="currentColor" stroke="none"/>' +
+      '<path d="m44 52 10 8-10 8" stroke-width="2"/><path d="M62 68h22" stroke-width="2"/>' +
+      '<path d="M104 52h68M104 66h46M104 80h56" opacity=".45"/>' +
+      '<path d="M186 50v32" opacity=".3"/>' +
+      '<path d="M44 86h10" opacity=".55"/>',
+    networks:
+      '<g opacity=".45" stroke-width="1.3">' +
+        '<path d="M48 30 120 24M48 30 120 60M48 60 120 24M48 60 120 60M48 60 120 96M48 90 120 60M48 90 120 96"/>' +
+        '<path d="M120 24 196 40M120 24 196 80M120 60 196 40M120 60 196 80M120 96 196 40M120 96 196 80"/>' +
+      '</g>' +
+      '<circle cx="48" cy="30" r="5.5"/><circle cx="48" cy="60" r="5.5" fill="currentColor" fill-opacity=".18"/>' +
+      '<circle cx="48" cy="90" r="5.5"/><circle cx="120" cy="24" r="5.5"/><circle cx="120" cy="60" r="5.5"/>' +
+      '<circle cx="120" cy="96" r="5.5" fill="currentColor" fill-opacity=".18"/><circle cx="196" cy="40" r="5.5"/>' +
+      '<circle cx="196" cy="80" r="5.5"/><path d="M168 22h38M168 98h14" opacity=".4" stroke-dasharray="2 5"/>' +
+      '<circle cx="48" cy="60" r="11" opacity=".45"/><circle cx="196" cy="80" r="11" opacity=".45"/>',
+    databases:
+      '<ellipse cx="74" cy="32" rx="40" ry="13" fill="currentColor" fill-opacity=".14"/>' +
+      '<path d="M34 32v40c0 7.2 17.9 13 40 13s40-5.8 40-13V32"/>' +
+      '<path d="M34 52c0 7.2 17.9 13 40 13s40-5.8 40-13"/>' +
+      '<path d="M34 32c0 7.2 17.9 13 40 13s40-5.8 40-13"/>' +
+      '<rect x="136" y="22" width="80" height="78" rx="9"/>' +
+      '<path d="M136 44h80M136 64h80M136 82h80M168 22v78M196 22v78" opacity=".5"/>' +
+      '<rect x="136" y="22" width="80" height="22" rx="9" fill="currentColor" fill-opacity=".12" stroke="none"/>' +
+      '<circle cx="150" cy="54" r="2.6" fill="currentColor" stroke="none"/><circle cx="150" cy="73" r="2.6" fill="currentColor" stroke="none"/>',
+    software:
+      '<rect x="34" y="20" width="68" height="36" rx="9"/>' +
+      '<rect x="138" y="20" width="68" height="36" rx="9"/>' +
+      '<rect x="86" y="68" width="68" height="36" rx="9" fill="currentColor" fill-opacity=".13"/>' +
+      '<path d="M68 56v10c0 7 4 10 10 10h8M172 56v10c0 7-4 10-10 10h-8" opacity=".65"/>' +
+      '<path d="M52 38h24M156 38h24" opacity=".45"/>' +
+      '<path d="m108 84 7 7 15-16" stroke-width="2"/>' +
+      '<circle cx="182" cy="76" r="4" fill="currentColor" stroke="none"/><path d="M162 92h14" opacity=".5"/>',
+    systems:
+      '<circle cx="78" cy="60" r="29"/>' +
+      '<circle cx="78" cy="60" r="12" fill="currentColor" fill-opacity=".14"/>' +
+      '<path d="M78 19v10M78 91v10M37 60h10M109 60h10M49 31l7 7M100 82l7 7M107 31l-7 7M56 82l-7 7" stroke-width="2.4"/>' +
+      '<rect x="140" y="24" width="72" height="16" rx="6" fill="currentColor" fill-opacity=".12"/>' +
+      '<rect x="140" y="52" width="72" height="16" rx="6"/>' +
+      '<rect x="140" y="80" width="72" height="16" rx="6"/>' +
+      '<circle cx="154" cy="32" r="2.6" fill="currentColor" stroke="none"/><circle cx="154" cy="60" r="2.6" fill="currentColor" stroke="none"/>' +
+      '<circle cx="154" cy="88" r="2.6" fill="currentColor" stroke="none"/>' +
+      '<path d="M166 32h28M166 60h36M166 88h20" opacity=".45"/>',
+    arch:
+      '<rect x="78" y="34" width="84" height="52" rx="9" fill="currentColor" fill-opacity=".12"/>' +
+      '<rect x="93" y="45" width="54" height="30" rx="5"/>' +
+      '<path d="M96 34V20M110 34V20M124 34V20M138 34V20M152 34V20M96 86v14M110 86v14M124 86v14M138 86v14M152 86v14" opacity=".75"/>' +
+      '<path d="M78 46H62M78 60H62M78 74H62M162 46h16M162 60h16M162 74h16" opacity=".75"/>' +
+      '<path d="M62 46H36v18M62 74H44v12M178 46h26v22M178 74h18v16" opacity=".45"/>' +
+      '<circle cx="36" cy="64" r="3" fill="currentColor" stroke="none"/><circle cx="204" cy="68" r="3" fill="currentColor" stroke="none"/>' +
+      '<path d="M108 60h24M124 54l6 6-6 6" stroke-width="1.8"/>',
+    assembly:
+      '<rect x="26" y="20" width="128" height="18" rx="6" fill="currentColor" fill-opacity=".12"/>' +
+      '<rect x="26" y="51" width="128" height="18" rx="6"/>' +
+      '<rect x="26" y="82" width="128" height="18" rx="6"/>' +
+      '<path d="M52 20v18M78 20v18M104 20v18M130 20v18M52 51v18M78 51v18M104 51v18M130 51v18M52 82v18M78 82v18M104 82v18M130 82v18" opacity=".4"/>' +
+      '<path d="M176 29h34m-8-5 8 5-8 5M176 60h34m-8-5 8 5-8 5M176 91h34m-8-5 8 5-8 5" stroke-width="1.8"/>' +
+      '<circle cx="38" cy="29" r="2.6" fill="currentColor" stroke="none"/><circle cx="38" cy="60" r="2.6" fill="currentColor" stroke="none"/><circle cx="38" cy="91" r="2.6" fill="currentColor" stroke="none"/>',
+    ai:
+      '<g opacity=".4" stroke-width="1.3">' +
+        '<path d="M46 30 116 26M46 30 116 50M46 30 116 74M46 30 116 96"/>' +
+        '<path d="M46 60 116 26M46 60 116 50M46 60 116 74M46 60 116 96"/>' +
+        '<path d="M46 90 116 26M46 90 116 50M46 90 116 74M46 90 116 96"/>' +
+        '<path d="M116 26 190 34M116 26 190 60M116 26 190 86"/>' +
+        '<path d="M116 50 190 34M116 50 190 60M116 50 190 86"/>' +
+        '<path d="M116 74 190 34M116 74 190 60M116 74 190 86"/>' +
+        '<path d="M116 96 190 34M116 96 190 60M116 96 190 86"/>' +
+      '</g>' +
+      '<circle cx="46" cy="30" r="5.5"/><circle cx="46" cy="60" r="5.5"/><circle cx="46" cy="90" r="5.5"/>' +
+      '<circle cx="116" cy="26" r="5.5" fill="currentColor" fill-opacity=".16"/><circle cx="116" cy="50" r="5.5"/>' +
+      '<circle cx="116" cy="74" r="5.5" fill="currentColor" fill-opacity=".16"/><circle cx="116" cy="96" r="5.5"/>' +
+      '<circle cx="190" cy="34" r="5.5"/><circle cx="190" cy="60" r="5.5" fill="currentColor" fill-opacity=".16"/><circle cx="190" cy="86" r="5.5"/>',
+    cs:
+      '<path d="M120 12 180 30v34c0 28-26 46-60 54-34-8-60-26-60-54V30z" fill="currentColor" fill-opacity=".1"/>' +
+      '<path d="M120 30v78M84 38h72M84 60h72M84 82h72" opacity=".28"/>' +
+      '<path d="m94 62 18 18 36-40" stroke-width="2.4"/>' +
+      '<path d="M30 30h20M30 30v20M210 30h-20M210 30v20M30 92h20M30 92V72M210 92h-20M210 92V72" opacity=".4"/>',
+    security:
+      '<circle cx="66" cy="60" r="26"/>' +
+      '<circle cx="66" cy="60" r="13" fill="currentColor" fill-opacity=".14"/>' +
+      '<circle cx="66" cy="60" r="4.5" fill="currentColor" stroke="none"/>' +
+      '<path d="M92 60h100M160 60v17M178 60v11" stroke-width="2.2"/>' +
+      '<path d="M34 96c10-6 18-6 26 0M196 24c-8 4-14 4-22 0" opacity=".45"/>' +
+      '<path d="M150 34h34M150 42h20" opacity=".35" stroke-dasharray="2 5"/>'
+  };
+
+  function sigColor(key) {
+    return SIG[key] || "#9C1F2E";
+  }
+
+  function artHTML(key) {
+    var inner = ART[key] || ART.math;
+    return '<svg class="fc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false" ' +
+      'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+      inner + '</svg>';
+  }
+
   /* Áreas do catálogo de labs (LAB_CATALOG) por matéria. */
   var LAB_AREA = {
     math: "Matemática", mathfund: "Matemática", c: "C", linux: "Linux",
@@ -383,7 +528,8 @@
     var desc = meta.desc || "";
     var hay = norm(name + " " + (meta.keywords || "") + " " + desc);
     return '' +
-'<article class="fc-card" data-fc-subject data-k="' + esc(key) + '" data-lessons="' + total + '" data-search="' + esc(hay) + '">' +
+'<article class="fc-card" data-fc-subject data-k="' + esc(key) + '" data-lessons="' + total + '" data-search="' + esc(hay) + '" style="--fc-sig:' + esc(sigColor(key)) + '">' +
+  '<div class="fc-card-art" aria-hidden="true">' + artHTML(key) + '</div>' +
   '<div class="fc-card-top">' +
     '<span class="fc-mono" aria-hidden="true">' + esc(meta.mono || name.slice(0, 2).toUpperCase()) + '</span>' +
     levelSpan(lvl, lvlLabel) +
@@ -498,7 +644,7 @@
   function subjectLoadingHTML(track) {
     var meta = META[track.k] || {};
     return '' +
-'<div class="fc-subject">' +
+'<div class="fc-subject" style="--fc-sig:' + esc(sigColor(track.k)) + '">' +
   '<header class="fc-subject-head">' +
     '<button type="button" class="ghost fc-back" onclick="goToPage(\'dashboard\')">← Todas as matérias</button>' +
     '<div class="fc-subject-title-row">' +
@@ -509,6 +655,7 @@
         '<p class="fc-subject-desc">' + esc(meta.desc || "") + '</p>' +
       '</div>' +
     '</div>' +
+    '<div class="fc-subject-art" aria-hidden="true">' + artHTML(track.k) + '</div>' +
   '</header>' +
   '<p class="fc-loading" role="status">Carregando matéria…</p>' +
 '</div>';
@@ -962,7 +1109,7 @@
     }).join("");
 
     v.innerHTML = '' +
-'<div class="fc-subject">' +
+'<div class="fc-subject" style="--fc-sig:' + esc(sigColor(key)) + '">' +
   '<header class="fc-subject-head">' +
     '<button type="button" class="ghost fc-back" onclick="goToPage(\'dashboard\')">← Todas as matérias</button>' +
     '<div class="fc-subject-title-row">' +
@@ -973,6 +1120,7 @@
         '<p class="fc-subject-desc">' + esc(meta.desc || "") + '</p>' +
       '</div>' +
     '</div>' +
+    '<div class="fc-subject-art" aria-hidden="true">' + artHTML(key) + '</div>' +
     '<div class="fc-subject-progress">' +
       '<div class="fc-progress-copy">' +
         levelSpan(lvl, lvlLabel) +

@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v137";
+const VERSION = "forge-v138";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -42,6 +42,12 @@ const APP_SHELL = [
   "./css/forge-plus.css",
   /* FORGE Catálogo de matérias (home + página da matéria) */
   "./css/forge-catalogo.css",
+  /* FORGE Premium — camada visual final + tipografia self-hosted */
+  "./css/forge-premium.css",
+  "./fonts/fraunces-latin.woff2",
+  "./fonts/fraunces-italic-latin.woff2",
+  "./fonts/manrope-latin.woff2",
+  "./fonts/jetbrains-mono-latin.woff2",
   "./css/forge-tema-oceano.css",
   "./css/forge-tema-floresta.css",
   "./js/forge16-ui.js",
