@@ -1,0 +1,1181 @@
+{
+ "label": "live",
+ "base": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/index.html",
+ "capturedAt": "2026-12-27T16:27:19",
+ "counts": {
+  "tracks": 13,
+  "lessons": 563,
+  "labs": 67,
+  "summaryBooks": 13,
+  "analysesMapped": 9,
+  "projectsUnique": 12
+ },
+ "home": {
+  "cards": 13,
+  "levels": 8,
+  "navActive": [
+   "materias"
+  ]
+ },
+ "isolation": {
+  "routes": 65,
+  "tabs": 65,
+  "lessons": 563,
+  "labs": 67,
+  "summaries": 13,
+  "problems": [],
+  "lessonFailures": [],
+  "labFailures": [],
+  "summaryFailures": []
+ },
+ "clicks": {
+  "networks": {
+   "clicks": 2,
+   "hash": "#/materia/networks/aula/networks-0-0",
+   "lesson": "networks-0-0"
+  },
+  "math": {
+   "clicks": 2,
+   "hash": "#/materia/math/aula/math-0-0",
+   "lesson": "math-0-0"
+  },
+  "linux": {
+   "clicks": 2,
+   "hash": "#/materia/linux/aula/linux-0-0",
+   "lesson": "linux-0-0"
+  }
+ },
+ "lesson": {
+  "steps": 8,
+  "qCount": 10,
+  "xpGrade": 40,
+  "xpAfterComplete": 70,
+  "done": 1
+ },
+ "lab": {
+  "evidence": {
+   "text": "Simulei o encapsulamento de uma mensagem TCP/IP e conferi os cabeçalhos no resultado.",
+   "at": "2026-12-27T19:28:18.472Z",
+   "safetyAccepted": true
+  },
+  "xpDelta": 60,
+  "labDone": 1
+ },
+ "review": {
+  "seededFirst": "Qual é a derivada de x²?",
+  "afterGoodMetric": [
+   "5 itens na fila"
+  ],
+  "emptyQueue": true,
+  "nextDueShown": true
+ },
+ "eu": {
+  "groups": [
+   {
+    "title": "ESTUDAR",
+    "keys": [
+     "study",
+     "plan",
+     "choose"
+    ]
+   },
+   {
+    "title": "PRATICAR",
+    "keys": [
+     "mistakes",
+     "master-exam",
+     "oral",
+     "bugs",
+     "mental"
+    ]
+   },
+   {
+    "title": "ACOMPANHAR",
+    "keys": [
+     "glossary",
+     "focus"
+    ]
+   }
+  ],
+  "tools": 10,
+  "toolsMounted": 10,
+  "generalRefsClassics": 5,
+  "backupExport": true,
+  "backupImport": true,
+  "seededContinue": "#/materia/math/aula/math-0-2"
+ },
+ "search": {
+  "groups": [
+   "AULAS 1",
+   "LABORATÓRIOS 3",
+   "GLOSSÁRIO 1"
+  ],
+  "toolsFound": 10,
+  "matGroups": [
+   "MATÉRIAS\n2",
+   "AULAS\n60",
+   "LABORATÓRIOS\n15",
+   "LIVROS E RESUMOS\n21"
+  ]
+ },
+ "content": {
+  "reorgLines": 3049,
+  "cssLines": 3585,
+  "swVersion": "forge-v141",
+  "shaReorg": "32164a1e7aa823f2",
+  "shaCss": "8caf55a8293f7222",
+  "booksTotal": 24,
+  "resourcesTotal": 140,
+  "analysesTotal": 14,
+  "summariesTotal": 13,
+  "projectsTotal": 12,
+  "projectIdsUsed": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "12",
+   "14"
+  ],
+  "missing": {
+   "books": [],
+   "resources": [],
+   "analyses": [],
+   "summaries": []
+  }
+ },
+ "responsive": {
+  "overflow": {
+   "home": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "continuar": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "redes": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "redes_labs": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "redes_resumos": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "redes_projetos": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "aula": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "lab": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "revisao": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "eu": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   },
+   "busca": {
+    "sw": 375,
+    "cw": 375,
+    "over": []
+   }
+  },
+  "targets": {},
+  "axe": {
+   "runs": 36,
+   "violations": [],
+   "totalViolations": 0,
+   "states": {
+    "light-desktop-home": 0,
+    "light-desktop-continuar": 0,
+    "light-desktop-redes": 0,
+    "light-desktop-redes_labs": 0,
+    "light-desktop-redes_resumos": 0,
+    "light-desktop-redes_projetos": 0,
+    "light-desktop-aula": 0,
+    "light-desktop-lab": 0,
+    "light-desktop-revisao": 0,
+    "light-desktop-eu": 0,
+    "light-desktop-busca": 0,
+    "light-mobile-home": 0,
+    "light-mobile-continuar": 0,
+    "light-mobile-redes": 0,
+    "light-mobile-aula": 0,
+    "light-mobile-lab": 0,
+    "light-mobile-revisao": 0,
+    "light-mobile-eu": 0,
+    "light-mobile-busca": 0,
+    "dark-desktop-home": 0,
+    "dark-desktop-continuar": 0,
+    "dark-desktop-redes": 0,
+    "dark-desktop-redes_labs": 0,
+    "dark-desktop-redes_resumos": 0,
+    "dark-desktop-redes_projetos": 0,
+    "dark-desktop-aula": 0,
+    "dark-desktop-lab": 0,
+    "dark-desktop-revisao": 0,
+    "dark-desktop-eu": 0,
+    "dark-mobile-home": 0,
+    "dark-mobile-continuar": 0,
+    "dark-mobile-redes": 0,
+    "dark-mobile-aula": 0,
+    "dark-mobile-lab": 0,
+    "dark-mobile-revisao": 0,
+    "dark-mobile-eu": 0
+   }
+  }
+ },
+ "style": {
+  "badGrad": [],
+  "badGlass": [],
+  "emoji": [],
+  "legacyBlue": []
+ },
+ "sw": {
+  "expected": "forge-v141",
+  "served": "forge-v141",
+  "registration": {
+   "supported": true,
+   "scope": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/",
+   "active": "activated",
+   "script": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/sw.js"
+  },
+  "caches": {
+   "forge-v141-cache": {
+    "count": 352,
+    "hasReorg": true,
+    "hasCss": true,
+    "hasIndex": true
+   }
+  },
+  "offline": {
+   "hash": "#/",
+   "cards": 13,
+   "count": true,
+   "nav": [
+    "Matérias",
+    "Continuar",
+    "Revisão",
+    "Eu"
+   ],
+   "done": 2,
+   "xp": 77,
+   "lastGood": true,
+   "overflow": 0,
+   "modules": 11,
+   "hasSearch": true
+  },
+  "consoleErrors": []
+ },
+ "consoleErrors": [],
+ "checks": [
+  {
+   "name": "estático: js/reorg.js e css/forge-reorg.css existem",
+   "ok": true
+  },
+  {
+   "name": "estático: forge-reorg.css carregado depois de forge-ux.css",
+   "ok": true,
+   "detail": "[2621, 2768]"
+  },
+  {
+   "name": "estático: reorg.js defer depois de app.js e antes de </body>",
+   "ok": true,
+   "detail": "[24816, 24937, 24965]"
+  },
+  {
+   "name": "estático: nav topo tem Matérias",
+   "ok": true
+  },
+  {
+   "name": "estático: nav topo tem Continuar",
+   "ok": true
+  },
+  {
+   "name": "estático: nav topo tem Revisão",
+   "ok": true
+  },
+  {
+   "name": "estático: nav topo tem Eu",
+   "ok": true
+  },
+  {
+   "name": "estático: uma única busca global (searchBtn sem disabled/onclick)",
+   "ok": true
+  },
+  {
+   "name": "estático: sw.js com versão nova (>= forge-v141)",
+   "ok": true,
+   "detail": "forge-v141"
+  },
+  {
+   "name": "estático: sw.js inclui css/forge-reorg.css e js/reorg.js no APP_SHELL",
+   "ok": true
+  },
+  {
+   "name": "estático: sw.js network-first na navegação (revalidate usa fetch antes do cache)",
+   "ok": true
+  },
+  {
+   "name": "estático: reorg.js usa America/Sao_Paulo nas datas",
+   "ok": true
+  },
+  {
+   "name": "estático: reorg.js sem fetch/XHR/backend/pagamento/contas",
+   "ok": true
+  },
+  {
+   "name": "estático: CSS sem gradiente funcional",
+   "ok": true
+  },
+  {
+   "name": "estático: CSS cobre foco visível, alto contraste e reduced-motion",
+   "ok": true
+  },
+  {
+   "name": "estático: CSS sem glass/glow/neon (backdrop-filter só none)",
+   "ok": true,
+   "detail": "[\"none !important\", \"none !important\"]"
+  },
+  {
+   "name": "13 matérias na ordem canônica",
+   "ok": true,
+   "detail": "[\"mathfund\", \"math\", \"c\", \"linux\", \"systems\", \"arch\", \"assembly\", \"networks\", \"databases\", \"software\", \"cs\", \"security\", \"ai\"]"
+  },
+  {
+   "name": "contadores: 13 matérias / 563 aulas / 67 laboratórios",
+   "ok": true,
+   "detail": "[13, 563, 67]"
+  },
+  {
+   "name": "67 labs únicos (zero repetição entre matérias)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "nomes pt-BR das 13 matérias",
+   "ok": true,
+   "detail": "{\"mathfund\": \"Fundamentos de Matemática\", \"math\": \"Matemática\", \"c\": \"Linguagem C\", \"linux\": \"Linux e Terminal\", \"systems\": \"Sistemas Operacionais\", \"arch\": \"Arquitetura de Computadores\", \"assembly\": \"Assembly e Engenharia Reversa\", \"networks\": \"Redes de Computadores\", \"databases\": \"Banco de Dados\", \"software\": \"Engenharia de Software\", \"cs\": \"Segurança da Informação\", \"security\": \"Criptografia e Sistemas Confiáveis\", \"ai\": \"Inteligência Artificial e LLMs\"}"
+  },
+  {
+   "name": "projetos: 12 únicos, sem duplicatas internas por matéria",
+   "ok": true,
+   "detail": "{\"mathfund\": [{\"idx\": \"4\", \"title\": \"Plano financeiro com frações e porcentagem\"}], \"math\": [{\"idx\": \"2\", \"title\": \"Interpretador de expressões\"}, {\"idx\": \"4\", \"title\": \"Plano financeiro com frações e porcentagem\"}], \"c\": [{\"idx\": \"0\", \"title\": \"Calculadora científica em C\"}, {\"idx\": \"1\", \"title\": \"Monitor de processos Linux\"}, {\"idx\": \"2\", \"title\": \"Interpretador de expressões\"}, {\"idx\": \"9\", \"title\": \"Serviço HTTP didático em C\"}, {\"idx\": \"12\", \"title\": \"Mini-shell Unix em C\"}], \"linux\": [{\"idx\": \"1\", \"title\": \"Monitor de processos Linux\"}, {\"idx\": \"7\", \"title\": \"Monitor de sistema com observabilidade\"}, {\"idx\": \"12\", \"title\": \"Mini-shell Unix em C\"}], \"systems\": [{\"idx\": \"1\", \"title\": \"Monitor de processos Linux\"}, {\"idx\": \"7\", \"title\": \"Monitor de sistema com observabilidade\"}, {\"idx\": \"12\", \"title\": \"Mini-shell Unix em C\"}], \"networks\": [{\"idx\": \"5\", \"title\": \"Planejador de endereça"
+  },
+  {
+   "name": "ForgeReorg expõe 10 ferramentas em 3 grupos",
+   "ok": true,
+   "detail": "[{\"label\": \"Estudar\", \"tools\": [{\"key\": \"study\", \"name\": \"Aprenda a estudar\", \"desc\": \"Métodos de estudo, rotina e referências gerais de aprendizagem.\", \"group\": \"Estudar\"}, {\"key\": \"plan\", \"name\": \"Meu plano de estudo\", \"desc\": \"Monte um cronograma realista com horas por semana e metas por matéria.\", \"group\": \"Estudar\"}, {\"key\": \"choose\", \"name\": \"Escolher a próxima aula\", \"desc\": \"Receba uma sugestão de aula conforme o seu progresso e o seu tempo.\", \"group\": \"Estudar\"}]}, {\"label\": \"Praticar\", \"tools\": [{\"key\": \"mistakes\", \"name\": \"Caderno de erros\", \"desc\": \"Revise as questões que você errou e acompanhe as que já corrigiu.\", \"group\": \"Praticar\"}, {\"key\": \"master-exam\", \"name\": \"Simulado geral\", \"desc\": \"Faça um simulado de 50 questões de várias matérias e veja o seu desempenho.\", \"group\": \"Praticar\"}, {\"key\": \"oral\", \"name\": \"Prova oral\", \"desc\": \"Treine explicar conceitos em voz alta"
+  },
+  {
+   "name": "home: URL real #/ e um único h1",
+   "ok": true,
+   "detail": "[\"#/\", [\"Estude uma matéria por vez, do começo ao fim.\"]]"
+  },
+  {
+   "name": "home: 13 cards na ordem canônica com href de matéria",
+   "ok": true,
+   "detail": "[[\"mathfund\", \"#/materia/mathfund\"], [\"math\", \"#/materia/math\"], [\"c\", \"#/materia/c\"]]"
+  },
+  {
+   "name": "home: 13 cards com nomes pt-BR",
+   "ok": true,
+   "detail": "[\"Fundamentos de Matemática\", \"Matemática\", \"Linguagem C\", \"Linux e Terminal\", \"Sistemas Operacionais\", \"Arquitetura de Computadores\", \"Assembly e Engenharia Reversa\", \"Redes de Computadores\", \"Banco de Dados\", \"Engenharia de Software\", \"Segurança da Informação\", \"Criptografia e Sistemas Confiáveis\", \"Inteligência Artificial e LLMs\"]"
+  },
+  {
+   "name": "home: contadores visíveis 13 matérias · 563 aulas · 67 laboratórios",
+   "ok": true
+  },
+  {
+   "name": "home: legenda única N1–N8 visível",
+   "ok": true,
+   "detail": "[\"N1 Fundamentos Universais\", \"N2 C, Linux e Syscalls\", \"N3 Arquitetura, Assembly e ELF\", \"N4 Redes, Sockets e TLS\", \"N5 Engenharia, Dados e Segurança de Aplicações\", \"N6 Segurança da Informação\", \"N7 Especializações Técnicas Paralelas\", \"N8 Pesquisa, Ensino e Liderança Técnica\"]"
+  },
+  {
+   "name": "home: ordem das 13 explicada",
+   "ok": true
+  },
+  {
+   "name": "home: pares parecidos explicados (Matemática, SO/Arquitetura, Segurança/Criptografia)",
+   "ok": true
+  },
+  {
+   "name": "home: 0% honesto (hero de início, sem 'Retomar' falso)",
+   "ok": true,
+   "detail": "[\"Estude uma matéria por vez, do começo ao fim.\"]"
+  },
+  {
+   "name": "home: uma única busca (nenhum input de busca na view; botão global ativo)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "home: nav topo com 4 destinos e ativo em Matérias",
+   "ok": true,
+   "detail": "[[\"Matérias\", \"Continuar\", \"Revisão\", \"Eu\"], [\"materias\"]]"
+  },
+  {
+   "name": "continuar 0%: honesto, sem cartão de retomada falso",
+   "ok": true,
+   "detail": "Você ainda não começou nenhuma matéria"
+  },
+  {
+   "name": "continuar 0%: leva à primeira aula de Fundamentos de Matemática",
+   "ok": true
+  },
+  {
+   "name": "revisão 0%: vazia honesta (sem cards, sem notas, sem métrica inflada)",
+   "ok": true,
+   "detail": "Revisão espaçada"
+  },
+  {
+   "name": "Eu: h1 único, nav ativo correto, sem login/pagamento",
+   "ok": true,
+   "detail": "[\"Seu progresso, seus dados\", [\"eu\"], 0]"
+  },
+  {
+   "name": "Redes: h1 único e isolada na própria matéria",
+   "ok": true,
+   "detail": "Redes de Computadores"
+  },
+  {
+   "name": "Redes: abas Aulas|Labs|Exercícios|Resumos|Projetos com URL própria",
+   "ok": true,
+   "detail": "[{\"label\": \"Aulas 64\", \"href\": \"#/materia/networks\", \"active\": true}, {\"label\": \"Labs 9\", \"href\": \"#/materia/networks/labs\", \"active\": false}, {\"label\": \"Exercícios 64\", \"href\": \"#/materia/networks/exercicios\", \"active\": false}, {\"label\": \"Resumos 23\", \"href\": \"#/materia/networks/resumos\", \"active\": false}, {\"label\": \"Projetos 2\", \"href\": \"#/materia/networks/projetos\", \"active\": false}]"
+  },
+  {
+   "name": "Redes: 11 módulos colapsáveis (só 1 aberto por padrão) e Aprofundamento sinalizado",
+   "ok": true,
+   "detail": "[11, 1, 9]"
+  },
+  {
+   "name": "Redes: busca de aulas filtra e mostra contagem",
+   "ok": true,
+   "detail": "{\"count\": \"5 de 64 aulas encontradas\", \"vis\": 5, \"bad\": []}"
+  },
+  {
+   "name": "Redes/Resumos: fontes externas honestas (não são resumos), com guia + RFCs",
+   "ok": true,
+   "detail": "Matérias\n/\nRedes de Computadores\n\nMATÉRIA · ETAPA 8 DE 13\n\nRedes de Computadores\n\nCamadas, TCP/IP, IPv6, roteamento, DNS, HTTP, TLS, Wireshark e socke"
+  },
+  {
+   "name": "Redes/Resumos: sem links/botões externos duplicados e todos abrem em nova aba com noopener",
+   "ok": true,
+   "detail": "{\"n\": 19, \"dup\": [], \"lbl\": []}"
+  },
+  {
+   "name": "Redes/Resumos: só uma aba Resumos (sem botões 'Livros' duplicados)",
+   "ok": true,
+   "detail": "[\"Resumos 23\"]"
+  },
+  {
+   "name": "Redes/Projetos: projetos da matéria sem duplicatas e sem códigos internos",
+   "ok": true,
+   "detail": "{\"titles\": [\"Planejador de endereçamento IPv4\", \"Serviço HTTP didático em C\"], \"projects\": [\"5\", \"9\"], \"text\": \"Matérias\\n/\\nRedes de Computadores\\n\\nMATÉRIA · ETAPA 8 DE 13\\n\\nRedes de Computadores\\n\\nCamadas, TCP/IP, IPv6, roteamento, DNS, HTTP, TLS, Wireshark e sockets em C. Para quem quer entender como os dados viajam entre máquinas.\\n\\nNível N4 · Redes, Sockets e TLS\\n\\n0% · 0 de 64 aulas · 9 laboratórios\\n\\nComeçar pela primeira aula\\nAulas\\n64\\nLabs\\n9\\nExercícios\\n64\\nResumos\\n23\\nProjetos\\n2\\nProjetos de Redes de Computadores\\n\\n2 projetos desta matéria. Marque os itens do checklist conforme concluir; o progresso fica salvo neste navegador.\\n\\nCritérios de evidência para todos os projetos\\n\\nPROJETO · INTERMEDIÁRIO\\n\\nPlanejador de endereçamento IPv4\\n\\nDimensione sub-redes para três escritórios com números diferentes de hosts. Use o laboratório de redes para conferir rede, broa"
+  },
+  {
+   "name": "lab de outra matéria na URL errada não abre (não encontrado)",
+   "ok": true,
+   "detail": "FORGE\n\nLaboratório não encontrado\n\nEste laboratório não pertence a Matemática ou não existe.\n\nVer laboratórios de Matemá"
+  },
+  {
+   "name": "aula de outra matéria na URL errada não abre (não encontrado)",
+   "ok": true,
+   "detail": "FORGE\n\nAula não encontrada\n\nEsta aula não pertence a Linux e Terminal ou não existe.\n\nVer aulas de Linux e Terminal"
+  },
+  {
+   "name": "rota antiga #/lab morre: não encontrado com link 'Ver matérias' (sem página geral de labs)",
+   "ok": true,
+   "detail": "FORGE\n\nPágina não encontrada\n\nEste endereço não existe ou foi reorganizado. Use a navegação para continuar.\n\nVer matéria"
+  },
+  {
+   "name": "hash desconhecido mostra página não encontrada",
+   "ok": true,
+   "detail": "FORGE\n\nPágina não encontrada\n\nEste endereço não existe ou foi reorganizado. Use a navegação para continuar.\n\nVer matéria"
+  },
+  {
+   "name": "telas antigas (lab geral, catálogo, biblioteca, projetos, mapa, quadro etc.) morrem e caem em #/",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "goToPage legado mapeia destinos novos (Continuar/Revisão/Eu/trilhas/ferramenta)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "mathfund: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "math: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "c: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "linux: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "systems: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "arch: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "assembly: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "networks: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "databases: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "software: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "cs: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "security: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "ai: 5 abas isoladas, URLs próprias, aba ativa correta e sem ferramentas globais",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "mathfund: 25 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "math: 83 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "c: 74 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "linux: 34 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "systems: 31 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "arch: 50 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "assembly: 35 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "networks: 64 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "databases: 18 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "software: 29 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "cs: 48 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "security: 27 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "ai: 45 aulas renderizam com prev/next só da matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "todas as 563 aulas (563) renderizam isoladas com 10 questões, passos e prev/next internos",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "mathfund: 3 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "math: 12 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "c: 14 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "linux: 10 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "networks: 9 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "software: 8 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "cs: 9 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "security: 2 labs renderizam isolados (5 seções, segurança, evidência, sem ferramentas globais)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "todos os 67 labs (67) renderizam isolados na própria matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "todos os 13 livros de resumo (13) e seus capítulos abrem isolados na matéria",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "cliques networks: 1º clique abre a matéria",
+   "ok": true,
+   "detail": "#/materia/networks/aula/networks-0-0"
+  },
+  {
+   "name": "cliques networks: 2º clique abre aula só da matéria (≤2 cliques)",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/networks/aula/networks-0-0\", \"href\": \"#/materia/networks/aula/networks-0-0\", \"nexts\": [\"#/materia/networks\", \"#/materia/networks/aula/networks-0-1\"], \"ctx\": \"Redes de Computadores · Fundamentos e modelos\"}"
+  },
+  {
+   "name": "cliques math: 1º clique abre a matéria",
+   "ok": true,
+   "detail": "#/materia/math/aula/math-0-0"
+  },
+  {
+   "name": "cliques math: 2º clique abre aula só da matéria (≤2 cliques)",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/math/aula/math-0-0\", \"href\": \"#/materia/math/aula/math-0-0\", \"nexts\": [\"#/materia/math\", \"#/materia/math/aula/math-0-1\"], \"ctx\": \"Matemática · Aritmética e números\"}"
+  },
+  {
+   "name": "cliques linux: 1º clique abre a matéria",
+   "ok": true,
+   "detail": "#/materia/linux/aula/linux-0-0"
+  },
+  {
+   "name": "cliques linux: 2º clique abre aula só da matéria (≤2 cliques)",
+   "ok": true,
+   "detail": "{\"hash\": \"#/materia/linux/aula/linux-0-0\", \"href\": \"#/materia/linux/aula/linux-0-0\", \"nexts\": [\"#/materia/linux\", \"#/materia/linux/aula/linux-0-1\"], \"ctx\": \"Linux e Terminal · Fundamentos do terminal\"}"
+  },
+  {
+   "name": "voltar do navegador: aula → matéria → início",
+   "ok": true,
+   "detail": "[\"#/materia/linux\", \"#/\"]"
+  },
+  {
+   "name": "deep link direto de aula renderiza a aula da matéria",
+   "ok": true,
+   "detail": "linux-0-0"
+  },
+  {
+   "name": "voltar do navegador após deep link reabre a aula",
+   "ok": true,
+   "detail": "[\"#/materia/linux\", {\"h\": \"#/materia/linux/aula/linux-0-0\", \"id\": \"linux-0-0\"}]"
+  },
+  {
+   "name": "deep link direto de matéria renderiza a matéria certa",
+   "ok": true
+  },
+  {
+   "name": "deep link direto de laboratório renderiza o lab certo",
+   "ok": true
+  },
+  {
+   "name": "aula: 8 passos numerados 1..8, com Exercícios (7) e Explicação (8)",
+   "ok": true,
+   "detail": "{\"rail\": [\"1 Intuição\", \"2 Explicação\", \"3 Exemplos resolvidos\", \"4 Erros comuns\", \"5 Mini-laboratório\", \"6 Referência\", \"7 Exercícios\", \"8 Explique com suas palavras\"], \"kickers\": [\"PASSO 1 DE 8\", \"PASSO 2 DE 8\", \"PASSO 3 DE 8\", \"PASSO 4 DE 8\", \"PASSO 5 DE 8\", \"PASSO 6 DE 8\", \"PASSO 7 DE 8\", \"PASSO 8 DE 8\"]}"
+  },
+  {
+   "name": "aula: meta '8 passos' confere com a numeração",
+   "ok": true
+  },
+  {
+   "name": "aula: sem rubrica burocrática e sem bloco de ferramentas globais",
+   "ok": true
+  },
+  {
+   "name": "aula: regra única visível (≥8/10 + explicação ≥30 caracteres)",
+   "ok": true,
+   "detail": "Concluir esta aula\n\nUma única regra para concluir: acertar pelo menos 8 das 10 questões e escrever uma explicação com 30 caracteres ou mais.\n\nQuestões: melhor r"
+  },
+  {
+   "name": "aula: 10 questões",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "name": "aula: tentar concluir sem requisitos avisa o que falta",
+   "ok": true,
+   "detail": "Ainda falta: acertar pelo menos 8 das 10 questões (melhor resultado: 0/10) e escrever a explicação com pelo menos 30 caracteres (atual: 0)."
+  },
+  {
+   "name": "aula: corrigir mostra 9/10 e atinge a regra (mínimo 8)",
+   "ok": true,
+   "detail": "[\"Resultado: 9/10\\n\\nBom domínio inicial. Agora explique o raciocínio sem consultar \", \"is-ok\"]"
+  },
+  {
+   "name": "aula: XP +40 ao atingir ≥8/10 e registra no log",
+   "ok": true,
+   "detail": "[0, 40, [\"Exercícios 9/10 sem consulta em networks-0-0\"]]"
+  },
+  {
+   "name": "aula: 10/10 atinge a regra",
+   "ok": true
+  },
+  {
+   "name": "aula: explicação salva automaticamente e atinge ≥30 caracteres",
+   "ok": true,
+   "detail": 101
+  },
+  {
+   "name": "aula: concluir salva em done e mostra selo Concluída",
+   "ok": true,
+   "detail": "[\"networks-0-0\"]"
+  },
+  {
+   "name": "aula: XP preservado ao concluir (sem XP duplicado)",
+   "ok": true,
+   "detail": "[70, 70]"
+  },
+  {
+   "name": "aula: conclusão e explicação persistem após reload",
+   "ok": true
+  },
+  {
+   "name": "aula: próxima aula da mesma matéria é liberada após concluir",
+   "ok": true,
+   "detail": "{\"locked\": false, \"href\": \"#/materia/networks/aula/networks-0-1\"}"
+  },
+  {
+   "name": "lab: 5 seções (objetivo, ambiente, passos, evidência, conclusão) em uma tela",
+   "ok": true
+  },
+  {
+   "name": "lab: sem 5 ferramentas globais e sem rubrica burocrática",
+   "ok": true
+  },
+  {
+   "name": "lab: evidência vazia mostra exigência de 20 caracteres",
+   "ok": true,
+   "detail": "Descreva a evidência com pelo menos 20 caracteres (texto e/ou link do artefato)."
+  },
+  {
+   "name": "lab: registrar evidência conclui o lab e guarda texto + segurança",
+   "ok": true,
+   "detail": "{\"text\": \"Simulei o encapsulamento de uma mensagem TCP/IP e conferi os cabeçalhos no resultado.\", \"at\": \"2026-12-27T19:28:18.472Z\", \"safetyAccepted\": true}"
+  },
+  {
+   "name": "lab: +60 XP na primeira entrega",
+   "ok": true,
+   "detail": "[70, 130]"
+  },
+  {
+   "name": "lab: feedback de conclusão visível",
+   "ok": true,
+   "detail": "Evidência registrada. Laboratório concluído (+60 XP na primeira entrega)."
+  },
+  {
+   "name": "lab: conclusão e evidência persistem após reload",
+   "ok": true
+  },
+  {
+   "name": "busca: Ctrl+K abre overlay e foca o campo",
+   "ok": true
+  },
+  {
+   "name": "busca: resultados agrupados por tipo (Aulas/Laboratórios)",
+   "ok": true,
+   "detail": "[\"AULAS 1\", \"LABORATÓRIOS 3\", \"GLOSSÁRIO 1\"]"
+  },
+  {
+   "name": "busca: cada grupo tem no máximo 8 resultados",
+   "ok": true,
+   "detail": "[1, 3, 1]"
+  },
+  {
+   "name": "busca: Enter abre o 1º resultado, fecha o overlay e vai para URL real",
+   "ok": true,
+   "detail": "[\"#/materia/networks/aula/networks-3-4\", {\"hidden\": true, \"hash\": \"#/materia/networks/aula/networks-3-4\"}]"
+  },
+  {
+   "name": "busca: Esc fecha o overlay",
+   "ok": true
+  },
+  {
+   "name": "busca: botão Buscar no topo abre o overlay",
+   "ok": true
+  },
+  {
+   "name": "busca: acha matérias e agrupa por tipo",
+   "ok": true,
+   "detail": "[{\"title\": \"MATÉRIAS\\n2\", \"links\": [{\"href\": \"#/materia/math\", \"text\": \"Matemática Matéria · Etapa 2 de 13 · Nível N1 · Fundamentos Universais\"}, {\"href\": \"#/materia/mathfund\", \"text\": \"Fundamentos de Matemática Matéria · Etapa 1 de 13 · Nível N1 · Fundamentos Unive\"}]}, {\"title\": \"AULAS\\n60\", \"links\": [{\"href\": \"#/materia/math/aula/math-5-6\", \"text\": \"Indução matemática Matemática · Lógica e matemática discreta\"}, {\"href\": \"#/materia/math/aula/math-0-0\", \"text\": \"Operações e precedência Matemática · Aritmética e números\"}, {\"href\": \"#/materia/math/aula/math-0-1\", \"text\": \"Frações e números decimais Matemática · Aritmética e números\"}, {\"href\": \"#/materia/math/aula/math-0-2\", \"text\": \"Porcentagem e juros Matemática · Aritmética e números\"}, {\"href\": \"#/materia/math/aula/math-0-3\", \"text\": \"Razão e proporção Matemática · Aritmética e números\"}, {\"href\": \"#/materia/math/aula/math-0-4\", \"te"
+  },
+  {
+   "name": "busca: acha livro/resumo",
+   "ok": true,
+   "detail": "[{\"title\": \"LIVROS E RESUMOS\\n1\", \"links\": [{\"href\": \"#/materia/mathfund/resumo/O_Algebrista\", \"text\": \"O Algebrista Resumo · Fundamentos de Matemática · 22 capítulos\"}]}]"
+  },
+  {
+   "name": "busca: todas as 10 ferramentas do Eu são acháveis e levam à URL da ferramenta",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Eu: ≤10 ferramentas (exatamente 10) em 3 grupos Estudar/Praticar/Acompanhar",
+   "ok": true,
+   "detail": "[{\"title\": \"ESTUDAR\", \"keys\": [\"study\", \"plan\", \"choose\"]}, {\"title\": \"PRATICAR\", \"keys\": [\"mistakes\", \"master-exam\", \"oral\", \"bugs\", \"mental\"]}, {\"title\": \"ACOMPANHAR\", \"keys\": [\"glossary\", \"focus\"]}]"
+  },
+  {
+   "name": "Eu: cada ferramenta tem 1 frase de descrição e URL real da ferramenta",
+   "ok": true,
+   "detail": "[{\"key\": \"study\", \"href\": \"#/eu/ferramenta/study\", \"name\": \"Aprenda a estudar\", \"desc\": \"Métodos de estudo, rotina e referências gerais de aprendizagem.\"}, {\"key\": \"plan\", \"href\": \"#/eu/ferramenta/plan\", \"name\": \"Meu plano de estudo\", \"desc\": \"Monte um cronograma realista com horas por semana e metas por matéria.\"}, {\"key\": \"choose\", \"href\": \"#/eu/ferramenta/choose\", \"name\": \"Escolher a próxima aula\", \"desc\": \"Receba uma sugestão de aula conforme o seu progresso e o seu tempo.\"}, {\"key\": \"mistakes\", \"href\": \"#/eu/ferramenta/mistakes\", \"name\": \"Caderno de erros\", \"desc\": \"Revise as questões que você errou e acompanhe as que já corrigiu.\"}, {\"key\": \"master-exam\", \"href\": \"#/eu/ferramenta/master-exam\", \"name\": \"Simulado geral\", \"desc\": \"Faça um simulado de 50 questões de várias matérias e veja o seu desempenho.\"}, {\"key\": \"oral\", \"href\": \"#/eu/ferramenta/oral\", \"name\": \"Prova oral\", \"desc\":"
+  },
+  {
+   "name": "Eu: 'Mais ferramentas' (estudo complementar) fechado por padrão com 2 trilhas",
+   "ok": true,
+   "detail": "[\"#/eu/trilha/13\", \"#/eu/trilha/14\"]"
+  },
+  {
+   "name": "Eu: 'Mais ferramentas' lembra o estado aberto ao navegar",
+   "ok": true
+  },
+  {
+   "name": "Eu: tema claro aplica e salva",
+   "ok": true
+  },
+  {
+   "name": "Eu: tema escuro aplica e salva",
+   "ok": true
+  },
+  {
+   "name": "Eu: tema escolhido sobrevive ao reload",
+   "ok": true
+  },
+  {
+   "name": "Eu: tamanho do texto 17px aplica",
+   "ok": true
+  },
+  {
+   "name": "Eu: tamanho do texto sobrevive ao reload",
+   "ok": true,
+   "detail": "{\"px\": \"17px\", \"val\": \"17\"}"
+  },
+  {
+   "name": "Eu: alto contraste aplica",
+   "ok": true
+  },
+  {
+   "name": "Eu: alto contraste sobrevive ao reload",
+   "ok": true
+  },
+  {
+   "name": "Eu: meta semanal salva",
+   "ok": true,
+   "detail": "Meta semanal salva: 9 horas."
+  },
+  {
+   "name": "Eu: meta semanal sobrevive ao reload",
+   "ok": true
+  },
+  {
+   "name": "Eu: todas as 10 ferramentas montam em URL própria, com h1 e sem erro",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Eu/Aprenda a estudar: Referências gerais presentes (clássicos + fontes de apoio + PDFs)",
+   "ok": true,
+   "detail": "{\"classics\": 5, \"len\": 16449}"
+  },
+  {
+   "name": "conteúdo real nunca apagado: todos os livros, resumos, análises, fontes e projetos acessíveis",
+   "ok": true,
+   "detail": "{\"books\": [], \"res\": [], \"an\": [], \"sum\": [], \"projects\": [\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"12\", \"14\"]}"
+  },
+  {
+   "name": "trilha 13: estudo complementar dentro de Eu com 6 módulos e sem 'Trilha 13'",
+   "ok": true,
+   "detail": "[6, [\"eu\"]]"
+  },
+  {
+   "name": "trilha 13: abrir módulo mantém cabeçalho e sanitiza 'Trilha 13/14'",
+   "ok": true,
+   "detail": "{\"header\": true, \"html\": 14748}"
+  },
+  {
+   "name": "trilha 14: estudo complementar dentro de Eu com 4 módulos e sem 'Trilha 14'",
+   "ok": true,
+   "detail": "[4, [\"eu\"]]"
+  },
+  {
+   "name": "trilha 14: abrir módulo mantém cabeçalho e sanitiza 'Trilha 13/14'",
+   "ok": true,
+   "detail": "{\"header\": true, \"html\": 14380}"
+  },
+  {
+   "name": "Eu: exportar backup responde e gera arquivo com o estado",
+   "ok": true,
+   "detail": "Backup exportado para o seu computador."
+  },
+  {
+   "name": "Eu: importar backup responde e restaura os dados",
+   "ok": true,
+   "detail": "[\"Backup importado. Seu progresso foi restaurado.\", 123]"
+  },
+  {
+   "name": "Eu: progresso importado sobrevive ao reload",
+   "ok": true,
+   "detail": 123
+  },
+  {
+   "name": "Eu: chaves e formato forge.study.* intactos (forge.study.v10 + lastGood; estado completo)",
+   "ok": true,
+   "detail": "{\"keys\": [\"forge.study.corrupt.20261227192849432\", \"forge.study.v10\", \"forge.study.v10.lastGood\", \"forge.study.v2.lastBackup\", \"forge.ui.moreToolsOpen\"], \"parsedKeys\": [\"assessmentLog\", \"assessments\", \"bug_hunt_history\", \"cards\", \"created_at\", \"crypto_lab_state\", \"dailyGoal\", \"dayLog\"]}"
+  },
+  {
+   "name": "seed de progresso sobrevive ao reload (done=2, mistakes=2, xp=77)",
+   "ok": true,
+   "detail": "{\"done\": [\"math-0-0\", \"math-0-1\"], \"mistakes\": 2, \"xp\": 77}"
+  },
+  {
+   "name": "home com progresso: hero 'Continue de onde parou' e 2 de 563 (sem 0% falso)",
+   "ok": true,
+   "detail": "FORGE · PLATAFORMA DE ESTUDOS\n\nContinue de onde parou.\n\nVocê já concluiu 2 de 563 aulas. A próxima parada é uma aula de Matemática.\n\nContinuar: Matemática — Porcentagem e juros\n\n13 matérias · 563 aulas · 67 laboratórios\n\nLegenda dos níveis\n"
+  },
+  {
+   "name": "continuar com progresso: cartão real da próxima aula de Matemática e só matéria iniciada",
+   "ok": true,
+   "detail": "[{\"track\": \"math\", \"text\": \"Matemática Próxima: Porcentagem e juros 2% · 2 de 83 aulas Continuar\"}]"
+  },
+  {
+   "name": "revisão: fila de Matemática = 6 itens (2 erros do seed + 4 cartões espaçados)",
+   "ok": true,
+   "detail": 6
+  },
+  {
+   "name": "revisão: filtro por matéria (chips Todas + só matéria iniciada) e URL da matéria",
+   "ok": true,
+   "detail": "[{\"text\": \"Todas 6\", \"href\": \"#/revisao\", \"active\": false}, {\"text\": \"Matemática 6\", \"href\": \"#/revisao/math\", \"active\": true}]"
+  },
+  {
+   "name": "revisão: métrica única e posição na fila (Item 1 de N)",
+   "ok": true,
+   "detail": "[[\"6 itens na fila\"], \"Item 1 de 6\"]"
+  },
+  {
+   "name": "revisão: revelar antes de avaliar (sem notas e sem resposta antes de revelar)",
+   "ok": true,
+   "detail": "{\"rates\": 0, \"answer\": false}"
+  },
+  {
+   "name": "revisão: h1 único, nav ativo Revisão",
+   "ok": true,
+   "detail": "[\"review\"]"
+  },
+  {
+   "name": "revisão: pular avança a posição sem revelar",
+   "ok": true,
+   "detail": "{\"position\": \"Item 2 de 6\", \"question\": \"Quanto é 7 × 8?\", \"metric\": [\"6 itens na fila\"], \"rateGroups\": 0, \"revealed\": false}"
+  },
+  {
+   "name": "revisão: revelar mostra resposta e botões de avaliação (Errei/Difícil/Bom/Fácil)",
+   "ok": true,
+   "detail": "{\"answer\": true, \"answerText\": \"RESPOSTA\\n\\n56\\n\\nAbrir a aula de origem →\", \"rates\": [\"Errei\", \"Difícil\", \"Bom\", \"Fácil\"]}"
+  },
+  {
+   "name": "revisão: avaliar 'Bom' reduz a fila (N→N-1) e reagenda o erro para o futuro",
+   "ok": true,
+   "detail": "{\"metric\": [\"5 itens na fila\"], \"pos\": \"Item 2 de 5\", \"future\": 1}"
+  },
+  {
+   "name": "revisão: fila zerada mostra estado honesto 'Nada vencido hoje' com próxima data pt-BR",
+   "ok": true,
+   "detail": "[\"REVISÃO\\n\\nRevisão espaçada\\n\\nTente lembrar antes de revelar. Depois de revelar, diga com sinceridade como você foi.\\n\\nTodas\\n0\\nMatemática\\n0\\nNada vencido hoje em Matemática\\n\\nPróxima revisão prevista para 0\", 5]"
+  },
+  {
+   "name": "revisão: avaliação persiste após reload",
+   "ok": true
+  },
+  {
+   "name": "revisão: matéria não iniciada mostra vazio honesto e link para a matéria",
+   "ok": true,
+   "detail": "REVISÃO\n\nRevisão espaçada\n\nTente lembrar antes de revelar. Depois de revelar, diga com sinceridade como você foi.\n\nVocê ainda não iniciou Redes de Computadores\n"
+  },
+  {
+   "name": "jargão/código interno proibido: 0 ocorrências em 32 rotas (27 padrões)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "pt-BR com acento nos títulos, botões, abas e navegação (0 palavras sem acento obrigatório)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "375px: zero overflow horizontal em 11 telas (inclui busca aberta)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "alvos de toque ≥44px em 10 telas a 375px (conteúdo, abas, botões, cabeçalho e navegação)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "axe-core WCAG 2.2 AA + boas práticas: 0 violações em 36 estados (claro/escuro × 1360/375)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "visual: sem gradiente, glass, glow, neon, emoji-ícone nem azul legado (10 telas × claro/escuro)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "SW servido na versão esperada (forge-v141)",
+   "ok": true,
+   "detail": "forge-v141"
+  },
+  {
+   "name": "SW servido inclui css/forge-reorg.css e js/reorg.js no shell",
+   "ok": true
+  },
+  {
+   "name": "SW registrado e cache forge-v141-cache contém index, css/forge-reorg.css e js/reorg.js",
+   "ok": true,
+   "detail": "{\"count\": 352, \"hasReorg\": true, \"hasCss\": true, \"hasIndex\": true}"
+  },
+  {
+   "name": "offline: reload pelo SW mantém 13 matérias, 4 destinos, contadores e progresso intacto",
+   "ok": true,
+   "detail": "{\"hash\": \"#/\", \"cards\": 13, \"count\": true, \"nav\": [\"Matérias\", \"Continuar\", \"Revisão\", \"Eu\"], \"done\": 2, \"xp\": 77, \"lastGood\": true, \"overflow\": 0, \"modules\": 11, \"hasSearch\": true}"
+  },
+  {
+   "name": "offline: SPA continua funcionando (abre Redes com 11 módulos e busca disponível)",
+   "ok": true,
+   "detail": "{\"modules\": 11, \"search\": true}"
+  },
+  {
+   "name": "console limpo (zero erros JS/rede em todas as telas e provas)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+ "tracksOrder": [
+  "mathfund",
+  "math",
+  "c",
+  "linux",
+  "systems",
+  "arch",
+  "assembly",
+  "networks",
+  "databases",
+  "software",
+  "cs",
+  "security",
+  "ai"
+ ],
+ "jargon": {
+  "routes": 32,
+  "patterns": 28,
+  "hits": [],
+  "langHits": []
+ },
+ "summary": {
+  "passed": 178,
+  "failed": 0,
+  "total": 178
+ },
+ "failed": []
+}
