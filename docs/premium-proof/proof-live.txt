@@ -1,0 +1,31 @@
+FORGE Premium — prova ao vivo no GitHub Pages (2026-12-27)
+URL: https://jdocorte69-dev.github.io/forge-plataforma-estudos/
+HTTP (cache-busted):
+- sw.js 200 -> VERSION forge-v138
+- index.html 200 (29182 bytes)
+- css/forge-premium.css 200 (78075 bytes)
+- css/forge-catalogo.css 200 (19679 bytes)
+- js/catalog.js 200 (55894 bytes)
+- fonts/fraunces-latin.woff2 200 (67380 bytes)
+- fonts/fraunces-italic-latin.woff2 200 (81544 bytes)
+- fonts/manrope-latin.woff2 200 (24532 bytes)
+- fonts/jetbrains-mono-latin.woff2 200 (31432 bytes)
+HOME: {"page": "dashboard", "fcHome": "1", "cards": ["math:83", "mathfund:25", "c:74", "linux:34", "networks:64", "databases:18", "software:29", "systems:31", "arch:50", "assembly:35", "ai:45", "cs:48", "security:27"], "count": "13 matérias · 563 aulas", "cta": ["Continuar estudando"], "old": [], "arts": 13, "sigs": 13, "bodyBg": "rgb(18, 17, 15)", "bodyFont": "Manrope", "titleFont": "Fraunces", "cardTitleFont": "Fraunces", "fontsLoaded": 4, "fontFamilies": ["Fraunces:italic", "Fraunces:normal", "JetBrains Mono:normal", "Manrope:normal"], "overflowX": 0, "swControlled": true}
+- axe AA home desktop escuro: 0 violações []
+SUBJECT: {"page": "subject", "subject": "math", "title": "Matemática", "sig": "#A23B3B", "modules": 14, "lessons": 83, "tabs": ["Aulas 83", "Labs 15", "Exercícios 830", "Resumos 21", "Projetos 2"], "tabsH": [44, 44, 44, 44, 44], "overflowX": 0}
+- axe AA matéria desktop escuro: 0 violações []
+LESSON: {"page": "lesson", "id": "math-0-0", "title": "Operações e precedência", "h1Font": "Fraunces", "proseFont": "Manrope", "proseW": 719, "steps": 7, "topBtns": [44, 44, 44], "overflowX": 0}
+- axe AA aula desktop escuro: 0 violações []
+PROGRESS: {"keys": ["forge.study.v10", "forge.study.v10.lastGood"], "done": 2, "meta": "83 aulas 2 concluídas · 2%", "bar": "2", "width": "2%", "valueText": "2 de 83 aulas concluídas (2%)", "hint": "Matemática · Porcentagem e juros", "cta": "Continuar estudando"}
+CONTINUE CTA: {"page": "lesson", "id": "math-0-2"}
+SW: {"active": true, "key": "forge-v138-cache", "count": 348, "missing": [], "controlled": true}
+OFFLINE RELOAD: {"cards": 13, "count": "13 matérias · 563 aulas", "meta": "83 aulas 2 concluídas · 2%", "bg": "rgb(18, 17, 15)"}
+MOBILE HOME 375: {"overflowX": 0, "cols": 1, "cardW": 341, "cardRight": 358, "ctaH": 48}
+- axe AA home mobile 375 escuro: 0 violações []
+MOBILE SUBJECT 375: {"overflowX": 0, "tabs": [{"h": 44, "r": 129, "l": 17}, {"h": 44, "r": 244, "l": 131}, {"h": 44, "r": 358, "l": 246}, {"h": 44, "r": 129, "l": 17}, {"h": 44, "r": 244, "l": 131}], "ctaH": 48}
+- axe AA matéria mobile 375 escuro: 0 violações []
+FONTES: {"manrope-latin.woff2": 200, "fraunces-latin.woff2": 200, "fraunces-italic-latin.woff2": 200, "jetbrains-mono-latin.woff2": 200}
+ERRORS: []
+EXTERNAL: []
+REQUESTFAILED: []
+RESULTADO: prova ao vivo OK (HTTP, home, clique real em Matemática, aula, progresso preservado, SW forge-v138 offline, mobile 375, axe AA 0 violações, console/rede limpos).
