@@ -1,135 +1,190 @@
-# RELAT?RIO FINAL ?NICO ? FORGE (Fechamento Total)
+# RELATÓRIO FINAL ÚNICO — FORGE
 
-> Arquivo ?nico de estado. Chat curto; detalhe inteiro aqui.
-> Gerado em: 2026-12-22T03:45:48.316Z (execu??o local). Fonte de verdade para pend?ncias: este arquivo.
+> Arquivo único de estado. Chat curto; detalhe inteiro aqui.
+> Última atualização: 2026-12-27 (missão **Home Catálogo de Matérias**, SW `forge-v137`).
+> Fonte de verdade para pendências: este arquivo.
 
-## 1) Resumo executivo (o que fechou / o que falta / de quem falta)
+## 0) Missão atual — Home catálogo de matérias + página própria por matéria (2026-12-27)
 
-### Fechou (com prova)
-- Prompt de miss?o salvo e provado: `docs/PROMPT-FORGE-FECHAMENTO-TOTAL-RELATORIO-UNICO.md` (265 linhas totais, 231 n?o-vazias, 12316 bytes, SHA-256 `df61d8c53cd2bd7746d079ef460118140e7b40f884ec2ef34ffb0c0f46654687`, match com o esperado).
-- Baseline can?nico confirmado em runtime: **13 mat?rias / 563 aulas / 5630 exerc?cios / 233 resumos / 24 livros / 67 labs**. (Medi??o runtime por sandbox Node carregando os mesmos `js/data*.js` do `index.html`.)
-- Contadores can?nicos na home: corre??o anterior (v134) mant?m fallback 13/563 antes de `__forgeReady` e progresso por mat?ria somando 563 (13 entradas). Prova ao vivo cache-busted: `sw.js` = `forge-v136`, `js/app.js` cont?m `FORGE_CANONICAL_TOTAL_LESSONS = 563` e `window.__forgeReady = true`.
-- Labs: **67/67 prova browser real** (Playwright headless, Edge local, `http://127.0.0.1:8765`, aguardando `window.__forgeReady===true`). Por lab: detalhe abriu, evid?ncia abriu, `Storage.toggleLab` on/off registrou, 0 console errors, 0 page errors. `avgMs=237`, `maxMs=413`, `failedIds=[]`. Evid?ncia: `docs/labs-browser-proof.json`.
-- Mobile 375px (medido, headless): home/trilhas/cat?logo/foco/busca sem scroll horizontal ap?s corre??o (`bodyW=375 innerW=375 hScroll=false`). Corre??o aplicada em `css/forge.css` (@media <=640px: topright/gap, `#pageTitle` ellipsis, `#themeBtn/#searchBtn` 42x42). Offline reload com `#view` presente (`reloadWithView=true`). Console/page errors/request failures na sess?o medida: 0/0/0. Perf local (navigation/paint): `loadMs=811`, `FCP=400ms`, `DCL=271ms`. Evid?ncia: `docs/mobile-quality-proof.json`.
-- Smokes verdes (nesta sess?o): `node --check js/app.js` OK; `forge-study-smoke.mjs` **50/50**; `forge-audit-v124-smoke.mjs` **15/15**.
-- Dom?nio total ? bloco 1 (Matem?tica N?vel 1 / base absoluta) publicado: `mathfund-0-0 N?meros naturais` (`js/data-math-a.js`) reescrito na escada (o que ? / pra que serve / analogia / como funciona passo a passo / exemplos resolvidos + verifica??o / recall / crit?rios de dom?nio / pitfalls / dicas TDAH) com **1+1=2 expl?cito**, lab ligado (`math-reta-numerica-interativa`). Fontes citadas: BNCC MEC EF01MA04/EF01MA05/EF06MA01/EF06MA02 (http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf) e Khan Academy pt Aritm?tica/Valor posicional (https://pt.khanacademy.org/math/arithmetic). Prova ao vivo: `js/data-math-a.js?cb` cont?m `1+1=2`, `BNCC (MEC)`, `math-reta-numerica-interativa`.
-- PENDENCIAS-FINAL.md: mojibake corrigido (UTF-8 limpo via node write), commit `e0214a9` push main.
-- Tentativa de reescrever o m?dulo `mathfund` N?vel 1 inteiro (aulas 1-11) foi **revertida** (git stash/drop) porque a edi??o por bloco grande removeu acidentalmente o limite de m?dulo (m?dulos ca?ram 100?16 no runtime) ? regress?o estrutural detectada por contagem de m?dulos. Nenhum conte?do quebrado ficou no main.
+### Prompt
+- Arquivo: `docs/PROMPT-FORGE-CATALOGO-MATERIAS.md` — 40 linhas (35 não vazias), 2268 bytes, SHA-256 `702f2716df6362fa59934ccbc3f8be3b8bb064f2636ce836a83b84aafcd089db`.
+- Escopo executado: organização/frontend (home em catálogo limpo das 13 matérias + página própria de cada matéria com Aulas, Labs, Exercícios, Resumos e Projetos). Conteúdo domínio total (`mathfund-0-1` em diante) continua depois, como o próprio prompt define.
 
-### Falta (bloqueio real / pend?ncia honesta)
-- **Dom?nio total mat?ria por mat?ria at? fechar as 13 (escada completa por aula, fontes citadas, lab ligado, revis?o anti-template, commit/push/bump SW/prova por m?dulo): N?O FECHADO.** Fechado: 1 aula piloto (mathfund-0-0) de 563. Restam 562 aulas / 13 mat?rias para reescrita/auditoria no padr?o do plano.
-- **Auto-valida??o real por resposta nos labs onde der:** N?O IMPLEMENTADA (schema atual sem `validate/check/answer`; 67/67 manual rubrica+evid?ncia). Requer mudan?a de produto controlada por bloco.
-- **Valida??o visual humana 375px/device real + gesto/scroll feel:** pendente (s? headless automatizado).
-- **Lighthouse/PWA audit real em device + n?meros declarados:** pendente (h? medi??o local simples, n?o Lighthouse).
-- **Acessibilidade medida (contraste AA, foco vis?vel, teclado, r?tulos) com n?meros:** pendente (n?o auditada com ferramenta/n?meros nesta miss?o).
-- **Revis?o espa?ada / salvamento / multi-aba / export-import / timezone America/Sao_Paulo / XP idempotente / timer:** n?o reprovados ponta-a-ponta nesta execu??o (h? smokes/salvamento seguro j? existentes; prova espec?fica pedida pela Frente 5/7 n?o foi toda executada).
+### O que mudou (comportamento entregue)
+- **Home = catálogo limpo** (`js/catalog.js` → `CatalogHome`):
+  - Topo: logo Forge, saudação, 1 botão primário **Continuar estudando** (com dica da próxima aula) e busca local (sem acento, por nome/descrição/sigla).
+  - Prioridade do "Continuar estudando": última sessão do modo foco → progresso mais recente → última concluída + próxima → primeira aula não concluída na ordem do catálogo.
+  - Grade de 13 cards grandes (nome, 1 frase, nº de aulas, barra de progresso acessível com `aria-valuetext`, nível N1–N7).
+  - Atalhos secundários discretos no rodapé: Revisão do dia, Labs, Projetos, Resumos e livros. Nenhum lab/projeto/resumo/contador solto competindo com o catálogo; widgets antigos da home (`#f7HeroRoot`, `#f8Onboard`, `#f7MapRoot`, `#f7HubRoot`, `#f9HomeRoot`, `#forge4Widgets`) não são mais renderizados na home.
+  - Contadores fecham **13 matérias · 563 aulas** (83+25+74+34+64+18+29+31+50+35+45+48+27).
+- **Página própria da matéria** (`CatalogSubject`, rota interna `subject` + `openSubject(k, keepTab)`):
+  - Cabeçalho: voltar "← Todas as matérias", nome, descrição, nível, barra de progresso ("X de N aulas concluídas · Y%") e **Continuar estudando**.
+  - Abas acessíveis (`role=tablist/tab/tabpanel`, setas, Home/End, wrap): **Aulas, Labs, Exercícios, Resumos, Projetos**, cada uma com contador.
+  - **Aulas**: módulos em ordem (`<details open>`), nível por módulo, status Concluída/Disponível/Bloqueada, ação Abrir/Revisar/Foco. Em Matemática: 14 módulos, 83 aulas; primeira aula disponível, seguintes bloqueadas até concluir a anterior.
+  - **Labs**: labs do catálogo da matéria + detalhes em modal; empty state honesto quando a matéria não tem labs de catálogo (Arquitetura, Assembly, IA).
+  - **Exercícios**: 1 linha por aula (563 no total) com contagem real de questões (5630), botão **Praticar** que abre a aula já rolada até `#lesson-step-exercises`.
+  - **Resumos**: livros/análises/PDFs da matéria. Matemática: 21 itens (13 livros + 5 análises + 3 PDFs); Matemática — Fundamentos: 11 itens (só os 2 livros de Introdução + 2 análises + 7 PDFs); Engenharia de Software: 7 itens com análises abrindo em `book-summary` via `Forge9UI.goToBook`.
+  - **Projetos**: projetos integradores ligados à matéria (P2/P4 em Matemática, 2 itens de portfólio), checkboxes salvos em `labDone` (`proj2-0`) e `mastery` (`portfolio-P2-0`), botão "Ver todos os projetos".
+  - **Aula**: mantém "← Voltar às trilhas", ganhou "← Voltar à matéria" (volta para a aba de origem com `openSubject(track, true)`), anterior/próxima, **Foco** (o `Focus.exit()` agora devolve para a página da matéria) e aprofundamento recolhido.
+- **Regras visuais/acessibilidade**: 1 cor de destaque, sem gradientes roxo/azul nos componentes do catálogo, sem emoji-ícone; 375px sem overflow horizontal, abas em grade 3 colunas (todas visíveis, 44px), CTA 48px; correções pontuais em `css/forge.css` (`.bottom-nav button` transparente/sem borda — botões rosa pré-existentes no mobile; `.f8-group-label` no tema claro com contraste AA).
+- **Progresso preservado**: nenhuma chave nova; `localStorage` segue apenas `forge.study.v10` e `forge.study.v10.lastGood`. Semear `math-0-0` e `math-0-1` faz o card de Matemática ir a 2 concluídas (2%), barra 2%, `aria-valuetext` "2 de 83 aulas concluídas (2%)", `continueTarget()` = `math-0-2`, e sobrevive a reload.
+- **SW**: `VERSION = "forge-v137"`; `css/forge-catalogo.css` e `js/catalog.js` no `APP_SHELL`; estratégia network-first (`revalidate`) mantida; 343 assets em cache; reload offline com a home de 13 cards funciona.
 
-### De quem falta
-- **Agente (blocos seguintes, seguros):** executar dom?nio total por m?dulo/aula em ordem, com UTF-8 seguro, fontes citadas, smoke+commit+push+bump+prova por m?dulo; implementar auto-valida??o por bloco onde verific?vel; rodar auditorias Lighthouse/a11y/fluxo real e registrar n?meros.
-- **Jo?o (decis?o/ambiente):** confirma??o visual em device real (375px/desktop) e aceite de UX; decidir prioridade se quer ?auto-valida??o autom?tica? (mudan?a de produto) vs rubrica atual; qualquer escolha de escopo comercial (fora desta miss?o).
+### Arquitetura (arquivos da missão)
+- Novo: `js/catalog.js` (1097 linhas — `CatalogHome` + `CatalogSubject`), `css/forge-catalogo.css` (1153 linhas, prefixo `fc-`).
+- Editados: `index.html` (link CSS + `<script defer src="js/catalog.js">`), `js/app.js` (`openSubject`, renderers `dashboard`/`subject`/`book-summary`, `setSubjectTab`, `openTrack` delega, retorno à matéria na aula, supressão da home antiga, refresh do catálogo no ready), `js/focus.js` (`exit()` aceita `returnPage === "subject"`), `js/forge9-ui.js` (exporta `goToBook`), `css/forge.css` (2 correções de contraste/botões), `sw.js` (`forge-v137` + 2 assets).
+- Prova: `tests/forge_catalogo_proof.py` (894 linhas, Playwright + axe-core) e log `docs/catalog-proof/proof-final.txt`.
+- Screenshots: `docs/catalog-proof/antes-*` e `docs/catalog-proof/depois-*` (home + Matemática, desktop 1360×900 e mobile 375×812, incluindo full pages da home).
 
-## 2) Prova do prompt
+### Prova em browser real (Playwright/Chromium headless, servidor local `tests/serve_prod.py 8765`)
+`python -X utf8 tests/forge_catalogo_proof.py` → **27/27 verificações passaram, 0 falharam** (log em `docs/catalog-proof/proof-final.txt`):
+- Home: 13 cards na ordem canônica, sem resíduos da home antiga, 1 CTA, 4 atalhos secundários, `13 matérias · 563 aulas`, sem gradiente, busca sem acento (`matematica` → Matemática e Matemática — Fundamentos; `redes` → Redes e IA), estado vazio e `CatalogHome.refresh()` preservando a busca.
+- 375px: home 1 coluna sem overflow (cartão 345px, CTA 48px, busca/atalhos ≥44px); página de Matemática sem overflow (abas em grade 44px dentro dos 375px, CTA 48px, ações de aula ≥44px).
+- Clique real no card de Matemática → página da matéria com 14 módulos, 83 aulas, N1, status/bloqueio sequencial, contadores das abas `{aulas: 83, labs: 15, exercicios: 830, resumos: 21, projetos: 2}`, teclado nas abas (setas, Home/End, wrap).
+- Abas: Labs (15 + modal fechando com Escape), Exercícios (83 linhas, "830 questões em 83 aulas.", Praticar rola até `#lesson-step-exercises`, voltar mantém a aba Exercícios), Resumos (Matemática 21 linhas e abertura de `O_Algebrista`; Fundamentos 11 linhas sem títulos FME; Software abre `book-summary` do SICP), Projetos (2 projetos + 2 portfólio, checks em `labDone`/`mastery`, "Ver todos os projetos").
+- Progresso e continuação: chaves preservadas; 2 aulas semeadas → 2/83 (2%), reload mantém, CTA abre `math-0-2` com anterior/próxima, aprofundamento fechado, "Voltar à matéria" e `Focus.exit()` devolvendo à matéria; prioridade para `focus.lastSession` comprovada.
+- Varredura das 13 matérias × 5 abas: 13 matérias, 100 módulos, 563 aulas, 563 linhas / 5630 questões, todas as 65 abas com conteúdo, níveis iguais aos canônicos (`ForgeLevels`), sem `undefined`/`NaN`/mojibake, empty states honestos em Arquitetura/Assembly/IA.
+- axe-core (tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`): **0 violações em 17 telas** — 10 desktop tema escuro (home + 5 abas de Matemática + Resumos/Projetos de Software + Labs/Projetos de Arquitetura), 4 mobile 375 escuro (home + Aulas/Resumos/Projetos de Matemática), 3 tema claro (home + Aulas/Projetos de Matemática).
+- PWA: SW `forge-v137` ativo e controlando a página, cache `forge-v137-cache` com 343 assets incluindo `css/forge-catalogo.css` e `js/catalog.js`; reload offline mantém a home de 13 cards.
+- Console: 0 erros e 0 pageerrors em toda a sessão (rotas de Google Fonts externas opcionais ficam fora; o app usa fallback local).
+
+### Smokes e regressão (números reais desta execução)
+| Teste | Resultado |
+|---|---|
+| `node --check js/app.js js/catalog.js js/focus.js js/forge9-ui.js sw.js` | OK (exit 0) |
+| `tests/forge_catalogo_proof.py` | **27/27 PASS** |
+| `tests/forge-study-smoke.mjs` | **50/50 PASS** |
+| `tests/forge-audit-v124-smoke.mjs` | **15/15 PASS** |
+| `tests/forge-review-queue-smoke.mjs` | **6/6 PASS** |
+| `tests/forge-save-foundation-smoke.mjs` | **7/7 PASS** (exit 0; logs de import inválido no stderr são casos negativos esperados) |
+| `tests/forge-systems-deep-dive-smoke.mjs` | **317 passed, 0 failed** (`sw=forge-v137`) |
+| `tests/forge-c-deep-dive-smoke.mjs` | **1047 passed, 0 failed** |
+| `tests/forge-linux-deep-dive-smoke.mjs` | **488 passed, 0 failed** |
+| `tests/forge-networks-deep-dive-smoke.mjs` | **647 passed, 0 failed** (`sw=forge-v137`) |
+| `tests/forge-databases-deep-dive-smoke.mjs` | **187 passed, 0 failed** |
+| `tests/forge-ai-llms-deep-dive-smoke.mjs` | **457 passed, 0 failed** |
+| `tests/forge-cybersecurity-deep-dive-smoke.mjs` | **487 passed, 0 failed** |
+| `tests/forge-security-deep-dive-smoke.mjs` | **277 passed, 0 failed** |
+| `tests/forge-assembly-deep-dive-smoke.mjs` | **357 passed, 0 failed** |
+| `tests/forge_projects_validate.py` | **8/8 projetos aprovados** |
+| `tests/forge13_pure_checks.py` | **7/7 PASS** |
+| `tests/forge-daylocal-counts-smoke.mjs` | **7/8** — 1 FAIL **pré-existente** (reproduzido no HEAD limpo em worktree: "XP não conta duas vezes ao repetir exercício da mesma aula", 40 !== 0) |
+| `tests/forge16_curriculum_audit.mjs` | exit 1 **pré-existente / fora de escopo** — GATE ESTRUTURAL de conteúdo (lacunas `mathfund-0-1` em diante) |
+
+- Testes legados `tests/forge_browser_validation.py` e `tests/forge_axe_audit.py` ainda afirmam a home antiga (`#f8Onboard`); estão **superados** por `tests/forge_catalogo_proof.py` (documentado como pendência de limpeza, não executados nesta missão).
+
+### Pendências reais desta missão
+1. **Conteúdo domínio total (`mathfund-0-1` em diante)**: organização/frontend entregue; 562 aulas restantes na escada do plano de domínio (fora do escopo declarado deste prompt). Próximo passo: retomar 1 aula por vez (`mathfund-0-1 Números inteiros` em `js/data-math-a.js`) com patch cirúrgico, `node --check`, contagem 13/563/100 módulos e smokes.
+2. **`forge-daylocal-counts-smoke`**: 1 falha pré-existente (XP idempotente) confirmada no HEAD antes desta missão; não foi introduzida pelo catálogo. Investigar/corrigir separadamente.
+3. **Testes browser legados** (`forge_browser_validation.py`, `forge_axe_audit.py`): atualizar ou aposentar asserções da home antiga (`#f8Onboard`).
+4. **Validação humana em device real** (375px/desktop, gesto/scroll): o automatizado mediu 0 overflow, alvos ≥44px e axe AA 0 violações; falta o olho em celular real.
+5. **Labs com auto-validação por resposta**: 0/67 (schema atual permite rubrica + evidência manual, 67/67 provados em browser). Mudança de produto controlada.
+6. **Lighthouse/PWA real** e auditoria a11y do app inteiro (fora da home/página da matéria) seguem não medidos; nesta missão só a superfície nova foi auditada com axe.
+7. **Sem pagamento/contas/venda**: nada foi adicionado nesse sentido (regra respeitada).
+
+---
+
+## 1) Histórico — Fechamento Total anterior (2026-12-22)
+
+### Fechou (com prova, rodada anterior)
+- Prompt de missão salvo e provado: `docs/PROMPT-FORGE-FECHAMENTO-TOTAL-RELATORIO-UNICO.md` (265 linhas, 231 não vazias, 12316 bytes, SHA-256 `df61d8c53cd2bd7746d079ef460118140e7b40f884ec2ef34ffb0c0f46654687`).
+- Baseline canônico confirmado em runtime: **13 matérias / 563 aulas / 5630 exercícios / 233 resumos / 24 livros / 67 labs**.
+- Labs: **67/67 prova browser real** (Playwright headless, `http://127.0.0.1:8765`), detalhe/evidência/toggle `Storage.toggleLab` on-off, 0 console/page errors, `avgMs=237`, `maxMs=413`, `failedIds=[]` (`docs/labs-browser-proof.json`).
+- Mobile 375px (headless): home/trilhas/catálogo/foco/busca sem scroll horizontal, offline reload com `#view` presente, console/page/request errors 0/0/0; load 811ms, FCP 400ms, DCL 271ms (`docs/mobile-quality-proof.json`).
+- Domínio total — bloco 1 (Matemática Nível 1): `mathfund-0-0 Números naturais` reescrito na escada (o que é / pra que serve / analogia / passo a passo / exemplos com verificação / recall / critérios de domínio / pitfalls / dicas TDAH), 1+1=2 explícito, lab `math-reta-numerica-interativa`, fontes BNCC MEC e Khan Academy pt; commit `44a00bc`, SW `forge-v136`.
+- Mojibake corrigido em `docs/PENDENCIAS-FINAL.md` (commit `e0214a9`).
+- Tentativa de reescrever o módulo `mathfund` inteiro de uma vez foi revertida (derrubou contagem de 100 para 16 módulos); caminho seguro comprovado é 1 aula por patch.
+
+### Bloqueio evidenciado (por que o domínio total não fechou as 13)
+- Volume: 562 aulas restantes na escada completa com fonte primária citada e prova por bloco.
+- Riscos técnicos confirmados: here-doc/PowerShell corrompe acentos UTF-8; edição em bloco grande remove fronteira de módulo. Regra: 1 aula/patch cirúrgico + `node --check` + contagem 13/563/100 + smokes + prova por bloco.
+
+## 2) Prova do prompt (fechamento total anterior)
 - Arquivo: `docs/PROMPT-FORGE-FECHAMENTO-TOTAL-RELATORIO-UNICO.md`
-- Linhas totais: **265**
-- Linhas n?o-vazias: **231**
-- Bytes: **12316**
-- SHA-256: **df61d8c53cd2bd7746d079ef460118140e7b40f884ec2ef34ffb0c0f46654687**
-- Match com hash esperado (`df61d8c53cd2bd7746d079ef460118140e7b40f884ec2ef34ffb0c0f46654687`): **true**
+- Linhas totais: **265** · não vazias: **231** · bytes: **12316**
+- SHA-256: **df61d8c53cd2bd7746d079ef460118140e7b40f884ec2ef34ffb0c0f46654687** (match: **true**)
 
-## 3) Dom?nio total por mat?ria (estado honesto)
+## 3) Domínio total por matéria (estado honesto, atualizado em 2026-12-27)
 
-Plano autoritativo: `docs/PLANO-FORGE-DOMINIO-TOTAL.md` (1326 linhas, SHA-256 `3d93165875574c4a94273621eefc404472b13592507e94ed7d0dfa8db19f2f31`, salvo/provado).
+Plano autoritativo: `docs/PLANO-FORGE-DOMINIO-TOTAL.md` (1326 linhas, SHA-256 `3d93165875574c4a94273621eefc404472b13592507e94ed7d0dfa8db19f2f31`).
 
-Medi??o estrutural runtime (campos presentes): todas as 563 aulas t?m `reference`, `lab`, `workedExamples`, `recallQuestions`, `masteryCriteria` (contagem runtime por trilha abaixo). **Isso N?O prova** que cada aula j? atende a escada completa do plano (analogia pr?pria, passo-a-passo do zero sem pular degrau, caso m?nimo, pr?tica ativa com gabarito explicado, revis?o anti-template, fontes prim?rias conferidas por aula/m?dulo). S? o bloco 1 foi reescrito explicitamente no padr?o do plano nesta miss?o.
+Medição estrutural runtime (campos presentes): todas as 563 aulas têm `reference`, `lab`, `workedExamples`, `recallQuestions`, `masteryCriteria`. **Isso não prova** que cada aula atende a escada completa do plano; só `mathfund-0-0` foi reescrita nesse padrão até agora.
 
-| Mat?ria (track) | Aulas | ref | lab | workedExamples | recall | mastery | Fechadas no padr?o do plano nesta miss?o | Status |
+| Matéria (track) | Aulas | ref | lab | workedExamples | recall | mastery | Fechadas no padrão do plano | Status |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Linux (linux) | 34 | 34 | 34 | 34 | 34 | 34 | 0 | PENDENTE |
 | C (c) | 74 | 74 | 74 | 74 | 74 | 74 | 0 | PENDENTE |
-| Matem?tica (math) | 83 | 83 | 83 | 83 | 83 | 83 | 0 | PENDENTE |
+| Matemática (math) | 83 | 83 | 83 | 83 | 83 | 83 | 0 | PENDENTE |
 | Engenharia de Software (software) | 29 | 29 | 29 | 29 | 29 | 29 | 0 | PENDENTE |
 | Arquitetura de Computadores (arch) | 50 | 50 | 50 | 50 | 50 | 50 | 0 | PENDENTE |
 | Assembly e Engenharia Reversa (assembly) | 35 | 35 | 35 | 35 | 35 | 35 | 0 | PENDENTE |
 | IA e LLMs (ai) | 45 | 45 | 45 | 45 | 45 | 45 | 0 | PENDENTE |
 | Cybersecurity (cs) | 48 | 48 | 48 | 48 | 48 | 48 | 0 | PENDENTE |
-| Matem?tica ? Fundamentos (mathfund) | 25 | 25 | 25 | 25 | 25 | 25 | 1 (mathfund-0-0) | EM ANDAMENTO |
+| Matemática — Fundamentos (mathfund) | 25 | 25 | 25 | 25 | 25 | 25 | 1 (`mathfund-0-0`) | EM ANDAMENTO |
 | Sistemas e Arquitetura (systems) | 31 | 31 | 31 | 31 | 31 | 31 | 0 | PENDENTE |
 | Redes de Computadores (networks) | 64 | 64 | 64 | 64 | 64 | 64 | 0 | PENDENTE |
 | Banco de Dados (databases) | 18 | 18 | 18 | 18 | 18 | 18 | 0 | PENDENTE |
-| Seguran?a/Cripto/Confiabilidade (security) | 27 | 27 | 27 | 27 | 27 | 27 | 0 | PENDENTE |
+| Segurança/Cripto/Confiabilidade (security) | 27 | 27 | 27 | 27 | 27 | 27 | 0 | PENDENTE |
 | **TOTAL** | **563** | **563** | **563** | **563** | **563** | **563** | **1** | **PENDENTE** |
 
-### Bloco conclu?do (prova)
-- **mathfund-0-0 N?meros naturais**: escada completa reescrita; 1+1=2 expl?cito; lab `math-reta-numerica-interativa`; fontes BNCC+Khan citadas; runtime ok; smokes 50/50+15/15; commit `44a00bc`; push `1871be6..44a00bc`; SW `forge-v136`; prova ao vivo cache-busted OK.
-
-### Bloqueio evidenciado (por que n?o fechou as 13)
-- Volume: 562 aulas restantes ? escada completa ? fonte citada ? valida??o ? commit/push/prova por m?dulo. Executar em massa sem fonte/valida??o por aula violaria ?nada inventado / sem prova = pend?ncia?.
-- Risco t?cnico real 1 (confirmado): edi??o via here-doc/PowerShell corrompeu acentos UTF-8 (`Adi??o e subtra??o`) ? revertida.
-- Risco t?cnico real 2 (confirmado): reescrita em bloco grande do m?dulo mathfund (v?rias aulas de uma vez) removeu fronteira de m?dulo e derrubou contagem estrutural de 100 m?dulos para 16 no runtime; detectado por smoke/contagem, revertido com `git stash`/drop sem push de conte?do quebrado. Isso prova que o caminho seguro ?: 1 aula por vez (ou patch cir?rgico pequeno), `node --check` + contagem de m?dulos/aulas + smokes 50/50+15/15 + commit+push+prova ao vivo por bloco.
+- Bloco concluído (prova): `mathfund-0-0 Números naturais` — escada completa, 1+1=2, lab `math-reta-numerica-interativa`, fontes BNCC+Khan, commit `44a00bc`, SW `forge-v136`, prova ao vivo cache-busted.
 
 ## 4) Labs (67)
-- Total real (cat?logo runtime): **67** (Matem?tica 15, C 14, Redes 9, Linux 10, Engenharia 8, Cybersecurity 11).
-- Estrutura est?tica 67/67 OK (id/t?tulo/?rea/n?vel/objetivo/passos/resultado esperado/evid?ncia/rubrica/seguran?a). Render sandbox 67/67 sem exce??o.
-- Prova browser real 67/67: detalhe/evid?ncia/toggle progresso/sem console-page errors (ver `docs/labs-browser-proof.json`).
-- Auto-validados por resposta: **0/67** (schema atual n?o suporta). Manuais (rubrica+evid?ncia+resultado esperado): **67/67**. Motivo: falta campo/UX/validador por lab; implementar sem desenho controlado arrisca regress?o/falso-positivo.
-- Progresso: `Storage.toggleLab` confirmado em prova automatizada.
+- Total real (catálogo runtime): **67** (Matemática 15, C 14, Redes 9, Linux 10, Engenharia 8, Cybersecurity 11).
+- Estrutura 67/67 OK; render sandbox 67/67; prova browser 67/67 (detalhe/evidência/toggle/console).
+- Auto-validados por resposta: **0/67** (schema sem campo de resposta); manuais (rubrica + evidência + resultado esperado): **67/67**.
+- Na página da matéria, a aba Labs lista os labs do catálogo por área (`LAB_AREA`/`LAB_TAB`), abre detalhes em modal e liga para os laboratórios interativos; Arquitetura, Assembly e IA mostram estado vazio honesto (não há labs de catálogo dedicados a essas matérias).
 
-## 5) Estudar sem se perder / qualidade medida / salvamento (estado)
-- **Home/contadores:** fallback can?nico 13/563 antes de ready + progresso por mat?ria soma 563 (corrigido v134, ao vivo v136). Sem prova visual frame-a-frame humana.
-- **Mobile 375px:** sem overflow horizontal medido (headless) em home/trilhas/cat?logo/foco/busca; sidebar abre/fecha. Corre??o topbar aplicada. Pendente confirma??o humana/device real.
-- **Alvos <44px:** alguns controles nativos pequenos (checkbox/radio/?cones) permanecem (polish pendente). Bot?es topbar ajustados para 42x42.
-- **Performance local:** load 811ms, FCP 400ms, DCL 271ms (medi??o simples). N?o ? Lighthouse.
-- **Offline:** reload offline p?s-carga com `#view` presente. N?o ? auditoria PWA completa.
-- **Console/page/request errors (sess?o medida):** 0/0/0.
-- **Acessibilidade:** n?o auditada com n?meros (pendente).
-- **Salvamento/progresso:** `forge.study.*` n?o alterado nesta miss?o. Provas espec?ficas de migra??o/corrup??o/import inv?lido/flush/multi-aba/export-import/timezone S?o Paulo/XP idempotente/timer n?o executadas ponta-a-ponta nesta execu??o (pendente).
+## 5) Estudar sem se perder / qualidade / salvamento (estado atual)
+- **Home catálogo**: 13/563 fixos; progresso por matéria real; "Continuar estudando" determinístico (foco → progresso recente → concluída+próxima → primeira pendente).
+- **Mobile 375px (medido, headless):** home nova sem overflow (1 coluna, cartão 345px), página da matéria sem overflow, abas em grade 3 colunas 100% visíveis (44px), CTA 48px, ações de aula ≥44px. Página legada de trilhas também já sem overflow da rodada anterior.
+- **Alvos <44px:** controles principais da home/página da matéria auditados ≥44px; checkboxes/radios nativos pequenos do restante do app seguem como polish.
+- **Acessibilidade (superfície nova):** axe-core WCAG 2.2 AA → **0 violações em 17 telas** (desktop/mobile, dark/light) incluindo home, abas de Matemática, Software e Arquitetura. Restante do app não foi reauditado com axe nesta rodada.
+- **Offline/PWA:** SW `forge-v137` network-first, 343 assets em cache, reload offline OK com a home nova.
+- **Salvamento/progresso:** `forge.study.*` intacto (`forge.study.v10`, `forge.study.v10.lastGood`), sem chave nova; import/export/multi-aba/backup provados por `forge-save-foundation-smoke` 7/7; XP idempotente tem 1 falha pré-existente em `forge-daylocal-counts-smoke` (ver Pendências).
+- **Console:** 0 erros / 0 pageerrors na prova do catálogo.
 
-## 6) Testes e regress?o (n?meros reais)
-- `node --check js/app.js`: OK
-- `node --check js/data-math-a.js`: OK (ap?s bloco 1)
-- `tests/forge-study-smoke.mjs`: **50/50 PASS**
-- `tests/forge-audit-v124-smoke.mjs`: **15/15 PASS**
-- Labs browser proof: **67/67 OK**, 0 console errors, 0 page errors, avg 237ms, max 413ms.
-- Mobile/offline proof: **hScroll=false** (home/trilhas/catalog/focus/search), **offline reloadWithView=true**, console/page/req 0/0/0.
+## 6) Testes e regressão (números reais)
+- Ver tabela completa na seção 0 (missão atual) e seção 1 (rodada anterior).
+- Resumo: `forge_catalogo_proof` 27/27; `forge-study-smoke` 50/50; `forge-audit-v124-smoke` 15/15; `forge-review-queue-smoke` 6/6; `forge-save-foundation-smoke` 7/7; deep-dives 9 matérias somando 0 falhas; `forge_projects_validate` 8/8; `forge13_pure_checks` 7/7.
+- Falhas pré-existentes confirmadas: `forge-daylocal-counts-smoke` 7/8 (também falha no HEAD limpo) e `forge16_curriculum_audit` (gate de conteúdo, `mathfund-0-1` em diante).
 
-## 7) Arquivos alterados/criados, commits, pushes, vers?es SW
-### Arquivos da miss?o (commitados)
-- `css/forge.css` (fix overflow 375px topbar)
-- `js/data-math-a.js` (mathfund-0-0 escada completa, 1+1=2, BNCC/Khan, lab ligado)
-- `js/app.js` (fallback can?nico 13/563 ? commit anterior v134)
-- `sw.js` (v134?v135?v136)
-- `tests/forge-audit-v124-smoke.mjs` (anti-regress?o contadores ? v134)
-- `docs/PENDENCIAS-FINAL.md`
-- `docs/labs-browser-proof.json`
-- `docs/mobile-quality-proof.json`
-- `docs/PLANO-FORGE-DOMINIO-TOTAL.md`
-- `docs/PROMPT-FORGE-100-ESTUDAR.md`
-- `docs/PROMPT-FORGE-FECHAMENTO-TOTAL-RELATORIO-UNICO.md`
-- `docs/RELATORIO-FINAL-UNICO.md` (este arquivo)
+## 7) Arquivos alterados/criados, commits, pushes, versões SW
+### Missão Catálogo (2026-12-27)
+- Novos: `js/catalog.js`, `css/forge-catalogo.css`, `tests/forge_catalogo_proof.py`, `docs/PROMPT-FORGE-CATALOGO-MATERIAS.md`, `docs/catalog-proof/` (screenshots antes/depois + `proof-final.txt`).
+- Editados: `index.html`, `js/app.js`, `js/focus.js`, `js/forge9-ui.js`, `css/forge.css`, `sw.js`, `docs/RELATORIO-FINAL-UNICO.md`.
+- SW: `forge-v136` → **`forge-v137`**.
+- Commits/pushes: ver `git log` (commits desta missão: frontend do catálogo + bump SW `forge-v137`, depois docs/prova; push para `origin/main`).
 
-### Commits/pushes
-- `9849feb` fix(home): contadores can?nicos 13/563 sem parciais + bump sw v134 ? push main
-- `fb8abf9` docs: atualiza PENDENCIAS-FINAL com prova ao vivo v134 (cache-busted) ? push main
-- `1871be6` fix(mobile/labs): prova browser 67 labs + corrige overflow 375px + bump sw v135 ? push main (`fb8abf9..1871be6`)
-- `44a00bc` content(math): dominio nivel 1 numeros naturais + prova v135 + bump sw v136 ? push main (`1871be6..44a00bc`)
+### Missão Fechamento Total (2026-12-22)
+- `9849feb` fix(home): contadores canônicos 13/563 sem parciais + bump sw v134
+- `fb8abf9` docs: atualiza PENDENCIAS-FINAL com prova ao vivo v134
+- `1871be6` fix(mobile/labs): prova browser 67 labs + corrige overflow 375px + bump sw v135
+- `44a00bc` content(math): domínio nível 1 números naturais + prova v135 + bump sw v136
+- `6b6b5ae` docs: relatório final único + prova prompt fechamento total
+- `e0214a9` docs: corrige mojibake em PENDENCIAS-FINAL (UTF-8)
+- `537bed5` docs: atualiza relatório único
 
 ### SW ao vivo
-- Cache-busted: `sw.js?cb` => **forge-v136** (200). `js/app.js?cb` tem fallback can?nico/ready. `js/data-math-a.js?cb` tem 1+1=2/BNCC/lab.
+- `forge-v137` publicado em `https://jdocorte69-dev.github.io/forge-plataforma-estudos/` (verificação cache-busted registrada no fechamento desta missão: `sw.js` = `forge-v137`, assets `js/catalog.js` e `css/forge-catalogo.css` servidos 200).
 
-## 8) Pend?ncias restantes (somente reais) ? em ordem
-1. **Dom?nio total 562 aulas restantes (13 mat?rias, ordem do plano)** ? Falta: reescrever/auditar cada aula na escada completa com fonte prim?ria citada, lab ligado, revis?o anti-template, smoke+commit+push+bump SW+prova ao vivo por m?dulo. Por qu?: volume + regra ?nada inventado/fonte citada/sem regress?o?. Tempo: grande (v?rios blocos; estimativa honesta: dezenas de horas de trabalho cuidadoso). Pr?ximo passo exato: recome?ar `mathfund` N?vel 1 por patch de UMA aula por vez (come?ar `mathfund-0-1 N?meros inteiros` em `js/data-math-a.js`), com node script que substitui s? a aula alvo; validar `node --check` + contagem 13/563/100 m?dulos + smokes 50/50+15/15; commit, push, bump SW, provar `js/data-math-a.js?cb`. Repetir 0-2..0-11.
-2. **Auto-valida??o por resposta nos labs verific?veis** ? Falta: schema+UI+validador por lab (n?mero/comando/sa?da/escolha/c?digo com teste), mantendo rubrica onde n?o der. Por qu?: schema atual n?o tem campo de resposta; risco de regress?o/falso-positivo. Tempo: m?dio/grande por blocos. Pr?ximo passo exato: definir schema aditivo (ex.: `autoCheck`) em 1 lab piloto verific?vel, implementar UI/feedback no `js/labs-catalog.js`, provar certo/errado/console, depois expandir.
-3. **Valida??o visual humana mobile/desktop** ? Falta: olho/gesto em device real 375px e desktop. Por qu?: ambiente headless. Tempo: 15?30 min. Pr?ximo passo exato: abrir https://jdocorte69-dev.github.io/forge-plataforma-estudos/ em celular + desktop, hard refresh, conferir home/trilhas/aula/lab/foco/busca sem overflow/piscada.
-4. **Alvos <44px (polish acessibilidade)** ? Falta: ajustar checkboxes/radios/?cones pequenos sem quebrar layout. Por qu?: ainda nativos/pequenos. Tempo: 30?90 min. Pr?ximo passo exato: auditar alvos <44px no CSS e aumentar ?rea de toque (padding/min-size) nos componentes afetados.
-5. **Lighthouse/PWA/a11y medido** ? Falta: n?meros Lighthouse, contraste AA, foco vis?vel, teclado, r?tulos. Por qu?: n?o rodado. Tempo: 30?60 min. Pr?ximo passo exato: rodar Lighthouse (mobile+desktop) no URL ao vivo e registrar scores/m?tricas; corrigir achados cr?ticos.
-6. **Provas Frente 5 (salvamento/perfeito)** ? Falta: migra??o/corrup??o/import inv?lido/flush/multi-aba/export-import/timezone S?o Paulo/XP idempotente/timer com dado de teste. Por qu?: n?o executado ponta-a-ponta nesta rodada. Tempo: 1?2 h. Pr?ximo passo exato: criar script de teste local (sem tocar progresso real) cobrindo import inv?lido, backup/restore, idempot?ncia XP, timezone.
+## 8) Pendências restantes (somente reais) — em ordem
+1. **Domínio total (`mathfund-0-1` em diante, 562 aulas)** — escada completa com fonte primária citada, lab ligado, revisão anti-template, 1 aula por patch cirúrgico + `node --check` + contagem 13/563/100 módulos + smokes + commit/push/bump SW + prova. Volume grande (vários blocos).
+2. **`forge-daylocal-counts-smoke` (1 FAIL pré-existente)** — "XP não conta duas vezes ao repetir exercício da mesma aula" (esperado 0, obtido 40) também no HEAD limpo; investigar idempotência de XP.
+3. **Testes browser legados** (`tests/forge_browser_validation.py`, `tests/forge_axe_audit.py`) — asserções da home antiga (`#f8Onboard`); atualizar para a nova home ou retirar em favor de `tests/forge_catalogo_proof.py`.
+4. **Validação visual humana em device real** (375px + desktop) — 15–30 min; conferir home, página de cada matéria, abas, aula e modo foco.
+5. **Auto-validação por resposta nos labs verificáveis** — schema/UI/validador (0/67 hoje); manter rubrica onde não der.
+6. **Lighthouse/PWA real + axe no restante do app** — a superfície nova está com axe AA 0 violações; medir o app inteiro com números oficiais.
+7. **Alvos <44px restantes (polish)** — checkboxes/radios/ícones pequenos fora da superfície do catálogo.
+8. **Provas Frente 5 restantes** — timezone America/Sao_Paulo, XP idempotente (liga com item 2), timer com dado de teste ponta-a-ponta.
 
-## 9) Confirma??o de regras
-- `forge.study.*`: **n?o alterado** (nenhuma mudan?a de formato/significado de chaves de progresso nesta miss?o).
-- Contadores can?nicos: **13/563/5630/233/24/67 labs** preservados (confirmados runtime e ao vivo).
-- Progresso do Jo?o: **preservado** (sem reset/migra??o destrutiva; altera??es foram conte?do/UI/smoke/docs).
-- Sem pagamento/contas/venda/backend comercial: **confirmado**.
+## 9) Confirmação de regras
+- `forge.study.*`: **não alterado** (mesmas chaves e formato; nenhuma chave nova; progresso sobrevive a reload).
+- Contadores canônicos: **13/563/5630/233/24/67 labs** preservados; catálogo fecha 13 matérias e 563 aulas somando os cards.
+- Sem pagamento/contas/venda/backend comercial.
+- 1 cor de destaque, sem gradiente roxo/azul, sem emoji-ícone na superfície nova.
+- Conteúdo domínio total permanece pendente e declarado (fora do escopo de organização/frontend desta missão).
 
-## 10) Crit?rio honesto de 100%
-- **100% pra estudar e dominar** = escada completa nas 13 mat?rias (todas as aulas no padr?o do plano), labs ligados/validados onde der, qualidade/salvamento medidos, provado ao vivo sem regress?o. 
-- **Estado atual:** N?O ? 100%. ? baseline t?cnico s?lido + 1 bloco piloto de dom?nio (mathfund-0-0) + labs/qualidade parcialmente provados. O restante ? pend?ncia declarada, n?o GO.
+## 10) Critério honesto de 100%
+- **100% pra estudar e dominar** = escada completa nas 13 matérias + labs validados onde der + qualidade/salvamento medidos + provado ao vivo sem regressão.
+- **Estado atual (2026-12-27):** a **organização/frontend pedida está entregue e provada** (home catálogo + página própria por matéria, 13/563, axe AA 0 violações nas 17 telas novas, 375px sem overflow, SW `forge-v137`, progresso preservado, smokes verdes exceto falhas pré-existentes documentadas). O **domínio total de conteúdo** segue em 1/563 aulas e é a maior pendência real.
