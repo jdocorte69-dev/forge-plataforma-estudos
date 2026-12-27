@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v138";
+const VERSION = "forge-v139";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -134,6 +134,8 @@ const APP_SHELL = [
   "./js/data-summaries-index.js",
   "./js/books-summaries-index.js",
   "./js/summaries-page.js",
+  /* Manifesto de resumos importado pelo proprio SW (importScripts). */
+  "./sw-summaries.js",
   /* KaTeX permanece local e no caminho de precache (zero CDN). */
   "./vendor/katex/katex.min.css",
   "./vendor/katex/katex.min.js",

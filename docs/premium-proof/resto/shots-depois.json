@@ -1,0 +1,314 @@
+{
+  "phase": "depois",
+  "pages": {
+    "dashboard": {
+      "h1": "Bom dia.",
+      "overflowX": 0,
+      "text": "forge. Bom dia. Escolha uma matéria para abrir aulas, labs, exercícios, resumos e projetos. Continuar estudando Matemáti",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "choose": {
+      "h1": "Escolher minha aula",
+      "overflowX": 0,
+      "text": "ESCOLHER MINHA AULA Escolher minha aula Uma ação clara agora. Você pode trocar quando quiser. Comece pela próxima aula —",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "adaptive": {
+      "h1": "Seu próximo passo de estudo",
+      "overflowX": 0,
+      "text": "APRENDIZADO ADAPTATIVO Seu próximo passo de estudo Uma sugestão explicável, baseada apenas nos seus registros da FORGE. ",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "tracks": {
+      "h1": "Trilhas e aulas",
+      "overflowX": 0,
+      "text": "CURRÍCULO PROGRESSIVO Trilhas e aulas Escolha uma trilha e dê o próximo passo. A próxima aula fica disponível ao conclui",
+      "children": 5,
+      "overflowMobile": 0
+    },
+    "focus": {
+      "h1": "Modo foco",
+      "overflowX": 0,
+      "text": "ESTUDO SEM DISTRAÇÕES Modo foco Escolha uma aula para estudar em etapas curtas, com timer de blocos e uma tarefa por vez",
+      "children": 4,
+      "overflowMobile": 0
+    },
+    "settings": {
+      "h1": "Progresso e backup",
+      "overflowX": 0,
+      "text": "SEUS DADOS Progresso e backup Os dados ficam no localStorage deste navegador e deste dispositivo. Exporte backups regula",
+      "children": 7,
+      "overflowMobile": 0
+    },
+    "graph": {
+      "h1": "Grafo de conhecimento",
+      "overflowX": 0,
+      "text": "ÁREA 2 · TRILHAS & GRAFO Grafo de conhecimento Pré-requisitos explícitos e cinco estados visuais. A recomendação só apar",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "domain": {
+      "h1": "Mapa de domínio",
+      "overflowX": 0,
+      "text": "AVALIAÇÃO POR EVIDÊNCIA Mapa de domínio Domínio não é XP: cada selo 8/10 exige explicação, exercícios, aplicação, labora",
+      "children": 6,
+      "overflowMobile": 0
+    },
+    "trilha13": {
+      "h1": "Trilha 13 — Cálculo Mental",
+      "overflowX": 0,
+      "text": "FORGE OMEGA · TRILHA 13 Trilha 13 — Cálculo Mental Memória treinável, aritmética da esquerda para a direita, produtos cr",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "trilha14": {
+      "h1": "Trilha 14 — Literatura, Filosofia e Fé",
+      "overflowX": 0,
+      "text": "FORGE OMEGA · TRILHA 14 Trilha 14 — Literatura, Filosofia e Fé Quatro módulos para treinar juízo, linguagem e honestidad",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "studio": {
+      "h1": "Sala de estudo unificada",
+      "overflowX": 0,
+      "text": "ÁREA 3 · SALA DE ESTUDO Sala de estudo unificada Aula, exemplos, tutor, exercícios, anotações, banco de fórmulas, diagra",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "study": {
+      "h1": "Aprenda a estudar",
+      "overflowX": 0,
+      "text": "APRENDER A APRENDER Aprenda a estudar Uma sequência curta e ativa para transformar leitura passiva em domínio: objetivo,",
+      "children": 6,
+      "overflowMobile": 0
+    },
+    "plan": {
+      "h1": "Meu plano de formação",
+      "overflowX": 0,
+      "text": "ORGANIZE SUA JORNADA Meu plano de formação Escolha um objetivo, defina seu ritmo semanal e acompanhe marcos por discipli",
+      "children": 10,
+      "overflowMobile": 0
+    },
+    "review": {
+      "h1": "Revisão espaçada",
+      "overflowX": 0,
+      "text": "MEMÓRIA DE LONGO PRAZO Revisão espaçada Fila real do dia (dia local). Marque com honestidade: isso define a próxima data",
+      "children": 5,
+      "overflowMobile": 0
+    },
+    "lab": {
+      "h1": "Laboratórios",
+      "overflowX": 0,
+      "text": "APRENDER FAZENDO Laboratórios Ambientes didáticos locais. O terminal é uma simulação segura; o código C pode ser compila",
+      "children": 8,
+      "overflowMobile": 0
+    },
+    "labs10": {
+      "h1": "Laboratórios interativos · 10.0",
+      "overflowX": 0,
+      "text": "ÁREA 4 · LABORATÓRIOS Laboratórios interativos · 10.0 Simulações locais em JavaScript puro: Física, Química e visualizaç",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "crypto": {
+      "h1": "Aleatoriedade, entropia e cofre",
+      "overflowX": 0,
+      "text": "LABORATÓRIO DE CRIPTOGRAFIA · DIDÁTICO Aleatoriedade, entropia e cofre Compare uma fonte criptográfica com um gerador li",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "catalog": {
+      "h1": "Catálogo de laboratórios",
+      "overflowX": 0,
+      "text": "APRENDER FAZENDO Catálogo de laboratórios Todos os laboratórios em um só lugar, com objetivo, segurança, evidência exigi",
+      "children": 6,
+      "overflowMobile": 0
+    },
+    "mental": {
+      "h1": "Academia Mental",
+      "overflowX": 0,
+      "text": "TREINAMENTO MENTAL · SEIS OPERAÇÕES Academia Mental Treine cálculo mental com passos revelados só depois da resposta: so",
+      "children": 4,
+      "overflowMobile": 0
+    },
+    "whiteboard": {
+      "h1": "Quadro branco vetorial",
+      "overflowX": 0,
+      "text": "ÁREA 5 · TREINAMENTO & QUADRO Quadro branco vetorial Traços são vetores JSON (não DataURL): o snapshot cresce com a comp",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "feynman": {
+      "h1": "Técnica Feynman",
+      "overflowX": 0,
+      "text": "APRENDIZAGEM PROFUNDA Técnica Feynman Escolha um conceito e explique como se ensinasse a alguém sem conhecimento prévio.",
+      "children": 5,
+      "overflowMobile": 0
+    },
+    "mistakes": {
+      "h1": "Caderno de erros",
+      "overflowX": 0,
+      "text": "APRENDER COM O ERRO Caderno de erros Todo erro recebe uma categoria (E1–E4) e uma data de refazer: +7 dias, ou +30 dias ",
+      "children": 7,
+      "overflowMobile": 0
+    },
+    "projects": {
+      "h1": "Projetos integradores",
+      "overflowX": 0,
+      "text": "CONSTRUIR PARA APRENDER Projetos integradores Projetos conectam teoria e prática em três níveis. Comece pelos fundamento",
+      "children": 23,
+      "overflowMobile": 0
+    },
+    "projects10": {
+      "h1": "Portfólio de engenharia · FORGE 10.0",
+      "overflowX": 0,
+      "text": "ÁREA 6 · PROJETOS & DESAFIOS Portfólio de engenharia · FORGE 10.0 ~3 min de leitura Os 8 projetos integradores do Volume",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "bugs": {
+      "h1": "Caça-bugs diário",
+      "overflowX": 0,
+      "text": "DEPURAÇÃO DELIBERADA Caça-bugs diário Um defeito por dia. Reproduza, hipotetize e só depois abra a autópsia. CAÇA-BUGS ·",
+      "children": 4,
+      "overflowMobile": 0
+    },
+    "oral": {
+      "h1": "Prova oral",
+      "overflowX": 0,
+      "text": "AVALIAÇÃO POR EVIDÊNCIA Prova oral Recupere sem consulta, meça o tempo e avalie com critério explícito — ou ensine no Mo",
+      "children": 4,
+      "overflowMobile": 0
+    },
+    "mastery10": {
+      "h1": "Domínio N0–N8",
+      "overflowX": 0,
+      "text": "ÁREA 7 · AVALIAÇÕES & DOMÍNIO Domínio N0–N8 Domínio é evidência, não XP. Cada nível exige desempenho real, explicação Fe",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "master-exam": {
+      "h1": "Simulado final integrado · 50 questões",
+      "overflowX": 0,
+      "text": "ÁREA 7 · AVALIAÇÕES & DOMÍNIO Simulado final integrado · 50 questões Interdisciplinar: cálculo mental, bancos de dados, ",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "spec": {
+      "h1": "Método FORGE · do zero ao domínio",
+      "overflowX": 0,
+      "text": "FORGE 12.0 · ESPECIFICAÇÃO PEDAGÓGICA Método FORGE · do zero ao domínio Conduzir do zero ao domínio real com profundidad",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "porque": {
+      "h1": "O Porquê de Tudo",
+      "overflowX": 0,
+      "text": "MÉTODO FORGE 7.0 O Porquê de Tudo ~14 min de leitura Nenhum conteúdo entra como decreto. Todo conceito passa por sete de",
+      "children": 8,
+      "overflowMobile": 0
+    },
+    "protocol": {
+      "h1": "Protocolo de estudo em 5 passos",
+      "overflowX": 0,
+      "text": "COMO ESTUDAR Protocolo de estudo em 5 passos Uma sessão não termina quando o cronômetro para: termina quando você conseg",
+      "children": 6,
+      "overflowMobile": 0
+    },
+    "library": {
+      "h1": "Biblioteca universitária",
+      "overflowX": 0,
+      "text": "Livros PDFs Resumos Catálogo FONTES CONFIÁVEIS Biblioteca universitária Livros, artigos científicos, cursos abertos e do",
+      "children": 2,
+      "overflowMobile": 0
+    },
+    "richlib": {
+      "h1": "Biblioteca enriquecida",
+      "overflowX": 0,
+      "text": "FONTES CONFIÁVEIS E RASTREÁVEIS Biblioteca enriquecida Filtros combináveis por área, nível, tipo, idioma, acesso verific",
+      "children": 5,
+      "overflowMobile": 0
+    },
+    "books": {
+      "h1": "Livros em PDF",
+      "overflowX": 0,
+      "text": "FONTES LEGAIS E GRATUITAS Livros em PDF Obras de domínio público ou com licença aberta, linkadas diretamente à fonte ofi",
+      "children": 9,
+      "overflowMobile": 0
+    },
+    "summaries": {
+      "h1": "Livros & Resumos",
+      "overflowX": 0,
+      "text": "ACERVO LOCAL · SEM OCR NOVO Livros & Resumos 233 resumos autorais de 13 livros, organizados em 13 temas. O texto é lido ",
+      "children": 7,
+      "overflowMobile": 0
+    },
+    "flix": {
+      "h1": "Biblioteca em quatro estantes",
+      "overflowX": 0,
+      "text": "ASSAADFLIX · FORGE OMEGA Biblioteca em quatro estantes Técnicos, clássicos, resumões e exercícios no mesmo catálogo. Cad",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "glossary": {
+      "h1": "Glossário Forge",
+      "overflowX": 0,
+      "text": "REFERÊNCIA RÁPIDA Glossário Forge Definições curtas em português. Busque por termo, área ou parte da definição. 34 termo",
+      "children": 6,
+      "overflowMobile": 0
+    },
+    "deep-lesson": {
+      "h1": "Por que ponteiros existem e como a CPU lê a RAM",
+      "overflowX": 0,
+      "text": "CIÊNCIA DA COMPUTAÇÃO · MÓDULO 2 · AULA 1 Por que ponteiros existem e como a CPU lê a RAM 1. Problema real em primeiro l",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "book": {
+      "h1": "Cálculo — Volume 1",
+      "overflowX": 0,
+      "text": "BIBLIOTECA FORGE · LEITURA INTERNA Cálculo — Volume 1 Matemática Cálculo — Volume 1 OpenStax Matemática CC BY 4.0 Interm",
+      "children": 3,
+      "overflowMobile": 0
+    },
+    "reader": {
+      "h1": "Não foi possível abrir o PDF",
+      "overflowX": 0,
+      "text": "LEITOR INTERNO Não foi possível abrir o PDF PDF não armazenado neste navegador. Importe o PDF na página Livros em PDF ou",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "questions": {
+      "h1": "Questões do livro",
+      "overflowX": 0,
+      "text": "QUESTÕES COM ORIGEM RASTREÁVEL Questões do livro Extraia o texto do PDF antes de gerar questões. As questões são geradas",
+      "children": 1,
+      "overflowMobile": 0
+    },
+    "stellar": {
+      "h1": "Mapa estelar da matemática",
+      "overflowX": 0,
+      "text": "CAMADA 2 · SEQUÊNCIA OBRIGATÓRIA Mapa estelar da matemática A ordem não é estética: cada nó depende do anterior. O cálcu",
+      "children": 4,
+      "overflowMobile": 0
+    },
+    "tools": {
+      "h1": "Hub de ferramentas vivas",
+      "overflowX": 0,
+      "text": "CAMADA 3 · APLICAÇÃO IMEDIATA Hub de ferramentas vivas Laboratórios, simuladores e avaliação em um só lugar. Cada execuç",
+      "children": 4,
+      "overflowMobile": 0
+    },
+    "book-summary": {
+      "h1": "Structure and Interpretation of Computer Programs",
+      "overflowX": 0,
+      "text": "TÉCNICOS · 1985 Structure and Interpretation of Computer Programs Harold Abelson e Gerald Jay Sussman (com Julie Sussman",
+      "children": 1,
+      "overflowMobile": 0
+    }
+  },
+  "errors": []
+}

@@ -220,6 +220,53 @@ function renderMath() {
   } catch (e) {
     console.warn("KaTeX render skipped:", e);
   }
+  markWideMath(el);
+}
+
+/* Fórmula longa não pode estourar a largura da tela (375px): vira uma região
+   que rola dentro do próprio bloco e recebe foco de teclado. A classe só é
+   aplicada quando a fórmula realmente excede o parágrafo. */
+function markWideMath(root) {
+  const el = root || document.getElementById("view");
+  if (!el || typeof el.querySelectorAll !== "function" || typeof getComputedStyle !== "function") return;
+  el.querySelectorAll(".katex-display").forEach(box => {
+    const scrolls = box.scrollWidth > box.clientWidth + 1;
+    box.classList.toggle("katex-scroll", scrolls);
+    if (scrolls) box.setAttribute("tabindex", "0");
+    else box.removeAttribute("tabindex");
+  });
+  el.querySelectorAll(".katex").forEach(k => {
+    if (k.closest(".katex-display")) return;
+    if (k.classList.contains("katex-wide")) {
+      if (k.scrollWidth > k.clientWidth + 1) return;
+      k.classList.remove("katex-wide");
+      k.removeAttribute("tabindex");
+      return;
+    }
+    // o auto-render envolve a fórmula em spans inline; compara com o bloco que a contém
+    let block = k.parentElement;
+    while (block && getComputedStyle(block).display.indexOf("inline") === 0) block = block.parentElement;
+    if (!block) return;
+    const r = k.getBoundingClientRect();
+    const pr = block.getBoundingClientRect();
+    if (r.width > 0 && pr.width > 0 && (r.right > pr.right + 1 || r.left < pr.left - 1)) {
+      k.classList.add("katex-wide");
+      k.setAttribute("tabindex", "0");
+    }
+  });
+}
+
+/* Acordeões (details) revelam fórmulas que ainda não tinham layout no render;
+   ao abrir, recalcula. O resize também reavalia sem precisar trocar de página. */
+document.addEventListener("toggle", e => {
+  if (e.target && e.target.tagName === "DETAILS") markWideMath(document.getElementById("view"));
+}, true);
+let _katexResizeTimer = 0;
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("resize", () => {
+    clearTimeout(_katexResizeTimer);
+    _katexResizeTimer = setTimeout(() => markWideMath(document.getElementById("view")), 150);
+  });
 }
 
 /* Mantém o KaTeX local e primário, mas tira a formatação do caminho crítico. */
@@ -280,12 +327,28 @@ function render() {
     feynman: "Técnica Feynman",
     domain: "Mapa de domínio",
     library: "Biblioteca",
+    richlib: "Biblioteca rica",
     book: "Livro",
     reader: "Leitor",
     questions: "Questões do livro",
+    books: "Livros em PDF",
+    flix: "Catálogo AssaadFlix",
+    glossary: "Glossário",
+    catalog: "Catálogo de laboratórios",
+    graph: "Grafo de conhecimento",
     studio: "Sala unificada",
-    summaries: "Resumos",
-    stellar: "Stellar IDE",
+    labs10: "Laboratórios interativos",
+    projects: "Projetos integradores",
+    mental: "Academia mental",
+    oral: "Prova oral",
+    bugs: "Caça-bugs diário",
+    crypto: "Laboratório crypto",
+    trilha13: "Trilha 13 — Cálculo Mental",
+    trilha14: "Trilha 14 — Letras e Fé",
+    porque: "O Porquê de Tudo",
+    protocol: "Protocolo de estudo",
+    summaries: "Livros & Resumos",
+    stellar: "Mapa estelar",
     tools: "Ferramentas",
     diagnostic: "Diagnóstico",
     "book-summary": "Resumo do livro",
@@ -383,6 +446,9 @@ function render() {
       }
     },
     crypto: v => { if (typeof CryptoSim !== "undefined") CryptoSim.renderPage(v); else v.innerHTML = '<p class="muted">Módulo de criptografia indisponível.</p>'; },
+    library: v => { if (typeof Forge8UI !== "undefined" && typeof Forge8UI.renderLibrary === "function") Forge8UI.renderLibrary(v); else if (typeof window.libraryPage === "function") window.libraryPage(v); else v.innerHTML = '<p class="muted">Biblioteca indisponível.</p>'; },
+    richlib: v => { if (typeof LibraryRich !== "undefined" && typeof LibraryRich.page === "function") LibraryRich.page(v); else if (typeof window.libraryPage === "function") window.libraryPage(v); else v.innerHTML = '<p class="muted">Biblioteca rica indisponível.</p>'; },
+    flix: v => { if (typeof Forge9UI !== "undefined" && typeof Forge9UI.renderCatalog === "function") Forge9UI.renderCatalog(v); else v.innerHTML = '<p class="muted">Catálogo AssaadFlix indisponível.</p>'; },
     book: v => { if (typeof BookReader !== "undefined") BookReader.renderDetail(v); else v.innerHTML = '<p class="muted">Biblioteca indisponível.</p>'; },
     reader: v => { if (typeof BookReader !== "undefined") BookReader.renderReader(v); else v.innerHTML = '<p class="muted">Leitor indisponível.</p>'; },
     questions: v => { if (typeof BookReader !== "undefined") BookReader.renderQuestions(v); else v.innerHTML = '<p class="muted">Questões indisponíveis.</p>'; },
@@ -425,9 +491,12 @@ function render() {
     Forge10UI.stopLabs();
   }
   if (page === "lab") {
-    if (typeof LogicSim !== "undefined") LogicSim.mount();
-    if (typeof CpuSim !== "undefined") CpuSim.mount();
-    if (typeof AiSim !== "undefined") AiSim.mount();
+    if (labTab === "logic" && typeof LogicSim !== "undefined") LogicSim.mount();
+    if (labTab === "cpu" && typeof CpuSim !== "undefined") CpuSim.mount();
+    if (labTab === "ai" && typeof AiSim !== "undefined") AiSim.mount();
+  }
+  if (v && typeof v.querySelectorAll === "function") {
+    v.querySelectorAll("pre:not([tabindex])").forEach(pre => pre.setAttribute("tabindex", "0"));
   }
   /* O painel é textual: não carregar/formatar KaTeX nele mantém o TBT limpo.
      Nas páginas de conteúdo matemático a formatação continua local e primária. */
@@ -1842,7 +1911,7 @@ function reviewPage(v) {
         <div id="flashAnswer" class="callout hidden">${escHtml((it.payload && it.payload.a) || '')}</div>`;
       actions = `
         <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
-        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difácil</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difícil</button>
         <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
         <button data-review-action="easy" onclick="rateReviewItem('easy')">Fácil</button>`;
     } else if (it.kind === 'mistake') {
@@ -1852,7 +1921,7 @@ function reviewPage(v) {
         <p class="small muted">Dica: tente lembrar/explicar antes de marcar. Honestidade melhora a próxima revisão.</p>`;
       actions = `
         <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
-        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difácil</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difícil</button>
         <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
         <button data-review-action="easy" onclick="rateReviewItem('easy')">Fácil</button>`;
     } else { // lesson
@@ -1861,7 +1930,7 @@ function reviewPage(v) {
         <div class="callout"><strong>Aula:</strong> ${escHtml(it.title)}${it.subtitle ? `<div class="small muted" style="margin-top:4px">${escHtml(it.subtitle)}</div>` : ''}</div>`;
       actions = `
         <button class="secondary" data-review-action="again" onclick="rateReviewItem('again')">Errei</button>
-        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difácil</button>
+        <button class="secondary" data-review-action="hard" onclick="rateReviewItem('hard')">Difícil</button>
         <button class="secondary" data-review-action="good" onclick="rateReviewItem('good')">Bom</button>
         <button data-review-action="easy" onclick="rateReviewItem('easy')">Fácil</button>
         <button class="ghost" onclick="openLesson('${escHtml(it.lessonId || '')}')">Abrir aula</button>`;
@@ -1894,6 +1963,15 @@ function reviewPage(v) {
   <div class="card"><div class="muted small">Aulas para rever</div><div class="stat">${queue.lessonsDue || 0}</div></div>
 </div>
 ${renderItem(item)}`;
+}
+
+function toggleFlashCard() {
+  const card = document.getElementById("flashCard");
+  const answer = document.getElementById("flashAnswer");
+  if (!card || !answer) return;
+  const open = card.getAttribute("aria-expanded") === "true";
+  card.setAttribute("aria-expanded", String(!open));
+  answer.classList.toggle("hidden", open);
 }
 
 function _currentReviewQueue() {

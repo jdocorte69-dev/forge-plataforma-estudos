@@ -517,7 +517,8 @@ ${LibraryRich.filtersHTML()}
       active = (next + list.length) % list.length;
       list.forEach((b, i) => {
         b.classList.toggle("active", i === active);
-        b.setAttribute("aria-selected", String(i === active));
+        if (i === active) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
       });
       list[active].scrollIntoView({ block: "nearest" });
     }
@@ -533,7 +534,7 @@ ${LibraryRich.filtersHTML()}
         return `<div class="gs-group section">
           <div class="row"><span class="pill">${esc(label)}</span><span class="small muted">${items.length}</span></div>
           ${items.map((item, i) => `
-            <button type="button" class="gs-result" data-gs-index="${id}:${i}" aria-selected="false" style="display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.08));background:transparent;color:inherit">
+            <button type="button" class="gs-result" data-gs-index="${id}:${i}" style="display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.08));background:transparent;color:inherit">
               <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
                 <span class="pill" style="font-size:11px">${esc(item.type)}</span>
                 <strong>${esc(item.title)}</strong>

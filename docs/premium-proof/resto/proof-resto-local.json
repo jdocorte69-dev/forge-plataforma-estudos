@@ -1,0 +1,1632 @@
+{
+ "label": "local",
+ "base": "http://127.0.0.1:8765/index.html",
+ "axe_scope": "all",
+ "when": "2026-12-27 05:24:40",
+ "ok": true,
+ "checks": [
+  {
+   "name": "axe AA (agregado)",
+   "ok": true,
+   "detail": "0 violacoes em 209 execucoes axe (rotas + abas + fluxos + estados)",
+   "sec": 0
+  },
+  {
+   "name": "estatico: prompt da missao",
+   "ok": true,
+   "detail": "prompt 35 linhas, SHA-256 confere",
+   "sec": 0.0
+  },
+  {
+   "name": "estatico: CSS premium sem gradient/blur, sem var ciclica, fontes e tokens",
+   "ok": true,
+   "detail": "0 gradient/blur, 8931 linhas, 220618 bytes, 4 @font-face, sem var ciclica, premium por ultimo, 4 fontes",
+   "sec": 0.01
+  },
+  {
+   "name": "estatico: SW forge-v139+ com CSS/fontes/JS do resto no cache",
+   "ok": true,
+   "detail": "SW forge-v139 com CSS premium, 4 fontes e JS do resto no APP_SHELL",
+   "sec": 0.0
+  },
+  {
+   "name": "estatico: inventario 44 telas + 120 screenshots antes/depois espelhados",
+   "ok": true,
+   "detail": "inventario 44 paginas / 8 grupos; 120 PNGs antes + 120 depois espelhados; 16 telas claras",
+   "sec": 0.34
+  },
+  {
+   "name": "rotas desktop dark: 44 telas navegadas, console limpo, axe AA 0 nas auditadas",
+   "ok": true,
+   "detail": "44 rotas sem overflow/mojibake/alvo<44/texto vazio; axe 0 em 44",
+   "sec": 27.93
+  },
+  {
+   "name": "rotas desktop light: 44 telas navegadas, console limpo, axe AA 0 nas auditadas",
+   "ok": true,
+   "detail": "44 rotas sem overflow/mojibake/alvo<44/texto vazio; axe 0 em 44",
+   "sec": 27.87
+  },
+  {
+   "name": "rotas mobile dark: 44 telas navegadas, console limpo, axe AA 0 nas auditadas",
+   "ok": true,
+   "detail": "44 rotas sem overflow/mojibake/alvo<44/texto vazio; axe 0 em 44",
+   "sec": 27.76
+  },
+  {
+   "name": "rotas mobile light: 44 telas navegadas, console limpo, axe AA 0 nas auditadas",
+   "ok": true,
+   "detail": "44 rotas sem overflow/mojibake/alvo<44/texto vazio; axe 0 em 44",
+   "sec": 27.71
+  },
+  {
+   "name": "tokens: paleta clara/escura e aliases legados aplicados (sem var ciclica)",
+   "ok": true,
+   "detail": "surface-2/3 e aliases legados resolvem nos 2 temas (claro #EDE7DA, escuro #221F1B); sem var ciclica; sem blur",
+   "sec": 1.35
+  },
+  {
+   "name": "tema: botao alterna claro/escuro e persiste apos reload",
+   "ok": true,
+   "detail": "botao de tema alterna claro/escuro, persiste no reload e volta ao escuro",
+   "sec": 1.72
+  },
+  {
+   "name": "toast: visivel, em tokens e legivel",
+   "ok": true,
+   "detail": "toast 'Progresso salvo localmente.' visivel em tokens (bg rgb(241, 235, 225), raio 10px)",
+   "sec": 0.67
+  },
+  {
+   "name": "teclado e movimento reduzido: foco 2px e reduced-motion",
+   "ok": true,
+   "detail": "skip-link focado com outline 2px; prefers-reduced-motion zera transicoes/animacao",
+   "sec": 1.31
+  },
+  {
+   "name": "busca global desktop escuro: resultados, teclado, axe 0",
+   "ok": true,
+   "detail": "desktop dark: 14 resultados, ArrowDown+Enter abriu a aula, Escape fechou, axe 0",
+   "sec": 3.2
+  },
+  {
+   "name": "busca global 375 claro: resultados, teclado, axe 0",
+   "ok": true,
+   "detail": "mobile light: 14 resultados, ArrowDown+Enter abriu a aula, Escape fechou, axe 0",
+   "sec": 3.04
+  },
+  {
+   "name": "lab desktop escuro: 10 abas corretas e axe AA 0",
+   "ok": true,
+   "detail": "desktop dark: 10 abas com conteudo correto, overflow 0, axe 0 (Linux, C, Matemática, Engenharia, Redes, Banco de dados, Lógica, CPU, IA, Catálogo)",
+   "sec": 8.57
+  },
+  {
+   "name": "lab 375 claro: 10 abas corretas, overflow 0 e axe AA 0",
+   "ok": true,
+   "detail": "mobile light: 10 abas com conteudo correto, overflow 0, axe 0 (Linux, C, Matemática, Engenharia, Redes, Banco de dados, Lógica, CPU, IA, Catálogo)",
+   "sec": 8.08
+  },
+  {
+   "name": "lab linux: terminal simulado executa comando real",
+   "ok": true,
+   "detail": "terminal simulado executa 'help' e imprime saida (615 chars)",
+   "sec": 1.81
+  },
+  {
+   "name": "labs10: 4 abas (cinematica, forcas, quimica, big-o) sem overflow",
+   "ok": true,
+   "detail": "labs10: 4 abas alternam conteudo real (Cinemática · MRUV | Forças e circuitos | Estruturas moleculares | Visualizador de complexidade Big)",
+   "sec": 2.72
+  },
+  {
+   "name": "library: 4 abas",
+   "ok": true,
+   "detail": "library: 4 abas alternam (livros, PDFs, resumos, catalogo) sem mojibake",
+   "sec": 2.81
+  },
+  {
+   "name": "flix: 4 estantes",
+   "ok": true,
+   "detail": "flix: 4 estantes alternam conteudo (32, 32, 32, 32)",
+   "sec": 2.55
+  },
+  {
+   "name": "spec: 6 abas",
+   "ok": true,
+   "detail": "spec: 6 abas trocam o painel (6 paineis distintos)",
+   "sec": 3.28
+  },
+  {
+   "name": "study 375: 5 abas",
+   "ok": true,
+   "detail": "study 375: 5 abas alternam sem overflow",
+   "sec": 2.91
+  },
+  {
+   "name": "modo foco desktop escuro: iniciar, rail 8 etapas, etapa 2, axe 0",
+   "ok": true,
+   "detail": "desktop dark: fluxo de foco abre, 8 etapas >=44px com ativo distinto, etapa 1 trava sem conclusao, concluir libera etapa 2, axe 0",
+   "sec": 3.7
+  },
+  {
+   "name": "modo foco 375 claro: rail em linha sem overflow e axe 0",
+   "ok": true,
+   "detail": "mobile light: fluxo de foco abre, 8 etapas >=44px com ativo distinto, etapa 1 trava sem conclusao, concluir libera etapa 2, axe 0",
+   "sec": 3.74
+  },
+  {
+   "name": "revisao desktop claro: revelar resposta e notas, axe 0",
+   "ok": true,
+   "detail": "desktop light: cartao revela resposta (aria-expanded), notas presentes, axe 0",
+   "sec": 1.25
+  },
+  {
+   "name": "revisao 375 escuro: revelar resposta sem overflow, axe 0",
+   "ok": true,
+   "detail": "mobile dark: cartao revela resposta (aria-expanded), notas presentes, axe 0",
+   "sec": 1.23
+  },
+  {
+   "name": "caça-bugs: registrar diagnostico e modo autopsia",
+   "ok": true,
+   "detail": "caça-bugs: diagnostico registrado, autopsia visivel, axe 0",
+   "sec": 1.96
+  },
+  {
+   "name": "prova oral: iniciar sessao",
+   "ok": true,
+   "detail": "prova oral: iniciar sessao, conteudo renderizado, axe 0",
+   "sec": 1.5
+  },
+  {
+   "name": "livro: capa em primary, metadados legiveis, link 44px, axe 0",
+   "ok": true,
+   "detail": "livro: 'Cálculo — Volume 1', capa em primary (rgb(232, 145, 127)), meta legivel, link fonte 44px sublinhado, axe 0",
+   "sec": 0.87
+  },
+  {
+   "name": "estados vazios de leitor e questoes: card premium, axe 0",
+   "ok": true,
+   "detail": "estados vazios de leitor/questoes em card tracejado, titulo certo, botao >=44px, axe 0 (desktop + 375)",
+   "sec": 2.19
+  },
+  {
+   "name": "leitor interno: importar PDF real, abrir, paginar, axe 0",
+   "ok": true,
+   "detail": "leitor abriu PDF real (99 paginas, canvas 1, stage tabindex 0), avancou para pag. 2, axe 0, voltou ao livro",
+   "sec": 3.2
+  },
+  {
+   "name": "progresso: forge.study.v10 preservado, reload e CTA abrem a proxima aula",
+   "ok": true,
+   "detail": "seed math-0-0/01: 2/83 (2%), chaves apenas forge.study.v10 + lastGood, reload preserva, CTA abre math-0-2",
+   "sec": 2.05
+  },
+  {
+   "name": "PWA offline: SW forge-v139 com CSS/fontes/JS do resto e reload offline",
+   "ok": true,
+   "detail": "SW forge-v139-cache ativo (349 assets, CSS/fontes/JS do resto no cache, controlado) + reload offline com 13 cards, tema e progresso",
+   "sec": 0.35
+  },
+  {
+   "name": "console e rede: zero erros, zero falhas, zero requisicoes externas",
+   "ok": true,
+   "detail": "console/pageerror/requestfailed/HTTP>=400/requisicoes externas: zero em toda a sessao",
+   "sec": 0.0
+  }
+ ],
+ "axe_violations": [],
+ "routes": {
+  "dashboard": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "choose": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "adaptive": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "tracks": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "focus": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "settings": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "graph": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "domain": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "trilha13": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "trilha14": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "studio": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "study": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "plan": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "review": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "lab": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "labs10": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "crypto": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "catalog": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "mental": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "whiteboard": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "feynman": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "mistakes": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "projects": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "projects10": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "bugs": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "oral": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "mastery10": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "master-exam": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "spec": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "porque": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "protocol": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "library": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "richlib": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "books": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "summaries": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "flix": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "glossary": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "deep-lesson": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "book": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "reader": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "questions": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "stellar": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "tools": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ],
+  "book-summary": [
+   "desktop_dark",
+   "desktop_light",
+   "mobile_dark",
+   "mobile_light"
+  ]
+ },
+ "route_matrix": {
+  "dashboard": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Bom dia.",
+    "text": 2787
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Bom dia.",
+    "text": 2787
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Bom dia.",
+    "text": 2787
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Bom dia.",
+    "text": 2787
+   }
+  },
+  "choose": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Escolher minha aula",
+    "text": 1236
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Escolher minha aula",
+    "text": 1236
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Escolher minha aula",
+    "text": 1279
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Escolher minha aula",
+    "text": 1279
+   }
+  },
+  "adaptive": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Seu próximo passo de estudo",
+    "text": 2162
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Seu próximo passo de estudo",
+    "text": 2162
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Seu próximo passo de estudo",
+    "text": 2162
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Seu próximo passo de estudo",
+    "text": 2162
+   }
+  },
+  "tracks": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilhas e aulas",
+    "text": 884
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilhas e aulas",
+    "text": 884
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilhas e aulas",
+    "text": 884
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilhas e aulas",
+    "text": 884
+   }
+  },
+  "focus": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Modo foco",
+    "text": 51143
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Modo foco",
+    "text": 51143
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Modo foco",
+    "text": 51143
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Modo foco",
+    "text": 51143
+   }
+  },
+  "settings": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Progresso e backup",
+    "text": 625
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Progresso e backup",
+    "text": 625
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Progresso e backup",
+    "text": 625
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Progresso e backup",
+    "text": 625
+   }
+  },
+  "graph": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Grafo de conhecimento",
+    "text": 13042
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Grafo de conhecimento",
+    "text": 13042
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Grafo de conhecimento",
+    "text": 13042
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Grafo de conhecimento",
+    "text": 13042
+   }
+  },
+  "domain": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa de domínio",
+    "text": 8553
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa de domínio",
+    "text": 8553
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa de domínio",
+    "text": 8553
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa de domínio",
+    "text": 8553
+   }
+  },
+  "trilha13": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 13 — Cálculo Mental",
+    "text": 1573
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 13 — Cálculo Mental",
+    "text": 1573
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 13 — Cálculo Mental",
+    "text": 1573
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 13 — Cálculo Mental",
+    "text": 1573
+   }
+  },
+  "trilha14": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 14 — Literatura, Filosofia e Fé",
+    "text": 1282
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 14 — Literatura, Filosofia e Fé",
+    "text": 1282
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 14 — Literatura, Filosofia e Fé",
+    "text": 1282
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Trilha 14 — Literatura, Filosofia e Fé",
+    "text": 1282
+   }
+  },
+  "studio": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Sala de estudo unificada",
+    "text": 27144
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Sala de estudo unificada",
+    "text": 27144
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Sala de estudo unificada",
+    "text": 27144
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Sala de estudo unificada",
+    "text": 27144
+   }
+  },
+  "study": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aprenda a estudar",
+    "text": 1628
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aprenda a estudar",
+    "text": 1628
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aprenda a estudar",
+    "text": 1628
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aprenda a estudar",
+    "text": 1628
+   }
+  },
+  "plan": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Meu plano de formação",
+    "text": 55902
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Meu plano de formação",
+    "text": 55902
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Meu plano de formação",
+    "text": 55902
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Meu plano de formação",
+    "text": 55902
+   }
+  },
+  "review": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Revisão espaçada",
+    "text": 388
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Revisão espaçada",
+    "text": 388
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Revisão espaçada",
+    "text": 388
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Revisão espaçada",
+    "text": 388
+   }
+  },
+  "lab": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios",
+    "text": 842
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios",
+    "text": 842
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios",
+    "text": 842
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios",
+    "text": 842
+   }
+  },
+  "labs10": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios interativos · 10.0",
+    "text": 365
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios interativos · 10.0",
+    "text": 365
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios interativos · 10.0",
+    "text": 365
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Laboratórios interativos · 10.0",
+    "text": 365
+   }
+  },
+  "crypto": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aleatoriedade, entropia e cofre",
+    "text": 2509
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aleatoriedade, entropia e cofre",
+    "text": 2509
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aleatoriedade, entropia e cofre",
+    "text": 2509
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Aleatoriedade, entropia e cofre",
+    "text": 2509
+   }
+  },
+  "catalog": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Catálogo de laboratórios",
+    "text": 51755
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Catálogo de laboratórios",
+    "text": 51755
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Catálogo de laboratórios",
+    "text": 51755
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Catálogo de laboratórios",
+    "text": 51755
+   }
+  },
+  "mental": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Academia Mental",
+    "text": 799
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Academia Mental",
+    "text": 799
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Academia Mental",
+    "text": 799
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Academia Mental",
+    "text": 799
+   }
+  },
+  "whiteboard": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Quadro branco vetorial",
+    "text": 390
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Quadro branco vetorial",
+    "text": 390
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Quadro branco vetorial",
+    "text": 390
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Quadro branco vetorial",
+    "text": 390
+   }
+  },
+  "feynman": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Técnica Feynman",
+    "text": 479
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Técnica Feynman",
+    "text": 479
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Técnica Feynman",
+    "text": 479
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Técnica Feynman",
+    "text": 479
+   }
+  },
+  "mistakes": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caderno de erros",
+    "text": 961
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caderno de erros",
+    "text": 961
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caderno de erros",
+    "text": 961
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caderno de erros",
+    "text": 961
+   }
+  },
+  "projects": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Projetos integradores",
+    "text": 9681
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Projetos integradores",
+    "text": 9681
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Projetos integradores",
+    "text": 9681
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Projetos integradores",
+    "text": 9681
+   }
+  },
+  "projects10": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Portfólio de engenharia · FORGE 10.0",
+    "text": 2658
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Portfólio de engenharia · FORGE 10.0",
+    "text": 2658
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Portfólio de engenharia · FORGE 10.0",
+    "text": 2658
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Portfólio de engenharia · FORGE 10.0",
+    "text": 2658
+   }
+  },
+  "bugs": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caça-bugs diário",
+    "text": 940
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caça-bugs diário",
+    "text": 944
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caça-bugs diário",
+    "text": 877
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Caça-bugs diário",
+    "text": 889
+   }
+  },
+  "oral": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Prova oral",
+    "text": 763
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Prova oral",
+    "text": 758
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Prova oral",
+    "text": 709
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Prova oral",
+    "text": 762
+   }
+  },
+  "mastery10": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Domínio N0–N8",
+    "text": 1116
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Domínio N0–N8",
+    "text": 1116
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Domínio N0–N8",
+    "text": 1116
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Domínio N0–N8",
+    "text": 1116
+   }
+  },
+  "master-exam": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Simulado final integrado · 50 questões",
+    "text": 7815
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Simulado final integrado · 50 questões",
+    "text": 7815
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Simulado final integrado · 50 questões",
+    "text": 7815
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Simulado final integrado · 50 questões",
+    "text": 7815
+   }
+  },
+  "spec": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Método FORGE · do zero ao domínio",
+    "text": 4368
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Método FORGE · do zero ao domínio",
+    "text": 4368
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Método FORGE · do zero ao domínio",
+    "text": 4368
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Método FORGE · do zero ao domínio",
+    "text": 4368
+   }
+  },
+  "porque": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "O Porquê de Tudo",
+    "text": 4589
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "O Porquê de Tudo",
+    "text": 4589
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "O Porquê de Tudo",
+    "text": 4589
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "O Porquê de Tudo",
+    "text": 4589
+   }
+  },
+  "protocol": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Protocolo de estudo em 5 passos",
+    "text": 1913
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Protocolo de estudo em 5 passos",
+    "text": 1913
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Protocolo de estudo em 5 passos",
+    "text": 1913
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Protocolo de estudo em 5 passos",
+    "text": 1913
+   }
+  },
+  "library": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca universitária",
+    "text": 10131
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca universitária",
+    "text": 10131
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca universitária",
+    "text": 10131
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca universitária",
+    "text": 10131
+   }
+  },
+  "richlib": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca enriquecida",
+    "text": 36809
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca enriquecida",
+    "text": 36809
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca enriquecida",
+    "text": 36809
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca enriquecida",
+    "text": 36809
+   }
+  },
+  "books": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros em PDF",
+    "text": 6623
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros em PDF",
+    "text": 6623
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros em PDF",
+    "text": 6623
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros em PDF",
+    "text": 6623
+   }
+  },
+  "summaries": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros & Resumos",
+    "text": 1200
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros & Resumos",
+    "text": 1200
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros & Resumos",
+    "text": 1200
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Livros & Resumos",
+    "text": 1200
+   }
+  },
+  "flix": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca em quatro estantes",
+    "text": 894
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca em quatro estantes",
+    "text": 894
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca em quatro estantes",
+    "text": 894
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Biblioteca em quatro estantes",
+    "text": 894
+   }
+  },
+  "glossary": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Glossário Forge",
+    "text": 2777
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Glossário Forge",
+    "text": 2777
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Glossário Forge",
+    "text": 2777
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Glossário Forge",
+    "text": 2777
+   }
+  },
+  "deep-lesson": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Por que ponteiros existem e como a CPU lê a RAM",
+    "text": 5483
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Por que ponteiros existem e como a CPU lê a RAM",
+    "text": 5483
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Por que ponteiros existem e como a CPU lê a RAM",
+    "text": 5483
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Por que ponteiros existem e como a CPU lê a RAM",
+    "text": 5483
+   }
+  },
+  "book": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Cálculo — Volume 1",
+    "text": 914
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Cálculo — Volume 1",
+    "text": 914
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Cálculo — Volume 1",
+    "text": 914
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Cálculo — Volume 1",
+    "text": 914
+   }
+  },
+  "reader": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Não foi possível abrir o PDF",
+    "text": 248
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Não foi possível abrir o PDF",
+    "text": 248
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Não foi possível abrir o PDF",
+    "text": 248
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Não foi possível abrir o PDF",
+    "text": 248
+   }
+  },
+  "questions": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Questões do livro",
+    "text": 260
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Questões do livro",
+    "text": 260
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Questões do livro",
+    "text": 260
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Questões do livro",
+    "text": 260
+   }
+  },
+  "stellar": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa estelar da matemática",
+    "text": 725
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa estelar da matemática",
+    "text": 725
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa estelar da matemática",
+    "text": 725
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Mapa estelar da matemática",
+    "text": 725
+   }
+  },
+  "tools": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Hub de ferramentas vivas",
+    "text": 506
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Hub de ferramentas vivas",
+    "text": 506
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Hub de ferramentas vivas",
+    "text": 506
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Hub de ferramentas vivas",
+    "text": 506
+   }
+  },
+  "book-summary": {
+   "desktop_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Structure and Interpretation of Computer Programs",
+    "text": 1938
+   },
+   "desktop_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Structure and Interpretation of Computer Programs",
+    "text": 1938
+   },
+   "mobile_dark": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Structure and Interpretation of Computer Programs",
+    "text": 1938
+   },
+   "mobile_light": {
+    "overflow": 0,
+    "small": 0,
+    "h1": "Structure and Interpretation of Computer Programs",
+    "text": 1938
+   }
+  }
+ }
+}

@@ -1,10 +1,112 @@
 # RELATÓRIO FINAL ÚNICO — FORGE
 
 > Arquivo único de estado. Chat curto; detalhe inteiro aqui.
-> Última atualização: 2026-12-27 (missão **Frontend Premium de verdade**, SW `forge-v138`).
+> Última atualização: 2026-12-27 (missão **Premium no resto do app**, SW `forge-v139`).
 > Fonte de verdade para pendências: este arquivo.
 
-## 0) Missão atual — Frontend Premium de verdade (2026-12-27)
+## 0) Missão atual — Premium no resto do app (2026-12-27, SW `forge-v139`)
+
+### Prompt
+- Arquivo: `docs/PROMPT-FORGE-PREMIUM-RESTO-APP.md` — 35 linhas, 1930 bytes, SHA-256 `F0D77FFD996276BA8A3EB781012F5D64AA08E298E43792DD5F3BFC5CDE73DEE3`.
+- Escopo executado: inventariar **todas** as rotas/telas (44: 37 de navegação + 7 internas), aplicar o sistema premium (`css/forge-premium.css`) no restante do app — labs, trilhas/grafo, sala de estudo, treinamento/quadro, projetos, avaliações/domínio, biblioteca/resumos/livros, revisão, foco, busca, backup/configurações, modais e toasts — em claro e escuro, 375px sem overflow, alvos ≥44px, axe AA 0 nas principais, teclado/foco visível, `prefers-reduced-motion`, estados vazios bonitos, labs com catálogo por matéria + lab aberto legível + código/evidência no padrão da aula, sidebar revisada sem redundância visual; **sem** quebrar rotas, `forge.study.*`, catálogo 13 matérias/563 aulas, labs 67, foco, busca ou contadores.
+
+### O que mudou (comportamento entregue)
+- **Camada visual**: `css/forge-premium.css` cresceu para **8931 linhas / 220.618 bytes** (LF, UTF-8, 0 CRLF, 4 `@font-face`, 0 `gradient(`, 0 `blur(`, 0 variável CSS autorreferente), com as seções novas **15.1–15.22**: tokens legados remapeados para a paleta premium (`--f8-*`, `--f16-*`, `--f12-*`, `--panel2`, etc.), cabeçalhos editoriais e ritmo das páginas legadas, abas/filtros/chips neutros com destaque só no ativo, botões legados (secundário neutro, link sem preenchimento, CTA com destaque), blocos por família (FORGE 7/8/9/10/12/13/14/16), trilhas/módulos/aulas, páginas diversas (livro, leitor, estudo, revisão, ajustes, catálogo, plano, glossário, erros, foco, protocolo, criptografia, oral, caça-bugs), biblioteca/estantes/PDFs/Flix, laboratórios e simuladores (painéis, controles, tabelas, diagramas, terminal), blocos de código/tabelas no padrão da aula (fundo `#1B1916`, cabeçalho `#141311`, texto `#EFE8DC`, copiar 44px), ajustes responsivos 375px, busca global/resultados/estados vazios, alvos/foco/blocos roláveis, rail do modo foco, estados vazios de livro/leitor/questões e fórmulas longas.
+- **Bug crítico de token corrigido**: `--surface-2: var(--surface-2); --surface-3: var(--surface-3);` (autorreferência cíclica) zerava `--surface-2`/`--surface-3`/`--panel2` nos dois temas; removido. Agora: claro `#EDE7DA`/`#E2DACA`, escuro `#221F1B`/`#2C2823`; aliases `--f8-surface-2`, `--f16-surface-2`, `--f12-surface-2` resolvem para o mesmo valor.
+- **Labs**: `LogicSim.mount()`, `CpuSim.mount()` e `AiSim.mount()` agora montam **somente** na aba correspondente (`logic`/`cpu`/`ai`), sem empilhar nas outras 9 abas; 10 abas do `lab` e 4 do `labs10` com conteúdo real, overflow 0 e axe 0; catálogo de 67 labs agrupado por matéria.
+- **Revisão espaçada**: criada `toggleFlashCard()` (revelar/ocultar resposta com `aria-expanded` real) e corrigido o rótulo `Difácil` → `Difícil` (3 ocorrências); cartão acessível por teclado, notas Errei/Difícil/Bom/Fácil/Pular presentes.
+- **Leitor/livro/questões**: `#readerStage` virou região focável (`tabindex="0" role="region" aria-label="Página do PDF"`); estados vazios de leitor e questões redesenhados em card tracejado premium (`.book-empty`, eyebrow, lead, botão 44px, 100% no celular); livro com capa em `primary`, meta legível e link de fonte 44px sublinhado; importação de PDF real e leitor interno (PDF.js local) provados de ponta a ponta.
+- **Busca global e acessibilidade**: removido `aria-selected` inválido dos botões de resultado (`.gs-result` agora usa `aria-current="true"` no ativo, via teclado); `pre` roláveis das views recebem `tabindex="0"`; `.gs-result`, `details > summary`, `input[type=color]`, abas, rail do foco (8 etapas ≥44px, ativo `primary`, concluído `success`, linha horizontal rolável ≤900px), `f8-info`, sliders e botões de copiar com alvo ≥44px e foco visível 2px.
+- **Fórmulas longas no 375px**: `markWideMath()` marca fórmulas KaTeX inline que excedem o parágrafo (`.katex.katex-wide`, `inline-block`, `max-width:100%`, scroll horizontal interno e `tabindex="0"`) e blocos `.katex-display` roláveis (`.katex-scroll`); recalcula ao abrir `details` e em resize; `#view > * { min-width:0; max-width:100% }` e, ≤640px, `.card.prose` com `width:100%; max-width:100%` impedem que uma fórmula longa alargue o card na aula/prosa (bug real encontrado ao abrir o aprofundamento em 375px). Guardas evitam quebra em sandbox Node dos smokes.
+- **Dados/encoding**: `js/data.js` com mojibake corrigido (72 linhas, travessões `—` em títulos/comentários; nenhum caractere inválido). `js/library-rich.js` com `aria-current` na busca. `js/book-reader.js` com estados vazios e foco.
+- **PWA**: `sw.js` → **`forge-v139`** (`forge-v139-cache`), com `./sw-summaries.js` incorporado ao `APP_SHELL` (importado por `importScripts` e necessário offline): **349 assets** em cache; reload offline com 13 cards, tema e progresso.
+- **Progresso preservado**: nenhuma chave nova; `localStorage` segue apenas `forge.study.v10` e `forge.study.v10.lastGood`; seed `math-0-0`/`math-0-1` → card Matemática 2/83 (2%), barra 2%, `aria-valuetext` "2 de 83 aulas concluídas (2%)", contador "13 matérias · 563 aulas", reload preserva e CTA abre `math-0-2`.
+- **Sem** gradiente roxo/azul, glow, glass, emoji-ícone novo, venda/contas/backend; pt-BR com acento; sidebar mantida com 8 grupos sem redundância (item ativo `primary-soft` + barra inset, foco visível).
+
+### Inventário das 44 telas e o que mudou em cada uma
+Fonte: `docs/premium-proof/inventory-before.json` (8 grupos, 44 páginas, `errors: []`). Screenshots antes/depois: `docs/premium-proof/resto/antes|depois/` (120 + 120 PNGs; desktop 1360×900 e mobile 375×812; 16 telas também em claro). Estados: `docs/premium-proof/resto/estados/`.
+
+| # | Grupo | Tela (rota) | O que mudou / o que foi provado |
+|---|---|---|---|
+| 1 | Meu aprendizado | Painel geral (`dashboard`) | Já premium da missão anterior; revalidada nos 4 combos (rotas, axe, overflow, alvos, mojibake) e no fluxo de progresso/CTA; busca global e estados integrados. |
+| 2 | Meu aprendizado | Escolher minha aula (`choose`) | Seção 15.5: cabeçalho editorial, card de ação clara, pills e botões nos tokens, respiro e hierarquia; AA 0, 375px sem overflow. |
+| 3 | Meu aprendizado | Aprendizado adaptativo (`adaptive`) | Seção 15.6: hero, recomendação, cards de evidência, ações no sistema; AA 0 nos dois viewports. |
+| 4 | Meu aprendizado | Trilhas e aulas (`tracks`) | Seção 15.12: cabeçalho editorial, filtros/abas ≥44px, módulos e aulas em cards/listas com status nos tokens, botões no padrão; 375px sem overflow. |
+| 5 | Meu aprendizado | Modo foco (`focus`) | Seções 15.13/15.20: picker, timer, metas e histórico no sistema; rail de 8 etapas ≥44px (surface/surface-2, ativo primary, concluído success; linha rolável ≤900px); invariante da etapa 1 preservada; axe 0. |
+| 6 | Meu aprendizado | Progresso e backup (`settings`) | Seção 15.13: cards de resumo/exportar/importar/meta semanal, inputs e botões nos tokens; toast visível nos tokens; AA 0. |
+| 7 | Trilhas & Grafo | Grafo de conhecimento (`graph`) | Seção 15.10: cabeçalho, nós/lista com 160 alvos ≥44px, cards de ordem segura e pills no sistema; AA 0, sem overflow. |
+| 8 | Trilhas & Grafo | Mapa de domínio (`domain`) | Seção 15.13: seções, indicadores honestos, cards e pills nos tokens; AA 0. |
+| 9 | Trilhas & Grafo | Trilha 13 — Cálculo Mental (`trilha13`) | Seção 15.9 (f9-shell/hero/cards): visual premium sem gradiente/glass; AA 0 e 375px ok. |
+| 10 | Trilhas & Grafo | Trilha 14 — Literatura, Filosofia e Fé (`trilha14`) | Seção 15.9: mesmo sistema da Trilha 13 em cards, pills e ações; AA 0 e 375px ok. |
+| 11 | Sala de estudo | Sala unificada (`studio`) | Seção 15.10: cabeçalho f10, seções, cards, abas e controles no sistema; AA 0. |
+| 12 | Sala de estudo | Aprenda a estudar (`study`) | Seção 15.13: 5 abas (tutorial, sessão, tutor, artigo, lacunas) ≥44px, cards e tabela com scroll; 375px sem overflow; AA 0. |
+| 13 | Sala de estudo | Meu plano (`plan`) | Seção 15.13: formulário, cards e cronograma (tabela rolável) nos tokens; inputs e botões no sistema; AA 0. |
+| 14 | Sala de estudo | Revisão espaçada (`review`) | Seção 15.13: flashcard clicável com `aria-expanded` e `toggleFlashCard()` funcional; botões Errei/Difícil/Bom/Fácil/Pular; AA 0 nos dois viewports. |
+| 15 | Laboratórios | Laboratórios (`lab`) | Seções 15.15/15.16: 10 abas ≥44px (Linux, C, Matemática, Engenharia, Redes, Banco de dados, Lógica, CPU, IA, Catálogo); terminal/editor/fórmulas/simuladores no padrão, código escuro e evidência como na aula; montagem condicional dos simuladores; AA 0 nas 10 abas. |
+| 16 | Laboratórios | Física, Química e Big-O (`labs10`) | Seção 15.10: 4 abas (Cinemática, Forças, Química, Big-O) com cards, tabelas e controles no sistema; conteúdo alterna sem overflow. |
+| 17 | Laboratórios | Laboratório crypto (`crypto`) | Seção 15.13: sliders com alvo ≥44px, cards, tabela e saída em bloco de código; AA 0. |
+| 18 | Laboratórios | Catálogo de labs 67 (`catalog`) | Seções 15.13/15.15: catálogo agrupado por matéria em cards editoriais, pills de execução, contadores e detalhes; AA 0. |
+| 19 | Treinamento & Quadro | Academia Mental (`mental`) | Seção 15.9: cards das operações, botões e estados nos tokens; AA 0, 375px ok. |
+| 20 | Treinamento & Quadro | Quadro branco vetorial (`whiteboard`) | Seção 15.10: cabeçalho, toolbar/controles e canvas em card do sistema; AA 0. |
+| 21 | Treinamento & Quadro | Técnica Feynman (`feynman`) | Seção 15.13: cards, checklist e textarea no sistema; AA 0. |
+| 22 | Treinamento & Quadro | Caderno de erros (`mistakes`) | Seção 15.13: cards de taxonomia e histórico em tokens; AA 0. |
+| 23 | Projetos & Desafios | Projetos integradores (`projects`) | Seção 15.13: cards de projeto, checklists com alvo ≥44px e progresso nos tokens; AA 0. |
+| 24 | Projetos & Desafios | Portfólio FORGE 10 (`projects10`) | Seção 15.10: seções e cards de portfólio/evidência no sistema; AA 0. |
+| 25 | Projetos & Desafios | Caça-bugs diário (`bugs`) | Seção 15.13: fluxo de diagnóstico + autópsia em cards e callouts; registrar diagnóstico funciona; axe 0 no estado. |
+| 26 | Projetos & Desafios | Prova oral (`oral`) | Seção 15.13: tópicos, iniciar prova e painel do examinador nos tokens; axe 0 no estado ativo. |
+| 27 | Avaliações & Domínio | Domínio N0–N8 (`mastery10`) | Seção 15.10: escala, barras e cards de evidência no sistema; AA 0. |
+| 28 | Avaliações & Domínio | Simulado Master 50 (`master-exam`) | Seção 15.10: cabeçalho, 5 blocos, 200 inputs via labels/checks ≥44px e tabelas; AA 0. |
+| 29 | Avaliações & Domínio | Método FORGE N0–N8 (`spec`) | Seção 15.7 (f12): cabeçalho, 6 abas com painéis distintos, tabelas roláveis e templates em bloco de código; AA 0. |
+| 30 | Avaliações & Domínio | O Porquê de Tudo (`porque`) | Seção 15.11 (f16): meta/chips, seções, callouts e código no padrão da aula; AA 0. |
+| 31 | Avaliações & Domínio | Protocolo de estudo (`protocol`) | Seções 15.11/15.13: passos, seções e botões nos tokens; AA 0. |
+| 32 | Minha Biblioteca | Biblioteca unificada (`library`) | Seções 15.8/15.14: 4 abas (livros, PDFs, resumos, catálogo), estantes, busca e cards no sistema; AA 0. |
+| 33 | Minha Biblioteca | Biblioteca rica (`richlib`) | Seção 15.8: busca/filtros e resultados (`.gs-result` quando busca global), capas e cards premium; AA 0. |
+| 34 | Minha Biblioteca | Livros em PDF 24 (`books`) | Seções 15.8/15.14: cards com capa, meta e ações; importação/leitura de PDF; AA 0. |
+| 35 | Minha Biblioteca | Livros & Resumos 233 (`summaries`) | Seções 15.8/15.14: busca no acervo, cards e leitor de resumos nos tokens; AA 0. |
+| 36 | Minha Biblioteca | Catálogo AssaadFlix (`flix`) | Seções 15.9/15.14: 4 estantes, cards de livro e filtros no sistema; 4 painéis distintos; AA 0. |
+| 37 | Minha Biblioteca | Glossário (`glossary`) | Seção 15.13: busca e cards de definições no sistema; AA 0. |
+| 38 | Internas | Aula do Universo Narrado (`deep-lesson`) | Seção 15.16: código/evidência no padrão da aula, `pre` rolável com `tabindex="0"` e foco visível; AA 0. |
+| 39 | Internas | Livro — detalhe (`book`) | Seção 15.13: capa em `primary`, metadados com largura legível, link de fonte 44px sublinhado, ações no sistema; AA 0. |
+| 40 | Internas | Leitor interno (`reader`) | Seções 15.13/15.21: estado vazio em card tracejado premium ("Não foi possível abrir o PDF") + leitor real com `#readerStage` focável, toolbar, busca, anotações; PDF real de 99 páginas importado e paginado; AA 0. |
+| 41 | Internas | Questões do livro (`questions`) | Seção 15.21: estado vazio "Questões do livro" em card tracejado, eyebrow, lead e botão 44px; AA 0 (desktop + 375). |
+| 42 | Internas | Mapa estelar da matemática (`stellar`) | Seção 15.11: seções/etapas e tabelas nos tokens; AA 0. |
+| 43 | Internas | Hub de ferramentas vivas (`tools`) | Seção 15.11: cards e ferramentas no sistema; AA 0. |
+| 44 | Internas | Resumo do livro (`book-summary`) | Seções 15.11/15.13: leitura do resumo com tipografia e navegação premium; AA 0. |
+
+**Transversal**: modais (busca global e detalhe de lab) e toasts no sistema (seção 7, sem glass, z 2000); botões/inputs/selects/textareas/tabelas/gráficos nos tokens; estados vazios (15.18/15.21); foco visível 2px e skip-link; `prefers-reduced-motion` zera transições/animações; 0 requisições externas e console/rede limpos.
+
+### Provas desta missão (local, código final)
+- `python -X utf8 tests/forge_premium_resto_proof.py` → **35/35 PASS** (log `docs/premium-proof/resto/log-resto-proof-local.txt`, JSON `proof-resto-local.json`, ~180s):
+  - Estático: prompt 35 linhas/SHA confere; CSS 0 gradient/blur, 0 var cíclica, 4 `@font-face`, 8931 linhas/220.618 bytes; SW `forge-v139` com CSS/4 fontes/JS do resto; inventário 44 telas/8 grupos; 120 PNGs antes + 120 depois espelhados (44 telas × 2 viewports + 16 claras × 2), 16 telas claras, todos PNG válidos ≥8 KB.
+  - Varredura **44 rotas × 4 combos** (desktop 1360×900 dark/light + mobile 375×812 dark/light): 0 overflow, 0 mojibake, 0 alvo <44px, 0 texto vazio; **axe-core WCAG 2.2 AA 0 violações em 176 execuções** (44 rotas × 4).
+  - Tokens/aliases nos 2 temas (claro `#EDE7DA`/`#E2DACA`, escuro `#221F1B`/`#2C2823`), troca de tema persiste, toast visível nos tokens, skip-link 2px via Tab, `prefers-reduced-motion` zera transições/animação.
+  - Busca global (desktop dark e 375 light): 14 resultados, ArrowDown+Enter abre a aula, Escape fecha, `aria-current` no ativo, axe 0; aula aberta com fórmula longa sem overflow em 375px após abrir/fechar a busca.
+  - `lab`: 10 abas corretas, overflow 0 e axe 0 (desktop dark e 375 light); terminal simulado executa `help` (615 chars). `labs10`: 4 abas distintas. `library`: 4 abas. `flix`: 4 estantes distintas. `spec`: 6 painéis distintos. `study` 375: 5 abas.
+  - Foco (desktop dark + 375 light): picker → sessão, rail 8 botões ≥44px com ativo distinto, etapa 1 permanece sem conclusão e abre a etapa 2 ao marcar "Concluí esta etapa", axe 0.
+  - Revisão (desktop light + 375 dark): cartão revela resposta (`aria-expanded`), notas presentes, axe 0.
+  - Caça-bugs: diagnóstico registrado + autópsia, axe 0. Prova oral: sessão iniciada, axe 0.
+  - Livro: capa `primary`, meta legível, link 44px sublinhado, axe 0. Estados vazios de leitor/questões (dark/light + 375): card tracejado, botão ≥44px, axe 0. Leitor: importa PDF real (99 páginas), abre no canvas, `readerStage` `tabindex=0`, avança para página 2, volta ao livro, axe 0.
+  - Progresso: seed `math-0-0`/`math-0-1` → 2/83 (2%), `aria-valuetext` "2 de 83 aulas concluídas (2%)", contador "13 matérias · 563 aulas", apenas `forge.study.v10` + `forge.study.v10.lastGood`, reload preserva, CTA abre `math-0-2`.
+  - PWA offline: `forge-v139-cache` ativo, 349 assets (CSS premium, 4 fontes, JS do resto, `sw-summaries.js`, catálogo), página controlada; reload offline com 13 cards, tema escuro e 2%.
+  - Console/rede: 0 erros, 0 pageerrors, 0 requestfailed, 0 HTTP ≥400, 0 requisições externas em toda a sessão.
+- `python -X utf8 tests/forge_premium_proof.py` (prova legada da missão anterior) → **21/21 PASS** (log `docs/premium-proof/resto/log-premium-proof.txt`).
+- Screenshots: `rest_shots.py depois` regenerou os **120 PNGs** de `docs/premium-proof/resto/depois/` com `errors: []`, overflow 0 em todas as 44 rotas (log `log-shots-depois.txt`); contact sheets desktop/mobile dark/light revisados; `shots-antes.json` e `shots-depois.json` sem erros.
+- Smokes Node (rodada final): `forge-study-smoke` **50/50**; `forge-audit-v124-smoke` 15/15; `forge-review-queue-smoke` 6/6; `forge-save-foundation-smoke` 7/7; deep-dives **317/1047/488/647/187/457/487/277/357 passed, 0 failed**; **`forge-daylocal-counts-smoke` 7/8** (falha pré-existente: "XP não conta duas vezes ao repetir exercício da mesma aula"); **`forge16_curriculum_audit.mjs` exit 1** (pré-existente, GATE ESTRUTURAL de conteúdo `mathfund-0-1`).
+- `forge-study-smoke` pegou uma regressão real durante a rodada: `window.addEventListener("resize", ...)` de `markWideMath` quebrava o sandbox Node ("window.addEventListener is not a function"); guardado com `typeof window.addEventListener === "function"` e a suíte voltou a 50/50.
+
+### Pendências reais desta missão
+1. **Conteúdo domínio total (562 aulas, `mathfund-0-1` em diante)** — pendência separada, fora do escopo de frontend; segue em 1/563 no padrão do plano.
+2. **`forge-daylocal-counts-smoke` 7/8** — falha pré-existente (XP idempotente) confirmada no HEAD limpo antes desta missão.
+3. **`forge16_curriculum_audit.mjs` exit 1** — GATE ESTRUTURAL de conteúdo pré-existente (`mathfund-0-1`).
+4. **Testes browser legados** (`tests/forge_browser_validation.py`, `tests/forge_axe_audit.py`) — asserções da home antiga (`#f8Onboard`), superados pelas provas atuais.
+5. **Validação humana em device real** (375px/desktop, toque/scroll/percepção) — o automatizado cobre 1360/375, teclado, reduced-motion, contraste e axe AA.
+6. **Labs com auto-validação por resposta** — 0/67 (schema atual: rubrica + evidência manual); mudança de produto.
+7. **Lighthouse/PWA real** — não medido nesta rodada (PWA offline provado por SW/cache/reload).
+8. **Sem pagamento/contas/venda/backend** — nada adicionado (regra respeitada).
+
+---
+
+## 0-B) Missão anterior — Frontend Premium de verdade (2026-12-27)
 
 ### Prompt
 - Arquivo: `docs/PROMPT-FORGE-FRONTEND-PREMIUM.md` — 43 linhas, SHA-256 `3b2cd489c990fd7295b7ef93c1067ee64dfb1007834260e1a49294593aec186c`.

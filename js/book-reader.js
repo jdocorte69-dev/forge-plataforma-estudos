@@ -250,7 +250,13 @@ ${text && text.chapters && text.chapters.length ? `<section class="card">
       await drawPage();
       await savePage();
     } catch (err) {
-      if (isFresh(token)) container.innerHTML = `<section class="card"><h1>Não foi possível abrir o PDF</h1><p>${esc(err.message)}</p><button onclick="BookUI.backToDetail()">Voltar ao livro</button></section>`;
+      if (isFresh(token)) container.innerHTML = `<section class="card book-empty">
+        <div class="eyebrow">Leitor interno</div>
+        <h1>Não foi possível abrir o PDF</h1>
+        <p class="book-empty-lead">${esc(err.message)}</p>
+        <p class="small muted">Importe o PDF na página Livros em PDF ou abra um arquivo já salvo neste navegador. O leitor usa o PDF.js local e não envia o arquivo para servidores.</p>
+        <div class="actions"><button type="button" onclick="BookUI.backToDetail()">Voltar ao livro</button></div>
+      </section>`;
     }
   }
 
@@ -276,7 +282,7 @@ ${text && text.chapters && text.chapters.length ? `<section class="card">
     <span class="small muted" id="readerSearchInfo"></span>
     <div id="readerSearchResults" class="reader-search-results"></div>
   </div>
-  <div class="reader-stage" id="readerStage">
+  <div class="reader-stage" id="readerStage" tabindex="0" role="region" aria-label="Página do PDF">
     <div class="reader-page-wrap">
       <canvas id="readerCanvas" aria-label="Página ${state.page} do PDF"></canvas>
       <div id="readerTextLayer" class="reader-text-layer" aria-label="Texto selecionável da página"></div>
@@ -433,7 +439,13 @@ ${text && text.chapters && text.chapters.length ? `<section class="card">
     ]);
     if (!isFresh(token)) return;
     if (!text || !text.pages.length) {
-      container.innerHTML = `<section class="card"><h1>Questões do livro</h1><p>Extraia o texto do PDF antes de gerar questões.</p><button onclick="BookUI.backToDetail()">Voltar ao livro</button></section>`;
+      container.innerHTML = `<section class="card book-empty">
+        <div class="eyebrow">Questões com origem rastreável</div>
+        <h1>Questões do livro</h1>
+        <p class="book-empty-lead">Extraia o texto do PDF antes de gerar questões.</p>
+        <p class="small muted">As questões são geradas localmente a partir do texto extraído, com página, capítulo e trecho de origem. Sem IA externa e sem resposta inventada.</p>
+        <div class="actions"><button type="button" onclick="BookUI.backToDetail()">Voltar ao livro</button></div>
+      </section>`;
       return;
     }
     state.questions = stored && stored.questions || [];
