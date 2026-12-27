@@ -281,7 +281,7 @@ a { color: var(--primary); text-underline-offset: 2px; }
   min-height: 48px; min-width: 44px; gap: 4px; padding: 8px 4px;
   color: var(--muted); font-size: .68rem; font-weight: 600;
   border-radius: 10px; transform: none !important;
-  background: transparent; border: 0;
+  background: transparent !important; border: 0 !important;
 }
 .bottom-nav button.active { color: var(--primary); background: transparent; }
 
@@ -719,6 +719,8 @@ html[data-theme="dark"] .muted,
 html[data-theme="dark"] .card > p.muted,
 html[data-theme="dark"] [data-resume-desc] { color: #B7C5D8 !important; }
 html[data-theme="dark"] .f8-group-label { color: #93A5BC !important; }
+/* Light: rótulos de grupo do menu precisam de 4.5:1 sobre o branco. */
+html[data-theme="light"] .f8-group-label { color: var(--muted) !important; }
 html[data-theme="dark"] .card,
 html[data-theme="dark"] .track-card,
 html[data-theme="dark"] .f16-home-card {

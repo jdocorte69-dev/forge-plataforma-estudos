@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v136";
+const VERSION = "forge-v137";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -40,6 +40,8 @@ const APP_SHELL = [
   /* FORGE Frontend Plus */
   "./css/forge.css",
   "./css/forge-plus.css",
+  /* FORGE Catálogo de matérias (home + página da matéria) */
+  "./css/forge-catalogo.css",
   "./css/forge-tema-oceano.css",
   "./css/forge-tema-floresta.css",
   "./js/forge16-ui.js",
@@ -103,6 +105,7 @@ const APP_SHELL = [
   "./js/storage.js",
   "./js/utils-math.js",
   "./js/exercises.js",
+  "./js/catalog.js",
   "./js/app.js",
   "./js/gamification.js",
   "./js/mastery.js",

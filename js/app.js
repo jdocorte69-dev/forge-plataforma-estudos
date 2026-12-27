@@ -261,6 +261,7 @@ function render() {
   const titleMap = {
     dashboard: "Painel geral",
     tracks: "Trilhas e aulas",
+    subject: "Matéria",
     lesson: "Aula",
     "deep-lesson": "Aula do Universo Narrado",
     focus: "Modo foco",
@@ -310,9 +311,15 @@ function render() {
   if (!v) return;
   /* Permite estilos e otimizações específicos da página sem afetar as demais. */
   v.dataset.page = page;
+  v.dataset.fcHome = page === "dashboard" ? "1" : "";
+  v.dataset.fcSubject = page === "subject" ? (currentSubject || "") : "";
 
   const renderers = {
-    dashboard: dashboardPage,
+    dashboard: v => (typeof CatalogHome !== "undefined" ? CatalogHome.render(v) : dashboardPage(v)),
+    subject: v => {
+      if (typeof CatalogSubject !== "undefined" && currentSubject) CatalogSubject.render(v, currentSubject, subjectTab);
+      else v.innerHTML = '<p class="muted">Matéria indisponível.</p>';
+    },
     tracks: tracksPage,
     lesson: renderLesson,
     "deep-lesson": v => {
@@ -381,6 +388,13 @@ function render() {
     questions: v => { if (typeof BookReader !== "undefined") BookReader.renderQuestions(v); else v.innerHTML = '<p class="muted">Questões indisponíveis.</p>'; },
     books: v => { if (typeof BooksPage !== "undefined" && typeof BooksPage.renderPage === "function") { BooksPage.renderPage(v); } else { v.innerHTML = '<p class="muted">Livros indisponíveis no momento.</p>'; } },
     summaries: v => { if (typeof SummariesPage !== "undefined") SummariesPage.renderPage(v); else v.innerHTML = '<p class="muted">Resumos indisponíveis.</p>'; },
+    "book-summary": v => {
+      if (typeof Forge9UI !== "undefined" && typeof Forge9UI.renderBook === "function") {
+        const b = typeof Forge9UI.currentBook === "function" ? Forge9UI.currentBook() : null;
+        if (b) Forge9UI.renderBook(v, b.id);
+        else v.innerHTML = '<p class="muted">Escolha um livro no catálogo de resumos.</p>';
+      } else v.innerHTML = '<p class="muted">Resumos de livros indisponíveis.</p>';
+    },
     glossary: v => { if (typeof Glossary !== "undefined") v.innerHTML = Glossary.pageHTML(); },
     catalog: v => { if (typeof LabCatalog !== "undefined") v.innerHTML = LabCatalog.pageHTML(); },
     projects: projectsPage,
@@ -429,6 +443,8 @@ function render() {
 let page = "dashboard";
 const INTERNAL_PAGES = ["book", "reader", "questions", "stellar", "tools", "deep-lesson", "book-summary"];
 let currentLesson = null;
+let currentSubject = null;
+let subjectTab = "aulas";
 let labTab = "linux";
 let reviewIndex = 0;
 
@@ -762,13 +778,25 @@ function logHours() {
   render();
 }
 
+function openSubject(k, keepTab) {
+  const key = String(k || "");
+  const known = typeof FORGE_CANONICAL_TRACKS !== "undefined" && FORGE_CANONICAL_TRACKS.some(t => t.k === key);
+  if (!known) { toast("Matéria não encontrada."); return; }
+  try { if (window.page === 'lesson' && window.currentLesson) flushLessonSave('lesson-switch'); } catch (e) {}
+  const sameSubject = currentSubject === key;
+  currentSubject = key;
+  if (!keepTab || !sameSubject) subjectTab = "aulas";
+  page = "subject";
+  document.getElementById("sidebar")?.classList.remove("open");
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+window.openSubject = openSubject;
+
 function openTrack(k) {
+  if (typeof k === "string" && k) return openSubject(k);
   page = "tracks";
   render();
-  setTimeout(() => {
-    const el = document.getElementById("track-" + k);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  }, 50);
 }
 
 function tracksPage(v) {
@@ -966,7 +994,10 @@ function renderLesson() {
   const lessonTrackName = (typeof CURRICULUM !== "undefined" && CURRICULUM[l.track] && CURRICULUM[l.track].name) ? CURRICULUM[l.track].name : l.track;
   v.innerHTML = `
 <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
-  <button class="ghost" onclick="page='tracks';render()">← Voltar às trilhas</button>
+  <div class="row" style="gap:8px;flex-wrap:wrap">
+    <button class="ghost" onclick="page='tracks';render()">← Voltar às trilhas</button>
+    ${l.track ? `<button class="ghost" onclick="openSubject('${l.track}', true)">← Voltar à matéria</button>` : ""}
+  </div>
   <button onclick="Focus.open('${l.id}','lesson')">Estudar no modo foco</button>
 </div>
 <div class="eyebrow" style="margin-top:20px">${escHtml(lessonTrackName)} • ${escHtml(l.moduleName || "")}</div>
@@ -1240,12 +1271,21 @@ function goToPage(nextPage) {
   try { if (window.page === 'lesson' && window.currentLesson) flushLessonSave('lesson-nav'); } catch (e) {}
   const navPages = [...document.querySelectorAll("#nav button[data-page]")].map(b => b.dataset.page);
   const requested = String(nextPage || "dashboard");
-  page = (!navPages.length || navPages.includes(requested) || INTERNAL_PAGES.includes(requested)) ? requested : "dashboard";
+  page = (!navPages.length || navPages.includes(requested) || INTERNAL_PAGES.includes(requested) || requested === "subject") ? requested : "dashboard";
   document.getElementById("sidebar")?.classList.remove("open");
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 window.goToPage = goToPage;
+
+/* Atualiza a aba ativa da página da matéria sem re-render global quando
+   chamado pelo CatalogSubject (silent=true). */
+window.setSubjectTab = function setSubjectTab(tab, silent) {
+  const allowed = ["aulas", "labs", "exercicios", "resumos", "projetos"];
+  if (!allowed.includes(String(tab))) return;
+  subjectTab = String(tab);
+  if (!silent) render();
+};
 
 /* Permite que o hub 7.0 abra um laboratório específico antes de navegar. */
 window.ForgeLabTab = function ForgeLabTab(tab) {
@@ -2396,8 +2436,9 @@ function loadDeferredScripts(list, index = 0) {
         refreshDashboardCounts();
       },
       () => {
-        if (page === "dashboard" && typeof ForgeWidgets4 !== "undefined") {
-          ForgeWidgets4.mount(document.getElementById("view"));
+        const view = document.getElementById("view");
+        if (page === "dashboard" && typeof ForgeWidgets4 !== "undefined" && view && view.dataset.fcHome !== "1") {
+          ForgeWidgets4.mount(view);
         }
       },
       () => {
@@ -2415,6 +2456,7 @@ function loadDeferredScripts(list, index = 0) {
         // Marca pronto SOMENTE quando tudo carregou e então atualiza a home uma vez (grade real 13/563).
         window.__forgeReady = true;
         refreshDashboardCounts();
+        if (typeof CatalogHome !== "undefined" && typeof CatalogHome.refresh === "function") CatalogHome.refresh();
         resolveForgeReady();
       }
     ];

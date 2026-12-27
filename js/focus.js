@@ -261,7 +261,7 @@
 
   function exit() {
     if (session.running) pauseTimer();
-    const back = session.returnPage === "lesson" ? "lesson" : "tracks";
+    const back = (session.returnPage === "lesson" || session.returnPage === "subject") ? session.returnPage : "tracks";
     if (typeof page !== "undefined") { page = back; render(); }
   }
 

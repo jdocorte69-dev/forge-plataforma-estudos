@@ -641,6 +641,7 @@
     renderTrilha,
     mountLesson,
     renderBook,
+    goToBook,
     renderLesson(view, trackId, moduleId) { if (view) return mountLesson(view, trackId, moduleId); return false; },
     syncOnboarding,
     grade,
