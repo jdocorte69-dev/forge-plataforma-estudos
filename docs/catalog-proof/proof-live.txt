@@ -1,0 +1,15 @@
+FORGE Catálogo — prova ao vivo no GitHub Pages (2026-12-27)
+URL: https://jdocorte69-dev.github.io/forge-plataforma-estudos/
+Commit publicado: 303e1c2 (537bed5..303e1c2)
+
+HTTP (cache-busted):
+- sw.js 200 -> VERSION forge-v137
+- js/catalog.js 200 (45171 bytes)
+- css/forge-catalogo.css 200 (19679 bytes)
+- index.html 200 (referencia catalog.js e forge-catalogo.css)
+
+Browser real (Playwright/Chromium, contexto limpo, 1360x900):
+HOME: {"page": "dashboard", "fcHome": "1", "cards": ["math:83", "mathfund:25", "c:74", "linux:34", "networks:64", "databases:18", "software:29", "systems:31", "arch:50", "assembly:35", "ai:45", "cs:48", "security:27"], "count": "13 matérias · 563 aulas", "cta": ["Continuar estudando"], "old": []}
+SUBJECT: {"page": "subject", "subject": "math", "title": "Matemática", "modules": 14, "lessons": 83, "tabs": {"aulas": "Aulas 83", "labs": "Labs 15", "exercicios": "Exercícios 830", "resumos": "Resumos 21", "projetos": "Projetos 2"}}
+SW: {"active": true, "key": "forge-v137-cache", "count": 343, "hasCss": true, "hasJs": true, "controlled": true}
+ERRORS: []

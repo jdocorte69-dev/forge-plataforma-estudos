@@ -33,7 +33,7 @@
 ### Arquitetura (arquivos da missão)
 - Novo: `js/catalog.js` (1097 linhas — `CatalogHome` + `CatalogSubject`), `css/forge-catalogo.css` (1153 linhas, prefixo `fc-`).
 - Editados: `index.html` (link CSS + `<script defer src="js/catalog.js">`), `js/app.js` (`openSubject`, renderers `dashboard`/`subject`/`book-summary`, `setSubjectTab`, `openTrack` delega, retorno à matéria na aula, supressão da home antiga, refresh do catálogo no ready), `js/focus.js` (`exit()` aceita `returnPage === "subject"`), `js/forge9-ui.js` (exporta `goToBook`), `css/forge.css` (2 correções de contraste/botões), `sw.js` (`forge-v137` + 2 assets).
-- Prova: `tests/forge_catalogo_proof.py` (894 linhas, Playwright + axe-core) e log `docs/catalog-proof/proof-final.txt`.
+- Prova: `tests/forge_catalogo_proof.py` (894 linhas, Playwright + axe-core), logs `docs/catalog-proof/proof-final.txt` (local) e `docs/catalog-proof/proof-live.txt` (GitHub Pages).
 - Screenshots: `docs/catalog-proof/antes-*` e `docs/catalog-proof/depois-*` (home + Matemática, desktop 1360×900 e mobile 375×812, incluindo full pages da home).
 
 ### Prova em browser real (Playwright/Chromium headless, servidor local `tests/serve_prod.py 8765`)
@@ -165,8 +165,10 @@ Medição estrutural runtime (campos presentes): todas as 563 aulas têm `refere
 - `e0214a9` docs: corrige mojibake em PENDENCIAS-FINAL (UTF-8)
 - `537bed5` docs: atualiza relatório único
 
-### SW ao vivo
-- `forge-v137` publicado em `https://jdocorte69-dev.github.io/forge-plataforma-estudos/` (verificação cache-busted registrada no fechamento desta missão: `sw.js` = `forge-v137`, assets `js/catalog.js` e `css/forge-catalogo.css` servidos 200).
+### SW ao vivo (GitHub Pages, verificado após o push `537bed5..303e1c2`)
+- `sw.js?cb` => **forge-v137** (200); `js/catalog.js?cb` (200, 45171 bytes) e `css/forge-catalogo.css?cb` (200, 19679 bytes) publicados.
+- Browser real contra `https://jdocorte69-dev.github.io/forge-plataforma-estudos/` (contexto limpo): home `dashboard`/`fcHome=1` com os 13 cards `["math:83","mathfund:25","c:74","linux:34","networks:64","databases:18","software:29","systems:31","arch:50","assembly:35","ai:45","cs:48","security:27"]`, rótulo `13 matérias · 563 aulas`, 1 CTA, sem resíduos da home antiga; clique em Matemática → `subject`/`math` com 14 módulos, 83 aulas e abas `Aulas 83 · Labs 15 · Exercícios 830 · Resumos 21 · Projetos 2`.
+- SW ao vivo: `forge-v137-cache` ativo, 343 assets (incluindo `css/forge-catalogo.css` e `js/catalog.js`), página controlada; 0 erros de console/pageerror.
 
 ## 8) Pendências restantes (somente reais) — em ordem
 1. **Domínio total (`mathfund-0-1` em diante, 562 aulas)** — escada completa com fonte primária citada, lab ligado, revisão anti-template, 1 aula por patch cirúrgico + `node --check` + contagem 13/563/100 módulos + smokes + commit/push/bump SW + prova. Volume grande (vários blocos).
