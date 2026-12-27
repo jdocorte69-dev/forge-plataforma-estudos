@@ -306,7 +306,7 @@ function render() {
   if (todayEl) todayEl.textContent = new Date().toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" });
 
   const titleMap = {
-    dashboard: "Painel geral",
+    dashboard: "Início",
     tracks: "Trilhas e aulas",
     subject: "Matéria",
     lesson: "Aula",
@@ -322,7 +322,7 @@ function render() {
     choose: "Escolher minha aula",
     adaptive: "Aprendizado adaptativo",
     study: "Aprenda a estudar",
-    review: "Revisão espaçada",
+    review: "Revisão",
     mistakes: "Caderno de erros",
     feynman: "Técnica Feynman",
     domain: "Mapa de domínio",
@@ -354,19 +354,12 @@ function render() {
     "book-summary": "Resumo do livro",
     "linear-math": "Matemática linear",
     openclaw: "OpenClaw",
-    settings: "Progresso e backup"
+    settings: "Eu"
   };
 
   const pageTitle = document.getElementById("pageTitle");
   if (pageTitle && page) pageTitle.textContent = titleMap[page] || page;
 
-  const navBtns = document.querySelectorAll("#nav button[data-page]");
-  navBtns.forEach(b => {
-    const isCurrent = b.dataset.page === page;
-    b.classList.toggle("active", isCurrent);
-    if (isCurrent) b.setAttribute("aria-current", "page");
-    else b.removeAttribute("aria-current");
-  });
   if (typeof ForgeNav !== "undefined") ForgeNav.sync();
   if (typeof Forge8UI !== "undefined" && typeof Forge8UI.syncNav === "function") Forge8UI.syncNav(page);
 
@@ -376,6 +369,7 @@ function render() {
   v.dataset.page = page;
   v.dataset.fcHome = page === "dashboard" ? "1" : "";
   v.dataset.fcSubject = page === "subject" ? (currentSubject || "") : "";
+  if (document.body && document.body.classList) document.body.classList.toggle("ux-immersive", page === "lesson" || page === "deep-lesson");
 
   const renderers = {
     dashboard: v => (typeof CatalogHome !== "undefined" ? CatalogHome.render(v) : dashboardPage(v)),
@@ -856,7 +850,6 @@ function openSubject(k, keepTab) {
   currentSubject = key;
   if (!keepTab || !sameSubject) subjectTab = "aulas";
   page = "subject";
-  document.getElementById("sidebar")?.classList.remove("open");
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1038,7 +1031,13 @@ function renderLesson() {
   const nav = getLessonNav(l.id);
   document.getElementById("pageTitle").textContent = "Aula";
   const v = document.getElementById("view");
-  if (v) v.dataset.page = "lesson";
+  if (v) {
+    v.dataset.page = "lesson";
+    v.dataset.fcHome = "";
+    v.dataset.fcSubject = "";
+  }
+  if (document.body && document.body.classList) document.body.classList.toggle("ux-immersive", true);
+  if (typeof ForgeNav !== "undefined") ForgeNav.sync();
 
   // Ordem das alternativas é estável por aula/questão; a correção usa o mesmo mapa.
   window._lessonShuffles = window._lessonShuffles || {};
@@ -1062,38 +1061,35 @@ function renderLesson() {
   const lessonTotalSteps = lessonSteps.length + 2; // + exercícios + Feynman
   const lessonTrackName = (typeof CURRICULUM !== "undefined" && CURRICULUM[l.track] && CURRICULUM[l.track].name) ? CURRICULUM[l.track].name : l.track;
   v.innerHTML = `
-<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
-  <div class="row" style="gap:8px;flex-wrap:wrap">
-    <button class="ghost" onclick="page='tracks';render()">← Voltar às trilhas</button>
-    ${l.track ? `<button class="ghost" onclick="openSubject('${l.track}', true)">← Voltar à matéria</button>` : ""}
-  </div>
-  <button onclick="Focus.open('${l.id}','lesson')">Estudar no modo foco</button>
-</div>
-<div class="eyebrow" style="margin-top:20px">${escHtml(lessonTrackName)} • ${escHtml(l.moduleName || "")}</div>
-<h1 class="h1">${escHtml(l.title)}</h1>
-<p><span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Dominada com evidência" : "Em estudo"}</span></p>
-<div class="grid2">
-  <div class="card"><b>Objetivo</b><p>${escHtml(l.objective || "")}</p></div>
-  <div class="card"><b>Pré-requisitos</b><p>${escHtml(l.prereq || "")}</p></div>
-</div>
+<div class="lesson-immersive" data-lesson-id="${escHtml(l.id)}">
+<header class="lesson-bar">
+  ${l.track ? `<button type="button" class="ghost lesson-exit" onclick="openSubject('${l.track}', true)">← Sair da aula</button>` : `<button type="button" class="ghost lesson-exit" onclick="goToPage('dashboard')">← Sair da aula</button>`}
+  <span class="lesson-bar-context">${escHtml(lessonTrackName)}${l.moduleName ? ` · ${escHtml(l.moduleName)}` : ""}</span>
+  <button type="button" class="secondary lesson-focus-btn" onclick="Focus.open('${l.id}','lesson')">Modo foco</button>
+</header>
+<article class="lesson-sheet">
+<header class="lesson-head">
+  <p class="lesson-kicker">${escHtml(l.moduleName || lessonTrackName)}</p>
+  <h1 class="h1 lesson-title">${escHtml(l.title)}</h1>
+  <p class="lesson-lead">${escHtml(l.objective || "")}</p>
+  <p class="lesson-meta">
+    <span class="pill ${done ? "success" : declared ? "info" : ""}">${done ? "Concluída" : declared ? "Em estudo" : "Não iniciada"}</span>
+    <span class="small muted">${lessonTotalSteps} passos · 10 exercícios</span>
+  </p>
+  ${l.prereq ? `<p class="lesson-prereq small muted"><strong>Pré-requisito:</strong> ${escHtml(l.prereq)}</p>` : ""}
+</header>
 
-<nav class="lesson-steps card section" aria-label="Passos da aula">
-  <div class="lesson-steps-head">
-    <div>
-      <p class="eyebrow" style="margin:0">Seu caminho nesta aula</p>
-      <p class="lesson-steps-title">${lessonTotalSteps} passos, um de cada vez</p>
-    </div>
-    <span class="pill info">${done ? "Concluída" : "Em andamento"}</span>
-  </div>
+<nav class="lesson-steps lesson-progress" aria-label="Progresso da aula">
+  <p class="lesson-steps-title">Nesta aula</p>
   <ol class="lesson-steps-list">
     ${lessonSteps.map(s => `<li><a class="lesson-step-link" href="#${s.id}"><span class="lesson-step-num">${s.n}</span><span class="lesson-step-label">${escHtml(s.label)}</span></a></li>`).join("")}
     <li><a class="lesson-step-link" href="#lesson-step-exercises"><span class="lesson-step-num">${lessonSteps.length + 1}</span><span class="lesson-step-label">Exercícios</span></a></li>
-    <li><a class="lesson-step-link" href="#lesson-step-feynman"><span class="lesson-step-num">${lessonSteps.length + 2}</span><span class="lesson-step-label">Explicar com suas palavras</span></a></li>
+    <li><a class="lesson-step-link" href="#lesson-step-feynman"><span class="lesson-step-num">${lessonSteps.length + 2}</span><span class="lesson-step-label">Explicar</span></a></li>
   </ol>
 </nav>
 
 ${l.genesis ? `
-<div class="section card prose genesis" aria-label="Conteúdo da aula">
+<div class="lesson-content prose genesis" aria-label="Conteúdo da aula">
   <p class="eyebrow">Conteúdo da aula</p>
   ${l.genesis.map(g => `<section class="genesis-step" id="lesson-step-${g.step}" data-step="${g.step}">
     <p class="lesson-step-kicker">Passo ${g.step} de ${lessonTotalSteps}</p>
@@ -1126,7 +1122,7 @@ ${l.genesis ? `
     </div>
   </details>` : ''}
 </div>` : `
-<div class="section card prose">
+<div class="lesson-content prose">
   <section class="genesis-step" id="lesson-step-1" data-step="1"><p class="lesson-step-kicker">Passo 1 de ${lessonTotalSteps}</p><h2>1. Intuição</h2><p>${l.intuition}</p></section>
   <section class="genesis-step" id="lesson-step-2" data-step="2"><p class="lesson-step-kicker">Passo 2 de ${lessonTotalSteps}</p><h2>2. Explicação</h2><p>${l.explain}</p></section>
   <section class="genesis-step" id="lesson-step-3" data-step="3"><p class="lesson-step-kicker">Passo 3 de ${lessonTotalSteps}</p><h2>3. Exemplos resolvidos</h2>
@@ -1155,7 +1151,7 @@ ${l.genesis ? `
     </div>
   </details>` : ''}</div>`}
 
-<div class="card section" id="lesson-step-exercises">
+<section class="lesson-block" id="lesson-step-exercises">
   <p class="lesson-step-kicker">Passo ${lessonSteps.length + 1} de ${lessonTotalSteps}</p>
   <h2>Exercícios — 10 questões</h2>
   <p class="muted small">Responda antes de revelar a solução. Questões erradas entram no caderno de erros.</p>
@@ -1175,33 +1171,34 @@ ${l.genesis ? `
     <button class="secondary" onclick="revealAnswers()">Revelar soluções</button>
   </div>
   <div id="scoreBox" aria-live="polite"></div>
-</div>
+</section>
 
-<div class="card section" id="lesson-step-feynman">
+<section class="lesson-block" id="lesson-step-feynman">
   <p class="lesson-step-kicker">Passo ${lessonSteps.length + 2} de ${lessonTotalSteps}</p>
   <h2>Explique com suas palavras</h2>
   <p class="muted">Explique o conceito principal como se estivesse ensinando alguém que está começando.</p>
+  <label class="sr-only" for="feynmanText">Sua explicação</label>
   <textarea class="field" id="feynmanText" placeholder="Minha explicação...">${(s.feynman[l.id] || "").replace(/</g, "&lt;")}</textarea>
   <div class="actions"><button class="secondary" onclick="saveFeynman('${l.id}')">Salvar explicação</button></div>
-</div>
+</section>
 
 ${typeof Mastery !== "undefined" ? Mastery.lessonBlockHTML(l.id) : ""}
 
-<div class="card section lesson-complete-card" id="lesson-complete-card">
+<section class="lesson-block lesson-complete-card" id="lesson-complete-card">
   <h2>Concluir esta aula</h2>
-  <p class="muted">${done ? "Você já concluiu esta aula. Pode revisar quando quiser." : "Quando sentir que entendeu, marque como concluída. Isso registra seu progresso."}</p>
-  <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "✓ Aula concluída. Bom trabalho." : ""}</div>
+  <p class="muted">${done ? "Você já concluiu esta aula. Pode revisar quando quiser." : "Para concluir, acerte 8 de 10 exercícios e escreva uma explicação com pelo menos 30 caracteres. Seu progresso é salvo antes disso."}</p>
+  <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "Aula concluída. Bom trabalho." : ""}</div>
   <div class="actions">
-    <button id="btnCompleteLesson" onclick="completeLesson('${l.id}')">${done ? "Aula já concluída ✓" : "Marcar aula como concluída"}</button>
-    <button class="ghost" onclick="addStudyCards('${l.track}')">Adicionar flashcards da matéria</button>
+    <button type="button" id="btnCompleteLesson" onclick="completeLesson('${l.id}')">${done ? "Aula concluída" : "Marcar aula como concluída"}</button>
+    <button type="button" class="secondary" onclick="addStudyCards('${l.track}')">Adicionar flashcards da matéria</button>
   </div>
-  <div id="lessonCompleteFeedback" class="lesson-complete-feedback ${done ? "is-done" : ""}" aria-live="polite">${done ? "✓ Esta aula já está concluída. Você pode revisar quando quiser." : "Concluir exige evidência: nota ≥ 8/10 e explicação com pelo menos 30 caracteres."}</div>
-  <nav class="card section" id="lessonPrevNext" aria-label="Navegação da aula" style="margin-top:16px;position:sticky;bottom:8px;z-index:5">
-    <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
-      ${nav.prev ? `<button class="secondary" onclick="openLesson('${nav.prev.id}')">← Anterior: ${escHtml(nav.prev.title)}</button>` : `<span class="small muted">Início da trilha</span>`}
-      ${nav.next ? `<button class="secondary" onclick="openLesson('${nav.next.id}')">Próxima: ${escHtml(nav.next.title)} →</button>` : `<button class="secondary" onclick="page='tracks';render()">Voltar às trilhas</button>`}
-    </div>
-  </nav>
+</section>
+
+<nav class="lesson-prevnext" id="lessonPrevNext" aria-label="Navegação da aula">
+  ${nav.prev ? `<button type="button" class="secondary" onclick="openLesson('${nav.prev.id}')">← Anterior: ${escHtml(nav.prev.title)}</button>` : `<span class="small muted">Início da trilha</span>`}
+  ${nav.next ? `<button type="button" onclick="openLesson('${nav.next.id}')">Próxima: ${escHtml(nav.next.title)} →</button>` : `<button type="button" onclick="goToPage('dashboard')">Voltar ao início</button>`}
+</nav>
+</article>
 </div>`;
   renderMath();
 }
@@ -1297,10 +1294,9 @@ function completeLesson(id) {
     try { if (typeof Storage.scheduleLessonReview === 'function') Storage.scheduleLessonReview(id, { days: 1, source: 'lesson-complete' }); } catch (e) { /* não bloqueia conclusão */ }
     Storage.save();
     toast("Aula concluída! Próxima aula liberada. Revisão agendada.");
-    const fb = document.getElementById("lessonCompleteFeedback");
-    if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "? Aula concluída. Bom trabalho! A próxima aula foi liberada."; }
-    page = "tracks";
     render();
+    const fb = document.getElementById("lessonCompleteFeedback");
+    if (fb) { fb.className = "lesson-complete-feedback is-done"; fb.textContent = "Aula concluída. Bom trabalho! A próxima aula foi liberada."; }
     return;
   }
   const fb = document.getElementById("lessonCompleteFeedback");
@@ -1335,13 +1331,30 @@ function addStudyCards(k) {
   render();
 }
 
+/* Lista canônica de páginas: rotas legadas (registro inerte em #legacyNav) +
+   páginas internas + destinos do roteador. Alimenta goToPage e "Mais ferramentas". */
+let _canonicalPagesCache = null;
+function canonicalPages() {
+  if (_canonicalPagesCache) return _canonicalPagesCache;
+  const set = new Set(["dashboard", "subject", "settings", "review"].concat(INTERNAL_PAGES));
+  const tpl = document.getElementById("legacyNav");
+  if (tpl && tpl.content) {
+    tpl.content.querySelectorAll("#nav button[data-page]").forEach(b => {
+      if (b.dataset.page) set.add(b.dataset.page);
+    });
+  }
+  _canonicalPagesCache = Array.from(set);
+  return _canonicalPagesCache;
+}
+
 // Navegação programática usada pelos módulos de estudo (mesmo roteador da navbar).
 function goToPage(nextPage) {
   try { if (window.page === 'lesson' && window.currentLesson) flushLessonSave('lesson-nav'); } catch (e) {}
-  const navPages = [...document.querySelectorAll("#nav button[data-page]")].map(b => b.dataset.page);
   const requested = String(nextPage || "dashboard");
-  page = (!navPages.length || navPages.includes(requested) || INTERNAL_PAGES.includes(requested) || requested === "subject") ? requested : "dashboard";
-  document.getElementById("sidebar")?.classList.remove("open");
+  const legacyNav = document.getElementById("legacyNav");
+  const hasLegacyNav = !!(legacyNav && legacyNav.content && legacyNav.content.querySelectorAll("#nav button[data-page]").length);
+  const allowed = !hasLegacyNav || canonicalPages().includes(requested) || INTERNAL_PAGES.includes(requested);
+  page = allowed ? requested : "dashboard";
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1362,68 +1375,58 @@ window.ForgeLabTab = function ForgeLabTab(tab) {
   if (allowed.includes(String(tab))) labTab = String(tab);
 };
 
-/* Navegação inferior mobile-first (Fase 1). Usa o mesmo roteador da sidebar. */
+/* Navegação principal: 4 destinos (Início, Continuar, Revisão, Eu).
+   Rotas legadas continuam no roteador e ficam dentro das abas da matéria
+   e de "Mais ferramentas" em Eu. */
 const ForgeNav = {
   go(nextPage) {
-    goToPage(nextPage);
+    const dest = String(nextPage || "dashboard");
+    if (dest === "continue") {
+      if (typeof CatalogHome !== "undefined" && typeof CatalogHome.continueStudy === "function") {
+        CatalogHome.continueStudy();
+      } else {
+        goToPage("dashboard");
+      }
+      return;
+    }
+    goToPage(dest);
     ForgeNav.sync();
   },
   more() {
-    const pages = [
-      ["oral", "Prova oral"], ["bugs", "Caça-bugs"], ["crypto", "Laboratório crypto"],
-      ["mental", "◈ Academia mental"], ["trilha13", "▤ Trilha 13 · Cálculo mental"],
-      ["trilha14", "▤ Trilha 14 · Letras e fé"], ["flix", "▣ Catálogo AssaadFlix"],
-      ["summaries", "Livros & Resumos"],
-      ["review", "◷ Revisão espaçada"], ["mistakes", "✎ Caderno de erros"],
-      ["feynman", "◎ Técnica Feynman"], ["study", "✦ Aprenda a estudar"],
-      ["domain", "◈ Mapa de domínio"], ["library", "▣ Biblioteca"],
-      ["books", "▤ Livros em PDF"], ["glossary", "◬ Glossário"],
-      ["projects", "⚒ Projetos integradores"], ["catalog", "⌗ Catálogo de labs"],
-      ["graph", "◇ Grafo de conhecimento"], ["studio", "✦ Sala unificada"],
-      ["labs10", "⚗ Física, Química e Big-O"], ["whiteboard", "▧ Quadro branco"],
-      ["projects10", "▤ Portfólio FORGE 10"], ["mastery10", "◈ Domínio N0–N8"],
-      ["master-exam", "✓ Simulado Master · 50"],
-      ["spec", "◈ Método FORGE · N0–N8"],
-      ["deep-lesson", "✦ Aula Universo Narrado"], ["settings", "⚙ Progresso e backup"]
-    ];
-    openModal(`<h2>Mais páginas</h2><p class="muted small">Acesso rápido ao restante da plataforma.</p>
-      <div class="grid" style="grid-template-columns:1fr">
-        <a class="secondary" href="./focus/index.html" style="display:block;text-align:center;text-decoration:none">◉ Foco adaptativo · app completo ↗</a>
-        ${pages.map(([key, label]) => `<button class="secondary" onclick="ForgeNav.go('${key}');closeModal(document.querySelector('.modal-overlay'))">${label}</button>`).join("")}
-      </div>`);
+    /* Compatibilidade: "Mais páginas" virou a seção recolhida em Eu. */
+    if (page !== "settings") goToPage("settings");
+    const details = document.getElementById("moreTools");
+    if (details) {
+      details.open = true;
+      if (typeof details.scrollIntoView === "function") details.scrollIntoView({ block: "start" });
+    }
   },
   sync() {
-    document.querySelectorAll("#bottomNav button[data-page]").forEach(b => {
-      const current = b.dataset.page === page;
-      b.classList.toggle("active", current);
-      if (current) b.setAttribute("aria-current", "page");
+    const active = page === "review" ? "review"
+      : page === "settings" ? "settings"
+      : (page === "lesson" || page === "deep-lesson" || page === "focus") ? "continue"
+      : "dashboard";
+    document.querySelectorAll("#primaryNav [data-nav], #bottomNav [data-nav]").forEach(b => {
+      const isCurrent = b.dataset.nav === active;
+      b.classList.toggle("active", isCurrent);
+      if (isCurrent && b.dataset.nav !== "continue") b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     });
+    if (document.body && document.body.classList) document.body.classList.toggle("ux-immersive", page === "lesson" || page === "deep-lesson");
   }
 };
 window.ForgeNav = ForgeNav;
 
 // Navigation handlers
-document.getElementById("nav").addEventListener("click", e => {
-  const b = e.target.closest("button[data-page]");
-  if (!b) return;
-  page = b.dataset.page;
-  document.getElementById("sidebar").classList.remove("open");
-  render();
-});
-
-document.getElementById("themeBtn").onclick = () => {
-  const s = Storage.get();
-  const theme = s.theme === "dark" ? "light" : "dark";
-  Storage.setTheme(theme);
-  render();
-};
-
-document.getElementById("menuBtn").onclick = () => {
-  const button = document.getElementById("menuBtn");
-  const open = document.getElementById("sidebar").classList.toggle("open");
-  button.setAttribute("aria-expanded", open ? "true" : "false");
-};
+const themeBtn = document.getElementById("themeBtn");
+if (themeBtn) {
+  themeBtn.onclick = () => {
+    const s = Storage.get();
+    const theme = s.theme === "dark" ? "light" : "dark";
+    Storage.setTheme(theme);
+    render();
+  };
+}
 
 function labPage(v) {
   const s = Storage.get();
@@ -1896,13 +1899,16 @@ function reviewPage(v) {
 
   function renderItem(it) {
     if (!it) return `
-      <div class="card section" id="reviewEmpty">
-        <h2 style="margin-top:0">Nada para revisar agora. Você está em dia.</h2>
-        <p class="muted">${queue.nextDue ? `Próxima revisão agendada: <strong>${escHtml(String(queue.nextDue))}</strong> (dia local).` : 'Quando houver cartões, erros ou aulas vencidos/hoje, eles aparecem aqui.'}</p>
-        <div class="actions"><button class="secondary" onclick="goToPage('adaptive')">Voltar ao Adaptativo</button><button class="ghost" onclick="goToPage('choose')">Escolher uma aula</button></div>
+      <div class="card section review-empty" id="reviewEmpty">
+        <h2>Nada para revisar agora.</h2>
+        <p class="muted">Você está em dia. ${queue.nextDue ? `A próxima revisão está agendada para <strong>${escHtml(String(queue.nextDue))}</strong>.` : 'Quando houver cartões, erros ou aulas para rever, eles aparecem aqui.'}</p>
+        <div class="actions">
+          <button type="button" onclick="goToPage('dashboard')">Voltar ao início</button>
+          <button type="button" class="secondary" onclick="goToPage('choose')">Escolher uma aula</button>
+        </div>
       </div>`;
 
-    const meta = `${kindLabel(it.kind)} ? ${dueLabel(it.due)}`;
+    const meta = `${kindLabel(it.kind)} · ${dueLabel(it.due)}`;
     let body = '';
     let actions = '';
     if (it.kind === 'card') {
@@ -1953,16 +1959,20 @@ function reviewPage(v) {
   }
 
   v.innerHTML = `
-<div class="eyebrow">Memória de longo prazo</div>
-<h1 class="h1">Revisão espaçada</h1>
-<p class="sub">Fila real do dia (dia local). Marque com honestidade: isso define a próxima data.</p>
-<div class="grid">
-  <div class="card"><div class="muted small">Para revisar agora</div><div class="stat" id="reviewDueCount">${queue.total}</div></div>
-  <div class="card"><div class="muted small">Cartões</div><div class="stat">${queue.cardsDue}</div></div>
-  <div class="card"><div class="muted small">Erros</div><div class="stat">${queue.mistakesDue}</div></div>
-  <div class="card"><div class="muted small">Aulas para rever</div><div class="stat">${queue.lessonsDue || 0}</div></div>
-</div>
-${renderItem(item)}`;
+<div class="ux-page review-page">
+  <header class="ux-page-head">
+    <p class="eyebrow">Revisão</p>
+    <h1 class="h1">Revisão espaçada</h1>
+    <p class="sub">O que pede revisão hoje, em um lugar só. Marque com honestidade: isso define a próxima data.</p>
+  </header>
+  <dl class="review-stats" aria-label="Resumo da fila de revisão">
+    <div><dt>Para revisar agora</dt><dd id="reviewDueCount">${queue.total}</dd></div>
+    <div><dt>Cartões</dt><dd>${queue.cardsDue}</dd></div>
+    <div><dt>Erros</dt><dd>${queue.mistakesDue}</dd></div>
+    <div><dt>Aulas para rever</dt><dd>${queue.lessonsDue || 0}</dd></div>
+  </dl>
+  ${renderItem(item)}
+</div>`;
 }
 
 function toggleFlashCard() {
@@ -2319,49 +2329,88 @@ function openProject(index) {
   }, 50);
 }
 
+/* Ferramentas secundárias: tudo que não é destino principal vive aqui,
+   recolhido em "Eu", além de aparecer dentro das abas de cada matéria. */
+const MORE_TOOLS_GROUPS = [
+  { label: "Estudo", pages: [["choose", "Escolher minha aula"], ["adaptive", "Aprendizado adaptativo"], ["tracks", "Trilhas e aulas"], ["plan", "Meu plano de formação"], ["study", "Aprenda a estudar"], ["focus", "Modo foco"]] },
+  { label: "Trilhas e grafo", pages: [["graph", "Grafo de conhecimento"], ["domain", "Mapa de domínio"], ["trilha13", "Trilha 13 · Cálculo mental"], ["trilha14", "Trilha 14 · Literatura e fé"]] },
+  { label: "Laboratórios", pages: [["lab", "Laboratórios"], ["labs10", "Laboratórios interativos 10.0"], ["crypto", "Laboratório crypto"], ["catalog", "Catálogo de labs"]] },
+  { label: "Treino", pages: [["mental", "Academia mental"], ["whiteboard", "Quadro branco"], ["feynman", "Técnica Feynman"], ["mistakes", "Caderno de erros"]] },
+  { label: "Projetos e avaliação", pages: [["projects", "Projetos integradores"], ["projects10", "Portfólio FORGE 10"], ["bugs", "Caça-bugs diário"], ["oral", "Prova oral"], ["mastery10", "Domínio N0–N8"], ["master-exam", "Simulado Master · 50 questões"]] },
+  { label: "Método e referência", pages: [["spec", "Método FORGE N0–N8"], ["porque", "O Porquê de Tudo"], ["protocol", "Protocolo de estudo"], ["deep-lesson", "Aula do Universo Narrado"], ["stellar", "Mapa estelar"], ["tools", "Ferramentas"]] },
+  { label: "Biblioteca", pages: [["library", "Biblioteca unificada"], ["richlib", "Biblioteca rica"], ["books", "Livros em PDF"], ["summaries", "Livros & Resumos"], ["flix", "Catálogo AssaadFlix"], ["glossary", "Glossário"]] }
+];
+
 function settingsPage(v) {
   const s = Storage.get();
+  const fontSize = Number(Storage.getSetting("fontScale")) || 15;
+  const moreToolsHTML = MORE_TOOLS_GROUPS.map(group => `
+      <div class="me-tools-group">
+        <h3>${escHtml(group.label)}</h3>
+        <div class="me-tools-grid">
+          ${group.pages.map(([key, label]) => `<button type="button" class="secondary" data-more-tool="${key}" onclick="ForgeNav.go('${key}')">${escHtml(label)}</button>`).join("")}
+        </div>
+      </div>`).join("");
+  const moreToolsCount = MORE_TOOLS_GROUPS.reduce((n, g) => n + g.pages.length, 0);
+
   v.innerHTML = `
-<div class="eyebrow">Seus dados</div>
-<h1 class="h1">Progresso e backup</h1>
-<p class="sub">Os dados ficam no localStorage deste navegador e deste dispositivo. Exporte backups regularmente.</p>
-<div class="grid2">
-  <div class="card">
-    <h2>Meta semanal</h2>
-    <label class="muted small" for="goal">Horas por semana</label>
-    <input class="field" id="goal" type="number" min="1" max="80" value="${s.weeklyGoal}" aria-label="Meta de horas de estudo por semana">
-    <button style="margin-top:9px" onclick="Storage.get().weeklyGoal=Number(document.getElementById('goal').value)||7;Storage.save();toast('Meta atualizada.');render()">Salvar meta</button>
-  </div>
-  <div class="card">
-    <h2>Resumo</h2>
-    <p>Aulas: <b>${totalDone()}/${lessons.length}</b></p>
-    <p>Horas: <b>${s.hours.toFixed(1)}</b></p>
-    <p>Erros registrados: <b>${s.mistakes.length}</b></p>
-    <p>Desafios concluídos: <b>${s.labDone.length}</b></p>
-  </div>
-</div>
-<div class="card section">
-  <h2>Conforto de leitura</h2>
-  <p class="muted small">Texto em ${Number(Storage.getSetting("fontScale")) || 15}px. Use A- / A+ para ajustar sem quebrar o layout.</p>
-  <div class="actions" style="justify-content:flex-start">
-    <button class="secondary" onclick="ForgeComfort.setFont(${Number(Storage.getSetting('fontScale')) - 1})" aria-label="Diminuir tamanho do texto">A-</button>
-    <button class="secondary" onclick="ForgeComfort.setFont(15)" aria-label="Restaurar tamanho do texto">A</button>
-    <button class="secondary" onclick="ForgeComfort.setFont(${Number(Storage.getSetting('fontScale')) + 1})" aria-label="Aumentar tamanho do texto">A+</button>
-    <label class="check"><input type="checkbox" ${Storage.getSetting("highContrast") ? "checked" : ""} onchange="ForgeComfort.setContrast(this.checked)"> Alto contraste</label>
-  </div>
-</div>
-<div class="card section">
-  <h2>Exportar / importar JSON</h2>
-  <div class="actions">
-    <button onclick="Storage.export()">Exportar progresso</button>
-    <label class="secondary" style="padding:10px 14px;border-radius:10px;cursor:pointer">Importar JSON<input type="file" accept="application/json,.json" hidden onchange="Storage.import(event.target.files[0]).then(()=>render())"></label>
-  </div>
-  <p class="muted small">Importar substitui o progresso atual. Faça exportação antes. Não compartilhe backup se contiver anotações pessoais.</p>
-</div>
-<div class="card section">
-  <h2>Limpar dados</h2>
-  <p class="muted">Esta ação apaga o progresso salvo neste navegador.</p>
-  <button style="background:var(--bad)" onclick="if(confirm('Tem certeza? Exporte um backup antes.')){Storage.reset();render();}">Apagar todo o progresso</button>
+<div class="ux-page me-page">
+  <header class="ux-page-head">
+    <p class="eyebrow">Eu</p>
+    <h1 class="h1">Progresso e backup</h1>
+    <p class="sub">Os dados ficam no localStorage deste navegador e deste dispositivo. Exporte backups regularmente.</p>
+  </header>
+
+  <dl class="me-stats" aria-label="Resumo do seu progresso">
+    <div><dt>Aulas concluídas</dt><dd>${totalDone()}/${lessons.length}</dd></div>
+    <div><dt>Horas estudadas</dt><dd>${s.hours.toFixed(1)}</dd></div>
+    <div><dt>Erros registrados</dt><dd>${s.mistakes.length}</dd></div>
+    <div><dt>Desafios concluídos</dt><dd>${s.labDone.length}</dd></div>
+  </dl>
+
+  <section class="me-section" aria-labelledby="meGoalTitle">
+    <h2 id="meGoalTitle">Meta semanal</h2>
+    <p class="muted small">Quantas horas por semana você pretende estudar.</p>
+    <div class="me-inline">
+      <label class="sr-only" for="goal">Horas por semana</label>
+      <input class="field" id="goal" type="number" min="1" max="80" value="${s.weeklyGoal}" aria-label="Meta de horas de estudo por semana">
+      <button type="button" class="secondary" onclick="Storage.get().weeklyGoal=Number(document.getElementById('goal').value)||7;Storage.save();toast('Meta atualizada.');render()">Salvar meta</button>
+    </div>
+  </section>
+
+  <section class="me-section" aria-labelledby="meComfortTitle">
+    <h2 id="meComfortTitle">Conforto de leitura</h2>
+    <p class="muted small">Texto em ${fontSize}px. Use A- / A+ para ajustar sem quebrar o layout.</p>
+    <div class="me-inline me-comfort">
+      <button type="button" class="secondary" onclick="ForgeComfort.setFont(${fontSize - 1})" aria-label="A- (diminuir tamanho do texto)">A-</button>
+      <button type="button" class="secondary" onclick="ForgeComfort.setFont(15)" aria-label="A (restaurar tamanho do texto)">A</button>
+      <button type="button" class="secondary" onclick="ForgeComfort.setFont(${fontSize + 1})" aria-label="A+ (aumentar tamanho do texto)">A+</button>
+      <label class="check me-check"><input type="checkbox" ${Storage.getSetting("highContrast") ? "checked" : ""} onchange="ForgeComfort.setContrast(this.checked)"> Alto contraste</label>
+    </div>
+  </section>
+
+  <section class="me-section" aria-labelledby="meBackupTitle">
+    <h2 id="meBackupTitle">Backup dos seus dados</h2>
+    <p class="muted small">Exporte um arquivo JSON para guardar ou levar o progresso a outro navegador.</p>
+    <div class="actions">
+      <button type="button" onclick="Storage.export()">Exportar progresso</button>
+      <label class="secondary me-file-btn">Importar JSON<input type="file" accept="application/json,.json" hidden onchange="Storage.import(event.target.files[0]).then(()=>render())"></label>
+    </div>
+    <p class="muted small">Importar substitui o progresso atual. Faça uma exportação antes. Não compartilhe o backup se ele contiver anotações pessoais.</p>
+  </section>
+
+  <details class="me-section me-more" id="moreTools">
+    <summary><span>Mais ferramentas</span><span class="me-more-count">${moreToolsCount}</span></summary>
+    <p class="muted small">Recursos avançados por área. As matérias, aulas, labs, exercícios, resumos e projetos continuam no caminho principal.</p>
+    ${moreToolsHTML}
+    <p class="me-tools-external"><a class="secondary" href="./focus/index.html">Abrir app Foco adaptativo</a></p>
+  </details>
+
+  <section class="me-section me-danger" aria-labelledby="meResetTitle">
+    <h2 id="meResetTitle">Limpar dados</h2>
+    <p class="muted small">Esta ação apaga o progresso salvo neste navegador. Não há como desfazer.</p>
+    <button type="button" class="danger" onclick="if(confirm('Tem certeza? Exporte um backup antes.')){Storage.reset();render();}">Apagar todo o progresso</button>
+  </section>
 </div>`;
 }
 
@@ -2372,11 +2421,6 @@ document.addEventListener("keydown", e => {
       Focus.exit();
       return;
     }
-    const side = document.getElementById("sidebar");
-    if (side?.classList.contains("open")) {
-      side.classList.remove("open");
-      document.getElementById("menuBtn")?.setAttribute("aria-expanded", "false");
-    }
     return;
   }
 
@@ -2384,14 +2428,13 @@ document.addEventListener("keydown", e => {
   if (typing) return;
 
   if (e.altKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-    const pages = [...document.querySelectorAll("#nav button")].map(b => b.dataset.page);
-    const i = pages.indexOf(page);
-    const next = pages[i + (e.key === "ArrowRight" ? 1 : -1)];
-    if (next) {
-      e.preventDefault();
-      page = next;
-      render();
-    }
+    const seq = ["dashboard", "continue", "review", "settings"];
+    const current = page === "lesson" || page === "deep-lesson" ? "continue" : page;
+    const i = Math.max(0, seq.indexOf(current));
+    const next = seq[(i + (e.key === "ArrowRight" ? 1 : -1) + seq.length) % seq.length];
+    e.preventDefault();
+    if (next === "continue") ForgeNav.go("continue");
+    else ForgeNav.go(next);
     return;
   }
 
@@ -2410,8 +2453,8 @@ document.addEventListener("keydown", e => {
       <ul class="small">
         <li><b>Tab / Shift+Tab</b> — navegar entre controles</li>
         <li><b>Enter / Espaço</b> — ativar botões e cartões</li>
-        <li><b>Alt + ← / →</b> — página anterior / próxima</li>
-        <li><b>Esc</b> — fechar diálogo ou menu lateral</li>
+        <li><b>Alt + ← / →</b> — percorrer os quatro destinos</li>
+        <li><b>Esc</b> — sair do modo foco ou fechar diálogo</li>
         <li><b>F</b> — entrar no modo foco na próxima aula</li>
         <li><b>Ctrl/⌘ + K</b> — busca global</li>
         <li><b>?</b> — abrir esta ajuda</li>

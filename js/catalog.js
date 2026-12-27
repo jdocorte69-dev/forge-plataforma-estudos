@@ -13,6 +13,28 @@
   var TABS = ["aulas", "labs", "exercicios", "resumos", "projetos"];
   var TAB_LABELS = { aulas: "Aulas", labs: "Labs", exercicios: "Exercícios", resumos: "Resumos", projetos: "Projetos" };
 
+  /* Ferramentas contextuais de cada aba: mantêm as rotas legadas acessíveis
+     dentro da matéria, sem virarem destinos soltos na navegação principal. */
+  var TOOL_LINKS = {
+    aulas: [["choose", "Escolher minha aula"], ["adaptive", "Aprendizado adaptativo"], ["tracks", "Trilhas e aulas"], ["plan", "Meu plano"], ["study", "Aprenda a estudar"], ["studio", "Sala unificada"], ["deep-lesson", "Aula do Universo Narrado"]],
+    labs: [["lab", "Laboratórios"], ["labs10", "Laboratórios interativos"], ["crypto", "Laboratório crypto"], ["catalog", "Catálogo de labs"]],
+    exercicios: [["mistakes", "Caderno de erros"], ["feynman", "Técnica Feynman"], ["whiteboard", "Quadro branco"], ["mental", "Treino mental"], ["mastery10", "Domínio N0–N8"], ["master-exam", "Simulado Master"], ["oral", "Prova oral"], ["bugs", "Caça-bugs"]],
+    resumos: [["library", "Biblioteca unificada"], ["richlib", "Biblioteca rica"], ["books", "Livros em PDF"], ["summaries", "Livros & Resumos"], ["flix", "Catálogo AssaadFlix"], ["glossary", "Glossário"], ["porque", "O Porquê de Tudo"], ["protocol", "Protocolo de estudo"]],
+    projetos: [["projects", "Projetos integradores"], ["projects10", "Portfólio FORGE 10"], ["spec", "Método FORGE"], ["graph", "Grafo de conhecimento"], ["domain", "Mapa de domínio"], ["trilha13", "Trilha 13"], ["trilha14", "Trilha 14"], ["stellar", "Mapa estelar"], ["tools", "Ferramentas"], ["focus", "Modo foco"]]
+  };
+
+  function toolsFooter(tabKey) {
+    var links = TOOL_LINKS[tabKey] || [];
+    if (!links.length) return "";
+    return '<aside class="fc-tools" aria-label="Ferramentas de ' + esc(tabKey) + '">' +
+      '<p class="fc-tools-title">Ferramentas</p>' +
+      '<div class="fc-tools-links">' +
+      links.map(function (l) {
+        return '<button type="button" class="ghost fc-tool-link" data-tool="' + l[0] + '" onclick="goToPage(\'' + l[0] + '\')">' + l[1] + '</button>';
+      }).join("") +
+      '</div></aside>';
+  }
+
   var META = {
     math: {
       mono: "M",
@@ -559,34 +581,28 @@
     v.innerHTML = '' +
 '<div class="fc-home">' +
   '<header class="fc-home-head">' +
-    '<div class="fc-home-top">' +
-      '<div class="fc-home-lead">' +
-        '<p class="fc-logo">forge<span aria-hidden="true">.</span></p>' +
-        '<h1 class="fc-title">' + greeting() + '.</h1>' +
-        '<p class="fc-sub">Escolha uma matéria para abrir aulas, labs, exercícios, resumos e projetos.</p>' +
-      '</div>' +
-      '<div class="fc-continue">' +
-        '<button type="button" class="fc-cta" onclick="CatalogHome.continueStudy()">Continuar estudando</button>' +
+    '<h1 class="fc-title">' + greeting() + '.</h1>' +
+    '<p class="fc-sub">Escolha uma matéria para abrir aulas, labs, exercícios, resumos e projetos.</p>' +
+    '<div class="fc-continue">' +
+      '<div class="fc-continue-copy">' +
+        '<p class="fc-continue-label">Retomar de onde parou</p>' +
         '<p class="fc-continue-hint">' + esc(hint) + '</p>' +
       '</div>' +
-    '</div>' +
-    '<div class="fc-search-row">' +
-      '<label class="sr-only" for="fcSearch">Buscar matéria por nome ou assunto</label>' +
-      '<input id="fcSearch" class="fc-search-input" type="search" placeholder="Buscar matéria..." autocomplete="off" oninput="CatalogHome.onSearch(this.value)">' +
-      '<p class="fc-count" id="fcCatalogCount" aria-live="polite">' + tracks.length + ' matérias · ' + totalLessons + ' aulas</p>' +
+      '<button type="button" class="fc-cta" onclick="CatalogHome.continueStudy()">Continuar estudando</button>' +
     '</div>' +
   '</header>' +
   '<section class="fc-catalog" aria-labelledby="fcCatalogTitle">' +
-    '<h2 id="fcCatalogTitle" class="sr-only">Matérias</h2>' +
+    '<div class="fc-catalog-head">' +
+      '<h2 id="fcCatalogTitle" class="fc-catalog-title">Matérias</h2>' +
+      '<div class="fc-search-row">' +
+        '<label class="sr-only" for="fcSearch">Buscar matéria por nome ou assunto</label>' +
+        '<input id="fcSearch" class="fc-search-input" type="search" placeholder="Buscar matéria..." autocomplete="off" oninput="CatalogHome.onSearch(this.value)">' +
+        '<p class="fc-count" id="fcCatalogCount" aria-live="polite">' + tracks.length + ' matérias · ' + totalLessons + ' aulas</p>' +
+      '</div>' +
+    '</div>' +
     '<div class="fc-grid" id="fcGrid">' + cards + '</div>' +
     '<p class="fc-empty" id="fcEmpty" hidden></p>' +
   '</section>' +
-  '<nav class="fc-secondary" aria-label="Atalhos de estudo">' +
-    '<button type="button" class="fc-quick" onclick="ForgeNav.go(\'review\')"><strong>Revisão do dia</strong><span>Cartões e erros de hoje</span></button>' +
-    '<button type="button" class="fc-quick" onclick="ForgeNav.go(\'lab\')"><strong>Labs</strong><span>Ambientes práticos</span></button>' +
-    '<button type="button" class="fc-quick" onclick="ForgeNav.go(\'projects\')"><strong>Projetos</strong><span>Entregas por matéria</span></button>' +
-    '<button type="button" class="fc-quick" onclick="ForgeNav.go(\'summaries\')"><strong>Resumos e livros</strong><span>Acervo e PDFs</span></button>' +
-  '</nav>' +
 '</div>';
   }
 
@@ -646,16 +662,12 @@
     return '' +
 '<div class="fc-subject" style="--fc-sig:' + esc(sigColor(track.k)) + '">' +
   '<header class="fc-subject-head">' +
-    '<button type="button" class="ghost fc-back" onclick="goToPage(\'dashboard\')">← Todas as matérias</button>' +
-    '<div class="fc-subject-title-row">' +
-      '<span class="fc-mono fc-mono-lg" aria-hidden="true">' + esc(meta.mono || "") + '</span>' +
-      '<div class="fc-subject-titles">' +
-        '<p class="fc-kicker">Matéria</p>' +
-        '<h1 class="fc-subject-title">' + esc(track.name || track.k) + '</h1>' +
-        '<p class="fc-subject-desc">' + esc(meta.desc || "") + '</p>' +
-      '</div>' +
+    '<button type="button" class="ghost fc-back" onclick="goToPage(\'dashboard\')">← Início</button>' +
+    '<div class="fc-subject-titles">' +
+      '<p class="fc-kicker">Matéria</p>' +
+      '<h1 class="fc-subject-title">' + esc(track.name || track.k) + '</h1>' +
+      '<p class="fc-subject-desc">' + esc(meta.desc || "") + '</p>' +
     '</div>' +
-    '<div class="fc-subject-art" aria-hidden="true">' + artHTML(track.k) + '</div>' +
   '</header>' +
   '<p class="fc-loading" role="status">Carregando matéria…</p>' +
 '</div>';
@@ -722,6 +734,7 @@
   '<div class="fc-module-body">' + (lessonsHTML || '<p class="muted small">Sem aulas neste módulo.</p>') + '</div>' +
 '</details>';
     }).join("");
+    html += toolsFooter("aulas");
     return html;
   }
 
@@ -784,6 +797,7 @@
       '<button type="button" class="secondary" onclick="goToPage(\'lab\')">Abrir laboratórios</button>' +
       '<button type="button" class="ghost" onclick="goToPage(\'catalog\')">Catálogo completo de labs</button>' +
     '</div>';
+    html += toolsFooter("labs");
     return html;
   }
 
@@ -812,6 +826,7 @@
     }).join("");
 
     html += '<p class="fc-panel-lead"><strong>' + total + ' questões</strong> em ' + lessonCount + ' aulas.</p>' + groups;
+    html += toolsFooter("exercicios");
     return html;
   }
 
@@ -918,6 +933,7 @@
       '<button type="button" class="secondary" onclick="goToPage(\'summaries\')">Livros &amp; Resumos</button>' +
       '<button type="button" class="ghost" onclick="goToPage(\'books\')">Livros em PDF</button>' +
     '</div>';
+    html += toolsFooter("resumos");
     return html;
   }
 
@@ -1021,6 +1037,7 @@
       '<button type="button" class="secondary" onclick="goToPage(\'projects\')">Ver todos os projetos</button>' +
       '<button type="button" class="ghost" onclick="goToPage(\'projects10\')">Portfólio FORGE 10</button>' +
     '</div>';
+    html += toolsFooter("projetos");
     return html;
   }
 
@@ -1111,16 +1128,12 @@
     v.innerHTML = '' +
 '<div class="fc-subject" style="--fc-sig:' + esc(sigColor(key)) + '">' +
   '<header class="fc-subject-head">' +
-    '<button type="button" class="ghost fc-back" onclick="goToPage(\'dashboard\')">← Todas as matérias</button>' +
-    '<div class="fc-subject-title-row">' +
-      '<span class="fc-mono fc-mono-lg" aria-hidden="true">' + esc(meta.mono || track.name.slice(0, 2).toUpperCase()) + '</span>' +
-      '<div class="fc-subject-titles">' +
-        '<p class="fc-kicker">Matéria</p>' +
-        '<h1 class="fc-subject-title">' + esc(track.name || key) + '</h1>' +
-        '<p class="fc-subject-desc">' + esc(meta.desc || "") + '</p>' +
-      '</div>' +
+    '<button type="button" class="ghost fc-back" onclick="goToPage(\'dashboard\')">← Início</button>' +
+    '<div class="fc-subject-titles">' +
+      '<p class="fc-kicker">Matéria</p>' +
+      '<h1 class="fc-subject-title">' + esc(track.name || key) + '</h1>' +
+      '<p class="fc-subject-desc">' + esc(meta.desc || "") + '</p>' +
     '</div>' +
-    '<div class="fc-subject-art" aria-hidden="true">' + artHTML(key) + '</div>' +
     '<div class="fc-subject-progress">' +
       '<div class="fc-progress-copy">' +
         levelSpan(lvl, lvlLabel) +

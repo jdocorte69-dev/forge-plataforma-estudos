@@ -1,0 +1,250 @@
+{
+  "base": "http://127.0.0.1:8765/index.html",
+  "capturedAt": "2026-12-27T13:02:34",
+  "fresh": {
+    "desktop_light": {
+      "page": null,
+      "title": "Painel geral",
+      "sidebarVisible": true,
+      "sidebarWidth": 268,
+      "navGroupsTotal": 8,
+      "navRoutesTotal": 37,
+      "navGroupsVisible": 8,
+      "navRoutesVisible": 6,
+      "navVisibleLabels": [
+        "MEU APRENDIZADO",
+        "TRILHAS & GRAFO",
+        "SALA DE ESTUDO",
+        "LABORATÓRIOS",
+        "TREINAMENTO & QUADRO",
+        "PROJETOS & DESAFIOS",
+        "AVALIAÇÕES & DOMÍNIO",
+        "MINHA BIBLIOTECA"
+      ],
+      "navVisibleRoutes": [
+        "dashboard:Painel geral",
+        "choose:Escolher minha aula",
+        "adaptive:Aprendizado adaptativo",
+        "tracks:Trilhas e aulas",
+        "focus:Modo foco",
+        "settings:Progresso e backup"
+      ],
+      "bottomVisible": [],
+      "onboardVisible": false,
+      "visibleControlsCount": 37,
+      "homeVisibleButtons": [
+        "Continuar estudando",
+        "Matemática — abrir matéria",
+        "Matemática — Fundamentos — abrir matéria",
+        "C — abrir matéria",
+        "Linux — abrir matéria",
+        "Redes de Computadores — abrir matéria",
+        "Banco de Dados — abrir matéria",
+        "Engenharia de Software — abrir matéria",
+        "Sistemas e Arquitetura — abrir matéria",
+        "Arquitetura de Computadores — abrir matéria",
+        "Assembly e Engenharia Reversa — abrir matéria",
+        "Inteligência Artificial e LLMs — abrir matéria",
+        "Cybersecurity (CS.N1–CS.N8) — abrir matéria",
+        "Segurança, Criptografia e Confiabilidade — abrir m",
+        "Revisão do dia Cartões e erros de hoje",
+        "Labs Ambientes práticos",
+        "Projetos Entregas por matéria",
+        "Resumos e livros Acervo e PDFs"
+      ],
+      "headings": [
+        "H1 Boa tarde.",
+        "H3 Matemática — abrir matéria",
+        "H3 Matemática — Fundamentos — abrir matéria",
+        "H3 C — abrir matéria",
+        "H3 Linux — abrir matéria",
+        "H3 Redes de Computadores — abrir matéria",
+        "H3 Banco de Dados — abrir matéria",
+        "H3 Engenharia de Software — abrir matéria",
+        "H3 Sistemas e Arquitetura — abrir matéria",
+        "H3 Arquitetura de Computadores — abrir matéria",
+        "H3 Assembly e Engenharia Reversa — abrir matéria",
+        "H3 Inteligência Artificial e LLMs — abrir matéria",
+        "H3 Cybersecurity (CS.N1–CS.N8) — abrir matéria",
+        "H3 Segurança, Criptografia e Confiabilidade — abrir matéria"
+      ],
+      "cards": 13,
+      "sections": [
+        "fc-home-head",
+        "fc-catalog",
+        "fc-secondary"
+      ],
+      "overflow": 0,
+      "docHeight": 2298,
+      "viewportH": 900,
+      "quickLabels": [
+        "Revisão do dia",
+        "Labs",
+        "Projetos",
+        "Resumos e livros"
+      ]
+    },
+    "mobile_light": {
+      "page": null,
+      "title": "Painel geral",
+      "sidebarVisible": false,
+      "sidebarWidth": 0,
+      "navGroupsTotal": 8,
+      "navRoutesTotal": 37,
+      "navGroupsVisible": 0,
+      "navRoutesVisible": 0,
+      "navVisibleLabels": [],
+      "navVisibleRoutes": [],
+      "bottomVisible": [
+        "Início",
+        "Trilhas",
+        "Foco",
+        "Labs",
+        "Resumos",
+        "Mais"
+      ],
+      "onboardVisible": false,
+      "visibleControlsCount": 28,
+      "homeVisibleButtons": [
+        "Continuar estudando",
+        "Matemática — abrir matéria",
+        "Matemática — Fundamentos — abrir matéria",
+        "C — abrir matéria",
+        "Linux — abrir matéria",
+        "Redes de Computadores — abrir matéria",
+        "Banco de Dados — abrir matéria",
+        "Engenharia de Software — abrir matéria",
+        "Sistemas e Arquitetura — abrir matéria",
+        "Arquitetura de Computadores — abrir matéria",
+        "Assembly e Engenharia Reversa — abrir matéria",
+        "Inteligência Artificial e LLMs — abrir matéria",
+        "Cybersecurity (CS.N1–CS.N8) — abrir matéria",
+        "Segurança, Criptografia e Confiabilidade — abrir m",
+        "Revisão do dia Cartões e erros de hoje",
+        "Labs Ambientes práticos",
+        "Projetos Entregas por matéria",
+        "Resumos e livros Acervo e PDFs"
+      ],
+      "headings": [
+        "H1 Boa tarde.",
+        "H3 Matemática — abrir matéria",
+        "H3 Matemática — Fundamentos — abrir matéria",
+        "H3 C — abrir matéria",
+        "H3 Linux — abrir matéria",
+        "H3 Redes de Computadores — abrir matéria",
+        "H3 Banco de Dados — abrir matéria",
+        "H3 Engenharia de Software — abrir matéria",
+        "H3 Sistemas e Arquitetura — abrir matéria",
+        "H3 Arquitetura de Computadores — abrir matéria",
+        "H3 Assembly e Engenharia Reversa — abrir matéria",
+        "H3 Inteligência Artificial e LLMs — abrir matéria",
+        "H3 Cybersecurity (CS.N1–CS.N8) — abrir matéria",
+        "H3 Segurança, Criptografia e Confiabilidade — abrir matéria"
+      ],
+      "cards": 13,
+      "sections": [
+        "fc-home-head",
+        "fc-catalog",
+        "fc-secondary"
+      ],
+      "overflow": 0,
+      "docHeight": 4879,
+      "viewportH": 812,
+      "quickLabels": [
+        "Revisão do dia",
+        "Labs",
+        "Projetos",
+        "Resumos e livros"
+      ]
+    }
+  },
+  "clicks": {
+    "desktop": {
+      "after_card": {
+        "page": null,
+        "h1": "Matemática"
+      },
+      "after_abrir_aula": {
+        "page": null,
+        "lesson": null,
+        "h1": "Operações e precedência"
+      },
+      "total_card_to_lesson": 2
+    },
+    "mobile": {
+      "after_card": {
+        "page": null,
+        "h1": "Matemática"
+      },
+      "after_abrir_aula": {
+        "page": null,
+        "lesson": null,
+        "h1": "Operações e precedência"
+      },
+      "total_card_to_lesson": 2
+    }
+  },
+  "frictions": [
+    {
+      "id": "modal-mais-28-destinos",
+      "title": "Modal 'Mais páginas' no mobile concentra 29 destinos soltos",
+      "screenshot": "antes/fresh-mobile-light-modal-mais.png",
+      "data": {
+        "title": "Mais páginas",
+        "items": 30,
+        "labels": [
+          "◉ Foco adaptativo · app completo ↗",
+          "Prova oral",
+          "Caça-bugs",
+          "Laboratório crypto",
+          "◈ Academia mental",
+          "▤ Trilha 13 · Cálculo mental",
+          "▤ Trilha 14 · Letras e fé",
+          "▣ Catálogo AssaadFlix",
+          "Livros & Resumos",
+          "◷ Revisão espaçada",
+          "✎ Caderno de erros",
+          "◎ Técnica Feynman",
+          "✦ Aprenda a estudar",
+          "◈ Mapa de domínio",
+          "▣ Biblioteca",
+          "▤ Livros em PDF",
+          "◬ Glossário",
+          "⚒ Projetos integradores",
+          "⌗ Catálogo de labs",
+          "◇ Grafo de conhecimento",
+          "✦ Sala unificada",
+          "⚗ Física, Química e Big-O",
+          "▧ Quadro branco",
+          "▤ Portfólio FORGE 10",
+          "◈ Domínio N0–N8",
+          "✓ Simulado Master · 50",
+          "◈ Método FORGE · N0–N8",
+          "✦ Aula Universo Narrado",
+          "⚙ Progresso e backup",
+          "Fechar"
+        ]
+      }
+    },
+    {
+      "id": "sidebar-8-grupos-37-rotas",
+      "title": "Sidebar desktop com 8 grupos, 37 rotas e 268px fixos de largura",
+      "screenshot": "antes/fresh-desktop-light-home.png",
+      "data": {
+        "width": 268,
+        "groups": [
+          "painel:6",
+          "trilhas:4",
+          "sala:4",
+          "labs:4",
+          "treino:4",
+          "projetos:4",
+          "avaliacao:5",
+          "referencia:6"
+        ],
+        "visibleRoutes": 6
+      }
+    }
+  ],
+  "screens": []
+}

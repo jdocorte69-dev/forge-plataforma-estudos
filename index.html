@@ -36,6 +36,8 @@
 <link rel="stylesheet" href="css/forge-catalogo.css">
 <!-- FORGE Premium — camada final: paleta própria, tipografia self-hosted, cards-modelo, sidebar e aula. -->
 <link rel="stylesheet" href="css/forge-premium.css">
+<!-- FORGE UX Total — estrutura de 4 destinos, imersão de aula e foco unificado. -->
+<link rel="stylesheet" href="css/forge-ux.css">
 <script>
 /* FORGE 8.0 — decisão de primeira visita antes do primeiro paint.
    Qualquer namespace forge.study preservado significa retorno: a tela de
@@ -78,12 +80,8 @@
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
 <div class="app">
-<aside class="side" id="sidebar">
-<div class="brand">forge<span>.</span></div><p class="tag">Sua oficina de conhecimento</p>
-<!-- FORGE 10.0 — os 6 grupos do FORGE 8.0 foram mapeados para 8 áreas.
-     Todos os 27 destinos originais continuam presentes como botões data-page;
-     7 destinos novos (grafo, sala, labs 10, quadro, portfólio, domínio e prova
-     Master) são aditivos e não substituem nenhum conteúdo existente. -->
+<template id="legacyNav" hidden>
+<!-- Registro das rotas legadas (não renderizado). Alimenta o roteador e "Mais ferramentas". -->
 <nav class="nav" id="nav" aria-label="Navegação principal">
 <div class="f8-nav-group" data-f8-group="painel">
   <button type="button" class="f8-group-head" data-f8-default="dashboard" aria-expanded="true" aria-label="Meu aprendizado: painel, trilhas e progresso"><span class="f8-group-label">Meu aprendizado</span><span class="f8-group-sub">Painel, trilhas e progresso</span></button>
@@ -118,88 +116,44 @@
   <div class="f8-subnav" hidden><button type="button" data-page="library"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></svg><span class="f16-nav-label">Biblioteca unificada</span></button><button type="button" data-page="richlib"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg><span class="f16-nav-label">Biblioteca rica</span></button><button type="button" data-page="books"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg><span class="f16-nav-label">Livros em PDF</span></button><button type="button" data-page="summaries"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M16 2v20"/></svg><span class="f16-nav-label">Livros &amp; Resumos</span></button><button type="button" data-page="flix"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span class="f16-nav-label">Catálogo AssaadFlix</span></button><button type="button" data-page="glossary"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7M9.1 11h5.7"/></svg><span class="f16-nav-label">Glossário</span></button></div>
 </div>
 </nav>
-</aside>
+</template>
 <main class="main" id="main" tabindex="-1">
-<header class="top"><div class="row"><button class="secondary mobilemenu" id="menuBtn" aria-label="Abrir menu de navegação" aria-expanded="false"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><strong id="pageTitle">Painel geral</strong></div><div class="topright"><span class="pill hide-sm" id="today"></span><span id="saveIndicator" class="save-indicator" role="status" aria-live="polite" aria-atomic="true" data-state="idle" title="Progresso salvo neste navegador">Salvo</span><button class="secondary" id="searchBtn" aria-label="Buscar em todo o conteúdo (Ctrl+K)" title="Carregando busca..." disabled onclick="if(window.GlobalSearch)GlobalSearch.open()"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm"> Buscar</span></button><button class="secondary" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></header>
+<header class="top">
+  <div class="top-left">
+    <button type="button" class="ux-brand" aria-label="Forge — ir para o início" onclick="ForgeNav.go('dashboard')">forge<span aria-hidden="true">.</span></button>
+    <strong id="pageTitle" class="sr-only">Início</strong>
+  </div>
+  <nav class="primary-nav" id="primaryNav" aria-label="Navegação principal">
+    <button type="button" class="ux-nav-btn" data-page="dashboard" data-nav="dashboard" onclick="ForgeNav.go('dashboard')">Início</button>
+    <button type="button" class="ux-nav-btn" data-nav="continue" onclick="ForgeNav.go('continue')">Continuar</button>
+    <button type="button" class="ux-nav-btn" data-page="review" data-nav="review" onclick="ForgeNav.go('review')">Revisão</button>
+    <button type="button" class="ux-nav-btn" data-page="settings" data-nav="settings" onclick="ForgeNav.go('settings')">Eu</button>
+  </nav>
+  <div class="topright">
+    <span class="pill hide-sm" id="today"></span>
+    <span id="saveIndicator" class="save-indicator" role="status" aria-live="polite" aria-atomic="true" data-state="idle" title="Progresso salvo neste navegador">Salvo</span>
+    <button class="secondary" id="searchBtn" aria-label="Buscar em todo o conteúdo (Ctrl+K)" title="Carregando busca..." disabled onclick="if(window.GlobalSearch)GlobalSearch.open()"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm"> Buscar</span></button>
+    <button class="secondary" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema"><svg class="f16-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+</header>
 <!-- FORGE 8.0: ciclo + herói estáticos no primeiro paint (LCP sem CLS).
      Mapa estelar e hub do FORGE 7.0 continuam preenchidos pelo módulo aditivo. -->
 <div class="content" id="view" role="region" aria-label="Conteúdo da página" aria-live="polite">
-<!-- FORGE 8.0: o onboarding existe no HTML inicial. Injetá-lo depois do
-     primeiro paint deslocava o herói ~880px em conexões lentas (CLS 0.57). -->
-<section class="f8-onboard" id="f8Onboard" aria-labelledby="f8OnboardTitle" hidden>
-  <div class="f8-steps-rail" aria-label="Etapas do onboarding">
-    <span class="f8-step-pill" data-current="true">1. O ciclo</span>
-    <span class="f8-step-pill" data-current="false">2. Ponto de partida</span>
-    <span class="f8-step-pill" data-current="false">3. Meta diária</span>
-  </div>
-  <p class="f8-kicker">Boas-vindas à Forge 10.0 · Escolha seu ponto de partida</p>
-  <h2 id="f8OnboardTitle" class="h1" style="font-size:clamp(1.5rem,3vw,2rem)">Comece com um passo claro</h2>
-  <section data-f8-onboard-step="0">
-    <p>Você aprende em um ciclo curto e repetível:</p>
-    <ol class="f8-flow">
-      <li>Estudar aula</li><li>Praticar em lab/quiz</li><li>Registrar erros</li><li>Revisar no momento exato</li>
-    </ol>
-    <p><span class="f8-term">Feynman<span class="f8-info-wrap"><button type="button" class="f8-info" data-f8-term="Feynman" aria-label="O que significa Feynman?" aria-expanded="false" aria-controls="f8-tip-first-paint">?</button><span class="f8-tip" id="f8-tip-first-paint" role="tooltip" hidden><strong>Feynman</strong>É o teste em que você ensina o conceito com as próprias palavras, sem olhar a fonte.</span></span></span> entra no fim: você explica com as próprias palavras.</p>
-  </section>
-  <section data-f8-onboard-step="1" hidden>
-    <p>Onde você quer começar?</p>
-    <div class="f8-choice-grid">
-      <button type="button" class="f8-choice" data-f8-entry="zero" aria-pressed="true"><strong>Do zero absoluto</strong><small>Fundamentos de matemática e lógica.</small></button>
-      <button type="button" class="f8-choice" data-f8-entry="placement" aria-pressed="false"><strong>Teste de nivelamento</strong><small>Diagnóstico adaptativo de 3 minutos.</small></button>
-      <button type="button" class="f8-choice" data-f8-entry="free" aria-pressed="false"><strong>Trilha livre</strong><small>Escolha qualquer trilha do catálogo.</small></button>
-    </div>
-  </section>
-  <section data-f8-onboard-step="2" hidden>
-    <p>Quanto tempo você pode estudar por dia?</p>
-    <div class="f8-choice-grid">
-      <button type="button" class="f8-goal" data-f8-goal="leve" aria-pressed="false"><strong>30 min/dia</strong><small>Ritmo leve</small></button>
-      <button type="button" class="f8-goal" data-f8-goal="consistente" aria-pressed="true"><strong>1h30/dia</strong><small>Recomendado</small></button>
-      <button type="button" class="f8-goal" data-f8-goal="intensivo" aria-pressed="false"><strong>3h+/dia</strong><small>Ritmo intensivo</small></button>
-    </div>
-  </section>
-  <div class="f8-onboard-nav">
-    <button type="button" class="f8-secondary" data-f8-onboard="prev" hidden>Voltar</button>
-    <button type="button" class="f8-primary" data-f8-onboard="next">Próximo passo</button>
-  </div>
-  <button type="button" class="f8-textlink" data-f8-onboard="skip">Pular apresentação</button>
-</section>
-<div class="f8-cycle" role="region" aria-label="Ciclo de aprendizagem FORGE">
-  <strong>Ciclo FORGE</strong>
-  <ol><li>Estudar aula</li><li>Praticar em lab/quiz</li><li>Registrar erros</li><li>Revisar no momento exato</li></ol>
-</div>
-<div id="f7HeroRoot">
-<section class="f8-hero-card focus-hero" aria-labelledby="f7HeroTitle">
-  <div>
-    <p class="f8-kicker">Continuar de onde você parou</p>
-    <h1 id="f7HeroTitle">Sua próxima aula</h1>
-    <p data-resume-desc>A etapa salva será retomada quando você entrar no modo foco.</p>
-    <div class="f8-actions">
-      <button type="button" class="f8-primary" data-resume-cta>Retomar aula</button>
-    </div>
-  </div>
-  <div class="f7-hero-ring" data-value="0%" style="--f7-progress:0" role="img" aria-label="Progresso geral: 0%">
-    <svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true" focusable="false">
-      <circle class="f7-ring-track" cx="46" cy="46" r="40"></circle>
-      <circle class="f7-ring-value" cx="46" cy="46" r="40"></circle>
-    </svg>
-  </div>
-</section>
-</div>
-<div id="f9HomeRoot"></div>
-<div id="f7MapRoot"></div>
-<div id="f7HubRoot"></div>
+<!-- FORGE UX: raízes legadas preservadas (ocultas) para módulos aditivos e smokes estáticos. -->
+<div id="f7HeroRoot" hidden></div>
+<div id="f7MapRoot" hidden></div>
+<div id="f7HubRoot" hidden></div>
+<div id="f9HomeRoot" hidden></div>
 </div>
 </main>
 </div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-<nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal (mobile)">
-  <button type="button" data-page="dashboard" aria-label="Início" onclick="ForgeNav.go('dashboard')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Início</button>
-  <button type="button" data-page="tracks" aria-label="Trilhas" onclick="ForgeNav.go('tracks')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M3 6h6v6H3zM15 3h6v6h-6zM15 15h6v6h-6z"/><path d="M9 9l6-3M9 12l6 6"/></svg></span>Trilhas</button>
-  <button type="button" data-page="focus" aria-label="Foco rápido: micro-sessão nesta página" title="Foco rápido · micro-sessão nesta página" onclick="ForgeNav.go('focus')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span>Foco</button>
-  <button type="button" data-page="lab" aria-label="Labs — Laboratórios" onclick="ForgeNav.go('lab')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 9V3h4v6l5 8a2 2 0 0 1-1.7 3H6.7A2 2 0 0 1 5 17z"/></svg></span>Labs</button>
-  <button type="button" data-page="summaries" aria-label="Livros e resumos" onclick="ForgeNav.go('summaries')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M16 2v20"/></svg></span>Resumos</button>
-  <button type="button" data-page="more" aria-label="Mais páginas" aria-haspopup="dialog" onclick="ForgeNav.more()"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></span>Mais</button>
+<nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal">
+  <button type="button" data-page="dashboard" data-nav="dashboard" aria-label="Início" onclick="ForgeNav.go('dashboard')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Início</button>
+  <button type="button" data-nav="continue" aria-label="Continuar estudando" onclick="ForgeNav.go('continue')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Continuar</button>
+  <button type="button" data-page="review" data-nav="review" aria-label="Revisão" onclick="ForgeNav.go('review')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg></span>Revisão</button>
+  <button type="button" data-page="settings" data-nav="settings" aria-label="Eu — progresso, ajustes e backup" onclick="ForgeNav.go('settings')"><span class="bn-icon" aria-hidden="true"><svg class="f16-ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Eu</button>
 </nav>
 
 <!-- FORGE 3.0: apenas o necessário para o primeiro paint é carregado

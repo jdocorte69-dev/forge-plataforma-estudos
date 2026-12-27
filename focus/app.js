@@ -128,27 +128,34 @@
     // 1. Conexão, fallback e sincronização ---------------------------------
     async checkBackendConnection() {
       const badge = document.getElementById("sync-status");
-      // GitHub Pages é puramente estático: não há backend nesta origem.
-      // Evita um 404 em /health e já entra no modo Offline (Local).
-      if (/(^|\.)github\.io$/.test(location.hostname)) {
+      const setOffline = () => {
         this.state.isOnline = false;
         if (badge) {
           badge.className = "sync-badge offline";
-          badge.querySelector(".text").textContent = "Offline (Local)";
+          const label = badge.querySelector(".text");
+          if (label) label.textContent = "Offline (Local)";
         }
+      };
+      // GitHub Pages e previews estáticos não têm backend: evita um fetch
+      // recusado em /health e já entra no modo Offline (Local). A API só é
+      // sondada quando o app roda na porta 8000 ou com ?api explícito.
+      const wantsApi = location.port === "8000" || /[?&]api(?:=|&|$)/.test(location.search);
+      if (/(^|\.)github\.io$/.test(location.hostname) || !wantsApi) {
+        setOffline();
         return;
       }
       try {
         const res = await fetch(`${this.apiBaseUrl}/health`, { cache: "no-store" });
         if (!res.ok) throw new Error("API indisponível");
         this.state.isOnline = true;
-        badge.className = "sync-badge online";
-        badge.querySelector(".text").textContent = "Online (API)";
+        if (badge) {
+          badge.className = "sync-badge online";
+          const label = badge.querySelector(".text");
+          if (label) label.textContent = "Online (API)";
+        }
         this.flushQueue();
       } catch (e) {
-        this.state.isOnline = false;
-        badge.className = "sync-badge offline";
-        badge.querySelector(".text").textContent = "Offline (Local)";
+        setOffline();
       }
     },
 
@@ -269,7 +276,7 @@
       if (startBtn) startBtn.textContent = "▶";
       this.playSoftBell();
       this.bumpBlockCount();
-      this.toast("Bloco de foco concluído! Respire e faça uma pausa curta. 🌿", 6000);
+      this.toast("Bloco de foco concluído! Respire e faça uma pausa curta.", 6000);
     },
 
     bumpBlockCount() {
@@ -323,7 +330,7 @@
           });
           this.setTimerDuration(minutes);
           const est = document.getElementById("focus-time-est");
-          if (est) est.textContent = `⏱️ ~${minutes} minutos`;
+          if (est) est.textContent = `~${minutes} minutos`;
           this.toast(`Energia ${energy === "low" ? "baixa" : energy === "high" ? "alta" : "normal"}: bloco de ${minutes} min.`);
         });
       });
@@ -340,7 +347,7 @@
             const dock = document.querySelector(".sidebar-dock");
             if (dock) dock.scrollIntoView({ behavior: "smooth", block: "start" });
           }
-          this.toast("Foco iniciado. Uma coisa por vez. ✨");
+          this.toast("Foco iniciado. Uma coisa por vez.");
         });
       }
     },
@@ -510,7 +517,7 @@
         stop: () => { oscL.stop(); oscR.stop(); },
         disconnect: () => { oscL.disconnect(); oscR.disconnect(); merger.disconnect(); soften.disconnect(); },
       };
-      this.toast("Use fones: 200 Hz (E) + 210 Hz (D) = 10 Hz Alpha. 🎧");
+      this.toast("Use fones: 200 Hz (E) + 210 Hz (D) = 10 Hz Alpha.");
     },
 
     // 6. Estações curadas (carregamento sob clique) -------------------------
@@ -772,7 +779,7 @@
           console.warn("FORGE: revisão mantida na fila local.", e);
         }
       }
-      this.toast(quality >= 5 ? "Domínio registrado! Próxima revisão mais longa. ✅" : "Registrado. Revisaremos de novo em breve. 🔁");
+      this.toast(quality >= 5 ? "Domínio registrado! Próxima revisão mais longa." : "Registrado. Revisaremos de novo em breve.");
       if (this.state.cardIndex < this.state.cards.length - 1) {
         this.state.cardIndex += 1;
       } else {
@@ -1007,7 +1014,7 @@
         }
         form.reset();
         closeModal();
-        this.toast(isInsight ? "Insight salvo e sincronizado. 💡" : "Erro registrado no diário de patologias. 📓");
+        this.toast(isInsight ? "Insight salvo e sincronizado." : "Erro registrado no diário de patologias.");
       });
     },
 

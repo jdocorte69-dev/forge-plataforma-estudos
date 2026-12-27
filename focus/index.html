@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#12110F">
   <meta name="description" content="FORGE — plataforma de foco e aprendizagem adaptativa N0–N8, com revisão SM-2, Radar 7D e áudio ambiente híbrido.">
   <title>FORGE — Focus &amp; Learning Platform</title>
   <link rel="manifest" href="manifest.json">
@@ -12,13 +12,12 @@
   <style>
     /* Fallback crítico: se styles.css falhar, mantém a página legível e
        impede que qualquer SVG/imagem sem dimensões ocupe a viewport toda. */
-    html { background: #090D16; }
+    html { background: var(--bg-primary, #12110F); }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #EAF2FF;
-      background: radial-gradient(circle at 50% -20%, rgba(56, 189, 248, 0.12), transparent 60%), #090D16;
-      background-attachment: fixed;
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text-main, #F1EBE1);
+      background: var(--bg-primary, #12110F);
     }
     svg, img { max-width: 100%; height: auto; }
   </style>
@@ -30,13 +29,13 @@
 
     <header class="top-header">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2 3 12l9 10 9-10z"/></svg></span>
         <span class="brand-name">FORGE</span>
       </div>
       <div class="header-actions">
         <a class="back-link" href="../index.html" aria-label="Voltar à plataforma FORGE" title="Voltar à plataforma FORGE"><span aria-hidden="true">←</span><span class="back-label">Plataforma</span></a>
         <button id="zen-toggle-btn" class="btn-icon-label" type="button" title="Ativar Modo Hiperfoco (Zen)" aria-pressed="false">
-          <span class="icon" aria-hidden="true">🧘</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
           <span class="label">Modo Zen</span>
         </button>
         <div id="sync-status" class="sync-badge offline" title="Status de sincronização" role="status" aria-live="polite">
@@ -57,9 +56,9 @@
           <div class="energy-card">
             <span class="card-subtitle">Como está sua energia mental agora?</span>
             <div class="energy-buttons" role="group" aria-label="Selecionar energia e duração da sessão">
-              <button class="energy-btn" type="button" data-energy="low" aria-pressed="false">🪫 Baixa (15m)</button>
-              <button class="energy-btn active" type="button" data-energy="normal" aria-pressed="true">🔋 Normal (25m)</button>
-              <button class="energy-btn" type="button" data-energy="high" aria-pressed="false">⚡ Alta (45m)</button>
+              <button class="energy-btn" type="button" data-energy="low" aria-pressed="false">Baixa (15m)</button>
+              <button class="energy-btn active" type="button" data-energy="normal" aria-pressed="true">Normal (25m)</button>
+              <button class="energy-btn" type="button" data-energy="high" aria-pressed="false">Alta (45m)</button>
             </div>
           </div>
 
@@ -69,20 +68,20 @@
             <p id="focus-desc">Foco curto na retenção de conceitos da Trilha C17. Complete para pontuar na ofensiva.</p>
             <div class="focus-card-footer">
               <button id="btn-start-focus" class="btn-primary" type="button">Iniciar Agora</button>
-              <span id="focus-time-est" class="focus-time-est">⏱️ ~25 minutos</span>
+              <span id="focus-time-est" class="focus-time-est">~25 minutos</span>
             </div>
           </div>
 
           <div class="stats-row">
             <div class="stat-card">
-              <span class="stat-icon" aria-hidden="true">🔥</span>
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-1.5.7-2.8 1.5-4C9 10 12 8 12 3Z"/></svg></span>
               <div class="stat-info">
                 <span class="stat-value" id="streak-count">4 Dias</span>
                 <span class="stat-label">Sequência Atual</span>
               </div>
             </div>
             <div class="stat-card">
-              <span class="stat-icon" aria-hidden="true">🎯</span>
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span>
               <div class="stat-info">
                 <span class="stat-value" id="today-blocks">0/4</span>
                 <span class="stat-label">Blocos Concluídos</span>
@@ -105,11 +104,11 @@
                 <div class="card-front">
                   <span class="card-category" id="fc-category">C17 / Concorrência</span>
                   <p class="card-question" id="fc-question">O que caracteriza uma condição de corrida (Race Condition)?</p>
-                  <span class="tap-hint">Toque para virar 🔄</span>
+                  <span class="tap-hint">Toque para virar</span>
                 </div>
                 <div class="card-back">
                   <p class="card-answer" id="fc-answer">Ocorre quando dois ou mais processos acessam um recurso compartilhado simultaneamente e o resultado depende da ordem de execução.</p>
-                  <span class="tap-hint">Toque para voltar 🔄</span>
+                  <span class="tap-hint">Toque para voltar</span>
                 </div>
               </div>
             </div>
@@ -173,11 +172,11 @@
           <div class="audio-section">
             <span class="audio-section-label">Gerador Offline (Web Audio API)</span>
             <div class="synth-controls" role="group" aria-label="Geradores de áudio offline">
-              <button id="btn-synth-brown" class="synth-btn" type="button" aria-pressed="false">🟤 Ruído Marrom</button>
-              <button id="btn-synth-rain" class="synth-btn" type="button" aria-pressed="false">🌧️ Chuva Leve</button>
-              <button id="btn-synth-binaural" class="synth-btn" type="button" aria-pressed="false">🎧 Ondas Alpha 10Hz</button>
+              <button id="btn-synth-brown" class="synth-btn" type="button" aria-pressed="false">Ruído Marrom</button>
+              <button id="btn-synth-rain" class="synth-btn" type="button" aria-pressed="false">Chuva Leve</button>
+              <button id="btn-synth-binaural" class="synth-btn" type="button" aria-pressed="false">Ondas Alpha 10Hz</button>
             </div>
-            <p class="audio-hint">👂 Binaurais exigem fones de ouvido. Funciona sem internet.</p>
+            <p class="audio-hint">Binaurais exigem fones de ouvido. Funciona sem internet.</p>
             <div class="volume-slider-group">
               <label for="synth-volume">Volume Synth</label>
               <input type="range" id="synth-volume" min="0" max="1" step="0.05" value="0.4">
@@ -187,8 +186,8 @@
           <div class="audio-section">
             <span class="audio-section-label">Estações Curadas (online, sob clique)</span>
             <div class="station-buttons" role="group" aria-label="Estações de áudio online">
-              <button class="station-btn" type="button" data-stream="lofi" aria-pressed="false">☕ Lo-Fi Beats</button>
-              <button class="station-btn" type="button" data-stream="mpb" aria-pressed="false">🇧🇷 MPB Calma</button>
+              <button class="station-btn" type="button" data-stream="lofi" aria-pressed="false">Lo-Fi Beats</button>
+              <button class="station-btn" type="button" data-stream="mpb" aria-pressed="false">MPB Calma</button>
             </div>
             <div id="youtube-player-container" class="yt-container hidden">
               <div id="yt-player"></div>
@@ -209,16 +208,16 @@
     <!-- Barra de navegação inferior (mobile) -->
     <nav class="bottom-nav" aria-label="Navegação principal">
       <button class="nav-item active" type="button" data-tab="tab-hoje" aria-current="page">
-        <span class="nav-icon" aria-hidden="true">🎯</span><span class="nav-label">Hoje</span>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span class="nav-label">Hoje</span>
       </button>
       <button class="nav-item" type="button" data-tab="tab-revisar">
-        <span class="nav-icon" aria-hidden="true">🎴</span><span class="nav-label">Revisar</span>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg></span><span class="nav-label">Revisar</span>
       </button>
       <button class="nav-item" type="button" data-tab="tab-trilhas">
-        <span class="nav-icon" aria-hidden="true">🗺️</span><span class="nav-label">Trilhas</span>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="nav-label">Trilhas</span>
       </button>
       <button class="nav-item" type="button" data-tab="tab-foco">
-        <span class="nav-icon" aria-hidden="true">⏱️</span><span class="nav-label">Foco</span>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span><span class="nav-label">Foco</span>
       </button>
     </nav>
 

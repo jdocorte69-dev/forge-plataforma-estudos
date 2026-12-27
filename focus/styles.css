@@ -946,3 +946,285 @@ body.zen-mode #zen-toggle-btn {
   .btn-circle { width: 48px; height: 48px; }
   .nav-item { min-width: 48px; min-height: 48px; }
 }
+
+/* ==========================================================================
+   FORGE UX TOTAL — app Foco no mesmo sistema visual do FORGE
+   Paleta quente (claro/escuro), sem gradiente, sem glow, sem glass.
+   IDs, classes e handlers preservados.
+   ========================================================================== */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-primary: #12110F;
+  --bg-secondary: #1A1815;
+  --bg-surface: #221F1B;
+  --bg-surface-hover: #2C2823;
+  --text-main: #F1EBE1;
+  --text-muted: #B7AEA0;
+  --text-dark: #23100E;
+  --accent-blue: #E8917F;
+  --accent-indigo: #E8917F;
+  --accent-emerald: #86C9A2;
+  --accent-amber: #E9C27C;
+  --accent-rose: #F09A8E;
+  --border-subtle: #2E2A24;
+  --border-focus: #E8917F;
+  --border-strong: #433D34;
+  --focus-gradient: none;
+  --glass-border: #2E2A24;
+  --glass-shadow: none;
+  --font-family: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-heading: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --tap-target: 48px;
+}
+
+html, body { background: #12110F; }
+body {
+  background: #12110F !important;
+  background-image: none !important;
+  color: var(--text-main);
+  font-family: var(--font-family);
+}
+
+h1, h2, h3, .brand-name, .single-focus-card h2, .widget-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.skip-link { background: var(--accent-blue); color: var(--text-dark); }
+
+.top-header {
+  background: var(--bg-primary) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.brand { color: var(--text-main); gap: 8px; }
+.brand-name { letter-spacing: -0.02em; }
+.brand-icon, .stat-icon { display: inline-flex; align-items: center; justify-content: center; color: var(--accent-blue); }
+.brand-icon svg, .stat-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.back-link, .btn-icon-label {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+  border-radius: 10px !important;
+}
+.back-link:hover, .btn-icon-label:hover { background: var(--bg-surface-hover) !important; }
+.btn-icon-label .icon { display: inline-flex; align-items: center; }
+.btn-icon-label .icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.card, .energy-card, .single-focus-card, .stat-card, .widget-card, .radar-card, .daily-card, .modal-card, .trilha-item {
+  background: var(--bg-secondary) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--text-main);
+}
+.single-focus-card {
+  border-left: 3px solid var(--accent-blue) !important;
+  padding: 22px 22px 20px;
+}
+.badge-focus {
+  background: #32201D !important;
+  color: var(--accent-blue) !important;
+  border: 1px solid rgba(232, 145, 127, 0.28);
+  animation: none !important;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.single-focus-card h2 { font-size: clamp(1.35rem, 4vw, 1.65rem); line-height: 1.18; }
+.single-focus-card p { color: var(--text-muted); }
+.focus-time-est { color: var(--text-muted); }
+
+.btn-primary {
+  background: var(--accent-blue) !important;
+  color: var(--text-dark) !important;
+  border: 1px solid var(--accent-blue) !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+  font-weight: 700;
+  transform: none !important;
+  min-height: 48px;
+  padding: 10px 22px;
+}
+.btn-primary:hover { background: #F0A595 !important; border-color: #F0A595 !important; filter: none !important; transform: none !important; box-shadow: none !important; }
+.btn-secondary {
+  background: var(--bg-secondary) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+  transform: none !important;
+}
+.btn-secondary:hover { background: var(--bg-surface-hover) !important; filter: none !important; transform: none !important; }
+
+.energy-btn, .preset-btn, .synth-btn, .station-btn {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-main) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.energy-btn:hover, .preset-btn:hover, .synth-btn:hover, .station-btn:hover { background: var(--bg-surface-hover) !important; }
+.energy-btn.active, .preset-btn.active {
+  background: #32201D !important;
+  background-image: none !important;
+  border-color: var(--accent-blue) !important;
+  color: var(--accent-blue) !important;
+  box-shadow: none !important;
+}
+.sync-badge { background: #312817; color: var(--accent-amber); }
+.sync-badge.online { background: #1A2C22; color: var(--accent-emerald); }
+
+.stat-card { border-radius: var(--radius-lg); }
+.stat-value { font-family: var(--font-heading); font-size: 1.25rem; color: var(--text-main); }
+.stat-label { color: var(--text-muted); }
+
+.flashcard-container { width: 100%; }
+.card-front, .card-back {
+  background: var(--bg-secondary) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.card-back { border-color: var(--accent-blue) !important; }
+.card-category { color: var(--accent-blue); }
+.card-question, .card-answer { color: var(--text-main); }
+.tap-hint { color: var(--text-muted); }
+
+.sm2-btn { border-radius: 10px !important; border: 1px solid transparent !important; }
+.btn-again { background: #341C1B !important; color: #F09A8E !important; border-color: rgba(240, 154, 142, 0.35) !important; }
+.btn-hard { background: #312817 !important; color: #E9C27C !important; border-color: rgba(233, 194, 124, 0.35) !important; }
+.btn-good { background: #1A2C22 !important; color: #86C9A2 !important; border-color: rgba(134, 201, 162, 0.35) !important; }
+.sm2-btn:hover { filter: brightness(1.12); transform: none !important; }
+
+.radar-cycle { stroke: var(--border-subtle); }
+.radar-grid { stroke: var(--border-strong); }
+.radar-axis { stroke: var(--border-subtle); }
+.radar-data { fill: rgba(232, 145, 127, 0.2); stroke: var(--accent-blue); filter: none; }
+.radar-svg { filter: none; }
+.radar-label { fill: var(--text-muted); }
+.trilha-level { color: var(--accent-blue); }
+.progress-bar-container { background: var(--bg-surface); }
+.progress-bar { background: var(--accent-blue) !important; }
+
+.timer-ring { filter: none !important; }
+.timer-ring-bg { stroke: var(--bg-surface); }
+.timer-ring-fill { stroke: var(--accent-blue); filter: none; }
+.timer-time { font-family: var(--font-heading); font-weight: 700; font-variant-numeric: tabular-nums; }
+.btn-circle { background: var(--bg-secondary); border: 1px solid var(--border-strong); color: var(--text-main); }
+.btn-circle:hover { background: var(--bg-surface-hover); }
+.widget-title { color: var(--text-main); }
+.audio-section-label { color: var(--text-muted); }
+.audio-hint { color: var(--text-muted); }
+
+input[type="range"]::-webkit-slider-runnable-track { background: var(--accent-blue); height: 4px; }
+input[type="range"]::-moz-range-track { background: var(--accent-blue); height: 4px; }
+input[type="range"]::-webkit-slider-thumb { background: #FFF9F2; border: 2px solid var(--accent-blue); box-shadow: none; }
+input[type="range"]::-moz-range-thumb { background: #FFF9F2; border: 2px solid var(--accent-blue); box-shadow: none; }
+
+.bottom-nav {
+  background: var(--bg-secondary) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+.nav-item { color: var(--text-muted); }
+.nav-item.active { color: var(--accent-blue) !important; text-shadow: none !important; }
+.nav-item.active::after { background: var(--accent-blue); box-shadow: none !important; }
+.nav-icon { display: inline-flex; align-items: center; justify-content: center; }
+.nav-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.modal-overlay { background: rgba(0, 0, 0, 0.62); }
+.modal-card { background: var(--bg-secondary) !important; border: 1px solid var(--border-strong) !important; }
+.form-input { background: var(--bg-primary) !important; color: var(--text-main) !important; border: 1px solid var(--border-strong) !important; border-radius: 10px !important; }
+.form-input:focus-visible { border-color: var(--accent-blue) !important; }
+.toast { background: var(--bg-surface) !important; color: var(--text-main) !important; border: 1px solid var(--border-strong) !important; box-shadow: none !important; }
+
+body.zen-mode { background: var(--bg-primary) !important; }
+body.zen-mode .top-header { background: transparent !important; border-bottom: none; }
+body.zen-mode #zen-toggle-btn {
+  background: #32201D !important;
+  border-color: var(--accent-blue) !important;
+  color: var(--accent-blue) !important;
+  box-shadow: none !important;
+}
+body.zen-mode .main-layout, body.zen-mode .sidebar-dock { animation: none !important; }
+
+/* Tema claro do app Foco (paridade com a plataforma) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #F4F0E7;
+    --bg-secondary: #FFFDF8;
+    --bg-surface: #EDE7DA;
+    --bg-surface-hover: #E2DACA;
+    --text-main: #1D1A16;
+    --text-muted: #5D564B;
+    --text-dark: #FFF9F2;
+    --accent-blue: #9C1F2E;
+    --accent-indigo: #9C1F2E;
+    --accent-emerald: #2E6B47;
+    --accent-amber: #855510;
+    --accent-rose: #A02430;
+    --border-subtle: #E0D8C8;
+    --border-strong: #CFC5AF;
+    --border-focus: #9C1F2E;
+  }
+  html, body { background: #F4F0E7; }
+  body { background: #F4F0E7 !important; }
+  .badge-focus { background: #F5E4E1 !important; color: #9C1F2E !important; border-color: rgba(156, 31, 46, 0.24); }
+  .energy-btn.active, .preset-btn.active { background: #F5E4E1 !important; border-color: #9C1F2E !important; color: #9C1F2E !important; }
+  .btn-again { background: #F6E2E0 !important; color: #A02430 !important; border-color: rgba(160, 36, 48, 0.32) !important; }
+  .btn-hard { background: #F5EAD3 !important; color: #855510 !important; border-color: rgba(133, 85, 16, 0.32) !important; }
+  .btn-good { background: #E4EFE6 !important; color: #2E6B47 !important; border-color: rgba(46, 107, 71, 0.32) !important; }
+  .radar-data { fill: rgba(156, 31, 46, 0.14); stroke: #9C1F2E; }
+  .sync-badge { background: #F5EAD3; color: #855510; }
+  .sync-badge.online { background: #E4EFE6; color: #2E6B47; }
+  .btn-primary { color: #FFF9F2 !important; }
+  .btn-primary:hover { background: #851826 !important; border-color: #851826 !important; }
+  input[type="range"]::-webkit-slider-thumb { background: #FFFDF8; }
+  input[type="range"]::-moz-range-thumb { background: #FFFDF8; }
+  .modal-overlay { background: rgba(29, 26, 22, 0.45); }
+  body.zen-mode #zen-toggle-btn { background: #F5E4E1 !important; }
+}
+
+/* Ajustes móveis do app Foco */
+@media (max-width: 480px) {
+  .top-header { gap: 8px; padding: 10px 12px !important; }
+  .brand { gap: 6px; }
+  .brand-name { font-size: 1rem; }
+  .header-actions { gap: 6px; }
+  .back-link { padding: 8px 10px; min-width: 44px; justify-content: center; }
+  .btn-icon-label { padding: 8px 10px !important; font-size: 0.78rem; gap: 5px; }
+  .btn-icon-label .label { white-space: nowrap; }
+  .sync-badge { padding: 4px 8px; font-size: 0.68rem; white-space: nowrap; }
+}
+
+/* Alvos de toque 44px no app Foco */
+.preset-btn, .energy-btn, .synth-btn, .station-btn { min-height: 44px; }
+input[type="range"] { min-height: 44px; }

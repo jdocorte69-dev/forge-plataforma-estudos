@@ -8,14 +8,14 @@
   "use strict";
 
   const STEPS = [
-    { key: "goal", icon: "◎", label: "O que vou aprender?" },
-    { key: "short", icon: "✦", label: "Explicação curta" },
-    { key: "visual", icon: "▧", label: "Exemplo visual" },
-    { key: "solved", icon: "✓", label: "Exemplo resolvido" },
-    { key: "practice", icon: "✎", label: "Pequeno exercício" },
-    { key: "check", icon: "◈", label: "Verificação" },
-    { key: "summary", icon: "▤", label: "Resumo" },
-    { key: "next", icon: "→", label: "Próxima etapa" }
+    { key: "goal", label: "O que vou aprender?" },
+    { key: "short", label: "Explicação curta" },
+    { key: "visual", label: "Exemplo visual" },
+    { key: "solved", label: "Exemplo resolvido" },
+    { key: "practice", label: "Pequeno exercício" },
+    { key: "check", label: "Verificação" },
+    { key: "summary", label: "Resumo" },
+    { key: "next", label: "Próxima etapa" }
   ];
 
   const session = {
@@ -113,7 +113,7 @@
     const b = document.getElementById("focusBar");
     if (b) b.style.width = Math.max(0, Math.min(100, (1 - rem / total) * 100)) + "%";
     const btn = document.getElementById("focusToggle");
-    if (btn) btn.textContent = session.running ? "❚❚ Pausar" : rem < total ? "▶ Continuar" : "▶ Iniciar bloco";
+    if (btn) btn.textContent = session.running ? "Pausar" : rem < total ? "Continuar" : "Iniciar bloco";
     document.querySelectorAll("[data-block]").forEach(el => {
       el.classList.toggle("active", Number(el.dataset.block) === session.blockMinutes);
       el.setAttribute("aria-pressed", String(Number(el.dataset.block) === session.blockMinutes));
@@ -339,7 +339,7 @@
     const nav = `<div class="actions" style="justify-content:space-between;margin-top:20px">
       <button class="ghost" ${idx === 0 ? "disabled" : ""} onclick="Focus.goToStep(${idx - 1})">← Etapa anterior</button>
       <label class="check"><input type="checkbox" ${checked ? "checked" : ""} onchange="Focus.markStep(${idx},this.checked)"> Concluí esta etapa</label>
-      ${idx < STEPS.length - 1 ? `<button onclick="Focus.goToStep(${idx + 1})">Próxima etapa →</button>` : `<button onclick="Focus.finishLesson()">Concluir aula ✓</button>`}
+      ${idx < STEPS.length - 1 ? `<button type="button" onclick="Focus.goToStep(${idx + 1})">Próxima etapa →</button>` : `<button type="button" onclick="Focus.finishLesson()">Concluir aula</button>`}
     </div>`;
 
     let body = "";
@@ -514,14 +514,14 @@
 
   function badges(st) {
     return [
-      { icon: "🌱", name: "Primeira sessão", ok: st.minutes > 0, hint: "Conclua um bloco" },
-      { icon: "⏱", name: "100 minutos", ok: st.minutes >= 100, hint: "100 min de foco" },
-      { icon: "🔥", name: "Constância", ok: st.streak >= 3, hint: "3 dias seguidos" },
-      { icon: "📘", name: "Leitor", ok: st.doneCount >= 10, hint: "10 aulas concluídas" },
-      { icon: "🔁", name: "Revisor", ok: st.reviews >= 10, hint: "10 revisões" },
-      { icon: "🧪", name: "Prático", ok: st.labCount >= 5, hint: "5 laboratórios" },
-      { icon: "🧩", name: "Passo a passo", ok: st.stepsDone >= 32, hint: "32 etapas" },
-      { icon: "🏅", name: "Domínio", ok: st.doneCount >= 40, hint: "40 aulas" }
+      { name: "Primeira sessão", ok: st.minutes > 0, hint: "Conclua um bloco" },
+      { name: "100 minutos", ok: st.minutes >= 100, hint: "100 min de foco" },
+      { name: "Constância", ok: st.streak >= 3, hint: "3 dias seguidos" },
+      { name: "Leitor", ok: st.doneCount >= 10, hint: "10 aulas concluídas" },
+      { name: "Revisor", ok: st.reviews >= 10, hint: "10 revisões" },
+      { name: "Prático", ok: st.labCount >= 5, hint: "5 laboratórios" },
+      { name: "Passo a passo", ok: st.stepsDone >= 32, hint: "32 etapas" },
+      { name: "Domínio", ok: st.doneCount >= 40, hint: "40 aulas" }
     ];
   }
 
@@ -573,7 +573,7 @@
         <h4>Mapa de evolução</h4>
         <div class="focus-levels">${Array.from({ length: 8 }, (_, i) => `<span class="${st.level > i ? "on" : ""}" title="Nível ${i + 1}">${i + 1}</span>`).join("")}</div>
         <h4>Conquistas</h4>
-        <div class="focus-badges">${badges(st).map(b => `<span class="focus-badge ${b.ok ? "on" : ""}" title="${b.hint}">${b.icon}<small>${esc(b.name)}</small></span>`).join("")}</div>
+        <div class="focus-badges">${badges(st).map(b => `<span class="focus-badge ${b.ok ? "on" : ""}" title="${b.hint}"><small>${esc(b.name)}</small></span>`).join("")}</div>
         <h4>Últimos 7 dias</h4>${weekBars()}`;
     }
 
@@ -612,11 +612,15 @@
     if (l) { session.lessonId = l.id; normalizeStep(); }
     if (!l) {
       const opts = lessons.map(x => `<option value="${x.id}">${esc(CURRICULUM[x.track].name)} · ${esc(x.moduleName)} · ${esc(x.title)}</option>`).join("");
-      v.innerHTML = `<div class="eyebrow">Estudo sem distrações</div>
-        <h1 class="h1">Modo foco</h1>
-        <p class="sub">Escolha uma aula para estudar em etapas curtas, com timer de blocos e uma tarefa por vez.</p>
-        <div class="card"><label for="focusPick">Aula</label><select class="field" id="focusPick">${opts}</select>
-        <div class="actions" style="margin-top:12px"><button onclick="Focus.selectLesson(document.getElementById('focusPick').value)">Começar sessão</button></div></div>`;
+      v.innerHTML = `<div class="ux-page focus-picker">
+        <header class="ux-page-head">
+          <p class="eyebrow">Modo foco</p>
+          <h1 class="h1">Estudo sem distrações</h1>
+          <p class="sub">Escolha uma aula para estudar em etapas curtas, com timer de blocos e uma tarefa por vez.</p>
+        </header>
+        <div class="card section"><label for="focusPick">Aula</label><select class="field" id="focusPick">${opts}</select>
+        <div class="actions" style="margin-top:12px"><button type="button" onclick="Focus.selectLesson(document.getElementById('focusPick').value)">Começar sessão</button></div></div>
+      </div>`;
       return;
     }
 
@@ -637,11 +641,11 @@
           <div class="timer-display focus-time" id="focusTime">${fmt(remainingSeconds())}</div></div>
         <div class="bar focus-bar"><i id="focusBar" style="width:0%"></i></div>
         <div class="actions" style="flex-wrap:wrap;justify-content:flex-start">
-          <button data-block="5" onclick="Focus.setBlock(5)" aria-pressed="false">5 min</button>
-          <button data-block="10" onclick="Focus.setBlock(10)" aria-pressed="false">10 min</button>
-          <button data-block="15" onclick="Focus.setBlock(15)" aria-pressed="false">15 min</button>
-          <button data-block="25" onclick="Focus.setBlock(25)" aria-pressed="false">25 min</button>
-          <button id="focusToggle" onclick="Focus.toggleTimer()">▶ Iniciar bloco</button>
+          <button type="button" class="secondary" data-block="5" onclick="Focus.setBlock(5)" aria-pressed="false">5 min</button>
+          <button type="button" class="secondary" data-block="10" onclick="Focus.setBlock(10)" aria-pressed="false">10 min</button>
+          <button type="button" class="secondary" data-block="15" onclick="Focus.setBlock(15)" aria-pressed="false">15 min</button>
+          <button type="button" class="secondary" data-block="25" onclick="Focus.setBlock(25)" aria-pressed="false">25 min</button>
+          <button type="button" id="focusToggle" onclick="Focus.toggleTimer()">Iniciar bloco</button>
           <button class="secondary" onclick="Focus.resetBlock()">Zerar</button>
           <button class="ghost" onclick="Focus.toggleMotion()">${Storage.getSetting("animations") ? "Reduzir animações" : "Ativar animações"}</button>
           <button class="ghost" onclick="Focus.toggleSound()">${Storage.getSetting("sound") ? "Som: ligado" : "Som: desligado"}</button>
@@ -651,7 +655,7 @@
       </div>
 
       <div class="focus-main">
-        <nav class="focus-rail" aria-label="Etapas da aula">${STEPS.map((s, i) => `<button class="${i === session.step ? "active" : ""} ${session.done[s.key] ? "done" : ""}" onclick="Focus.goToStep(${i})" aria-current="${i === session.step ? "step" : "false"}"><span>${s.icon}</span><small>${s.label}</small></button>`).join("")}</nav>
+        <nav class="focus-rail" aria-label="Etapas da aula">${STEPS.map((s, i) => `<button type="button" class="${i === session.step ? "active" : ""} ${session.done[s.key] ? "done" : ""}" onclick="Focus.goToStep(${i})" aria-current="${i === session.step ? "step" : "false"}"><span>${i + 1}</span><small>${s.label}</small></button>`).join("")}</nav>
         ${stepContent(l)}
       </div>
 

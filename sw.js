@@ -2,7 +2,7 @@
 /* FORGE 10.0: cache-first + stale-while-revalidate, manifesto completo. */
 importScripts("./sw-summaries.js");
 
-const VERSION = "forge-v139";
+const VERSION = "forge-v140";
 const CACHE = VERSION + "-cache";
 
 const APP_SHELL = [
@@ -44,6 +44,8 @@ const APP_SHELL = [
   "./css/forge-catalogo.css",
   /* FORGE Premium — camada visual final + tipografia self-hosted */
   "./css/forge-premium.css",
+  /* FORGE UX Total — 4 destinos, aula imersiva e foco unificado */
+  "./css/forge-ux.css",
   "./fonts/fraunces-latin.woff2",
   "./fonts/fraunces-italic-latin.woff2",
   "./fonts/manrope-latin.woff2",
@@ -157,7 +159,9 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      /* Remove apenas caches antigos do app raiz (…-cache). O app Foco tem
+         SW/cache próprios (forge-v9-…) e não pode ser apagado daqui. */
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k.startsWith("forge-") && k.endsWith("-cache")).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
