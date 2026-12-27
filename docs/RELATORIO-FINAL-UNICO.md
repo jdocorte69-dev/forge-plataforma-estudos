@@ -1,10 +1,76 @@
 # RELATÓRIO FINAL ÚNICO — FORGE
 
 > Arquivo único de estado. Chat curto; detalhe inteiro aqui.
-> Última atualização: 2026-12-27 (missão **Premium no resto do app**, SW `forge-v139`).
+> Última atualização: 2026-12-27 (missão **UX Total — 4 destinos, aula imersiva e foco unificado**, SW `forge-v140`).
 > Fonte de verdade para pendências: este arquivo.
 
-## 0) Missão atual — Premium no resto do app (2026-12-27, SW `forge-v139`)
+## 0) Missão atual — UX Total: 4 destinos, aula imersiva e foco unificado (2026-12-27, SW `forge-v140`)
+
+### Prompt
+- Arquivo: `docs/PROMPT-FORGE-UX-TOTAL-IMERSAO.md` — 45 linhas, 2478 bytes, SHA-256 `9E76267B99440C2CA4FADEC4E1A4C72EDF7479EE11D9F3A27B001669BBB464DF`.
+- Veredito: o problema era **estrutura/uso** (sidebar com 8 grupos/37 rotas, home com atalhos competindo, aula presa ao layout com sidebar, foco fora do sistema visual), não cor. Escopo executado: reorganizar em **no máximo 4 destinos**, aula em imersão real, foco unificado no mesmo sistema, busca global simples, estados vazios humanos, 1 ação primária por tela, claro/escuro, 375px, alvos ≥44px, teclado, axe AA 0, sem gradiente roxo/azul/glow/glass/emoji-ícone — **sem** perder função nem progresso.
+
+### O que mudou (comportamento entregue)
+- **4 destinos**: `Início`, `Continuar`, `Revisão`, `Eu` em `.primary-nav#primaryNav` (desktop) e `#bottomNav` (mobile). A sidebar legada (8 grupos, 37 `button[data-page]`, 268px) virou `<template id="legacyNav" hidden>`: não é renderizada (`#sidebar` oculta), mas continua alimentando `canonicalPages()` e os smokes estáticos. `Continuar` chama `continueStudy()` (abre a próxima aula direto; sem próxima, vai ao seletor de foco); `ForgeNav.more()` abre `Eu` + `#moreTools`.
+- **Início**: só destaque "Retomar de onde parou" com 1 CTA primário **Continuar estudando** + busca de matéria + grade das 13 matérias (contadores canônicos "13 matérias · 563 aulas"). Os 4 atalhos antigos (Revisão/Labs/Projetos/Resumos) saíram da home; estado vazio humano "Nenhuma matéria encontrada para …" + "0 de 13 matérias".
+- **Matéria**: cabeçalho limpo (eyebrow, título, descrição, nível, "2 de 83 aulas concluídas · 2%", CTA "Continuar estudando" + próxima aula) e **5 abas** — Aulas, Labs, Exercícios, Resumos, Projetos — com contadores e ferramentas contextuais (`.fc-tool-link` → `data-tool`) que antes eram rotas soltas da sidebar; setas ←/→ navegam abas (roving tabindex, `aria-selected`/`aria-controls`).
+- **Aula imersiva**: `body.ux-immersive` esconde topbar/sidebar/bottom nav; barra própria com "← Sair da aula" (`button.lesson-exit`), breadcrumb da matéria e "Modo foco"; largura de leitura ~860px, barra de progresso, trilha "Nesta aula", blocos (`lesson-sheet`), único `#lessonCompleteFeedback`, `#lessonPrevNext`; abrir/concluir aula não expulsa mais para `tracks`.
+- **Revisão**: destino próprio com fila do dia (cartões 74 + 1 erro semeado = 75), `Storage.getReviewQueue()` intacto (`kind:'mistake'`), resposta de referência, Errei/Difícil/Bom/Fácil/Pular.
+- **Eu**: 4 indicadores (Aulas concluídas 2/563, horas, erros, desafios), Meta semanal (input compacto 120px, "Salvar meta" agora `secondary`), Conforto de leitura (A−/A/A+ `secondary` com `aria-label`), Backup (**Exportar progresso** é a única ação primária; "Importar JSON" `secondary`), Perigo ("Apagar todo o progresso" `danger`), e `<details id="moreTools">` recolhido com **36 rotas em 7 grupos** (Estudo 6, Trilhas e Grafo 4, Laboratórios 4, Treino 4, Projetos e Avaliação 6, Método e Referência 6, Biblioteca 6); `studio` aparece só em Matéria → Aulas.
+- **Busca global**: Ctrl+K/botão Buscar abre overlay com `#gsInput` focado; "derivada" → ArrowDown marca `.gs-result.active` (`aria-current="true"`) → Enter abre a aula "Derivadas" imersiva e fecha o overlay; Esc fecha.
+- **Foco no mesmo sistema**: in-app `Focus.exit(); goToPage('focus')` mostra `.ux-page.focus-picker` (563 aulas em `#focusPick`, 1 CTA "Começar sessão"); a sessão (`.focus-shell`) tem rail numerado de 8 etapas (`1 O que vou aprender?` … `8 Próxima etapa`), timer com blocos 5/10/15/25 min (25 ativo), `[data-block]` todos `secondary` com `aria-pressed` e 1 ativo, só `#focusToggle` primário; sem emojis. Standalone `focus/`: tema claro/escuro nos mesmos tokens (`#F4F0E7`/`#12110F`), header mobile, alvos 44px, SVGs inline, `checkBackendConnection` só sonda API na porta 8000 ou `?api` (em estático/Pages fica "Offline (Local)" sem fetch → console limpo), `focus/sw.js` `forge-v9-0001`.
+- **Sistema visual/teclado**: `css/forge-ux.css` é a camada final (2239 linhas, 45.475 bytes, 0 `gradient(`, 0 `blur(`), carregada depois de `forge-premium.css` no `index.html` e no `APP_SHELL` do `sw.js`. 0 gradientes, 0 azul/ciano legado, 0 emoji-ícone, alvos ≥44px (checkbox/radio medidos pelo `label`), `.fc-card-open` 44px; skip-link é o 1º Tab (`#main`), Alt+←/→ percorre os 4 destinos, foco visível 2px.
+- **PWA**: `sw.js` → **`forge-v140`** (`forge-v140-cache`, 350 assets com `./css/forge-ux.css`); `focus/sw.js` → **`forge-v9-0001`** (10 assets). O `activate` de cada SW remove só os caches do próprio prefixo (`forge-…-cache` na raiz; `forge-v…` sem `-cache` no foco), então um não apaga o cache do outro.
+- **Progresso preservado**: nenhuma chave nova; `forge.study.v10` + `forge.study.v10.lastGood`; seed `math-0-0`/`math-0-1` → card "2 concluídas · 2%", Eu "2/563", erro `Quanto é 7 × 8?` na fila, reload preserva; 13 matérias / 563 aulas / 67 labs intactos.
+
+### Fricções antes → depois (browser real; `docs/premium-proof/ux/antes|depois/`)
+| Fricção medida | Antes | Depois |
+|---|---|---|
+| Navegação principal | sidebar 8 grupos / 37 rotas / 268px + bottom nav mobile com 6 itens | 4 destinos no topo e na barra inferior; sidebar só no template legado |
+| Modal mobile "Mais páginas" | 30 itens soltos em um modal | não existe; 5 abas na matéria + "Mais ferramentas" recolhido em Eu |
+| Home | 37 controles visíveis (13 cards + 4 atalhos + CTA + topo), 3 seções, 2298px desktop / 4879px mobile | destaque + grade das 13 matérias; CTA único; sem atalhos concorrentes |
+| Cliques até a aula | card → matéria → "Abrir aula" = 2 (sem caminho de 1 clique no destaque) | destaque **Continuar estudando = 1 clique** (desktop e mobile); card → matéria → "Abrir aula" = 2 (meta ≤2) |
+| Aula | dentro do layout com topbar/sidebar | imersiva: sem topbar/bottom nav, sair discreto, modo foco, largura de leitura, progresso, anterior/próximo |
+| Foco | in-app fora do sistema (cards/emojis) e standalone com fetch de API em estático (erro no console) | in-app e standalone no mesmo sistema: picker, rail numerado, timer 25min, claro/escuro, console limpo |
+| Capturas | 32 PNGs "antes" (6 telas × 2 devices × 2 temas + 8 fricções) | 26 PNGs "depois" (24 telas + 2 standalone foco) + 26 ao vivo |
+
+### Inventário antes → depois das 44 rotas antigas
+- Antes: `docs/premium-proof/inventory-before.json` (8 grupos, 37 rotas de navegação + 7 internas = 44); `docs/premium-proof/ux/antes/diagnostico-antes.json`; sweep pós-mudança em `docs/premium-proof/ux/sweep-depois.json`.
+- Depois (gerado por `tests/forge_ux_total_proof.py`, campo `inventory` em `prova-local.json`/`prova-live.json`): **0 rotas órfãs**; as 44 seguem aceitas por `canonicalPages()`/`goToPage` e todas têm localização na nova estrutura:
+  - **Destinos primários**: `dashboard` → Início; `review` → Revisão; `settings` → Eu; `focus` → botão Continuar / Projetos / Mais ferramentas.
+  - **Matéria → abas (ferramentas contextuais)**: **Aulas** (choose, adaptive, tracks, plan, study, studio, deep-lesson) · **Labs** (lab, labs10, crypto, catalog) · **Exercícios** (mistakes, feynman, whiteboard, mental, mastery10, master-exam, oral, bugs) · **Resumos** (library, richlib, books, summaries, flix, glossary, porque, protocol) · **Projetos** (projects, projects10, spec, graph, domain, trilha13, trilha14, stellar, tools, focus).
+  - **Eu → Mais ferramentas**: 36 botões em 7 grupos repetem as rotas de apoio (mesmos destinos das abas + tools/stellar) para acesso direto.
+  - **Rotas internas/fluxos**: `book` (Livros → abrir livro), `reader` (Livro → abrir leitor interno), `questions` (Livro → questões do livro), `book-summary` (Livros & Resumos → resumo), `deep-lesson` (Matéria → Aulas), `stellar`/`tools` (Matéria → Projetos e Mais ferramentas).
+- Varredura 44 rotas (desktop 1360 + mobile 375): **44/44 renderizam** com `page`/`vpage` corretos, 0 erro de console, 0 overflow (inclusive `reader` com o leitor carregando PDF async).
+
+### Provas desta missão (local + ao vivo no GitHub Pages, código final)
+- `python -X utf8 tests/forge_ux_total_proof.py --base http://127.0.0.1:8765 --label local` → **63/63 PASS** (`docs/premium-proof/ux/prova-local.json`, screenshots em `docs/premium-proof/ux/depois/`).
+- `python -X utf8 tests/forge_ux_total_proof.py --base https://jdocorte69-dev.github.io/forge-plataforma-estudos --label live --out docs/premium-proof/ux/live` → **63/63 PASS** em browser real no Pages (`docs/premium-proof/ux/prova-live.json`, 26 PNGs em `docs/premium-proof/ux/live/`). Chrome real via Playwright (`C:\Program Files\Google\Chrome\Application\chrome.exe`).
+- **Cliques**: desktop e mobile, home com 13 cards/13 matérias · 563 aulas → `.fc-cta` abre `math-0-0` ("Operações e precedência") imersiva em **1 clique** (`topVisible=false`, `bottomVisible=false`, progresso, `#lessonPrevNext`, sair); card Matemática → matéria com 5 abas → "Abrir aula" = **2 cliques**.
+- **Navegação/inventário**: 4 destinos visíveis iguais nos 2 viewports; template legado 8 grupos/37 rotas; 5 abas ativas com ferramentas contextuais; Eu `#moreTools` 36/7 grupos e 1 ação primária; 44 rotas cobertas (0 órfãs).
+- **Teclado/busca**: 1º Tab = skip-link com outline visível → Enter vai para `#main`; Ctrl+K foca `#gsInput`; "derivada" → ArrowDown + Enter abre "Derivadas" imersiva e fecha overlay; Esc fecha; Alt+→ percorre aula → Revisão → Eu → Início; setas trocam abas; "Sair da aula" sai da imersão.
+- **Preservação/estados vazios**: `forge.study.v10` + `.lastGood`; 2 concluídas no card; fila com o erro semeado; Eu 2/563; meta compacta; labs 67 (`LAB_CATALOG.length` e "Catálogo (67)"); busca vazia humana ("0 de 13 matérias"); foco picker com 563 opções e sessão 25min/1 primário/rail 8; reload preserva.
+- **axe-core WCAG 2.2 AA** (`wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`): **0 violações em 40 estados do app** (10 telas: início, matéria, matéria/labs, aula, revisão, eu, eu+mais, foco picker, foco sessão, busca × desktop/mobile × claro/escuro) + **0 em 8 estados do foco standalone** (Hoje e Foco × 2 devices × 2 temas).
+- **Estilo/alvos**: 0 gradientes, 0 azul/ciano legado (#38bdf8/#6366f1 etc.), 0 emoji-ícone em nav/ações/títulos, 0 alvos <44px (40 estados app + 8 standalone) e overflow 0 nas 24 capturas (desktop 1360×900 e mobile 375×812).
+- **SW/offline**: raiz `forge-v140` → cache `forge-v140-cache` (350 assets, com `index.html` e `css/forge-ux.css`), controlado/ativado no local e no Pages, reload offline com 13 cards, 4 destinos, contador 13/563, 2 concluídas e `.lastGood`; foco standalone `forge-v9-0001` (10 assets, `hasIndex`) recarrega offline com 4 itens de navegação e aba ativa. Console/pageerror/requestfailed: **0** em toda a sessão (app + standalone + offline, local e live).
+- **Smokes Node (rodada final)**: `forge-study-smoke` **50/50**; `forge-review-queue-smoke` 6/6; `forge-save-foundation-smoke` 7/7; `forge-audit-v124-smoke` 15/15; deep-dives/track smokes passam. Falhas pré-existentes inalteradas: `forge-daylocal-counts-smoke` 7/8 ("XP não conta duas vezes ao repetir exercício da mesma aula") e `forge16_curriculum_audit.mjs` exit 1 (gate de conteúdo `mathfund-0-1`).
+- **Provas antigas conflitantes (não reescritas, documentadas)**: `tests/forge_premium_proof.py`, `tests/forge_catalogo_proof.py`, `tests/forge_browser_validation.py` e `tests/forge_axe_audit.py` fazem asserções da estrutura anterior (sidebar visível com 8 grupos, home com 4 atalhos `fc-quick`, `#f8Onboard`, modal "Mais páginas"); conflitam com a nova navegação de 4 destinos por desenho e foram superadas por `tests/forge_ux_total_proof.py`. `forge-study-smoke` foi atualizado e continua 50/50.
+
+### Arquivos da missão
+- Novos: `css/forge-ux.css`, `tests/forge_ux_total_proof.py`, `docs/PROMPT-FORGE-UX-TOTAL-IMERSAO.md`, `docs/premium-proof/ux/` (antes 32 PNGs + `diagnostico-antes.json`, depois 26 PNGs, live 26 PNGs, `prova-local.json`, `prova-live.json`, `sweep-depois.json`).
+- Editados: `index.html` (4 destinos desktop/mobile, template legado, `forge-ux.css`, `#moreTools`), `js/app.js` (imersão da aula, `ForgeNav`, `goToPage`/`canonicalPages`, Revisão, Eu com 1 primário, rótulos A−/A/A+), `js/catalog.js` (home enxuta, `TOOL_LINKS`/`toolsFooter`, abas com ferramentas, `continueStudy` direto na aula), `js/focus.js` (picker/rail/timer sem emojis), `focus/index.html`, `focus/styles.css`, `focus/app.js` (health-check só 8000/`?api`), `focus/sw.js` (`forge-v9-0001` + limpeza restrita), `sw.js` (`forge-v140`, `forge-ux.css`, limpeza restrita), `docs/RELATORIO-FINAL-UNICO.md`.
+- Commits/pushes: `145c31f` feat(ux): front em 4 destinos, aula imersiva, foco unificado e prova 63/63 (SW forge-v140) — push `aff92a8..145c31f`; commit seguinte registra a prova ao vivo e este relatório.
+
+### Pendências reais desta missão
+1. **Domínio total (562 aulas restantes, `mathfund-0-1` em diante)** — pendência separada de conteúdo; fora do escopo de frontend.
+2. **`forge-daylocal-counts-smoke` 7/8** e **`forge16_curriculum_audit.mjs` exit 1** — falhas pré-existentes confirmadas antes desta missão.
+3. **Testes browser legados** (`forge_premium_proof.py`, `forge_catalogo_proof.py`, `forge_browser_validation.py`, `forge_axe_audit.py`) — congelados para a estrutura anterior; não foram reescritos (decisão registrada).
+4. **Validação humana em device real** (375px/desktop, toque/scroll/percepção) — o automatizado cobre 1360/375, teclado, claro/escuro, contraste e axe AA.
+5. **Lighthouse/PWA real** — não medido nesta rodada (PWA offline provado por SW/cache/reload real).
+
+---
+
+## 0-D) Missão anterior — Premium no resto do app (2026-12-27, SW `forge-v139`)
 
 ### Prompt
 - Arquivo: `docs/PROMPT-FORGE-PREMIUM-RESTO-APP.md` — 35 linhas, 1930 bytes, SHA-256 `F0D77FFD996276BA8A3EB781012F5D64AA08E298E43792DD5F3BFC5CDE73DEE3`.
@@ -349,11 +415,22 @@ Medição estrutural runtime (campos presentes): todas as 563 aulas têm `refere
 - **Console:** 0 erros / 0 pageerrors na prova do catálogo.
 
 ## 6) Testes e regressão (números reais)
-- Ver tabela completa nas seções 0 (missão Frontend Premium) e 0-A (missão Catálogo).
+- Ver tabela completa nas seções 0 (UX Total), 0-D (Premium no resto do app), 0-B (Frontend Premium) e 0-A (Catálogo).
+- Resumo (rodada UX Total, 2026-12-27): `forge_ux_total_proof.py` **63/63 local** e **63/63 ao vivo no Pages**; `forge-study-smoke` 50/50; `forge-review-queue-smoke` 6/6; `forge-save-foundation-smoke` 7/7; `forge-audit-v124-smoke` 15/15; deep-dives/track smokes passam.
 - Resumo (rodada Premium, 2026-12-27): `forge_premium_proof` 21/21; `forge_catalogo_proof` 27/27; `forge-study-smoke` 50/50; `forge-audit-v124-smoke` 15/15; `forge-review-queue-smoke` 6/6; `forge-save-foundation-smoke` 7/7; deep-dives 9 matérias somando 0 falhas; `forge_projects_validate` 8/8; `forge13_pure_checks` 7/7.
 - Falhas pré-existentes confirmadas: `forge-daylocal-counts-smoke` 7/8 (também falha no HEAD limpo) e `forge16_curriculum_audit` (gate de conteúdo, `mathfund-0-1` em diante).
 
 ## 7) Arquivos alterados/criados, commits, pushes, versões SW
+### Missão UX Total (2026-12-27)
+- Novos: `css/forge-ux.css` (camada final UX, 2239 linhas/45.475 bytes), `tests/forge_ux_total_proof.py` (prova local+live, 63 checagens), `docs/PROMPT-FORGE-UX-TOTAL-IMERSAO.md`, `docs/premium-proof/ux/` (antes 32 PNGs, depois 26 PNGs, live 26 PNGs, `prova-local.json`, `prova-live.json`, `sweep-depois.json`, `diagnostico-antes.json`).
+- Editados: `index.html` (4 destinos desktop/mobile, `#legacyNav` template, `forge-ux.css` por último), `js/app.js` (aula imersiva `ux-immersive`, `ForgeNav`, roteador/`canonicalPages`, Revisão, Eu com `MORE_TOOLS_GROUPS`, 1 ação primária), `js/catalog.js` (home enxuta com destaque + 13 matérias, `TOOL_LINKS`/`toolsFooter`, abas com ferramentas, `continueStudy` direto na aula), `js/focus.js` (picker in-app, rail numerado, timer sem emojis), `focus/index.html`, `focus/styles.css`, `focus/app.js` (sonda de API só em porta 8000/`?api`), `focus/sw.js`, `sw.js`, `docs/RELATORIO-FINAL-UNICO.md`.
+- SW: raiz `forge-v139` → **`forge-v140`** (`forge-v140-cache`, 350 assets); foco `forge-v8-0001` → **`forge-v9-0001`** (10 assets); limpeza de cache restrita ao prefixo de cada app.
+- Commits/pushes: `145c31f` (UX Total + prova local 63/63 + SW forge-v140), push `aff92a8..145c31f`; commit seguinte registra a prova ao vivo (63/63) e o relatório.
+
+#### Prova ao vivo (GitHub Pages, 2026-12-27, após push `aff92a8..145c31f`)
+- `sw.js?cb` → `VERSION forge-v140`; `focus/sw.js?cb` → `CACHE_VERSION forge-v9-0001`; `tests/forge_ux_total_proof.py --base https://jdocorte69-dev.github.io/forge-plataforma-estudos --label live` → **63/63 PASS** (`docs/premium-proof/ux/prova-live.json`, capturas em `docs/premium-proof/ux/live/`).
+- No Pages: 1 clique no destaque abre a aula imersiva (desktop e mobile); card → matéria (5 abas) → Abrir aula em 2; 4 destinos; 44 rotas (desktop+mobile, 0 erro/overflow); inventário 44→44 com 0 órfãs; axe AA 0 em 40 estados do app + 8 do foco standalone; 0 gradiente/azul/ciano/emoji/alvo <44px; SW raiz `forge-v140-cache` (350 assets, com `css/forge-ux.css`) e foco `forge-v9-0001` (10 assets) ativos, reload offline OK nos dois; console/pageerror/requestfailed 0.
+
 ### Missão Frontend Premium (2026-12-27)
 - Novos: `css/forge-premium.css` (camada final), `fonts/` (4 woff2: Fraunces, Fraunces itálico, Manrope, JetBrains Mono), `docs/PROMPT-FORGE-FRONTEND-PREMIUM.md`, `tests/forge_premium_shots.py`, `tests/forge_premium_proof.py`, `docs/premium-proof/` (20 antes + 20 depois + logs + prova ao vivo).
 - Editados: `index.html` (preloads de fonte, sem Google Fonts, `forge-premium.css` por último, `theme-color`), `js/catalog.js` (SIG/ART/artHTML + arte nos cards e cabeçalho da matéria), `sw.js` (`forge-v138` + CSS/4 fontes no `APP_SHELL`), `tests/forge_catalogo_proof.py` (checagem SW dinâmica), `docs/RELATORIO-FINAL-UNICO.md`, `docs/catalog-proof/depois-*.png` (6 PNGs regenerados com a camada premium).
@@ -388,11 +465,11 @@ Medição estrutural runtime (campos presentes): todas as 563 aulas têm `refere
 ## 8) Pendências restantes (somente reais) — em ordem
 1. **Domínio total (`mathfund-0-1` em diante, 562 aulas)** — escada completa com fonte primária citada, lab ligado, revisão anti-template, 1 aula por patch cirúrgico + `node --check` + contagem 13/563/100 módulos + smokes + commit/push/bump SW + prova. Volume grande (vários blocos).
 2. **`forge-daylocal-counts-smoke` (1 FAIL pré-existente)** — "XP não conta duas vezes ao repetir exercício da mesma aula" (esperado 0, obtido 40) também no HEAD limpo; investigar idempotência de XP.
-3. **Testes browser legados** (`tests/forge_browser_validation.py`, `tests/forge_axe_audit.py`) — asserções da home antiga (`#f8Onboard`); atualizar para a nova home ou retirar em favor de `tests/forge_catalogo_proof.py`.
+3. **Testes browser legados** (`tests/forge_browser_validation.py`, `tests/forge_axe_audit.py`) — asserções da home antiga (`#f8Onboard`); superados por `tests/forge_ux_total_proof.py` (que também substitui `forge_premium_proof.py`/`forge_catalogo_proof.py` na estrutura de 4 destinos: essas provas conferiam a sidebar de 8 grupos e os 4 atalhos da home, removidos por desenho).
 4. **Validação visual humana em device real** (375px + desktop) — 15–30 min; conferir home, página de cada matéria, abas, aula e modo foco.
 5. **Auto-validação por resposta nos labs verificáveis** — schema/UI/validador (0/67 hoje); manter rubrica onde não der.
 6. **Lighthouse/PWA real + axe no restante do app** — a superfície nova está com axe AA 0 violações; medir o app inteiro com números oficiais.
-7. **Alvos <44px restantes (polish)** — checkboxes/radios/ícones pequenos fora da superfície do catálogo.
+7. **Alvos <44px restantes (polish)** — superfície principal e foco standalone agora medem 0 alvos <44px nos 40+8 estados testados (checkbox/radio pelo label); revisar telas secundárias fora da amostra.
 8. **Provas Frente 5 restantes** — timezone America/Sao_Paulo, XP idempotente (liga com item 2), timer com dado de teste ponta-a-ponta.
 
 ## 9) Confirmação de regras
@@ -404,4 +481,4 @@ Medição estrutural runtime (campos presentes): todas as 563 aulas têm `refere
 
 ## 10) Critério honesto de 100%
 - **100% pra estudar e dominar** = escada completa nas 13 matérias + labs validados onde der + qualidade/salvamento medidos + provado ao vivo sem regressão.
-- **Estado atual (2026-12-27):** a **organização/frontend pedida está entregue e provada** (home catálogo + página própria por matéria, 13/563, axe AA 0 violações nas 17 telas novas, 375px sem overflow, SW `forge-v137`, progresso preservado, smokes verdes exceto falhas pré-existentes documentadas) e o **redesign visual premium está entregue e provado** (paleta própria clara/escura, 4 fontes self-hosted, 13 cards-modelo com arte SVG própria, sidebar/página da matéria/aula/código/exercícios redesenhados, 21/21 verificações, axe AA 0 violações em 23 telas, 40 screenshots antes/depois, SW `forge-v138`). O **domínio total de conteúdo** segue em 1/563 aulas e é a maior pendência real.
+- **Estado atual (2026-12-27):** a **UX Total está entregue e provada** (4 destinos, home destaque + 13 matérias, matéria com 5 abas e ferramentas contextuais, aula imersiva, foco unificado in-app e standalone, busca global, estados vazios, 44 rotas preservadas com 0 órfãs, axe AA 0 violações em 48 estados, 375px sem overflow e alvos ≥44px, SW raiz `forge-v140` e foco `forge-v9-0001`, progresso `forge.study.v10` intacto, 63/63 local e 63/63 ao vivo no Pages). O **domínio total de conteúdo** segue em 1/563 aulas e é a maior pendência real.

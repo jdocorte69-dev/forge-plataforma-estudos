@@ -1,0 +1,3174 @@
+{
+ "label": "live",
+ "base": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/index.html",
+ "capturedAt": "2026-12-27T13:57:20",
+ "clicks": {
+  "desktop": {
+   "home": {
+    "cards": 13,
+    "count": "13 matérias · 563 aulas",
+    "cta": true,
+    "overflow": 0,
+    "heading": "Boa tarde."
+   },
+   "primary": {
+    "clicks": 1,
+    "page": "lesson",
+    "lesson": "math-0-0",
+    "title": "Operações e precedência",
+    "immersive": true,
+    "topVisible": false,
+    "bottomVisible": false,
+    "progress": true,
+    "prevNext": true,
+    "exit": true,
+    "overflow": 0
+   },
+   "card_path": {
+    "clicks": 2,
+    "subject": {
+     "title": "Matemática",
+     "tabs": [
+      "Aulas 83",
+      "Labs 15",
+      "Exercícios 830",
+      "Resumos 21",
+      "Projetos 2"
+     ],
+     "overflow": 0
+    },
+    "lesson": {
+     "immersive": true,
+     "topVisible": false,
+     "title": "Operações e precedência"
+    }
+   }
+  },
+  "mobile": {
+   "home": {
+    "cards": 13,
+    "count": "13 matérias · 563 aulas",
+    "cta": true,
+    "overflow": 0,
+    "heading": "Boa tarde."
+   },
+   "primary": {
+    "clicks": 1,
+    "page": "lesson",
+    "lesson": "math-0-0",
+    "title": "Operações e precedência",
+    "immersive": true,
+    "topVisible": false,
+    "bottomVisible": false,
+    "progress": true,
+    "prevNext": true,
+    "exit": true,
+    "overflow": 0
+   },
+   "card_path": {
+    "clicks": 2,
+    "subject": {
+     "title": "Matemática",
+     "tabs": [
+      "Aulas 83",
+      "Labs 15",
+      "Exercícios 830",
+      "Resumos 21",
+      "Projetos 2"
+     ],
+     "overflow": 0
+    },
+    "lesson": {
+     "immersive": true,
+     "topVisible": false,
+     "title": "Operações e precedência"
+    }
+   }
+  }
+ },
+ "nav": {
+  "primary": [
+   "Início",
+   "Continuar",
+   "Revisão",
+   "Eu"
+  ],
+  "bottom": [],
+  "sidebarVisible": false,
+  "sidebarGroupsVisible": 0,
+  "legacyGroups": 8,
+  "legacyRoutes": [
+   "dashboard",
+   "choose",
+   "adaptive",
+   "tracks",
+   "focus",
+   "settings",
+   "graph",
+   "domain",
+   "trilha13",
+   "trilha14",
+   "studio",
+   "study",
+   "plan",
+   "review",
+   "lab",
+   "labs10",
+   "crypto",
+   "catalog",
+   "mental",
+   "whiteboard",
+   "feynman",
+   "mistakes",
+   "projects",
+   "projects10",
+   "bugs",
+   "oral",
+   "mastery10",
+   "master-exam",
+   "spec",
+   "porque",
+   "protocol",
+   "library",
+   "richlib",
+   "books",
+   "summaries",
+   "flix",
+   "glossary"
+  ],
+  "canonical": [
+   "dashboard",
+   "subject",
+   "settings",
+   "review",
+   "book",
+   "reader",
+   "questions",
+   "stellar",
+   "tools",
+   "deep-lesson",
+   "book-summary",
+   "choose",
+   "adaptive",
+   "tracks",
+   "focus",
+   "graph",
+   "domain",
+   "trilha13",
+   "trilha14",
+   "studio",
+   "study",
+   "plan",
+   "lab",
+   "labs10",
+   "crypto",
+   "catalog",
+   "mental",
+   "whiteboard",
+   "feynman",
+   "mistakes",
+   "projects",
+   "projects10",
+   "bugs",
+   "oral",
+   "mastery10",
+   "master-exam",
+   "spec",
+   "porque",
+   "protocol",
+   "library",
+   "richlib",
+   "books",
+   "summaries",
+   "flix",
+   "glossary"
+  ],
+  "homeCards": 13,
+  "homeCount": "13 matérias · 563 aulas",
+  "quickLinks": 0,
+  "lessons": 563,
+  "labs": 67,
+  "mobile": {
+   "bottom": [
+    "Início",
+    "Continuar",
+    "Revisão",
+    "Eu"
+   ],
+   "primaryVisible": 0,
+   "sidebarVisible": false,
+   "cards": 13,
+   "count": "13 matérias · 563 aulas",
+   "overflow": 0,
+   "targets": [
+    {
+     "t": "Início",
+     "w": 89,
+     "h": 59
+    },
+    {
+     "t": "Continuar",
+     "w": 89,
+     "h": 59
+    },
+    {
+     "t": "Revisão",
+     "w": 89,
+     "h": 59
+    },
+    {
+     "t": "Eu",
+     "w": 89,
+     "h": 59
+    }
+   ]
+  }
+ },
+ "inventory": {
+  "desktop": {
+   "primary": [
+    "Início",
+    "Continuar",
+    "Revisão",
+    "Eu"
+   ],
+   "bottom": [],
+   "sidebarVisible": false,
+   "sidebarGroupsVisible": 0,
+   "legacyGroups": 8,
+   "legacyRoutes": [
+    "dashboard",
+    "choose",
+    "adaptive",
+    "tracks",
+    "focus",
+    "settings",
+    "graph",
+    "domain",
+    "trilha13",
+    "trilha14",
+    "studio",
+    "study",
+    "plan",
+    "review",
+    "lab",
+    "labs10",
+    "crypto",
+    "catalog",
+    "mental",
+    "whiteboard",
+    "feynman",
+    "mistakes",
+    "projects",
+    "projects10",
+    "bugs",
+    "oral",
+    "mastery10",
+    "master-exam",
+    "spec",
+    "porque",
+    "protocol",
+    "library",
+    "richlib",
+    "books",
+    "summaries",
+    "flix",
+    "glossary"
+   ],
+   "canonical": [
+    "dashboard",
+    "subject",
+    "settings",
+    "review",
+    "book",
+    "reader",
+    "questions",
+    "stellar",
+    "tools",
+    "deep-lesson",
+    "book-summary",
+    "choose",
+    "adaptive",
+    "tracks",
+    "focus",
+    "graph",
+    "domain",
+    "trilha13",
+    "trilha14",
+    "studio",
+    "study",
+    "plan",
+    "lab",
+    "labs10",
+    "crypto",
+    "catalog",
+    "mental",
+    "whiteboard",
+    "feynman",
+    "mistakes",
+    "projects",
+    "projects10",
+    "bugs",
+    "oral",
+    "mastery10",
+    "master-exam",
+    "spec",
+    "porque",
+    "protocol",
+    "library",
+    "richlib",
+    "books",
+    "summaries",
+    "flix",
+    "glossary"
+   ],
+   "homeCards": 13,
+   "homeCount": "13 matérias · 563 aulas",
+   "quickLinks": 0,
+   "lessons": 563,
+   "labs": 67
+  },
+  "subject_tabs": [
+   "aulas",
+   "labs",
+   "exercicios",
+   "resumos",
+   "projetos"
+  ],
+  "subject_tools": {
+   "aulas": [
+    {
+     "key": "choose",
+     "label": "Escolher minha aula"
+    },
+    {
+     "key": "adaptive",
+     "label": "Aprendizado adaptativo"
+    },
+    {
+     "key": "tracks",
+     "label": "Trilhas e aulas"
+    },
+    {
+     "key": "plan",
+     "label": "Meu plano"
+    },
+    {
+     "key": "study",
+     "label": "Aprenda a estudar"
+    },
+    {
+     "key": "studio",
+     "label": "Sala unificada"
+    },
+    {
+     "key": "deep-lesson",
+     "label": "Aula do Universo Narrado"
+    }
+   ],
+   "labs": [
+    {
+     "key": "lab",
+     "label": "Laboratórios"
+    },
+    {
+     "key": "labs10",
+     "label": "Laboratórios interativos"
+    },
+    {
+     "key": "crypto",
+     "label": "Laboratório crypto"
+    },
+    {
+     "key": "catalog",
+     "label": "Catálogo de labs"
+    }
+   ],
+   "exercicios": [
+    {
+     "key": "mistakes",
+     "label": "Caderno de erros"
+    },
+    {
+     "key": "feynman",
+     "label": "Técnica Feynman"
+    },
+    {
+     "key": "whiteboard",
+     "label": "Quadro branco"
+    },
+    {
+     "key": "mental",
+     "label": "Treino mental"
+    },
+    {
+     "key": "mastery10",
+     "label": "Domínio N0–N8"
+    },
+    {
+     "key": "master-exam",
+     "label": "Simulado Master"
+    },
+    {
+     "key": "oral",
+     "label": "Prova oral"
+    },
+    {
+     "key": "bugs",
+     "label": "Caça-bugs"
+    }
+   ],
+   "resumos": [
+    {
+     "key": "library",
+     "label": "Biblioteca unificada"
+    },
+    {
+     "key": "richlib",
+     "label": "Biblioteca rica"
+    },
+    {
+     "key": "books",
+     "label": "Livros em PDF"
+    },
+    {
+     "key": "summaries",
+     "label": "Livros & Resumos"
+    },
+    {
+     "key": "flix",
+     "label": "Catálogo AssaadFlix"
+    },
+    {
+     "key": "glossary",
+     "label": "Glossário"
+    },
+    {
+     "key": "porque",
+     "label": "O Porquê de Tudo"
+    },
+    {
+     "key": "protocol",
+     "label": "Protocolo de estudo"
+    }
+   ],
+   "projetos": [
+    {
+     "key": "projects",
+     "label": "Projetos integradores"
+    },
+    {
+     "key": "projects10",
+     "label": "Portfólio FORGE 10"
+    },
+    {
+     "key": "spec",
+     "label": "Método FORGE"
+    },
+    {
+     "key": "graph",
+     "label": "Grafo de conhecimento"
+    },
+    {
+     "key": "domain",
+     "label": "Mapa de domínio"
+    },
+    {
+     "key": "trilha13",
+     "label": "Trilha 13"
+    },
+    {
+     "key": "trilha14",
+     "label": "Trilha 14"
+    },
+    {
+     "key": "stellar",
+     "label": "Mapa estelar"
+    },
+    {
+     "key": "tools",
+     "label": "Ferramentas"
+    },
+    {
+     "key": "focus",
+     "label": "Modo foco"
+    }
+   ]
+  },
+  "eu_more_tools": {
+   "open": true,
+   "count": 36,
+   "groups": [
+    {
+     "label": "ESTUDO",
+     "pages": [
+      {
+       "key": "choose",
+       "label": "Escolher minha aula"
+      },
+      {
+       "key": "adaptive",
+       "label": "Aprendizado adaptativo"
+      },
+      {
+       "key": "tracks",
+       "label": "Trilhas e aulas"
+      },
+      {
+       "key": "plan",
+       "label": "Meu plano de formação"
+      },
+      {
+       "key": "study",
+       "label": "Aprenda a estudar"
+      },
+      {
+       "key": "focus",
+       "label": "Modo foco"
+      }
+     ]
+    },
+    {
+     "label": "TRILHAS E GRAFO",
+     "pages": [
+      {
+       "key": "graph",
+       "label": "Grafo de conhecimento"
+      },
+      {
+       "key": "domain",
+       "label": "Mapa de domínio"
+      },
+      {
+       "key": "trilha13",
+       "label": "Trilha 13 · Cálculo mental"
+      },
+      {
+       "key": "trilha14",
+       "label": "Trilha 14 · Literatura e fé"
+      }
+     ]
+    },
+    {
+     "label": "LABORATÓRIOS",
+     "pages": [
+      {
+       "key": "lab",
+       "label": "Laboratórios"
+      },
+      {
+       "key": "labs10",
+       "label": "Laboratórios interativos 10.0"
+      },
+      {
+       "key": "crypto",
+       "label": "Laboratório crypto"
+      },
+      {
+       "key": "catalog",
+       "label": "Catálogo de labs"
+      }
+     ]
+    },
+    {
+     "label": "TREINO",
+     "pages": [
+      {
+       "key": "mental",
+       "label": "Academia mental"
+      },
+      {
+       "key": "whiteboard",
+       "label": "Quadro branco"
+      },
+      {
+       "key": "feynman",
+       "label": "Técnica Feynman"
+      },
+      {
+       "key": "mistakes",
+       "label": "Caderno de erros"
+      }
+     ]
+    },
+    {
+     "label": "PROJETOS E AVALIAÇÃO",
+     "pages": [
+      {
+       "key": "projects",
+       "label": "Projetos integradores"
+      },
+      {
+       "key": "projects10",
+       "label": "Portfólio FORGE 10"
+      },
+      {
+       "key": "bugs",
+       "label": "Caça-bugs diário"
+      },
+      {
+       "key": "oral",
+       "label": "Prova oral"
+      },
+      {
+       "key": "mastery10",
+       "label": "Domínio N0–N8"
+      },
+      {
+       "key": "master-exam",
+       "label": "Simulado Master · 50 questões"
+      }
+     ]
+    },
+    {
+     "label": "MÉTODO E REFERÊNCIA",
+     "pages": [
+      {
+       "key": "spec",
+       "label": "Método FORGE N0–N8"
+      },
+      {
+       "key": "porque",
+       "label": "O Porquê de Tudo"
+      },
+      {
+       "key": "protocol",
+       "label": "Protocolo de estudo"
+      },
+      {
+       "key": "deep-lesson",
+       "label": "Aula do Universo Narrado"
+      },
+      {
+       "key": "stellar",
+       "label": "Mapa estelar"
+      },
+      {
+       "key": "tools",
+       "label": "Ferramentas"
+      }
+     ]
+    },
+    {
+     "label": "BIBLIOTECA",
+     "pages": [
+      {
+       "key": "library",
+       "label": "Biblioteca unificada"
+      },
+      {
+       "key": "richlib",
+       "label": "Biblioteca rica"
+      },
+      {
+       "key": "books",
+       "label": "Livros em PDF"
+      },
+      {
+       "key": "summaries",
+       "label": "Livros & Resumos"
+      },
+      {
+       "key": "flix",
+       "label": "Catálogo AssaadFlix"
+      },
+      {
+       "key": "glossary",
+       "label": "Glossário"
+      }
+     ]
+    }
+   ],
+   "primaryButtons": 1
+  },
+  "routes": {
+   "dashboard": {
+    "before_label": "Painel geral",
+    "before_group": "Meu aprendizado",
+    "after": [
+     {
+      "kind": "primary",
+      "where": "Destino principal: Início"
+     }
+    ]
+   },
+   "choose": {
+    "before_label": "Escolher minha aula",
+    "before_group": "Meu aprendizado",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Aulas → Ferramentas",
+      "label": "Escolher minha aula"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → ESTUDO",
+      "label": "Escolher minha aula"
+     }
+    ]
+   },
+   "adaptive": {
+    "before_label": "Aprendizado adaptativo",
+    "before_group": "Meu aprendizado",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Aulas → Ferramentas",
+      "label": "Aprendizado adaptativo"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → ESTUDO",
+      "label": "Aprendizado adaptativo"
+     }
+    ]
+   },
+   "tracks": {
+    "before_label": "Trilhas e aulas",
+    "before_group": "Meu aprendizado",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Aulas → Ferramentas",
+      "label": "Trilhas e aulas"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → ESTUDO",
+      "label": "Trilhas e aulas"
+     }
+    ]
+   },
+   "focus": {
+    "before_label": "Modo foco",
+    "before_group": "Meu aprendizado",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Modo foco"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → ESTUDO",
+      "label": "Modo foco"
+     }
+    ]
+   },
+   "settings": {
+    "before_label": "Progresso e backup",
+    "before_group": "Meu aprendizado",
+    "after": [
+     {
+      "kind": "primary",
+      "where": "Destino principal: Eu"
+     }
+    ]
+   },
+   "graph": {
+    "before_label": "Grafo de conhecimento",
+    "before_group": "Trilhas & Grafo",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Grafo de conhecimento"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TRILHAS E GRAFO",
+      "label": "Grafo de conhecimento"
+     }
+    ]
+   },
+   "domain": {
+    "before_label": "Mapa de domínio",
+    "before_group": "Trilhas & Grafo",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Mapa de domínio"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TRILHAS E GRAFO",
+      "label": "Mapa de domínio"
+     }
+    ]
+   },
+   "trilha13": {
+    "before_label": "Trilha 13",
+    "before_group": "Trilhas & Grafo",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Trilha 13"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TRILHAS E GRAFO",
+      "label": "Trilha 13 · Cálculo mental"
+     }
+    ]
+   },
+   "trilha14": {
+    "before_label": "Trilha 14",
+    "before_group": "Trilhas & Grafo",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Trilha 14"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TRILHAS E GRAFO",
+      "label": "Trilha 14 · Literatura e fé"
+     }
+    ]
+   },
+   "studio": {
+    "before_label": "Sala unificada",
+    "before_group": "Sala de estudo",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Aulas → Ferramentas",
+      "label": "Sala unificada"
+     }
+    ]
+   },
+   "study": {
+    "before_label": "Aprenda a estudar",
+    "before_group": "Sala de estudo",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Aulas → Ferramentas",
+      "label": "Aprenda a estudar"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → ESTUDO",
+      "label": "Aprenda a estudar"
+     }
+    ]
+   },
+   "plan": {
+    "before_label": "Meu plano",
+    "before_group": "Sala de estudo",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Aulas → Ferramentas",
+      "label": "Meu plano"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → ESTUDO",
+      "label": "Meu plano de formação"
+     }
+    ]
+   },
+   "review": {
+    "before_label": "Revisão espaçada",
+    "before_group": "Sala de estudo",
+    "after": [
+     {
+      "kind": "primary",
+      "where": "Destino principal: Revisão"
+     }
+    ]
+   },
+   "lab": {
+    "before_label": "Laboratórios",
+    "before_group": "Laboratórios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Labs → Ferramentas",
+      "label": "Laboratórios"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → LABORATÓRIOS",
+      "label": "Laboratórios"
+     }
+    ]
+   },
+   "labs10": {
+    "before_label": "Física, Química e Big-O",
+    "before_group": "Laboratórios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Labs → Ferramentas",
+      "label": "Laboratórios interativos"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → LABORATÓRIOS",
+      "label": "Laboratórios interativos 10.0"
+     }
+    ]
+   },
+   "crypto": {
+    "before_label": "Laboratório crypto",
+    "before_group": "Laboratórios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Labs → Ferramentas",
+      "label": "Laboratório crypto"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → LABORATÓRIOS",
+      "label": "Laboratório crypto"
+     }
+    ]
+   },
+   "catalog": {
+    "before_label": "Catálogo de labs",
+    "before_group": "Laboratórios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Labs → Ferramentas",
+      "label": "Catálogo de labs"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → LABORATÓRIOS",
+      "label": "Catálogo de labs"
+     }
+    ]
+   },
+   "mental": {
+    "before_label": "Treino mental",
+    "before_group": "Treinamento & Quadro",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Treino mental"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TREINO",
+      "label": "Academia mental"
+     }
+    ]
+   },
+   "whiteboard": {
+    "before_label": "Quadro branco",
+    "before_group": "Treinamento & Quadro",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Quadro branco"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TREINO",
+      "label": "Quadro branco"
+     }
+    ]
+   },
+   "feynman": {
+    "before_label": "Técnica Feynman",
+    "before_group": "Treinamento & Quadro",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Técnica Feynman"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TREINO",
+      "label": "Técnica Feynman"
+     }
+    ]
+   },
+   "mistakes": {
+    "before_label": "Caderno de erros",
+    "before_group": "Treinamento & Quadro",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Caderno de erros"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → TREINO",
+      "label": "Caderno de erros"
+     }
+    ]
+   },
+   "projects": {
+    "before_label": "Projetos integradores",
+    "before_group": "Projetos & Desafios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Projetos integradores"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → PROJETOS E AVALIAÇÃO",
+      "label": "Projetos integradores"
+     }
+    ]
+   },
+   "projects10": {
+    "before_label": "Portfólio FORGE 10",
+    "before_group": "Projetos & Desafios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Portfólio FORGE 10"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → PROJETOS E AVALIAÇÃO",
+      "label": "Portfólio FORGE 10"
+     }
+    ]
+   },
+   "bugs": {
+    "before_label": "Caça-bugs",
+    "before_group": "Projetos & Desafios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Caça-bugs"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → PROJETOS E AVALIAÇÃO",
+      "label": "Caça-bugs diário"
+     }
+    ]
+   },
+   "oral": {
+    "before_label": "Prova oral",
+    "before_group": "Projetos & Desafios",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Prova oral"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → PROJETOS E AVALIAÇÃO",
+      "label": "Prova oral"
+     }
+    ]
+   },
+   "mastery10": {
+    "before_label": "Domínio N0–N8",
+    "before_group": "Avaliações & Domínio",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Domínio N0–N8"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → PROJETOS E AVALIAÇÃO",
+      "label": "Domínio N0–N8"
+     }
+    ]
+   },
+   "master-exam": {
+    "before_label": "Simulado Master 50",
+    "before_group": "Avaliações & Domínio",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Exercicios → Ferramentas",
+      "label": "Simulado Master"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → PROJETOS E AVALIAÇÃO",
+      "label": "Simulado Master · 50 questões"
+     }
+    ]
+   },
+   "spec": {
+    "before_label": "Método FORGE N0–N8",
+    "before_group": "Avaliações & Domínio",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Método FORGE"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → MÉTODO E REFERÊNCIA",
+      "label": "Método FORGE N0–N8"
+     }
+    ]
+   },
+   "porque": {
+    "before_label": "O Porquê de Tudo",
+    "before_group": "Avaliações & Domínio",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "O Porquê de Tudo"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → MÉTODO E REFERÊNCIA",
+      "label": "O Porquê de Tudo"
+     }
+    ]
+   },
+   "protocol": {
+    "before_label": "Protocolo de estudo",
+    "before_group": "Avaliações & Domínio",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "Protocolo de estudo"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → MÉTODO E REFERÊNCIA",
+      "label": "Protocolo de estudo"
+     }
+    ]
+   },
+   "library": {
+    "before_label": "Biblioteca unificada",
+    "before_group": "Minha Biblioteca",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "Biblioteca unificada"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → BIBLIOTECA",
+      "label": "Biblioteca unificada"
+     }
+    ]
+   },
+   "richlib": {
+    "before_label": "Biblioteca rica",
+    "before_group": "Minha Biblioteca",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "Biblioteca rica"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → BIBLIOTECA",
+      "label": "Biblioteca rica"
+     }
+    ]
+   },
+   "books": {
+    "before_label": "Livros em PDF",
+    "before_group": "Minha Biblioteca",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "Livros em PDF"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → BIBLIOTECA",
+      "label": "Livros em PDF"
+     }
+    ]
+   },
+   "summaries": {
+    "before_label": "Livros & Resumos",
+    "before_group": "Minha Biblioteca",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "Livros & Resumos"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → BIBLIOTECA",
+      "label": "Livros & Resumos"
+     }
+    ]
+   },
+   "flix": {
+    "before_label": "Catálogo AssaadFlix",
+    "before_group": "Minha Biblioteca",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "Catálogo AssaadFlix"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → BIBLIOTECA",
+      "label": "Catálogo AssaadFlix"
+     }
+    ]
+   },
+   "glossary": {
+    "before_label": "Glossário",
+    "before_group": "Minha Biblioteca",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Resumos → Ferramentas",
+      "label": "Glossário"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → BIBLIOTECA",
+      "label": "Glossário"
+     }
+    ]
+   },
+   "deep-lesson": {
+    "before_label": "deep-lesson",
+    "before_group": "Interno / rota profunda",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Aulas → Ferramentas",
+      "label": "Aula do Universo Narrado"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → MÉTODO E REFERÊNCIA",
+      "label": "Aula do Universo Narrado"
+     }
+    ]
+   },
+   "book": {
+    "before_label": "book",
+    "before_group": "Interno / rota profunda",
+    "after": [
+     {
+      "kind": "internal",
+      "where": "Rota interna: Livros → abrir livro (BookReader.renderDetail)"
+     }
+    ]
+   },
+   "reader": {
+    "before_label": "reader",
+    "before_group": "Interno / rota profunda",
+    "after": [
+     {
+      "kind": "internal",
+      "where": "Rota interna: Livro → Abrir leitor interno (BookReader.renderReader)"
+     }
+    ]
+   },
+   "questions": {
+    "before_label": "questions",
+    "before_group": "Interno / rota profunda",
+    "after": [
+     {
+      "kind": "internal",
+      "where": "Rota interna: Livro → Questões do livro (BookReader.renderQuestions)"
+     }
+    ]
+   },
+   "stellar": {
+    "before_label": "stellar",
+    "before_group": "Interno / rota profunda",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Mapa estelar"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → MÉTODO E REFERÊNCIA",
+      "label": "Mapa estelar"
+     }
+    ]
+   },
+   "tools": {
+    "before_label": "tools",
+    "before_group": "Interno / rota profunda",
+    "after": [
+     {
+      "kind": "subject",
+      "where": "Matéria → aba Projetos → Ferramentas",
+      "label": "Ferramentas"
+     },
+     {
+      "kind": "eu",
+      "where": "Eu → Mais ferramentas → MÉTODO E REFERÊNCIA",
+      "label": "Ferramentas"
+     }
+    ]
+   },
+   "book-summary": {
+    "before_label": "book-summary",
+    "before_group": "Interno / rota profunda",
+    "after": [
+     {
+      "kind": "internal",
+      "where": "Rota interna: Livros & Resumos → resumo do livro (Forge9UI.goToBook)"
+     }
+    ]
+   }
+  },
+  "old_routes_total": 44,
+  "unmapped": [],
+  "before_groups_count": 8,
+  "before_nav_count": 37,
+  "mobile": {
+   "bottom": [
+    "Início",
+    "Continuar",
+    "Revisão",
+    "Eu"
+   ],
+   "primaryVisible": 0,
+   "sidebarVisible": false,
+   "cards": 13,
+   "count": "13 matérias · 563 aulas",
+   "overflow": 0,
+   "targets": [
+    {
+     "t": "Início",
+     "w": 89,
+     "h": 59
+    },
+    {
+     "t": "Continuar",
+     "w": 89,
+     "h": 59
+    },
+    {
+     "t": "Revisão",
+     "w": 89,
+     "h": 59
+    },
+    {
+     "t": "Eu",
+     "w": 89,
+     "h": 59
+    }
+   ]
+  }
+ },
+ "keyboard": {
+  "first_tab": {
+   "cls": "skip-link",
+   "text": "Pular para o conteúdo principal",
+   "outline": "solid 2px"
+  },
+  "skip_enter": {
+   "hash": "#main",
+   "active": "main"
+  },
+  "ctrl_k": {
+   "overlay": true,
+   "active": "gsInput",
+   "input": true
+  },
+  "search": {
+   "results": 16,
+   "active": {
+    "text": "Aula Derivadas · Cálculo diferencial e integral Derivadas — Calcular taxas de va",
+    "aria": "true"
+   }
+  },
+  "search_open": {
+   "title": "Derivadas",
+   "immersive": true,
+   "overlay": false,
+   "page": "lesson"
+  },
+  "escape_search": false,
+  "alt_right": [
+   {
+    "page": "lesson",
+    "active": [
+     "Continuar"
+    ],
+    "immersive": true
+   },
+   {
+    "page": "review",
+    "active": [
+     "Revisão"
+    ],
+    "immersive": false
+   },
+   {
+    "page": "settings",
+    "active": [
+     "Eu"
+    ],
+    "immersive": false
+   },
+   {
+    "page": "dashboard",
+    "active": [
+     "Início"
+    ],
+    "immersive": false
+   }
+  ],
+  "alt_right_labels": [
+   "Continuar",
+   "Revisão",
+   "Eu",
+   "Início"
+  ],
+  "tabs_arrow": {
+   "selected": "Labs\n15",
+   "focus": "fc-tab-labs"
+  },
+  "lesson_exit": {
+   "immersive": false,
+   "page": "subject",
+   "view": "subject"
+  }
+ },
+ "search": {
+  "results": 16,
+  "active": {
+   "text": "Aula Derivadas · Cálculo diferencial e integral Derivadas — Calcular taxas de va",
+   "aria": "true"
+  }
+ },
+ "preservation": {
+  "seed": {
+   "done": 2,
+   "mistakes": 1,
+   "keys": [
+    "forge.study.v10",
+    "forge.study.v10.lastGood"
+   ]
+  },
+  "math_card": {
+   "meta": "83 aulas 2 concluídas · 2%",
+   "done": 2
+  },
+  "review": {
+   "due": 75,
+   "mistake": true,
+   "h1": "Revisão espaçada",
+   "overflow": 0
+  },
+  "eu": {
+   "stats": [
+    "AULAS CONCLUÍDAS 2/563",
+    "HORAS ESTUDADAS 0.0",
+    "ERROS REGISTRADOS 1",
+    "DESAFIOS CONCLUÍDOS 0"
+   ],
+   "goalW": 120,
+   "primary": 1,
+   "overflow": 0
+  },
+  "lab": {
+   "h1": "Laboratórios",
+   "text67": true,
+   "catalogLen": 67
+  },
+  "home_empty": {
+   "text": "Nenhuma matéria encontrada para \"zzzzz\". Tente outro termo.",
+   "hidden": false,
+   "count": "0 de 13 matérias",
+   "visibleCards": 0
+  },
+  "focus_picker": {
+   "picker": true,
+   "options": 563,
+   "buttons": 1
+  },
+  "focus_session": {
+   "shell": true,
+   "rail": 8,
+   "prim": [
+    {
+     "id": "focusToggle",
+     "txt": "Iniciar bloco"
+    }
+   ],
+   "blocks": [
+    {
+     "min": "5",
+     "active": false,
+     "cls": "secondary",
+     "h": 44,
+     "pressed": "false"
+    },
+    {
+     "min": "10",
+     "active": false,
+     "cls": "secondary",
+     "h": 44,
+     "pressed": "false"
+    },
+    {
+     "min": "15",
+     "active": false,
+     "cls": "secondary",
+     "h": 44,
+     "pressed": "false"
+    },
+    {
+     "min": "25",
+     "active": true,
+     "cls": "secondary active",
+     "h": 44,
+     "pressed": "true"
+    }
+   ],
+   "overflow": 0
+  },
+  "after_reload": {
+   "done": 2,
+   "mistakes": 1,
+   "keys": [
+    "forge.study.v10",
+    "forge.study.v10.lastGood"
+   ]
+  }
+ },
+ "screenshots": [
+  {
+   "file": "docs/premium-proof/ux/live/home-desktop-light.png",
+   "device": "desktop",
+   "theme": "light",
+   "name": "home",
+   "overflow": 0,
+   "page": "dashboard"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/materia-desktop-light.png",
+   "device": "desktop",
+   "theme": "light",
+   "name": "materia",
+   "overflow": 0,
+   "page": "subject"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/aula-desktop-light.png",
+   "device": "desktop",
+   "theme": "light",
+   "name": "aula",
+   "overflow": 0,
+   "page": "lesson"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/revisao-desktop-light.png",
+   "device": "desktop",
+   "theme": "light",
+   "name": "revisao",
+   "overflow": 0,
+   "page": "review"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/eu-desktop-light.png",
+   "device": "desktop",
+   "theme": "light",
+   "name": "eu",
+   "overflow": 0,
+   "page": "settings"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/foco-desktop-light.png",
+   "device": "desktop",
+   "theme": "light",
+   "name": "foco",
+   "overflow": 0,
+   "page": "focus"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/home-desktop-dark.png",
+   "device": "desktop",
+   "theme": "dark",
+   "name": "home",
+   "overflow": 0,
+   "page": "dashboard"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/materia-desktop-dark.png",
+   "device": "desktop",
+   "theme": "dark",
+   "name": "materia",
+   "overflow": 0,
+   "page": "subject"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/aula-desktop-dark.png",
+   "device": "desktop",
+   "theme": "dark",
+   "name": "aula",
+   "overflow": 0,
+   "page": "lesson"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/revisao-desktop-dark.png",
+   "device": "desktop",
+   "theme": "dark",
+   "name": "revisao",
+   "overflow": 0,
+   "page": "review"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/eu-desktop-dark.png",
+   "device": "desktop",
+   "theme": "dark",
+   "name": "eu",
+   "overflow": 0,
+   "page": "settings"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/foco-desktop-dark.png",
+   "device": "desktop",
+   "theme": "dark",
+   "name": "foco",
+   "overflow": 0,
+   "page": "focus"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/home-mobile-light.png",
+   "device": "mobile",
+   "theme": "light",
+   "name": "home",
+   "overflow": 0,
+   "page": "dashboard"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/materia-mobile-light.png",
+   "device": "mobile",
+   "theme": "light",
+   "name": "materia",
+   "overflow": 0,
+   "page": "subject"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/aula-mobile-light.png",
+   "device": "mobile",
+   "theme": "light",
+   "name": "aula",
+   "overflow": 0,
+   "page": "lesson"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/revisao-mobile-light.png",
+   "device": "mobile",
+   "theme": "light",
+   "name": "revisao",
+   "overflow": 0,
+   "page": "review"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/eu-mobile-light.png",
+   "device": "mobile",
+   "theme": "light",
+   "name": "eu",
+   "overflow": 0,
+   "page": "settings"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/foco-mobile-light.png",
+   "device": "mobile",
+   "theme": "light",
+   "name": "foco",
+   "overflow": 0,
+   "page": "focus"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/home-mobile-dark.png",
+   "device": "mobile",
+   "theme": "dark",
+   "name": "home",
+   "overflow": 0,
+   "page": "dashboard"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/materia-mobile-dark.png",
+   "device": "mobile",
+   "theme": "dark",
+   "name": "materia",
+   "overflow": 0,
+   "page": "subject"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/aula-mobile-dark.png",
+   "device": "mobile",
+   "theme": "dark",
+   "name": "aula",
+   "overflow": 0,
+   "page": "lesson"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/revisao-mobile-dark.png",
+   "device": "mobile",
+   "theme": "dark",
+   "name": "revisao",
+   "overflow": 0,
+   "page": "review"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/eu-mobile-dark.png",
+   "device": "mobile",
+   "theme": "dark",
+   "name": "eu",
+   "overflow": 0,
+   "page": "settings"
+  },
+  {
+   "file": "docs/premium-proof/ux/live/foco-mobile-dark.png",
+   "device": "mobile",
+   "theme": "dark",
+   "name": "foco",
+   "overflow": 0,
+   "page": "focus"
+  }
+ ],
+ "overflow": {
+  "desktop-light-home": 0,
+  "desktop-light-materia": 0,
+  "desktop-light-aula": 0,
+  "desktop-light-revisao": 0,
+  "desktop-light-eu": 0,
+  "desktop-light-foco": 0,
+  "desktop-dark-home": 0,
+  "desktop-dark-materia": 0,
+  "desktop-dark-aula": 0,
+  "desktop-dark-revisao": 0,
+  "desktop-dark-eu": 0,
+  "desktop-dark-foco": 0,
+  "mobile-light-home": 0,
+  "mobile-light-materia": 0,
+  "mobile-light-aula": 0,
+  "mobile-light-revisao": 0,
+  "mobile-light-eu": 0,
+  "mobile-light-foco": 0,
+  "mobile-dark-home": 0,
+  "mobile-dark-materia": 0,
+  "mobile-dark-aula": 0,
+  "mobile-dark-revisao": 0,
+  "mobile-dark-eu": 0,
+  "mobile-dark-foco": 0
+ },
+ "routes": [
+  {
+   "page": "dashboard",
+   "vpage": "dashboard",
+   "len": 2643,
+   "h1": "Boa tarde.",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "dashboard",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "choose",
+   "vpage": "choose",
+   "len": 1129,
+   "h1": "Escolher minha aula",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "choose",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "adaptive",
+   "vpage": "adaptive",
+   "len": 2375,
+   "h1": "Seu próximo passo de estudo",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "adaptive",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "tracks",
+   "vpage": "tracks",
+   "len": 16166,
+   "h1": "Trilhas e aulas",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "tracks",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "focus",
+   "vpage": "focus",
+   "len": 51141,
+   "h1": "Estudo sem distrações",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "focus",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "settings",
+   "vpage": "settings",
+   "len": 787,
+   "h1": "Progresso e backup",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "settings",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "graph",
+   "vpage": "graph",
+   "len": 13183,
+   "h1": "Grafo de conhecimento",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "graph",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "domain",
+   "vpage": "domain",
+   "len": 8315,
+   "h1": "Mapa de domínio",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "domain",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "trilha13",
+   "vpage": "trilha13",
+   "len": 1548,
+   "h1": "Trilha 13 — Cálculo Mental",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "trilha13",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "trilha14",
+   "vpage": "trilha14",
+   "len": 1265,
+   "h1": "Trilha 14 — Literatura, Filosofia e Fé",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "trilha14",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "studio",
+   "vpage": "studio",
+   "len": 27138,
+   "h1": "Sala de estudo unificada",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "studio",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "study",
+   "vpage": "study",
+   "len": 1622,
+   "h1": "Aprenda a estudar",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "study",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "plan",
+   "vpage": "plan",
+   "len": 55836,
+   "h1": "Meu plano de formação",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "plan",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "review",
+   "vpage": "review",
+   "len": 403,
+   "h1": "Revisão espaçada",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "review",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "lab",
+   "vpage": "lab",
+   "len": 834,
+   "h1": "Laboratórios",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "lab",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "labs10",
+   "vpage": "labs10",
+   "len": 361,
+   "h1": "Laboratórios interativos · 10.0",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "labs10",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "crypto",
+   "vpage": "crypto",
+   "len": 2480,
+   "h1": "Aleatoriedade, entropia e cofre",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "crypto",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "catalog",
+   "vpage": "catalog",
+   "len": 51280,
+   "h1": "Catálogo de laboratórios",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "catalog",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "mental",
+   "vpage": "mental",
+   "len": 783,
+   "h1": "Academia Mental",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "mental",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "whiteboard",
+   "vpage": "whiteboard",
+   "len": 387,
+   "h1": "Quadro branco vetorial",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "whiteboard",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "feynman",
+   "vpage": "feynman",
+   "len": 476,
+   "h1": "Técnica Feynman",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "feynman",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "mistakes",
+   "vpage": "mistakes",
+   "len": 1191,
+   "h1": "Caderno de erros",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "mistakes",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "projects",
+   "vpage": "projects",
+   "len": 9639,
+   "h1": "Projetos integradores",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "projects",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "projects10",
+   "vpage": "projects10",
+   "len": 2613,
+   "h1": "Portfólio de engenharia · FORGE 10.0",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "projects10",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "bugs",
+   "vpage": "bugs",
+   "len": 826,
+   "h1": "Caça-bugs diário",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "bugs",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "oral",
+   "vpage": "oral",
+   "len": 700,
+   "h1": "Prova oral",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "oral",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "mastery10",
+   "vpage": "mastery10",
+   "len": 1110,
+   "h1": "Domínio N0–N8",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "mastery10",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "master-exam",
+   "vpage": "master-exam",
+   "len": 7812,
+   "h1": "Simulado final integrado · 50 questões",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "master-exam",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "spec",
+   "vpage": "spec",
+   "len": 4342,
+   "h1": "Método FORGE · do zero ao domínio",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "spec",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "porque",
+   "vpage": "porque",
+   "len": 4540,
+   "h1": "O Porquê de Tudo",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "porque",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "protocol",
+   "vpage": "protocol",
+   "len": 1881,
+   "h1": "Protocolo de estudo em 5 passos",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "protocol",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "library",
+   "vpage": "library",
+   "len": 9969,
+   "h1": "Biblioteca universitária",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "library",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "richlib",
+   "vpage": "richlib",
+   "len": 36335,
+   "h1": "Biblioteca enriquecida",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "richlib",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "books",
+   "vpage": "books",
+   "len": 6498,
+   "h1": "Livros em PDF",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "books",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "summaries",
+   "vpage": "summaries",
+   "len": 1195,
+   "h1": "Livros & Resumos",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "summaries",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "flix",
+   "vpage": "flix",
+   "len": 872,
+   "h1": "Biblioteca em quatro estantes",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "flix",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "glossary",
+   "vpage": "glossary",
+   "len": 2707,
+   "h1": "Glossário Forge",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "glossary",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "deep-lesson",
+   "vpage": "deep-lesson",
+   "len": 5285,
+   "h1": "Por que ponteiros existem e como a CPU lê a RAM",
+   "overflow": 0,
+   "immersive": true,
+   "sweepErr": null,
+   "route": "deep-lesson",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "book",
+   "vpage": "book",
+   "len": 905,
+   "h1": "Cálculo — Volume 1",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "book",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "reader",
+   "vpage": "reader",
+   "len": 245,
+   "h1": "Não foi possível abrir o PDF",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "reader",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "questions",
+   "vpage": "questions",
+   "len": 257,
+   "h1": "Questões do livro",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "questions",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "stellar",
+   "vpage": "stellar",
+   "len": 710,
+   "h1": "Mapa estelar da matemática",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "stellar",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "tools",
+   "vpage": "tools",
+   "len": 504,
+   "h1": "Hub de ferramentas vivas",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "tools",
+   "errs": [],
+   "ok": true
+  },
+  {
+   "page": "book-summary",
+   "vpage": "book-summary",
+   "len": 1925,
+   "h1": "Structure and Interpretation of Computer Programs",
+   "overflow": 0,
+   "immersive": false,
+   "sweepErr": null,
+   "route": "book-summary",
+   "errs": [],
+   "ok": true
+  }
+ ],
+ "axe": {
+  "total": 0,
+  "violations": {
+   "desktop-light-inicio": [],
+   "desktop-light-materia": [],
+   "desktop-light-materia_labs": [],
+   "desktop-light-aula": [],
+   "desktop-light-revisao": [],
+   "desktop-light-eu": [],
+   "desktop-light-eu_mais": [],
+   "desktop-light-foco_picker": [],
+   "desktop-light-foco": [],
+   "desktop-light-busca": [],
+   "desktop-dark-inicio": [],
+   "desktop-dark-materia": [],
+   "desktop-dark-materia_labs": [],
+   "desktop-dark-aula": [],
+   "desktop-dark-revisao": [],
+   "desktop-dark-eu": [],
+   "desktop-dark-eu_mais": [],
+   "desktop-dark-foco_picker": [],
+   "desktop-dark-foco": [],
+   "desktop-dark-busca": [],
+   "mobile-light-inicio": [],
+   "mobile-light-materia": [],
+   "mobile-light-materia_labs": [],
+   "mobile-light-aula": [],
+   "mobile-light-revisao": [],
+   "mobile-light-eu": [],
+   "mobile-light-eu_mais": [],
+   "mobile-light-foco_picker": [],
+   "mobile-light-foco": [],
+   "mobile-light-busca": [],
+   "mobile-dark-inicio": [],
+   "mobile-dark-materia": [],
+   "mobile-dark-materia_labs": [],
+   "mobile-dark-aula": [],
+   "mobile-dark-revisao": [],
+   "mobile-dark-eu": [],
+   "mobile-dark-eu_mais": [],
+   "mobile-dark-foco_picker": [],
+   "mobile-dark-foco": [],
+   "mobile-dark-busca": []
+  },
+  "standalone": {
+   "desktop-light-hoje": [],
+   "desktop-light-timer": [],
+   "desktop-dark-hoje": [],
+   "desktop-dark-timer": [],
+   "mobile-light-hoje": [],
+   "mobile-light-timer": [],
+   "mobile-dark-hoje": [],
+   "mobile-dark-timer": []
+  }
+ },
+ "style": {
+  "gradients": 0,
+  "legacyBlue": 0,
+  "smallTargets": [],
+  "emoji": [],
+  "states": {
+   "desktop-light-inicio": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 23,
+    "emoji": 0
+   },
+   "desktop-light-materia": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 42,
+    "emoji": 0
+   },
+   "desktop-light-materia_labs": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 37,
+    "emoji": 0
+   },
+   "desktop-light-aula": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 53,
+    "emoji": 0
+   },
+   "desktop-light-revisao": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 13,
+    "emoji": 0
+   },
+   "desktop-light-eu": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "desktop-light-eu_mais": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "desktop-light-foco_picker": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 10,
+    "emoji": 0
+   },
+   "desktop-light-foco": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 33,
+    "emoji": 0
+   },
+   "desktop-light-busca": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 55,
+    "emoji": 0
+   },
+   "desktop-dark-inicio": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 23,
+    "emoji": 0
+   },
+   "desktop-dark-materia": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 42,
+    "emoji": 0
+   },
+   "desktop-dark-materia_labs": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 37,
+    "emoji": 0
+   },
+   "desktop-dark-aula": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 53,
+    "emoji": 0
+   },
+   "desktop-dark-revisao": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 13,
+    "emoji": 0
+   },
+   "desktop-dark-eu": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "desktop-dark-eu_mais": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "desktop-dark-foco_picker": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 10,
+    "emoji": 0
+   },
+   "desktop-dark-foco": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 33,
+    "emoji": 0
+   },
+   "desktop-dark-busca": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 55,
+    "emoji": 0
+   },
+   "mobile-light-inicio": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 23,
+    "emoji": 0
+   },
+   "mobile-light-materia": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 42,
+    "emoji": 0
+   },
+   "mobile-light-materia_labs": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 37,
+    "emoji": 0
+   },
+   "mobile-light-aula": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 53,
+    "emoji": 0
+   },
+   "mobile-light-revisao": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 13,
+    "emoji": 0
+   },
+   "mobile-light-eu": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "mobile-light-eu_mais": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "mobile-light-foco_picker": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 10,
+    "emoji": 0
+   },
+   "mobile-light-foco": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 33,
+    "emoji": 0
+   },
+   "mobile-light-busca": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 55,
+    "emoji": 0
+   },
+   "mobile-dark-inicio": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 23,
+    "emoji": 0
+   },
+   "mobile-dark-materia": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 42,
+    "emoji": 0
+   },
+   "mobile-dark-materia_labs": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 37,
+    "emoji": 0
+   },
+   "mobile-dark-aula": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 53,
+    "emoji": 0
+   },
+   "mobile-dark-revisao": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 13,
+    "emoji": 0
+   },
+   "mobile-dark-eu": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "mobile-dark-eu_mais": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 54,
+    "emoji": 0
+   },
+   "mobile-dark-foco_picker": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 10,
+    "emoji": 0
+   },
+   "mobile-dark-foco": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 33,
+    "emoji": 0
+   },
+   "mobile-dark-busca": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "controls": 55,
+    "emoji": 0
+   }
+  },
+  "standalone": {
+   "desktop-light": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   },
+   "desktop-dark": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   },
+   "mobile-light": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   },
+   "mobile-dark": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   }
+  }
+ },
+ "console": [],
+ "sw": {
+  "expected_root": "forge-v140",
+  "expected_focus": "forge-v9-0001",
+  "served_root": "forge-v140",
+  "served_focus": "forge-v9-0001",
+  "root_registration": {
+   "supported": true,
+   "scope": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/",
+   "active": "activated",
+   "script": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/sw.js"
+  },
+  "root_caches": {
+   "forge-v140-cache": {
+    "count": 350,
+    "hasUx": true,
+    "hasIndex": true
+   }
+  },
+  "root_offline": {
+   "cards": 13,
+   "count": "13 matérias · 563 aulas",
+   "nav": [
+    "Início",
+    "Continuar",
+    "Revisão",
+    "Eu"
+   ],
+   "done": 2,
+   "lastGood": true,
+   "overflow": 0
+  },
+  "focus_registration": {
+   "supported": true,
+   "scope": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/focus/",
+   "active": "activated",
+   "script": "https://jdocorte69-dev.github.io/forge-plataforma-estudos/focus/sw.js"
+  },
+  "focus_caches": {
+   "forge-v9-0001": {
+    "count": 10,
+    "hasIndex": true
+   }
+  },
+  "focus_offline": {
+   "title": "FORGE — Focus & Learning Platform",
+   "brand": "FORGE",
+   "navCount": 4,
+   "tab": "tab-hoje",
+   "overflow": 0
+  }
+ },
+ "standalone_focus": {
+  "axe": {
+   "desktop-light-hoje": [],
+   "desktop-light-timer": [],
+   "desktop-dark-hoje": [],
+   "desktop-dark-timer": [],
+   "mobile-light-hoje": [],
+   "mobile-light-timer": [],
+   "mobile-dark-hoje": [],
+   "mobile-dark-timer": []
+  },
+  "style": {
+   "desktop-light": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   },
+   "desktop-dark": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   },
+   "mobile-light": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   },
+   "mobile-dark": {
+    "gradients": 0,
+    "legacyBlue": 0,
+    "smallCount": 0,
+    "small": [],
+    "emoji": []
+   }
+  },
+  "console": [
+   {
+    "ctx": "desktop-light",
+    "errors": [],
+    "info": {
+     "title": "FORGE — Focus & Learning Platform",
+     "brand": "FORGE",
+     "bg": "rgb(244, 240, 231)",
+     "color": "rgb(29, 26, 22)",
+     "nav": [],
+     "overflow": 0,
+     "offlineBadge": "Offline (Local)",
+     "apiBase": "https://jdocorte69-dev.github.io"
+    }
+   },
+   {
+    "ctx": "desktop-dark",
+    "errors": [],
+    "info": {
+     "title": "FORGE — Focus & Learning Platform",
+     "brand": "FORGE",
+     "bg": "rgb(18, 17, 15)",
+     "color": "rgb(241, 235, 225)",
+     "nav": [],
+     "overflow": 0,
+     "offlineBadge": "Offline (Local)",
+     "apiBase": "https://jdocorte69-dev.github.io"
+    }
+   },
+   {
+    "ctx": "mobile-light",
+    "errors": [],
+    "info": {
+     "title": "FORGE — Focus & Learning Platform",
+     "brand": "FORGE",
+     "bg": "rgb(244, 240, 231)",
+     "color": "rgb(29, 26, 22)",
+     "nav": [
+      "Hoje",
+      "Revisar",
+      "Trilhas",
+      "Foco"
+     ],
+     "overflow": 0,
+     "offlineBadge": "Offline (Local)",
+     "apiBase": "https://jdocorte69-dev.github.io"
+    }
+   },
+   {
+    "ctx": "mobile-dark",
+    "errors": [],
+    "info": {
+     "title": "FORGE — Focus & Learning Platform",
+     "brand": "FORGE",
+     "bg": "rgb(18, 17, 15)",
+     "color": "rgb(241, 235, 225)",
+     "nav": [
+      "Hoje",
+      "Revisar",
+      "Trilhas",
+      "Foco"
+     ],
+     "overflow": 0,
+     "offlineBadge": "Offline (Local)",
+     "apiBase": "https://jdocorte69-dev.github.io"
+    }
+   }
+  ],
+  "screens": {
+   "foco-app-mobile-light": "docs/premium-proof/ux/live/foco-app-mobile-light.png"
+  }
+ },
+ "checks": [
+  {
+   "name": "desktop: Início tem 13 matérias, contador 13/563 e destaque",
+   "ok": true,
+   "detail": "{'cards': 13, 'count': '13 matérias · 563 aulas', 'cta': True, 'overflow': 0, 'heading': 'Boa tarde.'}"
+  },
+  {
+   "name": "desktop: 1 clique em Continuar estudando abre a aula imersiva",
+   "ok": true,
+   "detail": "{'page': 'lesson', 'lesson': 'math-0-0', 'title': 'Operações e precedência', 'immersive': True, 'topVisible': False, 'bottomVisible': False, 'progress': True, 'prevNext': True, 'exit': True, 'overflow': 0}"
+  },
+  {
+   "name": "desktop: card → matéria (5 abas) → Abrir aula em 2 cliques",
+   "ok": true,
+   "detail": "{'subject': {'title': 'Matemática', 'tabs': ['Aulas 83', 'Labs 15', 'Exercícios 830', 'Resumos 21', 'Projetos 2'], 'overflow': 0}, 'lesson': {'immersive': True, 'topVisible': False, 'title': 'Operações e precedência'}}"
+  },
+  {
+   "name": "mobile: Início tem 13 matérias, contador 13/563 e destaque",
+   "ok": true,
+   "detail": "{'cards': 13, 'count': '13 matérias · 563 aulas', 'cta': True, 'overflow': 0, 'heading': 'Boa tarde.'}"
+  },
+  {
+   "name": "mobile: 1 clique em Continuar estudando abre a aula imersiva",
+   "ok": true,
+   "detail": "{'page': 'lesson', 'lesson': 'math-0-0', 'title': 'Operações e precedência', 'immersive': True, 'topVisible': False, 'bottomVisible': False, 'progress': True, 'prevNext': True, 'exit': True, 'overflow': 0}"
+  },
+  {
+   "name": "mobile: card → matéria (5 abas) → Abrir aula em 2 cliques",
+   "ok": true,
+   "detail": "{'subject': {'title': 'Matemática', 'tabs': ['Aulas 83', 'Labs 15', 'Exercícios 830', 'Resumos 21', 'Projetos 2'], 'overflow': 0}, 'lesson': {'immersive': True, 'topVisible': False, 'title': 'Operações e precedência'}}"
+  },
+  {
+   "name": "Desktop: 4 destinos visíveis (Início, Continuar, Revisão, Eu)",
+   "ok": true,
+   "detail": "['Início', 'Continuar', 'Revisão', 'Eu']"
+  },
+  {
+   "name": "Desktop: sidebar ausente e menu legado inerte no template",
+   "ok": true,
+   "detail": "{'sidebarVisible': False, 'sidebarGroupsVisible': 0, 'legacyGroups': 8}"
+  },
+  {
+   "name": "Home enxuta: só destaque + grade das 13 matérias (sem atalhos competindo)",
+   "ok": true,
+   "detail": "{'homeCards': 13, 'homeCount': '13 matérias · 563 aulas', 'quickLinks': 0}"
+  },
+  {
+   "name": "Contadores preservados: 13 matérias · 563 aulas · 67 labs",
+   "ok": true,
+   "detail": "{'lessons': 563, 'labs': 67}"
+  },
+  {
+   "name": "Roteador continua aceitando as 44 rotas antigas",
+   "ok": true,
+   "detail": 45
+  },
+  {
+   "name": "Matéria: aba aulas ativa com ferramentas contextuais",
+   "ok": true,
+   "detail": "{'selected': 'true', 'panelHidden': False, 'tools': [{'key': 'choose', 'label': 'Escolher minha aula'}, {'key': 'adaptive', 'label': 'Aprendizado adaptativo'}, {'key': 'tracks', 'label': 'Trilhas e aulas'}, {'key': 'plan', 'label': 'Meu plano'}, {'key': 'study', 'label': 'Aprenda a estudar'}, {'key': 'studio', 'label': 'Sala unificada'}, {'key': 'deep-lesson', 'label': 'Aula do Universo Narrado'}]}"
+  },
+  {
+   "name": "Matéria: aba labs ativa com ferramentas contextuais",
+   "ok": true,
+   "detail": "{'selected': 'true', 'panelHidden': False, 'tools': [{'key': 'lab', 'label': 'Laboratórios'}, {'key': 'labs10', 'label': 'Laboratórios interativos'}, {'key': 'crypto', 'label': 'Laboratório crypto'}, {'key': 'catalog', 'label': 'Catálogo de labs'}]}"
+  },
+  {
+   "name": "Matéria: aba exercicios ativa com ferramentas contextuais",
+   "ok": true,
+   "detail": "{'selected': 'true', 'panelHidden': False, 'tools': [{'key': 'mistakes', 'label': 'Caderno de erros'}, {'key': 'feynman', 'label': 'Técnica Feynman'}, {'key': 'whiteboard', 'label': 'Quadro branco'}, {'key': 'mental', 'label': 'Treino mental'}, {'key': 'mastery10', 'label': 'Domínio N0–N8'}, {'key': 'master-exam', 'label': 'Simulado Master'}, {'key': 'oral', 'label': 'Prova oral'}, {'key': 'bugs', 'label': 'Caça-bugs'}]}"
+  },
+  {
+   "name": "Matéria: aba resumos ativa com ferramentas contextuais",
+   "ok": true,
+   "detail": "{'selected': 'true', 'panelHidden': False, 'tools': [{'key': 'library', 'label': 'Biblioteca unificada'}, {'key': 'richlib', 'label': 'Biblioteca rica'}, {'key': 'books', 'label': 'Livros em PDF'}, {'key': 'summaries', 'label': 'Livros & Resumos'}, {'key': 'flix', 'label': 'Catálogo AssaadFlix'}, {'key': 'glossary', 'label': 'Glossário'}, {'key': 'porque', 'label': 'O Porquê de Tudo'}, {'key': 'protocol', 'label': 'Protocolo de estudo'}]}"
+  },
+  {
+   "name": "Matéria: aba projetos ativa com ferramentas contextuais",
+   "ok": true,
+   "detail": "{'selected': 'true', 'panelHidden': False, 'tools': [{'key': 'projects', 'label': 'Projetos integradores'}, {'key': 'projects10', 'label': 'Portfólio FORGE 10'}, {'key': 'spec', 'label': 'Método FORGE'}, {'key': 'graph', 'label': 'Grafo de conhecimento'}, {'key': 'domain', 'label': 'Mapa de domínio'}, {'key': 'trilha13', 'label': 'Trilha 13'}, {'key': 'trilha14', 'label': 'Trilha 14'}, {'key': 'stellar', 'label': 'Mapa estelar'}, {'key': 'tools', 'label': 'Ferramentas'}, {'key': 'focus', 'label': 'Modo foco'}]}"
+  },
+  {
+   "name": "Eu: 'Mais ferramentas' recolhido abre com 36 rotas em 7 grupos",
+   "ok": true,
+   "detail": "{'count': 36, 'groups': 7}"
+  },
+  {
+   "name": "Eu: 1 ação primária (Exportar progresso)",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "Inventário: todas as 44 rotas antigas têm destino na nova estrutura",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Inventário: 5 abas + 36 ferramentas em Eu cobrem as rotas legadas",
+   "ok": true,
+   "detail": "{'more': 36, 'tools': 37}"
+  },
+  {
+   "name": "Sala unificada (studio) acessível dentro da aba Aulas",
+   "ok": true
+  },
+  {
+   "name": "Mobile: 4 destinos na barra inferior, sem sidebar",
+   "ok": true,
+   "detail": "['Início', 'Continuar', 'Revisão', 'Eu']"
+  },
+  {
+   "name": "Mobile: home 375px sem overflow e alvos ≥44px",
+   "ok": true,
+   "detail": "{'overflow': 0, 'targets': [{'t': 'Início', 'w': 89, 'h': 59}, {'t': 'Continuar', 'w': 89, 'h': 59}, {'t': 'Revisão', 'w': 89, 'h': 59}, {'t': 'Eu', 'w': 89, 'h': 59}]}"
+  },
+  {
+   "name": "Teclado: primeiro Tab foca o skip-link visível",
+   "ok": true,
+   "detail": "{'cls': 'skip-link', 'text': 'Pular para o conteúdo principal', 'outline': 'solid 2px'}"
+  },
+  {
+   "name": "Teclado: Enter no skip-link leva para #main",
+   "ok": true,
+   "detail": "{'hash': '#main', 'active': 'main'}"
+  },
+  {
+   "name": "Teclado: Ctrl+K abre a busca global com foco no campo",
+   "ok": true,
+   "detail": "{'overlay': True, 'active': 'gsInput', 'input': True}"
+  },
+  {
+   "name": "Busca global: 'derivada' retorna resultados e seta ativa o primeiro",
+   "ok": true,
+   "detail": "{'results': 16, 'active': {'text': 'Aula Derivadas · Cálculo diferencial e integral Derivadas — Calcular taxas de va', 'aria': 'true'}}"
+  },
+  {
+   "name": "Busca global: Enter abre a aula encontrada e fecha o overlay",
+   "ok": true,
+   "detail": "{'title': 'Derivadas', 'immersive': True, 'overlay': False, 'page': 'lesson'}"
+  },
+  {
+   "name": "Teclado: Esc fecha a busca global",
+   "ok": true
+  },
+  {
+   "name": "Teclado: Alt+→ percorre Início → Continuar(aula) → Revisão → Eu → Início",
+   "ok": true,
+   "detail": "[{'page': 'lesson', 'active': ['Continuar'], 'immersive': True}, {'page': 'review', 'active': ['Revisão'], 'immersive': False}, {'page': 'settings', 'active': ['Eu'], 'immersive': False}, {'page': 'dashboard', 'active': ['Início'], 'immersive': False}]"
+  },
+  {
+   "name": "Teclado: setas navegam pelas abas da matéria",
+   "ok": true,
+   "detail": "{'selected': 'Labs\\n15', 'focus': 'fc-tab-labs'}"
+  },
+  {
+   "name": "Aula: botão discreto 'Sair da aula' encerra a imersão",
+   "ok": true,
+   "detail": "{'immersive': False, 'page': 'subject', 'view': 'subject'}"
+  },
+  {
+   "name": "Progresso: forge.study.v10 e .lastGood presentes",
+   "ok": true,
+   "detail": "['forge.study.v10', 'forge.study.v10.lastGood']"
+  },
+  {
+   "name": "Progresso: card de Matemática reflete 2 aulas concluídas",
+   "ok": true,
+   "detail": "{'meta': '83 aulas 2 concluídas · 2%', 'done': 2}"
+  },
+  {
+   "name": "Revisão: fila do dia mantém o erro semeado",
+   "ok": true,
+   "detail": "{'due': 75, 'mistake': True, 'h1': 'Revisão espaçada', 'overflow': 0}"
+  },
+  {
+   "name": "Eu: contador de aulas permanece 2/563",
+   "ok": true,
+   "detail": "['AULAS CONCLUÍDAS 2/563', 'HORAS ESTUDADAS 0.0', 'ERROS REGISTRADOS 1', 'DESAFIOS CONCLUÍDOS 0']"
+  },
+  {
+   "name": "Eu: input de meta semanal compacto (não ocupa a linha)",
+   "ok": true,
+   "detail": 120
+  },
+  {
+   "name": "Labs: catálogo de 67 preservado e acessível",
+   "ok": true,
+   "detail": "{'h1': 'Laboratórios', 'text67': True, 'catalogLen': 67}"
+  },
+  {
+   "name": "Estado vazio humano na busca de matérias",
+   "ok": true,
+   "detail": "{'text': 'Nenhuma matéria encontrada para \"zzzzz\". Tente outro termo.', 'hidden': False, 'count': '0 de 13 matérias', 'visibleCards': 0}"
+  },
+  {
+   "name": "Foco in-app: seletor de aula com 563 opções e 1 ação primária",
+   "ok": true,
+   "detail": "{'picker': True, 'options': 563, 'buttons': 1}"
+  },
+  {
+   "name": "Foco in-app: timer com 1 ação primária e blocos 5/10/15/25 (25 ativo)",
+   "ok": true,
+   "detail": "{'shell': True, 'rail': 8, 'prim': [{'id': 'focusToggle', 'txt': 'Iniciar bloco'}], 'blocks': [{'min': '5', 'active': False, 'cls': 'secondary', 'h': 44, 'pressed': 'false'}, {'min': '10', 'active': False, 'cls': 'secondary', 'h': 44, 'pressed': 'false'}, {'min': '15', 'active': False, 'cls': 'secondary', 'h': 44, 'pressed': 'false'}, {'min': '25', 'active': True, 'cls': 'secondary active', 'h': 44, 'pressed': 'true'}], 'overflow': 0}"
+  },
+  {
+   "name": "Foco in-app: 8 etapas na trilha lateral",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "Progresso: sobrevive a reload (aulas e erros intactos)",
+   "ok": true,
+   "detail": "{'done': 2, 'mistakes': 1, 'keys': ['forge.study.v10', 'forge.study.v10.lastGood']}"
+  },
+  {
+   "name": "24 screenshots depois gerados (6 telas × 2 devices × 2 temas)",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "Overflow 0 em todas as 24 capturas (desktop 1360 e mobile 375)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "axe-core WCAG 2.2 AA: 0 violações em 40 estados (app: 10 telas × 2 devices × 2 temas)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "Sem gradientes em elementos visíveis (40 estados)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "Sem azul/ciano legado (#38bdf8/#6366f1 etc.) em elementos visíveis",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "Sem emoji-ícone em navegação/ações",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Alvos de toque ≥44px (exceto links inline de texto)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "44 rotas antigas continuam renderizando (desktop), sem erro de console e sem overflow",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "44 rotas antigas sem overflow no mobile 375px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "SW raiz servido na versão esperada (forge-v140)",
+   "ok": true,
+   "detail": "forge-v140"
+  },
+  {
+   "name": "SW do Foco servido na versão esperada (forge-v9-0001)",
+   "ok": true,
+   "detail": "forge-v9-0001"
+  },
+  {
+   "name": "SW raiz: cache forge-v140-cache contém index e css/forge-ux.css",
+   "ok": true,
+   "detail": "{'count': 350, 'hasUx': True, 'hasIndex': True}"
+  },
+  {
+   "name": "Offline: app recarrega pelo SW com 13 matérias, 4 destinos e progresso intacto",
+   "ok": true,
+   "detail": "{'cards': 13, 'count': '13 matérias · 563 aulas', 'nav': ['Início', 'Continuar', 'Revisão', 'Eu'], 'done': 2, 'lastGood': True, 'overflow': 0}"
+  },
+  {
+   "name": "SW do Foco: cache forge-v9-0001 com index",
+   "ok": true,
+   "detail": "{'count': 10, 'hasIndex': True}"
+  },
+  {
+   "name": "Foco standalone: recarrega offline pelo SW",
+   "ok": true,
+   "detail": "{'title': 'FORGE — Focus & Learning Platform', 'brand': 'FORGE', 'navCount': 4, 'tab': 'tab-hoje', 'overflow': 0}"
+  },
+  {
+   "name": "axe-core WCAG 2.2 AA: 0 violações no app Foco standalone (8 estados)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "Foco standalone: sem gradientes azul/ciano/roxo e sem emoji-ícone",
+   "ok": true,
+   "detail": "{'bad': 0, 'emoji': []}"
+  },
+  {
+   "name": "Foco standalone: alvos ≥44px (desktop e mobile)",
+   "ok": true,
+   "detail": "{'desktop-light': {'gradients': 0, 'legacyBlue': 0, 'smallCount': 0, 'small': [], 'emoji': []}, 'desktop-dark': {'gradients': 0, 'legacyBlue': 0, 'smallCount': 0, 'small': [], 'emoji': []}, 'mobile-light': {'gradients': 0, 'legacyBlue': 0, 'smallCount': 0, 'small': [], 'emoji': []}, 'mobile-dark': {'gradients': 0, 'legacyBlue': 0, 'smallCount': 0, 'small': [], 'emoji': []}}"
+  },
+  {
+   "name": "Foco standalone: console limpo (light/dark, desktop/mobile)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Console limpo (nenhum erro JS/rede em navegação, telas, axe, rotas e standalone)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+ "axe_path": "D:\\REA\\npm-cache\\_npx\\0f94ee7615faf582\\node_modules\\axe-core\\axe.min.js",
+ "axe_app_total": 0,
+ "routes_mobile_overflow": [],
+ "console_errors_all": [],
+ "summary": {
+  "passed": 63,
+  "failed": 0,
+  "total": 63
+ }
+}
